@@ -1,0 +1,86 @@
+[
+  {
+    "route": "/patient-booking/ChonBacSiVaThoiGian.html",
+    "width": 1440,
+    "scroll": 1440,
+    "tailwind": true,
+    "title": "Người đặt khám — Chọn bác sĩ & thời gian | Phòng khám An Tâm"
+  },
+  {
+    "route": "/patient-booking-mobile/ChonBacSiVaThoiGianMobile.html",
+    "width": 375,
+    "scroll": 375,
+    "tailwind": true,
+    "title": "Người đặt khám — Chọn bác sĩ & thời gian (Mobile) | Phòng khám An Tâm"
+  },
+  {
+    "route": "/patient-status/KetQuaGuiYeuCau.html",
+    "width": 1440,
+    "scroll": 1440,
+    "tailwind": true,
+    "title": "Người đặt khám — Kết quả gửi yêu cầu | Phòng khám An Tâm"
+  },
+  {
+    "route": "/patient-status-mobile/KetQuaGuiYeuCauMobile.html",
+    "width": 375,
+    "scroll": 375,
+    "tailwind": true,
+    "title": "Người đặt khám — Kết quả gửi yêu cầu (Mobile) | Phòng khám An Tâm"
+  },
+  {
+    "route": "/patient-reschedule/KetQuaDeNghiThoiGianKhac.html",
+    "width": 1440,
+    "scroll": 1440,
+    "tailwind": true,
+    "title": "Người đặt khám — Đề nghị thời gian khác | Phòng khám An Tâm"
+  },
+  {
+    "route": "/patient-reschedule-mobile/KetQuaDeNghiThoiGianKhacMobile.html",
+    "width": 375,
+    "scroll": 375,
+    "tailwind": true,
+    "title": "Người đặt khám — Đề nghị thời gian khác (Mobile) | Phòng khám An Tâm"
+  },
+  {
+    "route": "/staff-detail/ChiTietYeuCauNhanVien.html",
+    "width": 1440,
+    "scroll": 1440,
+    "tailwind": true,
+    "title": "Nhân viên tiếp nhận — Chi tiết yêu cầu | Phòng khám An Tâm"
+  },
+  {
+    "route": "/staff-detail-mobile/ChiTietYeuCauNhanVienMobile.html",
+    "width": 375,
+    "scroll": 375,
+    "tailwind": true,
+    "title": "Nhân viên tiếp nhận — Chi tiết yêu cầu (Mobile) | Phòng khám An Tâm"
+  },
+  {
+    "route": "/staff-requests/DanhSachYeuCau.html",
+    "width": 1440,
+    "scroll": 1440,
+    "tailwind": true,
+    "title": "Nhân viên tiếp nhận — Danh sách yêu cầu | Phòng khám An Tâm"
+  },
+  {
+    "route": "/staff-requests-mobile/DanhSachYeuCauMobile.html",
+    "width": 375,
+    "scroll": 375,
+    "tailwind": true,
+    "title": "Nhân viên tiếp nhận — Danh sách yêu cầu (Mobile) | Phòng khám An Tâm"
+  },
+  {
+    "route": "/staff-confirmed/KetQuaXacNhan.html",
+    "width": 1440,
+    "scroll": 1440,
+    "tailwind": true,
+    "title": "Nhân viên tiếp nhận — Kết quả xác nhận | Phòng khám An Tâm"
+  },
+  {
+    "route": "/staff-confirmed-mobile/KetQuaXacNhanMobile.html",
+    "width": 375,
+    "scroll": 375,
+    "tailwind": true,
+    "title": "Nhân viên tiếp nhận — Kết quả xác nhận (Mobile) | Phòng khám An Tâm"
+  }
+]

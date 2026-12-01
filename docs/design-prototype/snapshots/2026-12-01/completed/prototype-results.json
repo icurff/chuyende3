@@ -1,0 +1,106 @@
+{
+  "results": [
+    {
+      "name": "real clicks: booking to waiting result",
+      "pass": true
+    },
+    {
+      "name": "real clicks: staff proposes13:30",
+      "pass": true
+    },
+    {
+      "name": "real clicks: agreed time confirmed correctly",
+      "pass": true
+    },
+    {
+      "name": "real clicks: mobile booking to waiting",
+      "pass": true
+    },
+    {
+      "name": "all13screens return200 and fit tested viewport",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "route": "components/Sheet.html",
+      "width": 1440,
+      "scroll": 1440,
+      "tailwind": true
+    },
+    {
+      "route": "patient-booking/ChonBacSiVaThoiGian.html",
+      "width": 1440,
+      "scroll": 1440,
+      "tailwind": true
+    },
+    {
+      "route": "patient-booking-mobile/ChonBacSiVaThoiGianMobile.html",
+      "width": 375,
+      "scroll": 375,
+      "tailwind": true
+    },
+    {
+      "route": "patient-status/KetQuaGuiYeuCau.html",
+      "width": 1440,
+      "scroll": 1440,
+      "tailwind": true
+    },
+    {
+      "route": "patient-status-mobile/KetQuaGuiYeuCauMobile.html",
+      "width": 375,
+      "scroll": 375,
+      "tailwind": true
+    },
+    {
+      "route": "patient-reschedule/KetQuaDeNghiThoiGianKhac.html",
+      "width": 1440,
+      "scroll": 1440,
+      "tailwind": true
+    },
+    {
+      "route": "patient-reschedule-mobile/KetQuaDeNghiThoiGianKhacMobile.html",
+      "width": 375,
+      "scroll": 375,
+      "tailwind": true
+    },
+    {
+      "route": "staff-detail/ChiTietYeuCauNhanVien.html",
+      "width": 1440,
+      "scroll": 1440,
+      "tailwind": true
+    },
+    {
+      "route": "staff-detail-mobile/ChiTietYeuCauNhanVienMobile.html",
+      "width": 375,
+      "scroll": 375,
+      "tailwind": true
+    },
+    {
+      "route": "staff-requests/DanhSachYeuCau.html",
+      "width": 1440,
+      "scroll": 1440,
+      "tailwind": true
+    },
+    {
+      "route": "staff-requests-mobile/DanhSachYeuCauMobile.html",
+      "width": 375,
+      "scroll": 375,
+      "tailwind": true
+    },
+    {
+      "route": "staff-confirmed/KetQuaXacNhan.html",
+      "width": 1440,
+      "scroll": 1440,
+      "tailwind": true
+    },
+    {
+      "route": "staff-confirmed-mobile/KetQuaXacNhanMobile.html",
+      "width": 375,
+      "scroll": 375,
+      "tailwind": true
+    }
+  ],
+  "note": "Tests use real static prototype server, actual browser clicks, remote CSS loaded. This is a local prototype test, not stitched.dev hosting verification."
+}

@@ -3,15 +3,15 @@
 **Project ID:** `17731225245642953956`  
 **Tên trên canvas:** Cổng Đặt Lịch Khám Agile  
 **Nguồn thiết kế:** Snapshot 21/11/2026 — Asia/Saigon  
-**Phiên bản tài liệu:** 1.1 — cập nhật 01/12/2026  
-**Trạng thái:** Đã bổ sung đặc tả dùng chung; các quy tắc mới chờ nhóm rà soát, chưa áp dụng lên Stitch và chưa kiểm thử prototype.
+**Phiên bản tài liệu:** 1.2 — cập nhật 01/12/2026<br>
+**Trạng thái:** Đã sửa trực tiếp giao diện trên Stitch và kiểm thử bản xuất/prototype local; trạng thái áp dụng chi tiết ở phần 9. Preview hosted còn lỗi 502.
 
 
-**Cách đọc v1.1:** phần 1–5 là hiện trạng từ snapshot; phần 6 là đặc tả bổ sung đề xuất; phần 7 giữ nguồn; phần 8 ghi thay đổi và phép kiểm tra tài liệu. Chưa lấy được snapshot mới ngày 01/12/2026, nên không đổi ngày nguồn hoặc tuyên bố các bổ sung đã có trong project live.
+**Cách đọc v1.2:** phần 1–5 giữ hiện trạng thị giác từ snapshot 21/11; phần 6 giữ đặc tả tham chiếu v1.1; phần 7–8 lưu nguồn/lịch sử. Phần 9 đối chiếu các hành vi đã áp dụng và kiểm thử từ snapshot mới ngày 01/12. Không coi toàn bộ thông số đề xuất ở phần 6 đã được đo xác nhận.
 
 ## Phạm vi và cách phân biệt thông tin
 
-Áp dụng hướng phân tích của skill `design-md`: nhận diện ngôn ngữ thị giác, màu theo vai trò, typography, hình khối, thành phần và bố cục. Phiên làm việc chưa có Stitch MCP, nên không thực hiện được tuyến lấy metadata qua MCP như skill mô tả. Thay vào đó, đã mở đúng project bằng Opera GX và dùng Export → chọn các màn hình → `.zip` để đọc tài nguyên xuất trực tiếp từ project. Không gửi prompt tạo/sửa hoặc áp dụng Design System lên Stitch.
+Áp dụng hướng phân tích của skill `design-md`: nhận diện ngôn ngữ thị giác, màu theo vai trò, typography, hình khối, thành phần và bố cục. Phiên làm việc chưa có Stitch MCP, nên không thực hiện được tuyến lấy metadata qua MCP như skill mô tả. Thay vào đó, đã mở đúng project bằng Opera GX và dùng Export → chọn các màn hình → `.zip` để đọc tài nguyên xuất trực tiếp từ project. Ghi nhận này thuộc lần trích xuất ban đầu. Các lượt sửa trực tiếp trên Stitch ngày 01/12 được cập nhật tại phần 9; Design System hiện có được giữ lại.
 
 Nguồn gồm một tài liệu Design System và sáu màn hình HTML. Các giá trị chính xác dưới đây lấy từ tài liệu/HTML, không lấy mẫu màu hoặc ước lượng pixel từ ảnh canvas. Không khẳng định đây là toàn bộ màn hình của project ngoài tập đã xuất.
 
@@ -199,7 +199,7 @@ Tài liệu nguồn nói khoảng cách theo bước 8px, có bước nhỏ 4px.
 
 Cấu hình có state-change 120ms, surface-enter 200ms, surface-exit 150ms. Nút và lựa chọn có lớp chuyển màu theo state-change. Tài liệu nguồn yêu cầu tôn trọng `prefers-reduced-motion`, nhưng không tìm thấy chuỗi này trong sáu HTML. Chưa kiểm tra CSS được sinh hoặc hiệu ứng lúc chạy; không ghi là đã đáp ứng giảm chuyển động.
 
-## 6. Đặc tả hoàn thiện để nhóm triển khai — ĐỀ XUẤT, chưa áp dụng trên Stitch
+## 6. Đặc tả tham chiếu v1.1 — đối chiếu trạng thái áp dụng tại phần 9
 
 Phần 1–5 mô tả thiết kế quan sát được trong snapshot 21/11/2026. Phần 6 hoàn thiện các quyết định còn thiếu thành đặc tả có thể dùng để thiết kế và review; đây không phải kết quả kiểm thử hoặc tuyên bố project đã có các trạng thái đó. Toàn bộ kích thước, hành vi và nội dung mới ở phần này là đề xuất v1.1, cần nhóm rà soát trước khi áp dụng.
 
@@ -416,3 +416,20 @@ Ngày 01/12/2026: giữ palette, typography và snapshot nguồn; mở rộng ph
 | Badge reschedule | `#312E81` | `#E0E7FF` | 9.27:1 | Đạt cho cặp màu đặc này |
 
 Chưa đo biến thể opacity, chữ trên ảnh, trạng thái hover/disabled, focus và màu nền thực sau khi render. Các ô checklist ở phần 6 vẫn chưa đánh dấu.
+
+## 9. Trạng thái áp dụng và kiểm thử v1.2 — 01/12/2026
+
+Nguồn mới gồm 13 HTML và Design System, xuất sau các lượt sửa trực tiếp. Xem [nghiệm thu](COMPLETION-2026-12-01.md) và [ZIP nguồn cuối](snapshots/2026-12-01/completed/stitch-source.zip). Không tạo Design System trùng.
+
+| Quy tắc/hạng mục | Đã kiểm chứng trên bản xuất/prototype local |
+|---|---|
+| Sáu màn desktop và sáu bản mobile | Có đủ; 375px mobile, 1440px desktop không tràn ngang ở lượt đo |
+| Form và lựa chọn bác sĩ/ngày/giờ | Validation, lỗi/thử lại giữ dữ liệu; đổi bác sĩ/ngày xóa giờ cũ |
+| Dữ liệu giữa các màn | Cùng mã và thông tin người đặt/người khám; mỗi lần gửi tạo yêu cầu mới |
+| Trạng thái yêu cầu | Gửi → chờ; đề nghị → phản hồi; chỉ nhân viên xác nhận mới chốt; confirmedTime giữ giờ đúng |
+| Từ chối đổi giờ | Xác nhận lại giờ cũ, không lấy giờ đề nghị bị từ chối |
+| Không tìm thấy/dữ liệu lưu lỗi | Trạng thái riêng, không hiện hồ sơ khác hoặc thông tin mẫu phía dưới lỗi |
+| Hộp thoại và bàn phím | Focus khi mở, Tab/Shift+Tab, inert nền, Escape/đóng và trả focus ở ba vị trí |
+| Component & State Sheet | Có bảng minh họa và hộp thoại tương tác |
+
+Phần 6 vẫn giữ lịch sử đề xuất, không tự đổi mọi kích thước, tiêu chí accessibility hay hành vi chưa thử thành “đã đạt”. Có 69 ca kiểm tra hành vi tự động và kiểm tra click thật trên bản đóng gói. Hosted preview Stitch trả 502 trong lần mở trực tiếp; chỉ bản local được nghiệm thu cho demo. Chưa có bằng chứng thử người dùng thật.

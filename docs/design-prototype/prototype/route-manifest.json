@@ -1,0 +1,15 @@
+{
+  "components/Sheet.html": "component_state_sheet_an_t_m_healthcare_portal/code.html",
+  "patient-booking/ChonBacSiVaThoiGian.html": "ng_i_t_kh_m_ch_n_b_c_s_th_i_gian/code.html",
+  "patient-booking-mobile/ChonBacSiVaThoiGianMobile.html": "ng_i_t_kh_m_ch_n_b_c_s_th_i_gian_mobile/code.html",
+  "patient-status/KetQuaGuiYeuCau.html": "ng_i_t_kh_m_k_t_qu_g_i_y_u_c_u_ch_x_c_nh_n/code.html",
+  "patient-status-mobile/KetQuaGuiYeuCauMobile.html": "ng_i_t_kh_m_k_t_qu_g_i_y_u_c_u_mobile/code.html",
+  "patient-reschedule/KetQuaDeNghiThoiGianKhac.html": "ng_i_t_kh_m_ngh_th_i_gian_kh_c/code.html",
+  "patient-reschedule-mobile/KetQuaDeNghiThoiGianKhacMobile.html": "ng_i_t_kh_m_ngh_th_i_gian_kh_c_mobile/code.html",
+  "staff-detail/ChiTietYeuCauNhanVien.html": "nh_n_vi_n_ti_p_nh_n_chi_ti_t_y_u_c_u_yc_1046/code.html",
+  "staff-detail-mobile/ChiTietYeuCauNhanVienMobile.html": "nh_n_vi_n_ti_p_nh_n_chi_ti_t_y_u_c_u_yc_1046_mobile/code.html",
+  "staff-requests/DanhSachYeuCau.html": "nh_n_vi_n_ti_p_nh_n_danh_s_ch_y_u_c_u/code.html",
+  "staff-requests-mobile/DanhSachYeuCauMobile.html": "nh_n_vi_n_ti_p_nh_n_danh_s_ch_y_u_c_u_mobile/code.html",
+  "staff-confirmed/KetQuaXacNhan.html": "nh_n_vi_n_ti_p_nh_n_k_t_qu_x_c_nh_n_l_ch/code.html",
+  "staff-confirmed-mobile/KetQuaXacNhanMobile.html": "nh_n_vi_n_ti_p_nh_n_k_t_qu_x_c_nh_n_l_ch_mobile/code.html"
+}

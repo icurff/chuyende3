@@ -1,0 +1,929 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Người đặt khám — Chọn bác sĩ &amp; thời gian | Phòng khám An Tâm</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-pending': '#92400E',
+        'on-status-pending': '#FFFFFF',
+        'status-pending-container': '#FEF3C7',
+        'on-status-pending-container': '#78350F',
+        'status-confirmed': '#065F46',
+        'on-status-confirmed': '#FFFFFF',
+        'status-confirmed-container': '#D1FAE5',
+        'on-status-confirmed-container': '#064E3B',
+        'status-reschedule': '#3730A3',
+        'on-status-reschedule': '#FFFFFF',
+        'status-reschedule-container': '#E0E7FF',
+        'on-status-reschedule-container': '#312E81',
+        'light-primary': '#00544F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E68',
+        'light-on-primary-container': '#9CEDE5',
+        'light-secondary': '#476461',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C9E9E5',
+        'light-on-secondary-container': '#183533',
+        'light-tertiary': '#753A21',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#925136',
+        'light-on-tertiary-container': '#FFD6C7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E2',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#BEC9C7',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#84D5CD',
+        'dark-primary': '#84D5CD',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#0D6E68',
+        'dark-on-primary-container': '#9CEDE5',
+        'dark-secondary': '#AECDC9',
+        'dark-on-secondary': '#183533',
+        'dark-secondary-container': '#2F4C49',
+        'dark-on-secondary-container': '#C9E9E5',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#542109',
+        'dark-tertiary-container': '#925136',
+        'dark-on-tertiary-container': '#FFD6C7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E2',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E2',
+        'dark-surface-variant': '#3E4947',
+        'dark-on-surface-variant': '#BEC9C7',
+        'dark-outline': '#889391',
+        'dark-outline-variant': '#3E4947',
+        'dark-inverse-surface': '#E0E3E2',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#026A64',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared App Shell Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-20">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">medical_services</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Phòng khám Đa khoa An Tâm</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-sm" data-design-text-token="label-sm">Dữ liệu mô phỏng</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Cổng đặt lịch &amp; tiếp nhận khám bệnh</p>
+          </div>
+        </div>
+
+        <nav aria-label="Chuyển vai trò sử dụng" class="flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant">
+          <a href="../patient-booking/ChonBacSiVaThoiGian.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Người đặt khám</span>
+          </a>
+          <a href="../staff-requests/DanhSachYeuCau.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Nhân viên tiếp nhận</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-[1280px] w-full mx-auto px-gutter-lg py-gutter-xl flex-1">
+      <div class="mb-gutter-lg flex flex-wrap items-end justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Đặt yêu cầu khám bệnh</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant mt-gutter-xs max-w-prose text-pretty" data-design-text-token="body-lg">
+            Chọn bác sĩ và khung giờ mong muốn. Khi đổi bác sĩ hoặc ngày, khung giờ cũ sẽ được làm mới để bạn chọn lại lịch trống phù hợp.
+          </p>
+        </div>
+
+        <!-- Simulation Controls -->
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm flex flex-wrap items-center gap-gutter-md">
+          <span class="font-body text-label-md text-light-on-surface-variant">Dữ liệu mô phỏng:</span>
+          <label class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-on-surface cursor-pointer">
+            <input id="sim-network-error" type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+            <span>Lỗi gửi (thử lại)</span>
+          </label>
+          <label class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-on-surface cursor-pointer">
+            <input id="sim-slot-taken" type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+            <span>Slot vừa hết chỗ</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Steps 1, 2, 3 -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+
+          <!-- Step 1: Choose Doctor (Native Buttons with aria-pressed) -->
+          <section aria-labelledby="step-doctor-heading" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h2 id="step-doctor-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">1. Chọn bác sĩ khám</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Lọc theo chuyên khoa hoặc chọn trực tiếp bác sĩ phù hợp</p>
+              </div>
+              <div role="tablist" aria-label="Lọc chuyên khoa" class="inline-flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant">
+                <button type="button" role="tab" aria-selected="true" data-specialty="all" class="specialty-tab px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60 font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">Tất cả</button>
+                <button type="button" role="tab" aria-selected="false" data-specialty="Nội tổng quát" class="specialty-tab px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">Nội tổng quát</button>
+                <button type="button" role="tab" aria-selected="false" data-specialty="Nhi khoa" class="specialty-tab px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">Nhi khoa</button>
+                <button type="button" role="tab" aria-selected="false" data-specialty="Tai Mũi Họng" class="specialty-tab px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">Tai Mũi Họng</button>
+              </div>
+            </div>
+
+            <div id="doctor-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+              <button type="button" aria-pressed="true" data-doctor-id="doc-1" data-doctor-name="BS. CKII Nguyễn Minh Hiếu" data-doctor-specialty="Nội tổng quát" data-doctor-room="Phòng 204" class="doctor-card text-left h-full bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <div class="flex flex-col gap-gutter-md w-full">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                      <span class="font-headline text-title-md">MH</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <span class="block font-headline text-title-lg text-light-on-surface">BS. CKII Nguyễn Minh Hiếu</span>
+                      <span class="block font-body text-body-md text-light-on-surface-variant">Nội tổng quát · Phòng 204</span>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    12 năm kinh nghiệm khám tổng quát, tầm soát huyết áp và bệnh lý nội khoa.
+                  </p>
+                </div>
+                <div class="w-full pt-gutter-sm border-t border-light-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-label-md text-light-on-surface-variant">Có lịch T7, CN, T2</span>
+                  <span class="doctor-selected-label inline-flex items-center gap-gutter-xs font-body text-label-md text-light-primary">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                    Đang chọn
+                  </span>
+                </div>
+              </button>
+
+              <button type="button" aria-pressed="false" data-doctor-id="doc-2" data-doctor-name="ThS. BS. Trần Thảo Linh" data-doctor-specialty="Nhi khoa" data-doctor-room="Phòng 108" class="doctor-card text-left h-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <div class="flex flex-col gap-gutter-md w-full">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-12 h-12 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center shrink-0">
+                      <span class="font-headline text-title-md">TL</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <span class="block font-headline text-title-lg text-light-on-surface">ThS. BS. Trần Thảo Linh</span>
+                      <span class="block font-body text-body-md text-light-on-surface-variant">Nhi khoa · Phòng 108</span>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    Chuyên khám hô hấp trẻ em, tư vấn dinh dưỡng và theo dõi phát triển.
+                  </p>
+                </div>
+                <div class="w-full pt-gutter-sm border-t border-light-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-label-md text-light-on-surface-variant">Có lịch T7, CN, T2</span>
+                  <span class="doctor-selected-label hidden items-center gap-gutter-xs font-body text-label-md text-light-primary">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                    Đang chọn
+                  </span>
+                </div>
+              </button>
+
+              <button type="button" aria-pressed="false" data-doctor-id="doc-3" data-doctor-name="BS. CKI Phạm Quốc Bảo" data-doctor-specialty="Tai Mũi Họng" data-doctor-room="Phòng 302" class="doctor-card text-left h-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <div class="flex flex-col gap-gutter-md w-full">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-12 h-12 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center shrink-0">
+                      <span class="font-headline text-title-md">QB</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <span class="block font-headline text-title-lg text-light-on-surface">BS. CKI Phạm Quốc Bảo</span>
+                      <span class="block font-body text-body-md text-light-on-surface-variant">Tai Mũi Họng · Phòng 302</span>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    Khám nội soi tai mũi họng, điều trị viêm xoang và dị ứng hô hấp trên.
+                  </p>
+                </div>
+                <div class="w-full pt-gutter-sm border-t border-light-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-label-md text-light-on-surface-variant">Nghỉ Chủ nhật</span>
+                  <span class="doctor-selected-label hidden items-center gap-gutter-xs font-body text-label-md text-light-primary">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                    Đang chọn
+                  </span>
+                </div>
+              </button>
+
+              <button type="button" aria-pressed="false" data-doctor-id="doc-4" data-doctor-name="ThS. BS. Lê Thu Hà" data-doctor-specialty="Nội tổng quát" data-doctor-room="Phòng 209" class="doctor-card text-left h-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <div class="flex flex-col gap-gutter-md w-full">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-12 h-12 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center shrink-0">
+                      <span class="font-headline text-title-md">TH</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <span class="block font-headline text-title-lg text-light-on-surface">ThS. BS. Lê Thu Hà</span>
+                      <span class="block font-body text-body-md text-light-on-surface-variant">Nội tổng quát · Phòng 209</span>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant">
+                    Tư vấn sức khỏe định kỳ, rối loạn chuyển hóa và dinh dưỡng người lớn.
+                  </p>
+                </div>
+                <div class="w-full pt-gutter-sm border-t border-light-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-label-md text-light-on-surface-variant">Có lịch T7, CN, T2</span>
+                  <span class="doctor-selected-label hidden items-center gap-gutter-xs font-body text-label-md text-light-primary">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                    Đang chọn
+                  </span>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <!-- Step 2: Choose Date & Time -->
+          <section aria-labelledby="step-time-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+            <div>
+              <h2 id="step-time-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">2. Chọn ngày và khung giờ mong muốn</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Đổi bác sĩ hoặc ngày khám sẽ tự động làm mới danh sách giờ trống.</p>
+            </div>
+
+            <!-- Date Picker -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-body text-label-md text-light-on-surface-variant">Ngày khám</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                <button type="button" aria-pressed="true" data-date="Thứ 7, 21/11/2026" class="date-btn px-gutter-md py-gutter-sm rounded border-2 border-light-primary bg-light-secondary-container/40 text-light-primary text-left transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="block font-body text-label-md">Thứ 7</span>
+                  <span class="block font-mono text-mono-md tabular-nums">21/11/2026</span>
+                </button>
+                <button type="button" aria-pressed="false" data-date="Chủ nhật, 22/11/2026" class="date-btn px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary/60 text-left transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="block font-body text-label-md">Chủ nhật</span>
+                  <span class="block font-mono text-mono-md tabular-nums">22/11/2026</span>
+                </button>
+                <button type="button" aria-pressed="false" data-date="Thứ 2, 23/11/2026" class="date-btn px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary/60 text-left transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="block font-body text-label-md">Thứ 2</span>
+                  <span class="block font-mono text-mono-md tabular-nums">23/11/2026</span>
+                </button>
+                <button type="button" aria-pressed="false" data-date="Thứ 3, 24/11/2026" class="date-btn px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary/60 text-left transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="block font-body text-label-md">Thứ 3</span>
+                  <span class="block font-mono text-mono-md tabular-nums">24/11/2026</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Time Slots Container (dynamically re-rendered on doctor/date change) -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-body text-label-md text-light-on-surface-variant">Khung giờ khám (30 phút/lượt)</span>
+                <span id="slot-reselect-hint" class="hidden font-body text-label-sm text-on-status-pending-container bg-status-pending-container px-gutter-sm py-gutter-xs rounded">Đã làm mới lịch trống — vui lòng chọn lại khung giờ</span>
+              </div>
+
+              <div id="time-slots-wrapper" class="grid grid-cols-3 sm:grid-cols-6 gap-gutter-sm"></div>
+
+              <!-- Empty Slots State -->
+              <div id="no-slots-state" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex-col items-center text-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[28px] text-light-outline" aria-hidden="true">event_busy</span>
+                <p class="font-headline text-title-md text-light-on-surface">Không còn khung giờ trống trong ngày này</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">Bác sĩ đã kín lịch hoặc không có ca khám vào ngày đã chọn. Vui lòng chọn ngày khác hoặc đổi bác sĩ.</p>
+              </div>
+
+              <p id="err-time-slot" class="hidden font-body text-label-sm text-light-error" role="alert">Vui lòng chọn một khung giờ còn trống trước khi gửi yêu cầu.</p>
+            </div>
+          </section>
+
+          <!-- Step 3: Booker & Patient Info -->
+          <section aria-labelledby="step-info-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+              <div>
+                <h2 id="step-info-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">3. Thông tin người đặt &amp; người được khám</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Phân biệt rõ người liên hệ nhận thông báo và người trực tiếp đến khám.</p>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant">
+                <button type="button" id="mode-relative" aria-pressed="true" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60 font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">Đặt cho người thân</button>
+                <button type="button" id="mode-self" aria-pressed="false" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">Đặt cho chính tôi</button>
+              </div>
+            </div>
+
+            <!-- Group A: Người đặt / Người liên hệ -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-body text-label-md text-light-primary">Người đặt / Người liên hệ (nhận thông báo xác nhận)</span>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="booker-name" class="font-body text-label-md text-light-on-surface">Họ và tên người đặt <span class="text-light-error">*</span></label>
+                  <input id="booker-name" type="text" value="Nguyễn Văn An" aria-invalid="false" aria-describedby="err-booker-name" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/30 focus:outline-none">
+                  <p id="err-booker-name" class="hidden font-body text-label-sm text-light-error" role="alert">Vui lòng nhập họ và tên người đặt / người liên hệ.</p>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="booker-phone" class="font-body text-label-md text-light-on-surface">Số điện thoại liên hệ <span class="text-light-error">*</span></label>
+                  <input id="booker-phone" type="tel" value="0912 345 678" aria-invalid="false" aria-describedby="err-booker-phone" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/30 focus:outline-none">
+                  <p id="err-booker-phone" class="hidden font-body text-label-sm text-light-error" role="alert">Vui lòng nhập số điện thoại liên hệ.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group B: Người được khám -->
+            <div class="pt-gutter-md border-t border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+              <span class="font-body text-label-md text-light-primary">Người được khám (trực tiếp đến phòng khám)</span>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+                  <label for="patient-name" class="font-body text-label-md text-light-on-surface">Họ và tên người được khám <span class="text-light-error">*</span></label>
+                  <input id="patient-name" type="text" value="Trần Thị Hoa" aria-invalid="false" aria-describedby="err-patient-name" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/30 focus:outline-none">
+                  <p id="err-patient-name" class="hidden font-body text-label-sm text-light-error" role="alert">Vui lòng nhập họ và tên người được khám.</p>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="patient-meta" class="font-body text-label-md text-light-on-surface">Tuổi / Quan hệ (không bắt buộc)</label>
+                  <input id="patient-meta" type="text" value="64 tuổi · Mẹ" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/30 focus:outline-none">
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+                  <label for="patient-note" class="font-body text-label-md text-light-on-surface">Lý do khám (không bắt buộc)</label>
+                  <input id="patient-note" type="text" value="Khám tổng quát định kỳ, kiểm tra huyết áp" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/30 focus:outline-none">
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right Column: Sticky Request Summary -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-light-outline-variant/60">
+              <div>
+                <h2 class="font-headline text-title-lg text-light-on-surface">Tóm tắt yêu cầu</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Kiểm tra thông tin trước khi gửi</p>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant/60 w-fit">
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">schedule</span>
+                <span class="font-body text-label-md text-light-on-surface-variant">Trạng thái sau khi gửi: <strong class="text-light-on-surface">Chờ xác nhận</strong></span>
+              </div>
+            </header>
+
+            <dl class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-body text-label-md text-light-on-surface-variant">Bác sĩ phụ trách</dt>
+                <dd id="summary-doctor" class="font-body text-title-md text-light-on-surface">BS. CKII Nguyễn Minh Hiếu</dd>
+                <dd id="summary-specialty" class="font-body text-body-md text-light-on-surface-variant">Nội tổng quát · Phòng 204</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-body text-label-md text-light-on-surface-variant">Thời gian mong muốn</dt>
+                <dd id="summary-datetime" class="font-mono text-mono-md text-light-on-surface tabular-nums">09:00 · Thứ 7, 21/11/2026</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-body text-label-md text-light-on-surface-variant">Người đặt / Người liên hệ</dt>
+                <dd id="summary-booker" class="font-body text-body-md text-light-on-surface break-words">Nguyễn Văn An · 0912 345 678</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-body text-label-md text-light-on-surface-variant">Người được khám</dt>
+                <dd id="summary-patient" class="font-body text-body-md text-light-on-surface break-words">Trần Thị Hoa (64 tuổi · Mẹ)</dd>
+              </div>
+            </dl>
+
+            <!-- Simulation Rule Notice -->
+            <div class="rounded bg-status-pending-container/50 border border-status-pending/20 p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-on-status-pending-container shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <p class="font-body text-body-md text-on-status-pending-container text-pretty">
+                Gửi yêu cầu chưa đồng nghĩa lịch đã được xác nhận. Yêu cầu mới có trạng thái <strong>Chờ xác nhận</strong>.
+              </p>
+            </div>
+
+            <!-- Simulated Submit Error Banner (Network Error or Slot Taken) -->
+            <div id="submit-error-banner" class="hidden rounded bg-light-error-container/40 border border-light-error/40 p-gutter-md flex-col gap-gutter-sm" role="alert">
+              <div class="flex items-start gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+                <p id="submit-error-text" class="font-body text-body-md text-light-on-error-container"></p>
+              </div>
+              <button id="retry-submit-btn" type="button" class="w-fit px-gutter-md py-gutter-xs rounded bg-light-error text-light-on-error font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-error">Thử gửi lại</button>
+            </div>
+
+            <!-- Primary Action -->
+            <button id="submit-request-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-label-lg">Gửi yêu cầu đặt lịch</span>
+            </button>
+          </article>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-label-sm text-light-on-surface-variant">
+          Phòng khám Đa khoa An Tâm · Dữ liệu mô phỏng phục vụ minh họa quy trình đặt &amp; tiếp nhận lịch hẹn
+        </p>
+        <span class="font-mono text-label-sm text-light-outline tabular-nums">Phiên bản Demo v1.0</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'antam_demo_requests_v1';
+      const ACTIVE_ID_KEY = 'antam_active_request_id';
+      const ALL_SLOTS = ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00'];
+
+      const SCHEDULE_MAP = {
+        'doc-1': {
+          'Thứ 7, 21/11/2026': ['08:30', '09:00', '09:30', '10:30', '13:30', '14:00', '15:00', '15:30', '16:00'],
+          'Chủ nhật, 22/11/2026': ['08:30', '10:00', '14:00', '15:30'],
+          'Thứ 2, 23/11/2026': ['08:00', '09:00', '10:30', '14:00', '15:00'],
+          'Thứ 3, 24/11/2026': []
+        },
+        'doc-2': {
+          'Thứ 7, 21/11/2026': ['08:00', '09:30', '10:30', '14:30', '16:00'],
+          'Chủ nhật, 22/11/2026': ['09:00', '10:00', '13:30'],
+          'Thứ 2, 23/11/2026': ['08:30', '09:00', '14:00', '15:30'],
+          'Thứ 3, 24/11/2026': ['09:00', '10:30', '15:00']
+        },
+        'doc-3': {
+          'Thứ 7, 21/11/2026': ['09:00', '10:00', '13:30', '15:00'],
+          'Chủ nhật, 22/11/2026': [],
+          'Thứ 2, 23/11/2026': ['08:00', '08:30', '14:30', '16:00'],
+          'Thứ 3, 24/11/2026': ['09:30', '13:30', '14:00']
+        },
+        'doc-4': {
+          'Thứ 7, 21/11/2026': ['08:30', '10:00', '13:30', '14:00', '15:30'],
+          'Chủ nhật, 22/11/2026': ['08:00', '09:30', '15:00'],
+          'Thứ 2, 23/11/2026': [],
+          'Thứ 3, 24/11/2026': ['08:30', '09:00', '10:30', '14:00']
+        }
+      };
+
+      const DEFAULT_SEED = [
+        {
+          requestId: 'YC-1046',
+          contactName: 'Nguyễn Văn An',
+          phone: '0912 345 678',
+          patientName: 'Trần Thị Hoa',
+          patientMeta: '64 tuổi · Mẹ',
+          note: 'Khám tổng quát định kỳ, kiểm tra huyết áp',
+          doctorId: 'doc-1',
+          doctorName: 'BS. CKII Nguyễn Minh Hiếu',
+          specialty: 'Nội tổng quát',
+          room: 'Phòng 204',
+          date: 'Thứ 7, 21/11/2026',
+          requestedTime: '09:00',
+          proposedTime: '',
+          proposedReason: '',
+          status: 'pending',
+          createdAt: '20/11/2026 · 19:45'
+        },
+        {
+          requestId: 'YC-1045',
+          contactName: 'Lê Hoàng Nam',
+          phone: '0908 112 334',
+          patientName: 'Lê Hoàng Nam',
+          patientMeta: 'Chính bản thân',
+          note: 'Khám tổng quát định kỳ',
+          doctorId: 'doc-1',
+          doctorName: 'BS. CKII Nguyễn Minh Hiếu',
+          specialty: 'Nội tổng quát',
+          room: 'Phòng 204',
+          date: 'Thứ 7, 21/11/2026',
+          requestedTime: '10:30',
+          proposedTime: '',
+          proposedReason: '',
+          status: 'pending',
+          createdAt: '20/11/2026 · 18:10'
+        },
+        {
+          requestId: 'YC-1041',
+          contactName: 'Trần Quang Huy',
+          phone: '0983 412 900',
+          patientName: 'Trần Quang Huy',
+          patientMeta: 'Chính bản thân',
+          note: 'Đau đầu nhẹ',
+          doctorId: 'doc-1',
+          doctorName: 'BS. CKII Nguyễn Minh Hiếu',
+          specialty: 'Nội tổng quát',
+          room: 'Phòng 204',
+          date: 'Thứ 7, 21/11/2026',
+          requestedTime: '08:00',
+          proposedTime: '09:30 · Thứ 7, 21/11/2026',
+          proposedReason: 'Bác sĩ có ca khám ưu tiên lúc 08:00',
+          status: 'reschedule',
+          createdAt: '20/11/2026 · 16:20'
+        },
+        {
+          requestId: 'YC-1039',
+          contactName: 'Hoàng Thu Trang',
+          phone: '0966 320 554',
+          patientName: 'Hoàng Gia Khánh',
+          patientMeta: '5 tuổi · Con trai',
+          note: 'Tư vấn dinh dưỡng',
+          doctorId: 'doc-2',
+          doctorName: 'ThS. BS. Trần Thảo Linh',
+          specialty: 'Nhi khoa',
+          room: 'Phòng 108',
+          date: 'Thứ 7, 21/11/2026',
+          requestedTime: '08:30',
+          proposedTime: '',
+          proposedReason: '',
+          status: 'confirmed',
+          createdAt: '20/11/2026 · 14:00'
+        }
+      ];
+
+      function safeRead(key) {
+        try {
+          const v = localStorage.getItem(key) || sessionStorage.getItem(key);
+          return v ? JSON.parse(v) : null;
+        } catch (e) { return null; }
+      }
+      function safeWrite(key, val) {
+        const s = JSON.stringify(val);
+        try { localStorage.setItem(key, s); } catch (e) {}
+        try { sessionStorage.setItem(key, s); } catch (e) {}
+      }
+
+      let selectedDoctor = { id: 'doc-1', name: 'BS. CKII Nguyễn Minh Hiếu', specialty: 'Nội tổng quát', room: 'Phòng 204' };
+      let selectedDate = 'Thứ 7, 21/11/2026';
+      let selectedTime = '09:00';
+      let blockedSlots = {};
+      let isSubmitting = false;
+
+      const slotsWrapper = document.getElementById('time-slots-wrapper');
+      const noSlotsState = document.getElementById('no-slots-state');
+      const slotHint = document.getElementById('slot-reselect-hint');
+      const errTimeSlot = document.getElementById('err-time-slot');
+      const summaryDoctor = document.getElementById('summary-doctor');
+      const summarySpecialty = document.getElementById('summary-specialty');
+      const summaryDatetime = document.getElementById('summary-datetime');
+      const summaryBooker = document.getElementById('summary-booker');
+      const summaryPatient = document.getElementById('summary-patient');
+
+      const bookerNameInput = document.getElementById('booker-name');
+      const bookerPhoneInput = document.getElementById('booker-phone');
+      const patientNameInput = document.getElementById('patient-name');
+      const patientMetaInput = document.getElementById('patient-meta');
+      const patientNoteInput = document.getElementById('patient-note');
+      const submitBtn = document.getElementById('submit-request-btn');
+      const errorBanner = document.getElementById('submit-error-banner');
+      const errorText = document.getElementById('submit-error-text');
+
+      function updateSummary() {
+        summaryDoctor.textContent = selectedDoctor.name;
+        summarySpecialty.textContent = `${selectedDoctor.specialty} · ${selectedDoctor.room}`;
+        summaryDatetime.textContent = selectedTime ? `${selectedTime} · ${selectedDate}` : `Chưa chọn khung giờ · ${selectedDate}`;
+        const bName = bookerNameInput.value.trim() || 'Chưa nhập tên';
+        const bPhone = bookerPhoneInput.value.trim() || 'Chưa nhập SĐT';
+        summaryBooker.textContent = `${bName} · ${bPhone}`;
+        const pName = patientNameInput.value.trim() || 'Chưa nhập tên';
+        const pMeta = patientMetaInput.value.trim();
+        summaryPatient.textContent = pMeta ? `${pName} (${pMeta})` : pName;
+      }
+
+      function renderSlots(showHint) {
+        const key = `${selectedDoctor.id}|${selectedDate}`;
+        const baseAvail = (SCHEDULE_MAP[selectedDoctor.id] && SCHEDULE_MAP[selectedDoctor.id][selectedDate]) || [];
+        const removed = blockedSlots[key] || [];
+        const avail = baseAvail.filter(t => !removed.includes(t));
+
+        slotsWrapper.innerHTML = '';
+        if (avail.length === 0) {
+          slotsWrapper.classList.add('hidden');
+          noSlotsState.classList.remove('hidden');
+          noSlotsState.classList.add('flex');
+          slotHint.classList.add('hidden');
+          selectedTime = '';
+          updateSummary();
+          return;
+        }
+
+        slotsWrapper.classList.remove('hidden');
+        noSlotsState.classList.add('hidden');
+        noSlotsState.classList.remove('flex');
+        if (showHint) slotHint.classList.remove('hidden');
+
+        ALL_SLOTS.forEach(slot => {
+          const isAvail = avail.includes(slot);
+          const isSel = selectedTime === slot && isAvail;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = slot;
+          if (!isAvail) {
+            btn.disabled = true;
+            btn.setAttribute('aria-pressed', 'false');
+            btn.className = 'px-gutter-sm py-gutter-sm rounded border border-light-outline-variant/50 bg-light-surface-container text-light-on-surface-variant cursor-not-allowed line-through font-mono text-mono-md tabular-nums';
+          } else {
+            btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+            btn.className = isSel
+              ? 'time-btn px-gutter-sm py-gutter-sm rounded border-2 border-light-primary bg-light-primary text-light-on-primary font-mono text-mono-md tabular-nums transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary'
+              : 'time-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-mono text-mono-md tabular-nums transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+            btn.addEventListener('click', () => {
+              selectedTime = slot;
+              errTimeSlot.classList.add('hidden');
+              slotHint.classList.add('hidden');
+              renderSlots(false);
+              updateSummary();
+            });
+          }
+          slotsWrapper.appendChild(btn);
+        });
+        updateSummary();
+      }
+
+      function setFieldError(input, errId, hasError) {
+        const errEl = document.getElementById(errId);
+        if (errEl) errEl.classList.toggle('hidden', !hasError);
+        input.setAttribute('aria-invalid', hasError ? 'true' : 'false');
+        input.classList.toggle('border-light-error', hasError);
+        input.classList.toggle('border-light-outline-variant', !hasError);
+      }
+
+      document.getElementById('mode-relative').addEventListener('click', function () {
+        this.setAttribute('aria-pressed', 'true');
+        document.getElementById('mode-self').setAttribute('aria-pressed', 'false');
+        this.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60 font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+        document.getElementById('mode-self').className = 'px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+        patientNameInput.value = 'Trần Thị Hoa';
+        patientMetaInput.value = '64 tuổi · Mẹ';
+        setFieldError(patientNameInput, 'err-patient-name', false);
+        updateSummary();
+      });
+
+      document.getElementById('mode-self').addEventListener('click', function () {
+        this.setAttribute('aria-pressed', 'true');
+        document.getElementById('mode-relative').setAttribute('aria-pressed', 'false');
+        this.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60 font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+        document.getElementById('mode-relative').className = 'px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+        patientNameInput.value = bookerNameInput.value;
+        patientMetaInput.value = 'Chính bản thân';
+        setFieldError(patientNameInput, 'err-patient-name', false);
+        updateSummary();
+      });
+
+      document.querySelectorAll('.specialty-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.specialty-tab').forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'specialty-tab px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'specialty-tab px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60 font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+          const spec = tab.dataset.specialty;
+          document.querySelectorAll('.doctor-card').forEach(card => {
+            card.classList.toggle('hidden', !(spec === 'all' || card.dataset.doctorSpecialty === spec));
+          });
+        });
+      });
+
+      document.querySelectorAll('.doctor-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.doctor-card').forEach(c => {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('border-2', 'border-light-primary');
+            c.classList.add('border', 'border-light-outline-variant');
+            c.querySelector('.doctor-selected-label').classList.add('hidden');
+            c.querySelector('.doctor-selected-label').classList.remove('inline-flex');
+          });
+          card.setAttribute('aria-pressed', 'true');
+          card.classList.remove('border', 'border-light-outline-variant');
+          card.classList.add('border-2', 'border-light-primary');
+          card.querySelector('.doctor-selected-label').classList.remove('hidden');
+          card.querySelector('.doctor-selected-label').classList.add('inline-flex');
+
+          selectedDoctor = {
+            id: card.dataset.doctorId,
+            name: card.dataset.doctorName,
+            specialty: card.dataset.doctorSpecialty,
+            room: card.dataset.doctorRoom
+          };
+          selectedTime = '';
+          errTimeSlot.classList.add('hidden');
+          renderSlots(true);
+        });
+      });
+
+      document.querySelectorAll('.date-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.date-btn').forEach(b => {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'date-btn px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary/60 text-left transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'date-btn px-gutter-md py-gutter-sm rounded border-2 border-light-primary bg-light-secondary-container/40 text-light-primary text-left transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+          selectedDate = btn.dataset.date;
+          selectedTime = '';
+          errTimeSlot.classList.add('hidden');
+          renderSlots(true);
+        });
+      });
+
+      [bookerNameInput, bookerPhoneInput, patientNameInput].forEach(el => {
+        el.addEventListener('input', () => {
+          if (el.id === 'booker-name' && el.value.trim()) setFieldError(el, 'err-booker-name', false);
+          if (el.id === 'booker-phone' && el.value.trim()) setFieldError(el, 'err-booker-phone', false);
+          if (el.id === 'patient-name' && el.value.trim()) setFieldError(el, 'err-patient-name', false);
+          updateSummary();
+        });
+      });
+      patientMetaInput.addEventListener('input', updateSummary);
+
+      function handleSubmit() {
+        if (isSubmitting) return;
+        errorBanner.classList.add('hidden');
+        errorBanner.classList.remove('flex');
+
+        const missingBooker = !bookerNameInput.value.trim();
+        const missingPhone = !bookerPhoneInput.value.trim();
+        const missingPatient = !patientNameInput.value.trim();
+        const missingTime = !selectedTime;
+
+        setFieldError(bookerNameInput, 'err-booker-name', missingBooker);
+        setFieldError(bookerPhoneInput, 'err-booker-phone', missingPhone);
+        setFieldError(patientNameInput, 'err-patient-name', missingPatient);
+        errTimeSlot.classList.toggle('hidden', !missingTime);
+
+        if (missingTime) {
+          const firstSlot = slotsWrapper.querySelector('button:not([disabled])');
+          if (firstSlot) firstSlot.focus();
+          return;
+        }
+        if (missingBooker) { bookerNameInput.focus(); return; }
+        if (missingPhone) { bookerPhoneInput.focus(); return; }
+        if (missingPatient) { patientNameInput.focus(); return; }
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+        submitBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span><span class="font-body text-label-lg">Đang gửi yêu cầu...</span>';
+
+        setTimeout(() => {
+          const simErr = document.getElementById('sim-network-error').checked;
+          const simSlotTaken = document.getElementById('sim-slot-taken').checked;
+
+          if (simErr) {
+            isSubmitting = false;
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+            submitBtn.innerHTML = '<span class="font-body text-label-lg">Gửi yêu cầu đặt lịch</span>';
+            errorText.textContent = 'Không thể gửi yêu cầu do lỗi kết nối (Dữ liệu mô phỏng). Thông tin bạn đã nhập vẫn được giữ nguyên.';
+            errorBanner.classList.remove('hidden');
+            errorBanner.classList.add('flex');
+            return;
+          }
+
+          if (simSlotTaken) {
+            const key = `${selectedDoctor.id}|${selectedDate}`;
+            blockedSlots[key] = blockedSlots[key] || [];
+            blockedSlots[key].push(selectedTime);
+            const lostTime = selectedTime;
+            selectedTime = '';
+            document.getElementById('sim-slot-taken').checked = false;
+            isSubmitting = false;
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+            submitBtn.innerHTML = '<span class="font-body text-label-lg">Gửi yêu cầu đặt lịch</span>';
+            renderSlots(false);
+            errorText.textContent = `Khung giờ ${lostTime} vừa mất khả dụng (Dữ liệu mô phỏng). Vui lòng chọn khung giờ khác, thông tin liên hệ vẫn được giữ.`;
+            errorBanner.classList.remove('hidden');
+            errorBanner.classList.add('flex');
+            return;
+          }
+
+          let existing = safeRead(STORAGE_KEY);
+          if (!Array.isArray(existing)) {
+            existing = DEFAULT_SEED.map(r => Object.assign({}, r));
+          }
+          const used = new Set(existing.map(r => r && r.requestId).filter(Boolean));
+          let maxNum = 1046;
+          existing.forEach(r => {
+            const m = /^YC-(\d+)$/.exec(String((r && r.requestId) || ''));
+            if (m) {
+              const n = parseInt(m[1], 10);
+              if (n > maxNum) maxNum = n;
+            }
+          });
+          let nextNum = maxNum + 1;
+          while (used.has(`YC-${nextNum}`)) nextNum++;
+          const newId = `YC-${nextNum}`;
+
+          const record = {
+            requestId: newId,
+            contactName: bookerNameInput.value.trim(),
+            phone: bookerPhoneInput.value.trim(),
+            patientName: patientNameInput.value.trim(),
+            patientMeta: patientMetaInput.value.trim(),
+            note: patientNoteInput.value.trim(),
+            doctorId: selectedDoctor.id,
+            doctorName: selectedDoctor.name,
+            specialty: selectedDoctor.specialty,
+            room: selectedDoctor.room,
+            date: selectedDate,
+            requestedTime: selectedTime,
+            proposedTime: '',
+            proposedReason: '',
+            confirmedTime: '',
+            status: 'pending',
+            createdAt: 'Vừa gửi (Mô phỏng)'
+          };
+
+          existing.unshift(record);
+          safeWrite(STORAGE_KEY, existing);
+          safeWrite(ACTIVE_ID_KEY, record.requestId);
+          window.location.href = `../patient-status/KetQuaGuiYeuCau.html?id=${encodeURIComponent(record.requestId)}`;
+        }, 300);
+      }
+
+      submitBtn.addEventListener('click', handleSubmit);
+      document.getElementById('retry-submit-btn').addEventListener('click', () => {
+        document.getElementById('sim-network-error').checked = false;
+        handleSubmit();
+      });
+
+      renderSlots(false);
+    })();
+  </script>
+
+
+</body></html>

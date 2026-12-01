@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Component &amp; State Sheet — An Tâm Healthcare Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-pending': '#92400E',
+        'on-status-pending': '#FFFFFF',
+        'status-pending-container': '#FEF3C7',
+        'on-status-pending-container': '#78350F',
+        'status-confirmed': '#065F46',
+        'on-status-confirmed': '#FFFFFF',
+        'status-confirmed-container': '#D1FAE5',
+        'on-status-confirmed-container': '#064E3B',
+        'status-reschedule': '#3730A3',
+        'on-status-reschedule': '#FFFFFF',
+        'status-reschedule-container': '#E0E7FF',
+        'on-status-reschedule-container': '#312E81',
+        'light-primary': '#00544F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E68',
+        'light-on-primary-container': '#9CEDE5',
+        'light-secondary': '#476461',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C9E9E5',
+        'light-on-secondary-container': '#183533',
+        'light-tertiary': '#753A21',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#925136',
+        'light-on-tertiary-container': '#FFD6C7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E2',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#BEC9C7',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#84D5CD',
+        'dark-primary': '#84D5CD',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#0D6E68',
+        'dark-on-primary-container': '#9CEDE5',
+        'dark-secondary': '#AECDC9',
+        'dark-on-secondary': '#183533',
+        'dark-secondary-container': '#2F4C49',
+        'dark-on-secondary-container': '#C9E9E5',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#542109',
+        'dark-tertiary-container': '#925136',
+        'dark-on-tertiary-container': '#FFD6C7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E2',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E2',
+        'dark-surface-variant': '#3E4947',
+        'dark-on-surface-variant': '#BEC9C7',
+        'dark-outline': '#889391',
+        'dark-outline-variant': '#3E4947',
+        'dark-inverse-surface': '#E0E3E2',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#026A64',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-gutter-xl">
+  <div id="sheet-shell" class="max-w-[1160px] mx-auto flex flex-col gap-gutter-xl">
+
+    <header class="pb-gutter-lg border-b border-light-outline-variant">
+      <span class="font-mono text-mono-md text-light-primary">An Tâm Healthcare Portal · Design System State Sheet</span>
+      <h1 class="font-headline text-headline-lg text-light-on-surface mt-gutter-xs">Bảng kiểm tra Thành phần &amp; Trạng thái (Component &amp; State Sheet)</h1>
+      <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+        Tổng hợp đầy đủ các trạng thái tương tác và phản hồi hệ thống dùng chung cho phiên bản Desktop và Mobile.
+      </p>
+    </header>
+
+    <!-- 1. Button States -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-light-on-surface">1. Trạng thái Nút bấm (Button States)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-sm text-light-on-surface-variant">default</span>
+          <button type="button" class="px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-primary text-light-on-primary font-body text-label-lg">Gửi yêu cầu</button>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-sm text-light-on-surface-variant">hover</span>
+          <button type="button" class="px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-primary-container text-light-on-primary font-body text-label-lg">Gửi yêu cầu</button>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-sm text-light-on-surface-variant">focus</span>
+          <button type="button" class="px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-primary text-light-on-primary outline-2 outline-offset-2 outline outline-light-primary font-body text-label-lg">Gửi yêu cầu</button>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-sm text-light-on-surface-variant">disabled</span>
+          <button type="button" disabled class="px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-surface-container-highest text-light-on-surface-variant cursor-not-allowed font-body text-label-lg">Chưa chọn giờ</button>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-sm text-light-on-surface-variant">loading (chặn gửi lặp)</span>
+          <button type="button" disabled class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-primary/80 text-light-on-primary cursor-not-allowed font-body text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">progress_activity</span>
+            <span>Đang gửi...</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Input States -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-light-on-surface">2. Trạng thái Ô nhập liệu (Input States)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="st-default" class="font-body text-label-md text-light-on-surface">default — Họ và tên người liên hệ</label>
+          <input id="st-default" type="text" placeholder="Ví dụ: Nguyễn Văn An" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="st-focus" class="font-body text-label-md text-light-on-surface">focus — Đang nhập liệu</label>
+          <input id="st-focus" type="text" value="Nguyễn Văn" class="rounded border-2 border-light-primary ring-2 ring-light-primary/25 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="st-filled" class="font-body text-label-md text-light-on-surface">filled — Đã điền hợp lệ</label>
+          <input id="st-filled" type="text" value="Nguyễn Văn An" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="st-error" class="font-body text-label-md text-light-on-surface">error — Thiếu thông tin bắt buộc</label>
+          <input id="st-error" type="text" value aria-invalid="true" class="rounded border border-light-error bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+          <span class="font-body text-label-sm text-light-error">Vui lòng nhập họ và tên người được khám.</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="st-readonly" class="font-body text-label-md text-light-on-surface">read-only — Mã yêu cầu hệ thống</label>
+          <input id="st-readonly" type="text" readonly value="YC-1046" class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface-variant cursor-default">
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Card / Date / Time Slot States -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-light-on-surface">3. Trạng thái Thẻ bác sĩ / Ngày / Khung giờ</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <!-- Available -->
+        <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-sm">
+          <span class="font-mono text-label-sm text-light-on-surface-variant">available (Khả dụng)</span>
+          <p class="font-headline text-title-md text-light-on-surface">ThS. BS. Trần Thảo Linh</p>
+          <div class="flex gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-md">22/11</span>
+            <span class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant font-mono text-mono-md">10:30</span>
+          </div>
+        </div>
+        <!-- Selected -->
+        <div class="p-gutter-md rounded-md border-2 border-light-primary bg-light-surface-container-lowest flex flex-col gap-gutter-sm">
+          <span class="font-mono text-label-sm text-light-primary">selected (Đang chọn)</span>
+          <p class="font-headline text-title-md text-light-on-surface">BS. CKII Nguyễn Minh Hiếu</p>
+          <div class="flex gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded border-2 border-light-primary bg-light-secondary-container/40 text-light-primary font-mono text-mono-md">21/11</span>
+            <span class="px-gutter-sm py-gutter-xs rounded border-2 border-light-primary bg-light-primary text-light-on-primary font-mono text-mono-md">09:00</span>
+          </div>
+        </div>
+        <!-- Unavailable -->
+        <div class="p-gutter-md rounded-md border border-light-outline-variant/60 bg-light-surface-container flex flex-col gap-gutter-sm">
+          <span class="font-mono text-label-sm text-light-on-surface-variant">unavailable (Không khả dụng)</span>
+          <p class="font-headline text-title-md text-light-on-surface-variant">BS. CKI Phạm Quốc Bảo</p>
+          <div class="flex gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant/60 bg-light-surface-container-low text-light-on-surface-variant line-through font-mono text-mono-md">08:00</span>
+            <span class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant/60 bg-light-surface-container-low text-light-on-surface-variant line-through font-mono text-mono-md">14:30</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. System & Feedback States -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-light-on-surface">4. Trạng thái Hệ thống, Lỗi &amp; Hộp thoại (Empty / Loading / Error / Slot / Modal)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+
+        <!-- Empty List -->
+        <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col items-center text-center gap-gutter-xs">
+          <span class="font-mono text-label-sm text-light-on-surface-variant">empty list (Danh sách trống)</span>
+          <span class="material-symbols-outlined text-[28px] text-light-outline mt-gutter-xs" aria-hidden="true">inbox</span>
+          <p class="font-headline text-title-md text-light-on-surface">Chưa có yêu cầu đặt lịch nào</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">Yêu cầu mới từ người đặt khám sẽ hiển thị tại đây.</p>
+        </div>
+
+        <!-- No Filter Results -->
+        <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col items-center text-center gap-gutter-xs">
+          <span class="font-mono text-label-sm text-light-on-surface-variant">no filter results (Không có kết quả lọc)</span>
+          <span class="material-symbols-outlined text-[28px] text-light-outline mt-gutter-xs" aria-hidden="true">filter_list_off</span>
+          <p class="font-headline text-title-md text-light-on-surface">Không có yêu cầu phù hợp</p>
+          <button type="button" class="mt-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-body text-label-md">Xóa bộ lọc</button>
+        </div>
+
+        <!-- Loading -->
+        <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col items-center text-center gap-gutter-xs">
+          <span class="font-mono text-label-sm text-light-on-surface-variant">loading (Đang tải dữ liệu)</span>
+          <span class="material-symbols-outlined text-[28px] text-light-primary mt-gutter-xs" aria-hidden="true">progress_activity</span>
+          <p class="font-headline text-title-md text-light-on-surface">Đang tải danh sách yêu cầu...</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">Vui lòng chờ trong giây lát.</p>
+        </div>
+
+        <!-- Network Error / Retry -->
+        <div class="p-gutter-md rounded-md border border-light-error/40 bg-light-error-container/30 flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-sm text-light-error">network error / retry (Lỗi kết nối)</span>
+          <div class="flex items-start gap-gutter-xs mt-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-light-error shrink-0" aria-hidden="true">wifi_off</span>
+            <p class="font-body text-body-md text-light-on-error-container">Không thể gửi yêu cầu do mất kết nối. Dữ liệu bạn đã nhập vẫn được giữ nguyên.</p>
+          </div>
+          <button type="button" class="mt-gutter-xs w-fit px-gutter-md py-gutter-xs rounded bg-light-error text-light-on-error font-body text-label-md">Thử gửi lại</button>
+        </div>
+
+        <!-- Slot just became unavailable -->
+        <div class="p-gutter-md rounded-md border border-status-pending/30 bg-status-pending-container/50 flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-sm text-on-status-pending-container">slot vừa mất khả dụng</span>
+          <div class="flex items-start gap-gutter-xs mt-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-on-status-pending-container shrink-0" aria-hidden="true">event_busy</span>
+            <p class="font-body text-body-md text-on-status-pending-container">Khung giờ 09:00 vừa được người khác đặt trước. Dữ liệu liên hệ vẫn được giữ.</p>
+          </div>
+          <button type="button" class="mt-gutter-xs w-fit px-gutter-md py-gutter-xs rounded border border-status-pending/40 bg-light-surface-container-lowest text-on-status-pending-container font-body text-label-md">Chọn giờ khác</button>
+        </div>
+
+        <!-- Modal đề nghị đổi / hủy -->
+        <div class="p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-light-on-surface-variant">modal đề nghị đổi / hủy</span>
+            <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">open_in_new</span>
+          </div>
+          <p class="font-headline text-title-md text-light-on-surface">Đề nghị thời gian khác (YC-1046)</p>
+          <p class="font-body text-body-md text-light-on-surface-variant">Kiểm tra focus vào hộp thoại, phím Escape đóng và trả focus về nút mở.</p>
+          <div class="flex justify-end gap-gutter-xs mt-auto">
+            <button id="open-demo-dialog" type="button" class="px-gutter-md py-gutter-xs min-h-[40px] rounded bg-light-primary text-light-on-primary font-body text-label-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">Mở hộp thoại</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Interactive Accessible Dialog -->
+  <div id="demo-dialog" class="hidden fixed inset-0 z-30 bg-light-inverse-surface/40 items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="demo-dialog-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <h2 id="demo-dialog-title" class="font-headline text-title-lg text-light-on-surface">Đề nghị thời gian khác (YC-1046)</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">Chọn khung giờ thay thế hoặc hủy thao tác.</p>
+        </div>
+        <button id="demo-dialog-close" type="button" aria-label="Đóng hộp thoại" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="flex flex-col gap-gutter-sm">
+        <label for="demo-dialog-select" class="font-body text-label-md text-light-on-surface">Khung giờ đề xuất</label>
+        <select id="demo-dialog-select" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <option value="10:30 · Thứ 7, 21/11/2026">10:30 · Thứ 7, 21/11/2026</option>
+          <option value="13:30 · Thứ 7, 21/11/2026">13:30 · Thứ 7, 21/11/2026</option>
+        </select>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/60">
+        <button id="demo-dialog-cancel" type="button" class="px-gutter-md py-gutter-sm min-h-[40px] rounded border border-light-outline-variant text-light-on-surface font-body text-label-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">Hủy</button>
+        <button id="demo-dialog-submit" type="button" class="px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-body text-label-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">Gửi đề nghị</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const shell = document.getElementById('sheet-shell');
+      const dialog = document.getElementById('demo-dialog');
+      const openBtn = document.getElementById('open-demo-dialog');
+      const selectEl = document.getElementById('demo-dialog-select');
+      let prevAriaHidden = null;
+
+      function getFocusable(container) {
+        return Array.from(container.querySelectorAll('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+          .filter(el => !el.disabled && el.getAttribute('aria-disabled') !== 'true' && el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden');
+      }
+
+      function openDialog() {
+        prevAriaHidden = shell.getAttribute('aria-hidden');
+        dialog.classList.remove('hidden');
+        dialog.classList.add('flex');
+        shell.inert = true;
+        shell.setAttribute('aria-hidden', 'true');
+        selectEl.focus();
+      }
+      function closeDialog() {
+        dialog.classList.add('hidden');
+        dialog.classList.remove('flex');
+        shell.inert = false;
+        shell.removeAttribute('inert');
+        if (prevAriaHidden === null) {
+          shell.removeAttribute('aria-hidden');
+        } else {
+          shell.setAttribute('aria-hidden', prevAriaHidden);
+        }
+        if (openBtn && openBtn.isConnected) {
+          openBtn.focus();
+        }
+      }
+      openBtn.addEventListener('click', openDialog);
+      document.getElementById('demo-dialog-close').addEventListener('click', closeDialog);
+      document.getElementById('demo-dialog-cancel').addEventListener('click', closeDialog);
+      document.getElementById('demo-dialog-submit').addEventListener('click', closeDialog);
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) closeDialog(); });
+      document.addEventListener('keydown', (e) => {
+        if (dialog.classList.contains('hidden')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeDialog();
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = getFocusable(dialog);
+          if (focusables.length === 0) {
+            e.preventDefault();
+            return;
+          }
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey) {
+            if (document.activeElement === first || !dialog.contains(document.activeElement)) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else {
+            if (document.activeElement === last || !dialog.contains(document.activeElement)) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

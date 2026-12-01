@@ -1,0 +1,113 @@
+{
+  "results": [
+    {
+      "name": "unknown id does not expose another record: /patient-status/KetQuaGuiYeuCau.html",
+      "pass": true
+    },
+    {
+      "name": "unknown id does not expose another record: /patient-status-mobile/KetQuaGuiYeuCauMobile.html",
+      "pass": true
+    },
+    {
+      "name": "unknown id does not expose another record: /patient-reschedule/KetQuaDeNghiThoiGianKhac.html",
+      "pass": true
+    },
+    {
+      "name": "unknown id does not expose another record: /patient-reschedule-mobile/KetQuaDeNghiThoiGianKhacMobile.html",
+      "pass": true
+    },
+    {
+      "name": "unknown id does not expose another record: /staff-detail/ChiTietYeuCauNhanVien.html",
+      "pass": true
+    },
+    {
+      "name": "unknown id does not expose another record: /staff-detail-mobile/ChiTietYeuCauNhanVienMobile.html",
+      "pass": true
+    },
+    {
+      "name": "unknown id does not expose another record: /staff-confirmed/KetQuaXacNhan.html",
+      "pass": true
+    },
+    {
+      "name": "unknown id does not expose another record: /staff-confirmed-mobile/KetQuaXacNhanMobile.html",
+      "pass": true
+    },
+    {
+      "name": "expired active id does not fall back to another patient: /patient-status/KetQuaGuiYeuCau.html",
+      "pass": true
+    },
+    {
+      "name": "expired active id does not fall back to another patient: /patient-status-mobile/KetQuaGuiYeuCauMobile.html",
+      "pass": true
+    },
+    {
+      "name": "expired active id does not fall back to another patient: /patient-reschedule/KetQuaDeNghiThoiGianKhac.html",
+      "pass": true
+    },
+    {
+      "name": "expired active id does not fall back to another patient: /patient-reschedule-mobile/KetQuaDeNghiThoiGianKhacMobile.html",
+      "pass": true
+    },
+    {
+      "name": "expired active id does not fall back to another patient: /staff-detail/ChiTietYeuCauNhanVien.html",
+      "pass": true
+    },
+    {
+      "name": "expired active id does not fall back to another patient: /staff-detail-mobile/ChiTietYeuCauNhanVienMobile.html",
+      "pass": true
+    },
+    {
+      "name": "expired active id does not fall back to another patient: /staff-confirmed/KetQuaXacNhan.html",
+      "pass": true
+    },
+    {
+      "name": "expired active id does not fall back to another patient: /staff-confirmed-mobile/KetQuaXacNhanMobile.html",
+      "pass": true
+    },
+    {
+      "name": "pending record cannot appear confirmed: /staff-confirmed/KetQuaXacNhan.html",
+      "pass": true
+    },
+    {
+      "name": "patient sees confirmed state and committed time: /patient-status/KetQuaGuiYeuCau.html",
+      "pass": true
+    },
+    {
+      "name": "user text is not inserted as HTML: /staff-detail/ChiTietYeuCauNhanVien.html",
+      "pass": true
+    },
+    {
+      "name": "pending record cannot appear confirmed: /staff-confirmed-mobile/KetQuaXacNhanMobile.html",
+      "pass": true
+    },
+    {
+      "name": "patient sees confirmed state and committed time: /patient-status-mobile/KetQuaGuiYeuCauMobile.html",
+      "pass": true
+    },
+    {
+      "name": "user text is not inserted as HTML: /staff-detail-mobile/ChiTietYeuCauNhanVienMobile.html",
+      "pass": true
+    },
+    {
+      "name": "three submits create three records and preserve existing confirmed request",
+      "pass": true
+    },
+    {
+      "name": "corrupt storage shows recovery without a different patient: /staff-detail/ChiTietYeuCauNhanVien.html",
+      "pass": true
+    },
+    {
+      "name": "corrupt storage shows recovery without a different patient: /staff-detail-mobile/ChiTietYeuCauNhanVienMobile.html",
+      "pass": true
+    },
+    {
+      "name": "corrupt storage shows recovery without a different patient: /staff-requests/DanhSachYeuCau.html",
+      "pass": true
+    },
+    {
+      "name": "corrupt storage shows recovery without a different patient: /staff-requests-mobile/DanhSachYeuCauMobile.html",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "name": "desktop list simulated network error",
+    "pass": true
+  },
+  {
+    "name": "desktop list retry restores",
+    "pass": true
+  },
+  {
+    "name": "desktop search empty state",
+    "pass": true
+  },
+  {
+    "name": "desktop modal focuses inside",
+    "pass": true
+  },
+  {
+    "name": "desktop modal traps Tab",
+    "pass": true
+  },
+  {
+    "name": "desktop modal traps ShiftTab and blocks background",
+    "pass": true
+  },
+  {
+    "name": "desktop modal escape restores focus",
+    "pass": true
+  },
+  {
+    "name": "mobile list simulated network error",
+    "pass": true
+  },
+  {
+    "name": "mobile list retry restores",
+    "pass": true
+  },
+  {
+    "name": "mobile search empty state",
+    "pass": true
+  },
+  {
+    "name": "mobile modal focuses inside",
+    "pass": true
+  },
+  {
+    "name": "mobile modal traps Tab",
+    "pass": true
+  },
+  {
+    "name": "mobile modal traps ShiftTab and blocks background",
+    "pass": true
+  },
+  {
+    "name": "mobile modal escape restores focus",
+    "pass": true
+  },
+  {
+    "name": "sheet dialog semantic role and focus",
+    "pass": true
+  },
+  {
+    "name": "sheet dialog traps Tab",
+    "pass": true
+  },
+  {
+    "name": "sheet ShiftTab and inert background",
+    "pass": true
+  },
+  {
+    "name": "sheet dialog escape restores focus",
+    "pass": true
+  }
+]

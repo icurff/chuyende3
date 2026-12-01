@@ -1,0 +1,103 @@
+{
+  "results": [
+    {
+      "name": "desktop change doctor clears time and retains contact",
+      "pass": true
+    },
+    {
+      "name": "desktop change date clears time",
+      "pass": true
+    },
+    {
+      "name": "desktop network error retains input",
+      "pass": true
+    },
+    {
+      "name": "desktop form to result retains names",
+      "pass": true
+    },
+    {
+      "name": "desktop staff detail reads saved record",
+      "pass": true
+    },
+    {
+      "name": "desktop proposal shows selected 13:30 and original time",
+      "pass": true
+    },
+    {
+      "name": "awaiting response blocks staff confirmation",
+      "pass": true
+    },
+    {
+      "name": "decision buttons lock after acceptance",
+      "pass": true
+    },
+    {
+      "name": "decision remains locked after reload",
+      "pass": true
+    },
+    {
+      "name": "accept new time remains awaiting staff confirmation",
+      "pass": true
+    },
+    {
+      "name": "confirm button shows selected proposal",
+      "pass": true
+    },
+    {
+      "name": "confirmed result retains record and proposed time",
+      "pass": true
+    },
+    {
+      "name": "declined proposal confirms original 09:00",
+      "pass": true
+    },
+    {
+      "name": "mobile doctor reset and form retention",
+      "pass": true
+    },
+    {
+      "name": "mobile date reset",
+      "pass": true
+    },
+    {
+      "name": "mobile field error aria and focus",
+      "pass": true
+    },
+    {
+      "name": "mobile form to result names retained",
+      "pass": true
+    },
+    {
+      "name": "mobile staff list reads saved record",
+      "pass": true
+    },
+    {
+      "name": "mobile staff detail retains patient",
+      "pass": true
+    },
+    {
+      "name": "mobile proposal shows 13:30",
+      "pass": true
+    },
+    {
+      "name": "mobile accepted still awaiting staff",
+      "pass": true
+    },
+    {
+      "name": "mobile confirmed patient and proposed13:30",
+      "pass": true
+    },
+    {
+      "name": "confirmed mobile request blocks further actions",
+      "pass": true
+    },
+    {
+      "name": "mobile declined proposal confirms original09:00",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "mappedRoutes": 12,
+  "note": "HTML export executed via localhost route mapping; external resources blocked. Not a visual or live Stitch wiring test."
+}

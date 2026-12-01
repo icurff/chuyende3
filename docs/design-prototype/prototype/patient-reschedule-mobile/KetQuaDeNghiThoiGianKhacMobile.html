@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Người đặt khám — Đề nghị thời gian khác (Mobile) | Phòng khám An Tâm</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-pending': '#92400E',
+        'on-status-pending': '#FFFFFF',
+        'status-pending-container': '#FEF3C7',
+        'on-status-pending-container': '#78350F',
+        'status-confirmed': '#065F46',
+        'on-status-confirmed': '#FFFFFF',
+        'status-confirmed-container': '#D1FAE5',
+        'on-status-confirmed-container': '#064E3B',
+        'status-reschedule': '#3730A3',
+        'on-status-reschedule': '#FFFFFF',
+        'status-reschedule-container': '#E0E7FF',
+        'on-status-reschedule-container': '#312E81',
+        'light-primary': '#00544F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E68',
+        'light-on-primary-container': '#9CEDE5',
+        'light-secondary': '#476461',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C9E9E5',
+        'light-on-secondary-container': '#183533',
+        'light-tertiary': '#753A21',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#925136',
+        'light-on-tertiary-container': '#FFD6C7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E6E9E7',
+        'light-surface-container-highest': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E2',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#BEC9C7',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#84D5CD',
+        'dark-primary': '#84D5CD',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#0D6E68',
+        'dark-on-primary-container': '#9CEDE5',
+        'dark-secondary': '#AECDC9',
+        'dark-on-secondary': '#183533',
+        'dark-secondary-container': '#2F4C49',
+        'dark-on-secondary-container': '#C9E9E5',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#542109',
+        'dark-tertiary-container': '#925136',
+        'dark-on-tertiary-container': '#FFD6C7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E2',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E2',
+        'dark-surface-variant': '#3E4947',
+        'dark-on-surface-variant': '#BEC9C7',
+        'dark-outline': '#889391',
+        'dark-outline-variant': '#3E4947',
+        'dark-inverse-surface': '#E0E3E2',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#026A64',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] flex flex-col max-w-[430px] mx-auto bg-light-surface border-x border-light-outline-variant/40" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-20 px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+        </div>
+        <div class="min-w-0">
+          <span class="font-headline text-title-md text-light-on-surface block truncate">Phòng khám An Tâm</span>
+          <span class="font-body text-label-sm text-light-on-surface-variant block truncate">Dữ liệu mô phỏng · Mobile</span>
+        </div>
+      </div>
+
+      <nav aria-label="Chuyển vai trò sử dụng" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant">
+        <a href="../patient-booking-mobile/ChonBacSiVaThoiGianMobile.html" aria-current="page" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant/60 font-body text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+          <span>Người đặt</span>
+        </a>
+        <a href="../staff-requests-mobile/DanhSachYeuCauMobile.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">support_agent</span>
+          <span>Nhân viên</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+
+      <a id="back-link" href="../patient-status-mobile/KetQuaGuiYeuCauMobile.html" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-primary hover:underline w-fit">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Quay lại trạng thái yêu cầu</span>
+      </a>
+
+      <section id="error-state" role="alert" class="hidden bg-light-surface-container-lowest border border-light-error/30 rounded-lg p-gutter-lg flex-col gap-gutter-md">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[22px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="error-title" class="font-headline text-headline-md text-light-on-surface">Không tìm thấy yêu cầu</h1>
+            <p id="error-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty">Mã yêu cầu không tồn tại hoặc dữ liệu lưu tạm bị lỗi.</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="../patient-booking-mobile/ChonBacSiVaThoiGianMobile.html" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-primary text-light-on-primary font-body text-label-lg">
+            Quay lại đặt lịch
+          </a>
+          <button id="btn-restore-sample" type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[44px] rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">
+            Khôi phục dữ liệu mẫu
+          </button>
+        </div>
+      </section>
+
+      <article id="reschedule-card" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <header class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-light-outline-variant/60">
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <span id="rsc-id" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Mã yêu cầu: YC-1046</span>
+            <span id="rsc-status-badge" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-reschedule-container text-on-status-reschedule-container border border-status-reschedule/20">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">event_repeat</span>
+              <span class="font-body text-label-md">Đề nghị thời gian khác</span>
+            </span>
+          </div>
+          <h1 class="font-headline text-headline-md text-light-on-surface">Phòng khám đề nghị khung giờ mới</h1>
+          <p id="rsc-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Bác sĩ có ca ưu tiên cùng giờ cũ. Mời bạn chọn đồng ý giờ mới hoặc từ chối để giữ lịch cũ.
+          </p>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant/60">
+            <span class="font-body text-label-sm text-light-on-surface-variant block">Thời gian đã yêu cầu trước đó</span>
+            <span id="rsc-old-time" class="font-mono text-mono-md text-light-on-surface-variant line-through tabular-nums block">09:00 · Thứ 7, 21/11/2026</span>
+          </div>
+          <div class="p-gutter-sm rounded bg-status-reschedule-container/60 border border-status-reschedule/30">
+            <span class="font-body text-label-sm text-on-status-reschedule-container block">Thời gian đề xuất mới</span>
+            <span id="rsc-new-time" class="font-mono text-mono-md text-on-status-reschedule-container font-semibold tabular-nums block">10:30 · Thứ 7, 21/11/2026</span>
+            <span id="rsc-reason" class="font-body text-label-sm text-on-status-reschedule-container block mt-gutter-xs">Lý do: Bác sĩ có ca khám ưu tiên cùng giờ</span>
+          </div>
+        </div>
+
+        <dl class="flex flex-col gap-gutter-xs p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant/60">
+          <div>
+            <dt class="font-body text-label-sm text-light-on-surface-variant inline">Người đặt: </dt>
+            <dd id="rsc-contact" class="font-body text-body-md text-light-on-surface inline break-words">Nguyễn Văn An · 0912 345 678</dd>
+          </div>
+          <div>
+            <dt class="font-body text-label-sm text-light-on-surface-variant inline">Người khám: </dt>
+            <dd id="rsc-patient" class="font-body text-body-md text-light-on-surface inline break-words">Trần Thị Hoa</dd>
+          </div>
+          <div>
+            <dt class="font-body text-label-sm text-light-on-surface-variant inline">Bác sĩ: </dt>
+            <dd id="rsc-doctor" class="font-body text-body-md text-light-on-surface inline break-words">BS. CKII Nguyễn Minh Hiếu</dd>
+          </div>
+        </dl>
+
+        <div id="rsc-feedback" role="status" aria-live="polite" class="hidden rounded p-gutter-sm border"></div>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+          <button id="btn-accept" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">thumb_up</span>
+            <span>Đồng ý giờ mới</span>
+          </button>
+          <button id="btn-decline" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-body text-label-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span>Từ chối (Giữ lịch cũ)</span>
+          </button>
+          <a id="link-staff-detail" href="../staff-detail-mobile/ChiTietYeuCauNhanVienMobile.html" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-body text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+            <span>Xem phía nhân viên tiếp nhận</span>
+          </a>
+        </footer>
+      </article>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'antam_demo_requests_v1';
+      const ACTIVE_ID_KEY = 'antam_active_request_id';
+      const FALLBACK = {
+        requestId: 'YC-1046', contactName: 'Nguyễn Văn An', phone: '0912 345 678',
+        patientName: 'Trần Thị Hoa', doctorName: 'BS. CKII Nguyễn Minh Hiếu',
+        date: 'Thứ 7, 21/11/2026', requestedTime: '09:00',
+        proposedTime: '10:30 · Thứ 7, 21/11/2026',
+        proposedReason: 'Bác sĩ có ca khám ưu tiên cùng giờ', status: 'reschedule'
+      };
+      function loadStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+          if (raw === null) return { ok: true, list: null, corrupted: false };
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || !parsed.every(r => r && typeof r === 'object' && typeof r.requestId === 'string' && typeof r.status === 'string')) {
+            return { ok: false, list: [], corrupted: true };
+          }
+          return { ok: true, list: parsed, corrupted: false };
+        } catch (e) {
+          return { ok: false, list: [], corrupted: true };
+        }
+      }
+      function safeRead(key) {
+        try {
+          const v = localStorage.getItem(key) || sessionStorage.getItem(key);
+          return v ? JSON.parse(v) : null;
+        } catch (e) { return null; }
+      }
+      function safeWrite(key, val) {
+        try {
+          const s = JSON.stringify(val);
+          localStorage.setItem(key, s);
+          sessionStorage.setItem(key, s);
+        } catch (e) {}
+      }
+
+      const state = loadStorage();
+      const params = new URLSearchParams(window.location.search);
+      const urlId = params.get('id');
+      const activeId = safeRead(ACTIVE_ID_KEY);
+      const badge = document.getElementById('rsc-status-badge');
+      const feedback = document.getElementById('rsc-feedback');
+      const acceptBtn = document.getElementById('btn-accept');
+      const declineBtn = document.getElementById('btn-decline');
+
+      function lockButtons() {
+        acceptBtn.disabled = true;
+        declineBtn.disabled = true;
+        acceptBtn.setAttribute('aria-disabled', 'true');
+        declineBtn.setAttribute('aria-disabled', 'true');
+        acceptBtn.classList.add('opacity-60', 'cursor-not-allowed');
+        declineBtn.classList.add('opacity-60', 'cursor-not-allowed');
+      }
+
+      function showError(title, desc) {
+        document.getElementById('reschedule-card').classList.add('hidden');
+        const errEl = document.getElementById('error-state');
+        errEl.classList.remove('hidden');
+        errEl.classList.add('flex');
+        document.getElementById('error-title').textContent = title;
+        document.getElementById('error-desc').textContent = desc;
+        lockButtons();
+      }
+
+      document.getElementById('btn-restore-sample').addEventListener('click', () => {
+        safeWrite(STORAGE_KEY, [Object.assign({}, FALLBACK)]);
+        safeWrite(ACTIVE_ID_KEY, FALLBACK.requestId);
+        window.location.href = 'KetQuaDeNghiThoiGianKhacMobile.html?id=' + encodeURIComponent(FALLBACK.requestId);
+      });
+
+      if (state.corrupted) {
+        showError('Lỗi dữ liệu lưu tạm', 'Dữ liệu lưu tạm trong trình duyệt bị lỗi định dạng. Vui lòng đặt lịch lại hoặc khôi phục dữ liệu mẫu.');
+        return;
+      }
+
+      let list = [];
+      let idx = -1;
+      let rec = null;
+
+      if (state.list === null) {
+        if (urlId || activeId) {
+          showError('Không tìm thấy yêu cầu', 'Chưa có dữ liệu yêu cầu tương ứng trong bộ nhớ trình duyệt.');
+          return;
+        }
+        rec = Object.assign({}, FALLBACK);
+        list = [rec];
+        idx = 0;
+      } else {
+        list = state.list;
+        if (urlId) {
+          idx = list.findIndex(r => r.requestId === urlId);
+          if (idx < 0) {
+            showError('Không tìm thấy yêu cầu', `Mã yêu cầu ${urlId} không tồn tại trong dữ liệu hiện tại.`);
+            return;
+          }
+          rec = list[idx];
+        } else if (activeId) {
+          idx = list.findIndex(r => r.requestId === activeId);
+          if (idx < 0) {
+            showError('Không tìm thấy yêu cầu', 'Không tìm thấy yêu cầu đang chọn trong dữ liệu hiện tại.');
+            return;
+          }
+          rec = list[idx];
+        } else {
+          if (list.length === 0) {
+            showError('Không tìm thấy yêu cầu', 'Danh sách yêu cầu hiện đang trống.');
+            return;
+          }
+          idx = 0;
+          rec = list[0];
+        }
+      }
+
+      const proposed = rec.proposedTime || '';
+
+      document.getElementById('rsc-id').textContent = `Mã yêu cầu: ${rec.requestId}`;
+      document.getElementById('rsc-old-time').textContent = `${rec.requestedTime} · ${rec.date}`;
+      document.getElementById('rsc-new-time').textContent = proposed || 'Chưa có đề nghị thời gian mới';
+      document.getElementById('rsc-reason').textContent = proposed ? `Lý do: ${rec.proposedReason || FALLBACK.proposedReason}` : 'Chưa có đề nghị đổi giờ từ nhân viên tiếp nhận.';
+      document.getElementById('rsc-contact').textContent = `${rec.contactName} · ${rec.phone}`;
+      document.getElementById('rsc-patient').textContent = rec.patientName;
+      document.getElementById('rsc-doctor').textContent = rec.doctorName;
+
+      const q = `?id=${encodeURIComponent(rec.requestId)}`;
+      document.getElementById('back-link').href = `../patient-status-mobile/KetQuaGuiYeuCauMobile.html${q}`;
+      document.getElementById('link-staff-detail').href = `../staff-detail-mobile/ChiTietYeuCauNhanVienMobile.html${q}`;
+
+      function applyState(state) {
+        if (state === 'reschedule_accepted') {
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-pending-container text-on-status-pending-container border border-status-pending/20';
+          badge.innerHTML = `<span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span><span class="font-body text-label-md">Đồng ý giờ mới · Chờ xác nhận</span>`;
+          feedback.className = 'rounded p-gutter-sm border bg-status-pending-container/60 border-status-pending/30 font-body text-body-md text-on-status-pending-container';
+          feedback.textContent = `Bạn đã đồng ý chuyển sang ${proposed}. Yêu cầu đang chờ nhân viên tiếp nhận xác nhận chính thức.`;
+          feedback.classList.remove('hidden');
+          lockButtons();
+        } else if (state === 'reschedule_declined') {
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-pending-container text-on-status-pending-container border border-status-pending/20';
+          badge.innerHTML = `<span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span><span class="font-body text-label-md">Từ chối giờ mới · Giữ lịch cũ</span>`;
+          feedback.className = 'rounded p-gutter-sm border bg-light-surface-container-low border-light-outline-variant font-body text-body-md text-light-on-surface';
+          feedback.textContent = `Bạn đã từ chối giờ đề xuất và giữ nguyên yêu cầu cũ (${rec.requestedTime} · ${rec.date}).`;
+          feedback.classList.remove('hidden');
+          lockButtons();
+        } else if (state === 'confirmed') {
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-confirmed-container text-on-status-confirmed-container border border-status-confirmed/20';
+          badge.innerHTML = `<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span><span class="font-body text-label-md">Đã xác nhận</span>`;
+          feedback.className = 'rounded p-gutter-sm border bg-status-confirmed-container/60 border-status-confirmed/30 font-body text-body-md text-on-status-confirmed-container';
+          feedback.textContent = `Yêu cầu đã được nhân viên tiếp nhận xác nhận chốt lịch (${rec.confirmedTime || `${rec.requestedTime} · ${rec.date}`}). Không thể thay đổi phản hồi.`;
+          feedback.classList.remove('hidden');
+          lockButtons();
+        } else if (state !== 'reschedule') {
+          feedback.className = 'rounded p-gutter-sm border bg-light-surface-container-low border-light-outline-variant font-body text-body-md text-light-on-surface';
+          feedback.textContent = 'Yêu cầu hiện không ở trạng thái chờ phản hồi đề nghị đổi giờ.';
+          feedback.classList.remove('hidden');
+          lockButtons();
+        }
+      }
+
+      if (rec.status !== 'reschedule') {
+        applyState(rec.status);
+      }
+
+      function saveDecision(newStatus) {
+        if (rec.status !== 'reschedule') return;
+        rec.status = newStatus;
+        rec.proposedTime = proposed;
+        if (idx >= 0) {
+          list[idx] = rec;
+        } else {
+          list.unshift(rec);
+          idx = 0;
+        }
+        safeWrite(STORAGE_KEY, list);
+        safeWrite(ACTIVE_ID_KEY, rec.requestId);
+        applyState(newStatus);
+      }
+
+      acceptBtn.addEventListener('click', () => saveDecision('reschedule_accepted'));
+      declineBtn.addEventListener('click', () => saveDecision('reschedule_declined'));
+    })();
+  </script>
+
+
+</body></html>
