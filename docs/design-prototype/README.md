@@ -1,12 +1,12 @@
 # Healthcare Portal — Design System & Prototype
 
-Cập nhật hồ sơ: 21/11/2026. Project: [Cổng Đặt Lịch Khám Agile](https://stitch.google.com/projects/17731225245642953956).
+Cập nhật tài liệu: 01/12/2026; snapshot tài nguyên: 21/11/2026. Project: [Cổng Đặt Lịch Khám Agile](https://stitch.google.com/projects/17731225245642953956).
 
 ## Tài liệu để review
 
 | Tài liệu | Vai trò |
 |---|---|
-| [DESIGN.md](./DESIGN.md) | Tổng hợp màu, typography, bố cục, spacing, component và trạng thái. Phần “ĐỀ XUẤT” chưa được áp dụng |
+| [DESIGN.md](./DESIGN.md) | Bản 1.1: giữ token nguồn, bổ sung đặc tả component/state, form, responsive, modal và checklist review. Phần 6 là đề xuất chưa áp dụng; phần 8 ghi phép tính màu tĩnh và giới hạn |
 | [DESIGN-SYSTEM-REVIEW.md](./DESIGN-SYSTEM-REVIEW.md) | Kết quả đối chiếu và phương án tránh tạo Design System trùng lặp |
 | [Design System nguồn](./assets/an-tâm-healthcare-portal-design-system.md) | Tài liệu nguyên bản xuất từ Stitch, giữ để đối chiếu |
 | [Phân công nhóm](../team/Phan-cong-nhom-Design-System-Prototype-Stitch.docx) | Phân công TV01–TV09, cách phối hợp và đầu ra; nhóm điền tên/hạn thực tế |

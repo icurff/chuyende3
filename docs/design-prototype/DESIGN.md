@@ -2,8 +2,12 @@
 
 **Project ID:** `17731225245642953956`  
 **Tên trên canvas:** Cổng Đặt Lịch Khám Agile  
-**Ngày phân tích:** 21/11/2026 — Asia/Saigon  
-**Trạng thái:** Tổng hợp từ tài nguyên hiện có; chưa áp dụng thay đổi lên project.
+**Nguồn thiết kế:** Snapshot 21/11/2026 — Asia/Saigon  
+**Phiên bản tài liệu:** 1.1 — cập nhật 01/12/2026  
+**Trạng thái:** Đã bổ sung đặc tả dùng chung; các quy tắc mới chờ nhóm rà soát, chưa áp dụng lên Stitch và chưa kiểm thử prototype.
+
+
+**Cách đọc v1.1:** phần 1–5 là hiện trạng từ snapshot; phần 6 là đặc tả bổ sung đề xuất; phần 7 giữ nguồn; phần 8 ghi thay đổi và phép kiểm tra tài liệu. Chưa lấy được snapshot mới ngày 01/12/2026, nên không đổi ngày nguồn hoặc tuyên bố các bổ sung đã có trong project live.
 
 ## Phạm vi và cách phân biệt thông tin
 
@@ -195,20 +199,176 @@ Tài liệu nguồn nói khoảng cách theo bước 8px, có bước nhỏ 4px.
 
 Cấu hình có state-change 120ms, surface-enter 200ms, surface-exit 150ms. Nút và lựa chọn có lớp chuyển màu theo state-change. Tài liệu nguồn yêu cầu tôn trọng `prefers-reduced-motion`, nhưng không tìm thấy chuỗi này trong sáu HTML. Chưa kiểm tra CSS được sinh hoặc hiệu ứng lúc chạy; không ghi là đã đáp ứng giảm chuyển động.
 
-## 6. ĐỀ XUẤT BỔ SUNG — chưa áp dụng lên project
+## 6. Đặc tả hoàn thiện để nhóm triển khai — ĐỀ XUẤT, chưa áp dụng trên Stitch
 
-| Ưu tiên rà soát | Đề xuất | Lý do / phần đang thiếu |
+Phần 1–5 mô tả thiết kế quan sát được trong snapshot 21/11/2026. Phần 6 hoàn thiện các quyết định còn thiếu thành đặc tả có thể dùng để thiết kế và review; đây không phải kết quả kiểm thử hoặc tuyên bố project đã có các trạng thái đó. Toàn bộ kích thước, hành vi và nội dung mới ở phần này là đề xuất v1.1, cần nhóm rà soát trước khi áp dụng.
+
+### 6.1. Nguyên tắc dùng chung
+
+- Giữ theme sáng và ba font hiện có; không tự bổ sung theme tối vào prototype trước khi đủ trạng thái sáng.
+- Một thao tác chính trong mỗi vùng tác vụ; nhãn mô tả việc sẽ xảy ra. Dùng nút cho hành động, liên kết cho điều hướng.
+- Màu trạng thái chỉ mô tả trạng thái nghiệp vụ. Lỗi nhập liệu không đồng nghĩa yêu cầu đã bị từ chối; loading không đồng nghĩa đã xác nhận.
+- Giữ người đặt/người liên hệ và người được khám thành hai khái niệm riêng. Nội dung không đổi nghĩa giữa giao diện người đặt và nhân viên.
+- Các nhánh mới chỉ nằm trong luồng lịch hẹn. Không tự đưa hồ sơ bệnh án, kho thuốc, thanh toán thật hoặc AI vào component library.
+
+### 6.2. Button — ma trận biến thể và trạng thái
+
+| Biến thể | Hình thức đề xuất dựa trên token đang có | Ví dụ nhãn |
 |---|---|---|
-| Form | Bổ sung ví dụ lỗi trường, thông báo liên kết với trường và trạng thái gửi đang xử lý | Đã có palette lỗi, chưa thấy bộ minh họa validation/loading hoàn chỉnh |
-| Lựa chọn | Kiểm tra focus, thao tác phím và trạng thái được chọn của card/ngày/giờ | Có role/tabindex/lớp trạng thái ở một số chỗ, chưa thử end-to-end bằng bàn phím |
-| Trạng thái trước gửi | Cân nhắc nhãn “Trạng thái sau khi gửi: Chờ xác nhận” ở tóm tắt | Hiện badge “Chờ xác nhận” xuất hiện cả trước khi gửi, có thể bị hiểu là đã tạo yêu cầu; cần thử với người dùng |
-| Màu và chữ | Đo tương phản trên cặp thực dùng, gồm opacity, trạng thái và chữ nhỏ | Không dùng tuyên bố trong tài liệu gốc thay cho kết quả kiểm tra |
-| Responsive | Kiểm tra bảng nhân viên, tên dài và tóm tắt trên chiều rộng nhỏ | Có lớp responsive nhưng chưa chứng minh không tràn/cụt |
-| Motion | Rà cách giảm chuyển động ở bản chạy nếu giữ yêu cầu đó | Nguồn tuyên bố nhưng chưa tìm thấy bằng chứng HTML đủ rõ |
-| Thư viện | Làm rõ vị trí các file `components/*.html` hoặc cập nhật các tham chiếu | Tài liệu gốc trỏ tới sticker sheet component, nhưng các file này không có trong ZIP đã xuất |
-| Prototype | Rà các đường dẫn logic giữa màn hình và cách đóng gói bản xuất | Tên thư mục ZIP khác đường dẫn href nội bộ; không coi bản xuất đã được kiểm thử điều hướng |
+| Primary | Primary / on-primary, góc 8px, cao tối thiểu 44px, padding ngang 24px; chiều cao tăng theo nội dung | Gửi yêu cầu đặt lịch; Xác nhận lịch |
+| Secondary | Nền trắng, chữ primary, viền outline-variant, cùng kích thước Primary | Đề nghị thời gian khác |
+| Tertiary | Nền trong suốt, chữ primary; vùng bấm vẫn đủ rõ và không dựa vào màu để mô tả nghĩa | Quay lại danh sách |
+| Destructive, chỉ khi có thao tác hủy đã được chọn | Chữ error trên nền trắng hoặc error-container; nhãn nêu rõ hành động, không dùng thay lỗi form | Hủy yêu cầu |
+| Icon-only | Vùng tương tác đề xuất tối thiểu 44 × 44px; có tên truy cập và tooltip khi phù hợp | Đóng hộp thoại |
 
-Không tự đặt palette, font hoặc spacing mới vào phần “ĐÃ CÓ”. Nếu nhóm chọn một đề xuất, cần cập nhật trạng thái và kiểm tra lại trước khi áp dụng lên Stitch bằng skill khác.
+| Trạng thái | Hành vi và phản hồi đề xuất |
+|---|---|
+| Default | Có nhãn, vai trò và thao tác rõ; kích thước nhất quán với nhóm nút |
+| Hover | Primary đổi sang primary-container; các biến thể khác đổi bề mặt/viền nhẹ, không đổi kích thước |
+| Focus-visible | Viền primary 2px, offset 2px; không bị cắt hoặc che bởi sticky header |
+| Pressed | Dùng phản hồi bề mặt, không thay màu ngữ nghĩa hoặc làm nội dung dịch chuyển |
+| Disabled | Nền surface-container, chữ on-surface-variant; không kích hoạt; giải thích điều kiện còn thiếu gần tác vụ nếu cần |
+| Loading | Giữ chiều rộng, có chỉ báo kèm nhãn “Đang gửi…”/“Đang xác nhận…”; chặn gửi lặp và công bố trạng thái xử lý |
+| Success/Error sau thao tác | Chuyển về trạng thái có thể thao tác; hiển thị kết quả riêng, không giữ loading khi lỗi |
+
+Không dùng disabled thay cho loading, không báo thành công trước khi có kết quả, không đổi trạng thái nghiệp vụ chỉ vì nút đã được bấm trong bản dựng sau này. Trong prototype, các kết quả phải được ghi rõ là mô phỏng.
+
+### 6.3. Form — cấu trúc, validation và nội dung lỗi
+
+Các trường hiện có được giữ làm căn cứ hình thức. Quy tắc bắt buộc dưới đây là **đề xuất cho demo**, chưa xác nhận là chính sách phòng khám thực tế.
+
+| Nhóm | Trường | Quy tắc đề xuất |
+|---|---|---|
+| Lịch mong muốn | Bác sĩ, ngày, khung giờ | Cần một lựa chọn hợp lệ trước khi gửi; đổi bác sĩ/ngày phải kiểm tra lại giờ đang chọn |
+| Người liên hệ | Họ tên, số điện thoại | Không để trống; cho phép tên tiếng Việt; không áp đặt họ tên chỉ gồm ký tự ASCII |
+| Người được khám | Họ tên | Cần có khi gửi; đặt cho bản thân có thể điền từ người liên hệ sau lựa chọn rõ ràng của người dùng |
+| Người được khám | Tuổi/quan hệ | Không tự coi là bắt buộc; xác định lại mục đích trường gộp trước khi yêu cầu người dùng cung cấp |
+| Nội dung thêm | Lý do khám | Không bắt buộc theo source; cho phép bỏ trống |
+
+Không cố định định dạng số điện thoại thành một regex mới trong đặc tả này. Cần thống nhất vùng sử dụng/định dạng được chấp nhận trước khi triển khai kiểm tra; nguyên mẫu có thể dùng các tình huống dữ liệu mẫu đã xác định.
+
+| Trạng thái input | Hình thức và hành vi đề xuất |
+|---|---|
+| Default | Label cố định phía trên; placeholder chỉ là ví dụ, không thay label |
+| Focus | Viền/ring primary; nhập liệu không làm mất label hoặc xóa giá trị |
+| Filled | Giữ style cơ bản; không tự tô xanh thành công cho mọi trường chỉ vì có ký tự |
+| Required-error | Viền error, icon/nhãn lỗi, thông báo ngay dưới trường; không chỉ đổi màu |
+| Disabled | Phân biệt không thể chỉnh và giải thích lý do khi cần; không làm mất dữ liệu quan trọng |
+| Read-only | Vẫn đọc/sao chép được; không tạo cảm giác dữ liệu bị vô hiệu hóa |
+
+Thông báo mẫu **đề xuất**, chưa được kiểm tra với người dùng:
+
+- “Vui lòng nhập họ tên người liên hệ.”
+- “Vui lòng chọn bác sĩ, ngày và khung giờ mong muốn.”
+- “Khung giờ này không còn khả dụng. Thông tin của bạn vẫn được giữ; vui lòng chọn giờ khác.”
+- “Chưa gửi được yêu cầu. Vui lòng thử lại.”
+
+Kiểm tra lúc gửi và khi người dùng đã tương tác với trường theo quy tắc nhóm chọn, không báo lỗi hàng loạt ngay khi mở form. Khi lỗi: giữ dữ liệu, đưa focus tới phần lỗi phù hợp và liên kết thông báo với trường bằng ngữ nghĩa truy cập ở bản dựng. Một lỗi ở nguồn dữ liệu không được trình bày thành lỗi người dùng nhập sai.
+
+### 6.4. Card, tabs và lựa chọn ngày/giờ
+
+Giữ card bác sĩ 12px và summary 16px như source. Bổ sung contract lựa chọn:
+
+| Thành phần | Quy tắc đề xuất |
+|---|---|
+| Card bác sĩ | Chọn đơn; viền 2px và nhãn “Đang chọn”; có tên truy cập gồm tên bác sĩ/chuyên khoa. Nếu dùng radio, hỗ trợ ngữ nghĩa radio; không chỉ thêm role button rồi coi đã đủ |
+| Ngày | Chọn đơn; phân biệt thứ/ngày; ngày không có giờ cần nhãn giải thích, không chỉ giảm opacity |
+| Khung giờ | Có available/selected/unavailable như source; bổ sung focus và trạng thái đang tải lại lịch |
+| Đổi ngày/bác sĩ | Không giữ một lựa chọn giờ không còn phù hợp; thông báo cần chọn lại giờ, giữ thông tin người liên hệ đã nhập |
+| Filter | Cho biết lựa chọn đang áp dụng; nếu không có kết quả phải phân biệt “không tìm thấy” với “không tải được” |
+| Summary | Cập nhật theo lựa chọn; trước khi gửi dùng “Trạng thái sau khi gửi: Chờ xác nhận”, không làm người dùng tưởng yêu cầu đã được tạo |
+
+Giữ nhãn 30 phút/khung như cấu hình mô phỏng hiện có; không tự khẳng định đây là chuẩn nghiệp vụ. Các nhóm lựa chọn nên giữ kích thước ổn định khi selected để tránh xê dịch.
+
+### 6.5. Badge và mô hình trạng thái trình bày
+
+Ba badge pending/confirmed/reschedule giữ nguyên màu, góc và nhãn ở phần 2.2/4.5. Trạng thái mới chưa có bằng chứng trong snapshot không được tự thêm vào bảng “ĐÃ CÓ”.
+
+| Thời điểm/tình huống | Cách trình bày đề xuất |
+|---|---|
+| Chưa gửi | Tóm tắt thông tin và giải thích trạng thái sau gửi; chưa hiển thị mã yêu cầu như một bản ghi đã tồn tại |
+| Đang gửi | Thông báo tiến trình; chưa hiển thị thành công |
+| Gửi được yêu cầu | Mã yêu cầu + “Chờ xác nhận” + lịch mong muốn; giải thích ai sẽ xử lý |
+| Nhân viên xác nhận | “Đã xác nhận” + lịch được xác nhận; kết quả ở hai vai trò phải cùng nghĩa |
+| Nhân viên đề nghị đổi | “Đề nghị thời gian khác”; tách thời gian cũ và thời gian đề nghị, không tự coi lịch mới đã được người đặt chấp nhận |
+| Người đặt đồng ý thời gian khác | Nhóm cần chốt bước xác nhận tiếp theo; đặc tả UI chưa tự chuyển thành đã xác nhận |
+| Hủy / không đến | Chưa có badge hoàn chỉnh trong snapshot; chỉ bổ sung nếu chọn nhánh này, đồng thời xác định quy tắc và quyền, không dùng màu error tùy ý |
+
+### 6.6. Responsive và bảng dữ liệu
+
+Các ngưỡng dưới đây là **đề xuất layout để nhóm dựng và kiểm tra**, không phải số đo đã xác nhận từ project live.
+
+| Chiều rộng viewport | Bố cục đề xuất |
+|---|---|
+| Dưới 640px | Một cột, lề 16px; card bác sĩ một cột; form một cột; summary theo sau form, bỏ sticky; CTA có thể rộng toàn khối |
+| 640–1023px | Lề 24px; card/form chuyển hai cột khi nội dung đủ chỗ; summary vẫn theo luồng, không ép lưới 8/4 |
+| Từ 1024px | Max-width 1280px, lề 24px; luồng đặt dùng lưới 12 cột 8/4, gap 32px; summary sticky với khoảng chừa header |
+
+Các cỡ 360, 768 và 1280px là **viewport thử đề xuất**, không phải kết quả đã kiểm tra hoặc giới hạn thiết bị hỗ trợ. Phải thử thêm tên dài và phóng to chữ; không ép một chiều cao trang cố định chỉ để giống ảnh.
+
+Đối với bảng nhân viên: giữ mã, người khám/người liên hệ, thời gian, trạng thái và thao tác rõ nghĩa. Tên có thể xuống dòng; không cắt mất thông tin cần quyết định. Trên màn hình hẹp, đề xuất chuyển thành danh sách card có label, hoặc dùng vùng cuộn ngang riêng với chỉ dẫn; chọn một phương án và kiểm tra, không hứa “không cuộn ngang” khi chưa thử. Bộ lọc xuống dòng, không đẩy thao tác ra ngoài viewport.
+
+Không dùng đồng thời hai bản bảng/card cùng được đọc bởi công cụ hỗ trợ. Cần rõ tiêu đề cột, trạng thái sort nếu bổ sung, và thao tác cụ thể theo yêu cầu.
+
+### 6.7. Loading, empty, error và kết quả thao tác
+
+| Ngữ cảnh | Đặc tả đề xuất |
+|---|---|
+| Đang tải lịch/danh sách | Giữ vùng bố cục, chỉ báo có nhãn; không cho chọn dữ liệu cũ như thể vẫn hợp lệ |
+| Không có yêu cầu | “Chưa có yêu cầu đặt lịch”; không hiện như lỗi hệ thống |
+| Không khớp bộ lọc | “Không có yêu cầu phù hợp bộ lọc”; có thao tác xóa bộ lọc |
+| Không tải được | Nêu phần không tải được, có “Thử lại”; giữ dữ liệu nhập và lựa chọn còn hợp lệ |
+| Không còn khung giờ | Gợi ý chọn ngày/bác sĩ khác; không tự chọn giờ thay người dùng |
+| Kết quả thành công | Hiển thị mã và trạng thái; không chỉ toast tự biến mất |
+| Thao tác nhạy với lịch đã thay đổi | Thông báo dữ liệu đã thay đổi, yêu cầu kiểm tra lại; không tự coi là xung đột đã được xử lý kỹ thuật |
+
+### 6.8. Hộp thoại, thông báo và chuyển động
+
+Hộp thoại đề xuất dùng nền trắng, góc 16px, padding 24px, tiêu đề nêu hành động, nội dung chỉ ra yêu cầu/lịch liên quan và hai lựa chọn có nhãn cụ thể. Với thao tác đề nghị đổi, hiển thị lịch cũ/lịch mới; với hủy, có đường quay lại giữ nguyên dữ liệu. Trên mobile vừa viewport và cuộn nội dung bên trong khi cần, không che nút đóng.
+
+Ở bản dựng có tương tác: đưa focus vào hộp thoại, giới hạn focus trong lúc mở, đóng bằng cách phù hợp và trả focus về nơi mở. Không yêu cầu xác nhận cho mọi thao tác nhỏ. Thông báo lỗi ở gần chỗ phát sinh; banner toàn trang chỉ cho vấn đề toàn trang.
+
+Giữ mốc motion khai báo 120/200/150ms nếu dùng; bổ sung chế độ giảm chuyển động cho animation không thiết yếu. Đây là yêu cầu đề xuất, chưa được chứng minh trong HTML snapshot.
+
+### 6.9. Khả năng tiếp cận và nội dung
+
+- Mỗi control có tên, label và trạng thái rõ; trình tự Tab bám thứ tự đọc; không có bẫy bàn phím ở nhóm chọn hoặc modal.
+- Focus phải nhìn thấy. Hình thức 2px/offset 2px là quy ước đề xuất của nhóm, không phải tuyên bố mọi tiêu chí WCAG chỉ yêu cầu đúng thông số đó. Tham khảo [W3C — Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html).
+- Mục tiêu tương phản chữ thường tối thiểu 4.5:1, chữ lớn theo định nghĩa của chuẩn tối thiểu 3:1; đo trên cặp màu thực tế sau opacity, không suy từ ảnh. Đây là mục tiêu kiểm tra, không phải kết quả đã đạt. Tham khảo [W3C — Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+- Không phân biệt trạng thái chỉ bằng màu. Icon trang trí ẩn khỏi tên truy cập; nút chỉ icon cần tên riêng.
+- Hỗ trợ đầy đủ dấu tiếng Việt; label không biến thành placeholder khi nhập. Dùng văn phong trung lập và thuật ngữ nhất quán, không hứa “đúng giờ khám” nếu chỉ là giờ tiếp nhận.
+- Trên màn hình nhỏ đề xuất body/input 16px khi cần để dễ đọc, giữ cấp bậc tiêu đề và cho phép chiều cao tự tăng. Đây là điều chỉnh đề xuất, không thay lịch sử token body-md 14px trong source.
+
+### 6.10. Áp dụng vào sáu màn hình và tiêu chí review
+
+| Màn hình | Phần cần rà/bổ sung theo đề xuất | Dấu hiệu để kiểm tra |
+|---|---|---|
+| S01 Chọn lịch | Chọn đơn, form required/error, giữ dữ liệu, summary trước gửi, responsive | Không tưởng yêu cầu đã tồn tại; người đặt/người khám rõ; đổi ngày không giữ giờ sai |
+| S02 Kết quả gửi | Pending, mã yêu cầu, thông tin liên hệ và bước tiếp theo | Không báo đã xác nhận ngay khi gửi; kết quả không chỉ là toast |
+| S03 Đề nghị đổi | So sánh lịch cũ/mới, hành động đồng ý/không phù hợp và bước xác nhận còn mở | Không tự chốt lịch mới hoặc làm mất dấu lịch cũ |
+| S04 Chi tiết nhân viên | Dữ liệu khớp S01/S02, quyền thao tác, loading và thông báo khi thông tin đổi | Không gửi lặp; kết quả mô phỏng có cùng trạng thái với phía người đặt |
+| S05 Danh sách | Filter, empty/error/loading, tên dài, layout hẹp | Mã/trạng thái/thao tác không bị mất; phân biệt không có dữ liệu và lỗi tải |
+| S06 Kết quả xác nhận | Confirmed, lịch đã chốt và đường quay lại | Nội dung nhất quán S04; không tự suy ra đã gửi thông báo thật |
+
+Checklist bàn giao **chưa chạy**:
+
+- [ ] Có ví dụ và kiểm tra default/hover/focus/disabled/loading cho các thao tác liên quan.
+- [ ] Có ví dụ lỗi form, dữ liệu không bị xóa, thông báo dẫn được tới trường.
+- [ ] Có trạng thái available/selected/unavailable cho ngày/giờ và ngữ nghĩa chọn phù hợp.
+- [ ] Có trường hợp empty, filter không có kết quả và lỗi tải khác nhau.
+- [ ] Review các viewport đề xuất và nội dung dài, không tràn mất thông tin quyết định.
+- [ ] Chạy hai vai trò với cùng mã yêu cầu; đi hết luồng và nhánh thay đổi đã chọn.
+- [ ] Kiểm tra bàn phím, focus và tương phản; lưu bằng chứng thay vì đánh dấu đạt từ đặc tả.
+- [ ] Nhóm rà soát các quy tắc mới trước khi upload/apply Design System; chưa thêm tài sản trùng lặp.
+
+### 6.11. Quyền sửa, phiên bản và cách dùng với skills
+
+TV01 phụ trách thống nhất; TV03 rà Design System; TV02 tích hợp project chính theo bản phân công đề xuất. Chưa gán tên thật hoặc đánh dấu nhóm đã duyệt.
+
+`DESIGN.md` v1.1 là bản tham chiếu và review. Trước khi áp dụng tự động, tách phần quy tắc nhóm đã chọn thành tài liệu áp dụng, không đưa ghi chú audit/checklist như token cần sinh. Nếu dùng `stitch::manage-design-system`, phải nhận diện tài sản hiện có trước, không tạo mới chỉ vì có phiên bản file mới. Nếu dùng `stitch::generate-design`, nội dung prompt mới tập trung bố cục/tác vụ khi theme đã có ở cấp project; không lặp palette đối nghịch.
+
+Không cần chạy `stitch-loop` hoặc sinh code React để coi đặc tả này hoàn thiện. Hoàn thiện tài liệu, hoàn thiện màn hình và kiểm thử prototype là ba trạng thái khác nhau; chỉ ghi hoàn tất từng phần khi có bằng chứng tương ứng.
+
 
 ## 7. Nguồn đối chiếu và giới hạn
 
@@ -238,3 +398,21 @@ Thư mục `assets` giữ nguyên file nguồn xuất từ project. Đây là d�
 - Đã thử mở hướng dẫn prompting tại https://stitch.withgoogle.com/docs/learn/prompting/ nhưng công cụ đọc web không trích được nội dung. Không tuyên bố đã áp dụng đầy đủ nội dung hướng dẫn chưa đọc được.
 - Chưa chạy audit tương phản, responsive, bàn phím, runtime font hoặc kiểm thử tương tác. Các đề xuất không được xem là lỗi đã chứng minh bằng kiểm thử người dùng.
 - Chỉ chọn/xuất tài nguyên trên canvas và ghi tài liệu local; không sửa nội dung, theme, màn hình hay logic của project Stitch.
+
+## 8. Nhật ký v1.1 và kiểm tra tài liệu
+
+Ngày 01/12/2026: giữ palette, typography và snapshot nguồn; mở rộng phần 6 thành đặc tả component, responsive, nội dung, trạng thái và review. Không tạo màn hình mới, sửa HTML nguồn, upload hoặc apply Design System. Chưa xác định được asset ID qua MCP.
+
+### Phép tính tương phản tĩnh trên một số token gốc
+
+Đã tính theo luminance sRGB của các cặp dưới đây để kiểm tra tài liệu. Chỉ xét màu đặc không opacity; không dùng ảnh chụp hoặc kiểm thử trình duyệt. Tỷ số hiển thị làm tròn hai chữ số, kết luận so sánh dùng giá trị chưa làm tròn. Không thay thế audit toàn giao diện.
+
+| Cặp | Chữ | Nền | Tỷ số tính được | So với mục tiêu chữ thường 4.5:1 |
+|---|---|---|---|---|
+| Chữ CTA / primary | `#FFFFFF` | `#00544F` | 8.82:1 | Đạt cho cặp màu đặc này |
+| Chữ chính / nền trang | `#181C1C` | `#F7FAF8` | 16.36:1 | Đạt cho cặp màu đặc này |
+| Badge pending | `#78350F` | `#FEF3C7` | 8.15:1 | Đạt cho cặp màu đặc này |
+| Badge confirmed | `#064E3B` | `#D1FAE5` | 8.57:1 | Đạt cho cặp màu đặc này |
+| Badge reschedule | `#312E81` | `#E0E7FF` | 9.27:1 | Đạt cho cặp màu đặc này |
+
+Chưa đo biến thể opacity, chữ trên ảnh, trạng thái hover/disabled, focus và màu nền thực sau khi render. Các ô checklist ở phần 6 vẫn chưa đánh dấu.
