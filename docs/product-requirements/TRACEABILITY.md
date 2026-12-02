@@ -1,6 +1,6 @@
 # Traceability — Healthcare Portal
 
-**v0.1 · 02/12/2026.** Liên kết nguồn và yêu cầu đề xuất; không phải bảng tính năng đã hoàn thành. Các nhãn N/CP/SP/P từ research vẫn là giả thuyết khi chưa có dữ liệu người thật.
+**v0.2 · 02/12/2026 · Đã review logic tài liệu.** Liên kết nguồn và yêu cầu đề xuất; không phải bảng tính năng đã hoàn thành. Các nhãn N/CP/SP/P từ research vẫn là giả thuyết khi chưa có dữ liệu người thật.
 
 ## Danh mục nguồn
 
@@ -12,6 +12,8 @@
 | SRC-04 | [DESIGN.md v1.2](../design-prototype/DESIGN.md) | Quy tắc form/component/mobile; phần tham chiếu chưa đo không tự thành đã đạt |
 | SRC-05 | [Nghiệm thu prototype](../design-prototype/COMPLETION-2026-12-01.md) và [manifest](../design-prototype/prototype/route-manifest.json) | Bản HTML và hành vi đã thử trong demo cũ; chưa phải nghiệm thu PRD mới |
 | SRC-06 | [Research status/gate](../research-discovery/outputs/need-validation-2026-12-02/06-team-and-prd-gate.md) | Nhóm chưa tiếp cận người thật; PRD lúc này là nháp giả thuyết cho demo |
+
+SRC-07: [Review v0.2](REVIEW-2026-12-02.md) và [tình huống nghiệm thu giả](TEST-DATA.md) là nguồn của quyết định kỹ thuật/logic mới, không phải bằng chứng người dùng.
 
 ## Màn hình tham chiếu hiện có
 
@@ -34,19 +36,19 @@
 |---|---|---|---|---|
 | FR-01 | SRC-01/04/05; N01/N02 giả thuyết | US-01 | BR-02/09 | S01 |
 | FR-02 | SRC-01/02/04; N04 giả thuyết | US-02 | BR-01/03 | S01 |
-| FR-03 | SRC-01/05; N01 giả thuyết | US-03 | BR-03/04/05 | S01/S02 |
+| FR-03 | SRC-01/05/07 và D06; N01 giả thuyết | US-03 | BR-03/04/05 | S01/S02 |
 | FR-04 | SRC-01/05; N01/N03 giả thuyết | US-04 | BR-05/10/11 | S02 |
 | FR-05 | SRC-01/05 và D01; N02/N03 giả thuyết | US-05 | BR-12 | S05 |
 | FR-06 | SRC-01/05; N02/N04 giả thuyết | US-06 | BR-01/05/10 | S04/S05 |
 | FR-07 | SRC-05 và D03; N01/N02/N03 giả thuyết | US-07 | BR-05/08/09 | S04/S05/S06 |
-| FR-08 | SRC-01/05 và D02; N03 giả thuyết | US-08 | BR-06/09 | S03/S04/S05 |
+| FR-08 | SRC-01/05/07 và D02/D06; N03 giả thuyết | US-08 | BR-06/09 | S03/S04/S05 |
 | FR-09 | SRC-01/05; N03 giả thuyết | US-09 | BR-07/08 | S03 |
 | FR-10 | SRC-01/05; N03 giả thuyết | US-10 | BR-07/08/09 | S03/S04 |
 | FR-11 | SRC-05; N01/N03 giả thuyết | US-11 | BR-08/11 | S02/S06 |
-| FR-12 | SRC-04/05; quyết định chất lượng demo | US-12 | BR-04/09/14 | S01/S04/S05 |
-| FR-13 | SRC-05; quyết định tránh hiển thị nhầm dữ liệu demo | US-13 | BR-10/15 | S02/S03/S04/S05/S06 |
+| FR-12 | SRC-04/05/07 và D06; quyết định chất lượng demo | US-12 | BR-04/09/14 | S01/S04/S05 |
+| FR-13 | SRC-05/07 và D06; quyết định tránh hiển thị nhầm dữ liệu demo | US-13 | BR-10/15 | S02/S03/S04/S05/S06 |
 | NFR-02/03 | SRC-04/05; quy tắc giao diện đề xuất | US-14 | Quy tắc chất lượng trong PRD | S01–S06/C01 |
-| FR-14 | SRC-01/05 và D04; N03 giả thuyết | US-15 | BR-13 | S04/S06 |
+| FR-14 | SRC-01/05/07 và D04/D06; N03 giả thuyết | US-15 | BR-13 | S04/S06 |
 | FR-15/NFR-06 | SRC-05 và D05; điều kiện trình bày | US-16 | BR-15 | L01/nhánh phục hồi |
 
 NFR-01 gắn các story đọc/ghi; NFR-04 gắn US-02/15; NFR-05 gắn US-12/13/16. Mỗi AC có mã trong USER-STORIES; kết quả thực tế cần gắn thêm phiên bản phần mềm, người/ngày chạy và bằng chứng khi triển khai.
@@ -55,16 +57,17 @@ NFR-01 gắn các story đọc/ghi; NFR-04 gắn US-02/15; NFR-05 gắn US-12/13
 
 | Mã | Quyết định đề xuất | Quan hệ với prototype hiện có | Hệ quả khi review |
 |---|---|---|---|
-| D01 | Bộ lọc trạng thái loại trừ nhau; accepted/declined thuộc Chờ xử lý, chỉ reschedule thuộc Chờ phản hồi đổi giờ | PRD làm rõ nhãn/count; không coi các count của prototype đã đáp ứng định nghĩa mới | Rà S05 và fixture đủ trạng thái; cập nhật AC US-05 trước code |
-| D02 | Chỉ tạo đề nghị từ pending/declined; cùng ngày/bác sĩ, giờ khác giờ gốc, có lý do; chưa gửi đè khi đang chờ/đã đồng ý | Điều kiện này chặt hơn các thao tác minh họa; chưa có xác nhận nghiệp vụ cơ sở | Rà nút/handler S04/S05, US-06/08/09/10; muốn gửi lại cần quy tắc riêng |
-| D03 | Một chỗ mỗi bác sĩ/ngày/giờ trong demo, kiểm tra lại khả dụng trước chốt; không giữ chỗ cho pending | Ca kỹ thuật trước không chứng minh đầy đủ xử lý nhiều yêu cầu cùng sức chứa hoặc cạnh tranh đa người dùng | Review fixture và US-07-AC3/AC4; chọn cách kiểm tra trong kiến trúc demo; không hứa đồng thời thật |
-| D04 | Lịch sử tối thiểu giữ các vòng đổi giờ và nguồn thời gian, không chỉ suy từ status hiện tại | Có timeline trong prototype chưa đồng nghĩa có log đầy đủ qua nhiều vòng | Định nghĩa dữ liệu sự kiện, cập nhật S04/S06 và US-15; chưa đánh dấu đã có |
-| D05 | Bàn giao trong phạm vi demo, vai trò trình diễn, dữ liệu giả; chưa chọn backend/auth/đồng bộ thật | Bản local đã có browser storage/trang mở, không phải kiến trúc dùng thật | Nhóm thống nhất cách chạy/lưu, người chịu trách nhiệm; không đưa yêu cầu vận hành thật vào Sprint ngầm |
+| D01 | Nhóm trạng thái loại trừ nhau; count sau từ khóa/trước tab; Tất cả có thể gồm cancelled ngoài ba nhóm | Đã review và làm rõ cách tính bằng TD-01/02, chưa nghiệm thu phần mềm mới | BR-12, US-05-AC2/AC4; nhãn không hứa tổng ba nhóm bằng Tất cả |
+| D02 | Từ pending/declined tạo vòng mới; ngoại lệ accepted có giờ hết khả dụng được xin phản hồi lại, không ghi đè đồng ý cũ | Đã sửa bế tắc v0.1; chưa phải quy tắc phòng khám hoặc hành vi prototype đã có | BR-06/07/08, US-07-AC5, US-08-AC5, US-09/10-AC4; TD-03 |
+| D03 | Một chỗ theo doctorId/date ISO/time HH:mm; đọc hiện hành trước chốt, pending không giữ chỗ | Giới hạn một người/tab ghi, kiểm tra hai xác nhận lần lượt; chưa hứa đồng thời thật | BR-09, US-07-AC3/AC4/AC6; TD-03/06 |
+| D04 | Lịch sử P0, lưu cùng trạng thái/revision, giữ proposalId từng vòng và không nhân đôi operationId | Nền này cần làm từ lúc tạo yêu cầu; timeline prototype chưa chứng minh đáp ứng | BR-13/14, FR-14, US-15-AC1/AC2/AC4; TD-03/04 |
+| D05 | Một nguồn chuẩn trong phiên demo, reset có chủ ý; role switch không phải auth; chưa chọn kiến trúc | Đã làm rõ phạm vi, chưa chọn backend/owner/estimate hoặc đảm bảo nhiều người ghi | BR-01/10/15, US-13/16; TEST-DATA; nguồn lưu cần chọn khi refinement |
+| D06 | submissionId/operationId nhận diện lượt, proposalId nhận diện vòng, revision nhận diện phiên bản; phát hiện màn cũ và đọc lại trước retry | Yêu cầu mới sau review tĩnh, chưa coi prototype đã hỗ trợ | BR-04/07/10/14, US-03-AC5, US-09/10-AC4, US-12-AC4; TD-03/04/05 |
 
-Chưa có quyết định nào trong bảng được tự ghi “nhóm đã duyệt”. Khi nhóm review, thêm người quyết định, ngày và nội dung chấp nhận/sửa/hoãn thực tế. Mọi thay đổi từ nghiên cứu thật phải cập nhật nguồn, quy tắc, AC và backlog liên quan.
+D01–D06 đã được agent review về logic và đề xuất làm baseline demo. Chưa có quyết định nào trong bảng được tự ghi “nhóm đã duyệt”. Khi nhóm review, thêm người quyết định, ngày và nội dung chấp nhận/sửa/hoãn thực tế. Mọi thay đổi từ nghiên cứu thật phải cập nhật nguồn, quy tắc, AC và backlog liên quan.
 
 ## Giới hạn và truy vết kiểm thử
 
 - 69 ca kiểm tra prototype, kết quả click thật và đo viewport thuộc SRC-05. Chúng không xác nhận giả thuyết VAL-01/USE-03 và không tự phủ mọi AC mới.
-- Chưa có kết quả kiểm thử triển khai cho bộ PRD v0.1. Không sao chép bảng pass cũ thành kết quả nghiệm thu mới.
+- Chưa có kết quả kiểm thử triển khai cho bộ PRD v0.2. Không sao chép bảng pass cũ thành kết quả nghiệm thu mới.
 - Khi có bằng chứng người dùng, thêm mã bằng chứng thật ở từng hàng; hiện không tạo participant, trích dẫn, NPS hoặc con số cải thiện thay cho nguồn thiếu.

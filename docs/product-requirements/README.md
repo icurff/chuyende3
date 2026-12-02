@@ -1,6 +1,6 @@
 # Healthcare Portal — Product Requirements
 
-Phiên bản 0.1, ngày 02/12/2026. **PRD NHÁP CHO DEMO HỌC PHẦN — chưa được nhóm phê duyệt và chưa được kiểm chứng nhu cầu người thật.** Nhóm đã yêu cầu chuyển sang giai đoạn PRD/User Stories; nghiên cứu nhu cầu tiếp tục song song.
+Phiên bản 0.2, ngày 02/12/2026 — đã review logic tài liệu theo yêu cầu người phụ trách. **PRD NHÁP CHO DEMO HỌC PHẦN — chưa được nhóm phê duyệt và chưa được kiểm chứng nhu cầu người thật.** Nhóm đã yêu cầu chuyển sang giai đoạn PRD/User Stories; nghiên cứu nhu cầu tiếp tục song song.
 
 ## Đọc theo thứ tự
 
@@ -8,9 +8,11 @@ Phiên bản 0.1, ngày 02/12/2026. **PRD NHÁP CHO DEMO HỌC PHẦN — chưa 
 |---|---|
 | [PRD.md](PRD.md) | Vấn đề, mục tiêu, phạm vi demo, yêu cầu chức năng/phi chức năng, dữ liệu và nghiệm thu |
 | [BUSINESS-RULES.md](BUSINESS-RULES.md) | Thuật ngữ, ma trận trạng thái, quyền thao tác và bất biến dữ liệu |
-| [USER-STORIES.md](USER-STORIES.md) | 16 stories với Acceptance Criteria Given–When–Then |
+| [USER-STORIES.md](USER-STORIES.md) | 16 stories với 64 Acceptance Criteria Given–When–Then |
 | [PRODUCT-BACKLOG.md](PRODUCT-BACKLOG.md) | Thứ tự đề xuất, phụ thuộc, rủi ro, refinement và cách chọn Sprint |
-| [TRACEABILITY.md](TRACEABILITY.md) | Nguồn → nhu cầu giả thuyết → yêu cầu → story → màn hình; chỗ khác prototype cần rà |
+| [TRACEABILITY.md](TRACEABILITY.md) | Nguồn → yêu cầu → story → màn hình; D01–D06 đã review logic |
+| [REVIEW-2026-12-02.md](REVIEW-2026-12-02.md) | Các lỗi v0.1, thay đổi v0.2 và giới hạn review |
+| [TEST-DATA.md](TEST-DATA.md) | Tình huống/dữ liệu giả và kết quả mong đợi; chưa phải kết quả chạy |
 
 ## Cách hiểu trạng thái
 
@@ -31,7 +33,7 @@ Các tài liệu PRD/User Stories do agent tổng hợp từ nguồn trên, cầ
 
 ## Việc nhóm cần làm trước Vibe Code
 
-1. Cử người phụ trách sản phẩm rà phạm vi và các quyết định D01–D05 trong TRACEABILITY.
+1. Người phụ trách đọc kết quả review v0.2 và xác nhận phạm vi/điểm khác nghiệp vụ thực tế nếu có; không cần lặp lại review tĩnh đã làm.
 2. Cả nhóm review các nhánh xác nhận/đổi giờ/từ chối, ghi điểm chưa đồng ý bằng mã BR/US/AC.
 3. Người triển khai và người kiểm tra chia task, ước lượng sau refinement; chưa chọn công nghệ, backend hoặc lịch Sprint bằng tài liệu này.
 4. Tiếp tục [tuyển người nghiên cứu](../research-discovery/outputs/need-validation-2026-12-02/README.md); cập nhật các nhận định khi có bằng chứng thật.
