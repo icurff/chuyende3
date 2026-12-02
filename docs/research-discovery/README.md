@@ -73,3 +73,11 @@ Một số tài liệu đầu vào được giữ nguyên còn có liên kết t
 | `research-findings.md` | [Problem Statement](./outputs/problem-statement.md), phần phát hiện và kiểm chứng |
 | `discovery-review.md` | [Trạng thái 24 giả định](./outputs/problem-statement.md#trang-thai-gia-dinh) và các câu hỏi nghiên cứu còn mở trong [Problem Statement](./outputs/problem-statement.md) |
 | `research-summary.md` | Mục lục và tóm tắt trong README này; kết quả nghiên cứu tại [Problem Statement](./outputs/problem-statement.md) |
+
+## Đợt kiểm chứng nhu cầu sau prototype — 02/12/2026
+
+Theo trao đổi mới nhất, nhóm 9 người đang làm demo học phần và **chưa tiếp cận được người tham gia nghiên cứu**. Prototype đã có bản demo và kiểm thử kỹ thuật riêng; điều này không xác nhận nhu cầu. Phần mô tả trạng thái ngày 21/11 ở trên giữ dấu vết hồ sơ nền, không đại diện tiến độ kỹ thuật mới nhất.
+
+Đã chuẩn bị [bộ nghiên cứu nhu cầu](outputs/need-validation-2026-12-02/README.md): kế hoạch kiểm chứng VAL-01/USE-03/FEA-01, lời mời và sàng lọc, hai kịch bản 25 phút, mẫu ghi chép, sổ bằng chứng, phân công 9 người và điều kiện đưa kết quả vào PRD. Hai file CSV chỉ có tiêu đề. Chưa gửi lời mời, chưa thực hiện phỏng vấn và chưa tạo kết luận thực địa; các cỡ mẫu/ngưỡng là đề xuất cần nhóm thống nhất.
+
+Các tài liệu này bổ sung giai đoạn sau prototype; không sửa bảy tài liệu đầu vào hoặc tự nâng mức tin tưởng trong các outputs nền. Trước khi có bằng chứng, PRD chỉ có thể là bản nháp ghi rõ giả định cho demo. Xem [nghiệm thu prototype](../design-prototype/COMPLETION-2026-12-01.md) để phân biệt kiểm thử kỹ thuật và nghiên cứu nhu cầu.
