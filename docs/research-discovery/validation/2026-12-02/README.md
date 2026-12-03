@@ -17,9 +17,9 @@ Mục tiêu là tìm bằng chứng để biết vấn đề đặt/điều ph�
 
 ## Căn cứ và skills
 
-- [Giả định ban đầu](../../01-assumptions.md), [ưu tiên](../../02-prioritized-assumptions.md), [kịch bản nền](../../03-interview-guide.md), [kế hoạch nền](../../05-research-plan.md).
-- [Problem Statement](../problem-statement.md) và [User Personas](../user-personas.md): nguồn định hướng và giả thuyết, không phải phát hiện thực địa.
-- [Nghiệm thu prototype](../../../design-prototype/COMPLETION-2026-12-01.md): bằng chứng kỹ thuật; không được nhập như bằng chứng nhu cầu.
+- [Giả định ban đầu](../../inputs/01-assumptions.md), [ưu tiên](../../inputs/02-prioritized-assumptions.md), [kịch bản nền](../../inputs/03-interview-guide.md), [kế hoạch nền](../../inputs/05-research-plan.md).
+- [Problem Statement](../../findings/problem-statement.md) và [User Personas](../../findings/user-personas.md): nguồn định hướng và giả thuyết, không phải phát hiện thực địa.
+- [Nghiệm thu prototype](../../../design-prototype/reviews/COMPLETION-2026-12-01.md): bằng chứng kỹ thuật; không được nhập như bằng chứng nhu cầu.
 - Skill `interview-script`: `C:/Users/ACER/.codex/skills/interview-script/SKILL.md`; [bản trong repo](../../../../.agents/skills/interview-script/SKILL.md).
 - Skill `brainstorm-experiments-new`: `C:/Users/ACER/.codex/skills/brainstorm-experiments-new/SKILL.md`; [bản trong repo](../../../../.agents/skills/brainstorm-experiments-new/SKILL.md).
 - Repository nguồn: [phuryn/pm-skills](https://github.com/phuryn/pm-skills), thư mục `pm-product-discovery/skills/`.

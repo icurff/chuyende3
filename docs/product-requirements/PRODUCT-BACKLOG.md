@@ -64,4 +64,4 @@ Phần được chọn đã triển khai và review; tất cả AC tương ứng
 Khi có dữ liệu nghiên cứu thật, ưu tiên có thể thay đổi theo vấn đề và hành vi được hỗ trợ; giữ lý do thay đổi, không dùng điểm ưu tiên để thay bằng chứng nhu cầu.
 ## Điều chỉnh sau review
 
-[Review v0.2](REVIEW-2026-12-02.md) đã nâng US-15 lên P0 và làm rõ các phụ thuộc nền/tích hợp. Bộ [dữ liệu nghiệm thu đề xuất](TEST-DATA.md) bao phủ cả giờ đã đồng ý bị chiếm, phản hồi màn cũ và retry đã lưu. Không có kết quả triển khai mới, estimate hoặc Sprint được tự tạo.
+[Review v0.2](reviews/REVIEW-2026-12-02.md) đã nâng US-15 lên P0 và làm rõ các phụ thuộc nền/tích hợp. Bộ [dữ liệu nghiệm thu đề xuất](TEST-DATA.md) bao phủ cả giờ đã đồng ý bị chiếm, phản hồi màn cũ và retry đã lưu. Không có kết quả triển khai mới, estimate hoặc Sprint được tự tạo.

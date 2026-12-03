@@ -12,4 +12,4 @@ Tên file và thư mục đã được phục hồi thành tiếng Việt dễ �
 | nhân viên tiếp nhận danh sách yêu cầu | [Mở nguồn](./nhân-viên-tiếp-nhận-danh-sách-yêu-cầu/code.html) |
 | nhân viên tiếp nhận kết quả xác nhận lịch | [Mở nguồn](./nhân-viên-tiếp-nhận-kết-quả-xác-nhận-lịch/code.html) |
 
-HTML là bản nguồn để đối chiếu, không được GitHub hiển thị như trang web. Xem [hướng dẫn thiết kế](../README.md) để biết trạng thái prototype và các giới hạn.
+HTML là bản nguồn để đối chiếu, không được GitHub hiển thị như trang web. Xem [hướng dẫn thiết kế](../../README.md) để biết trạng thái prototype và các giới hạn.

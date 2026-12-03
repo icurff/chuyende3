@@ -1,39 +1,37 @@
-# Healthcare Portal — Design System & Prototype
+# Design System & Prototype
 
-Cập nhật 01/12/2026. Project: [Cổng Đặt Lịch Khám Agile](https://stitch.google.com/projects/17731225245642953956).
+Mục lục cập nhật 03/12/2026. Bản quy tắc hiện hành: [DESIGN.md v1.2](DESIGN.md). Project: [Cổng Đặt Lịch Khám Agile](https://stitch.google.com/projects/17731225245642953956).
 
-## Bản dùng để trình bày và nhận xét
+## Đang dùng
 
-Đã có 6 màn desktop, 6 màn mobile và bảng thành phần/trạng thái. Đã sửa trực tiếp trên Stitch và kiểm thử bản xuất mới. Xem [nghiệm thu và giới hạn](COMPLETION-2026-12-01.md).
+| Cần xem | Đường dẫn |
+|---|---|
+| Màu, chữ, bố cục, component và trạng thái áp dụng | [DESIGN.md](DESIGN.md) |
+| Chạy bản demo HTML | [prototype/README.md](../../prototype/README.md) — thư mục ở gốc repository |
+| Nghiệm thu bản demo ngày 01/12 | [COMPLETION-2026-12-01.md](reviews/COMPLETION-2026-12-01.md) |
+| Bằng chứng cuối | [evidence/2026-12-01/completed/](evidence/2026-12-01/completed/) |
+| PRD/User Stories sau review | [Product Requirements v0.2](../product-requirements/README.md) |
 
-- [Mở demo local](prototype/README.md): chạy `Mo-Demo.cmd`, hoặc dùng `Start-Preview.ps1`. Cần Python 3 và Internet để tải CSS/font. GitHub không tự chạy các trang HTML này.
-- [DESIGN.md v1.2](DESIGN.md): token, thành phần, quy tắc tham chiếu và trạng thái áp dụng/kiểm thử ở phần 9.
-- [Snapshot cuối và bằng chứng](snapshots/2026-12-01/completed/): ZIP nguồn, kết quả kiểm tra và ảnh chụp.
-- [Phân công nhóm](../team/Phan-cong-nhom-Design-System-Prototype-Stitch.docx): nhóm cập nhật tên người phụ trách và hạn thực tế.
+Prototype có 6 desktop, 6 mobile và 1 component/state sheet. Báo cáo kỹ thuật thuộc phiên bản prototype ngày 01/12; các yêu cầu mới của PRD v0.2 chưa tự được áp dụng vào HTML này. Trong lần kiểm tra hosted 01/12 có lỗi 502; dùng hướng dẫn local để trình diễn.
 
-Preview hosted `stitched.dev` đã trả 502 trong lần kiểm tra trực tiếp. Dùng bản local để demo; không coi kết quả kiểm tra local là đã sửa máy chủ của Stitch.
+## Reviews — lịch sử và căn cứ
 
-## Sáu màn hình và bản mobile tương ứng
+| Tài liệu | Vai trò |
+|---|---|
+| [DESIGN-SYSTEM-REVIEW.md](reviews/DESIGN-SYSTEM-REVIEW.md) | Đối chiếu và phương án tránh Design System trùng |
+| [REVIEW-2026-12-01.md](reviews/REVIEW-2026-12-01.md) | Các vấn đề trước sửa |
+| [FIX-VERIFICATION-2026-12-01.md](reviews/FIX-VERIFICATION-2026-12-01.md) | Kiểm chứng vòng sửa trước |
+| [COMPLETION-2026-12-01.md](reviews/COMPLETION-2026-12-01.md) | Kết quả bản cuối đã kiểm tra |
+| [IMPLEMENTATION-LOG.md](reviews/IMPLEMENTATION-LOG.md) | Nhật ký triển khai thiết kế/prototype |
 
-| Mã | Màn hình | Desktop trong bản demo | Mobile trong bản demo |
-|---|---|---|---|
-| S01 | Chọn bác sĩ/thời gian và nhập thông tin | [Desktop](prototype/patient-booking/ChonBacSiVaThoiGian.html) | [Mobile](prototype/patient-booking-mobile/ChonBacSiVaThoiGianMobile.html) |
-| S02 | Kết quả/trạng thái yêu cầu | [Desktop](prototype/patient-status/KetQuaGuiYeuCau.html) | [Mobile](prototype/patient-status-mobile/KetQuaGuiYeuCauMobile.html) |
-| S03 | Đề nghị thời gian khác và phản hồi | [Desktop](prototype/patient-reschedule/KetQuaDeNghiThoiGianKhac.html) | [Mobile](prototype/patient-reschedule-mobile/KetQuaDeNghiThoiGianKhacMobile.html) |
-| S04 | Chi tiết yêu cầu phía nhân viên | [Desktop](prototype/staff-detail/ChiTietYeuCauNhanVien.html) | [Mobile](prototype/staff-detail-mobile/ChiTietYeuCauNhanVienMobile.html) |
-| S05 | Danh sách yêu cầu | [Desktop](prototype/staff-requests/DanhSachYeuCau.html) | [Mobile](prototype/staff-requests-mobile/DanhSachYeuCauMobile.html) |
-| S06 | Kết quả xác nhận | [Desktop](prototype/staff-confirmed/KetQuaXacNhan.html) | [Mobile](prototype/staff-confirmed-mobile/KetQuaXacNhanMobile.html) |
+Không lấy báo cáo trước sửa làm hiện trạng mới nhất. Không lấy 69 ca kỹ thuật làm số người dùng hoặc bằng chứng nhu cầu.
 
-[Bảng thành phần và trạng thái](prototype/components/Sheet.html). Các màn kết quả đọc trạng thái thực; mở trực tiếp có thể hiện chờ/chưa xác nhận hoặc không tìm thấy. Để trình diễn đúng luồng, bắt đầu từ trang đặt lịch.
+## Evidence và archive
 
-## Tài liệu nguồn và lịch sử
+- `evidence/2026-12-01/completed/`: ZIP nguồn cuối, JSON kết quả và ảnh chụp được báo cáo nghiệm thu tham chiếu.
+- Các file khác cùng ngày ở `evidence/2026-12-01/`: bằng chứng các vòng trước, giữ để đối chiếu.
+- [archive/2026-11-21/](archive/2026-11-21/README.md): Design System gốc và sáu HTML xuất cũ, tên tiếng Việt giữ nguyên. Không dùng để chạy luồng mới.
 
-- [Design System nguồn ban đầu](assets/an-tâm-healthcare-portal-design-system.md) và thư mục `assets` giữ snapshot 21/11/2026 để đối chiếu; không dùng các HTML cũ để demo luồng mới.
-- [Review trước sửa](REVIEW-2026-12-01.md), [kiểm chứng vòng sửa trước](FIX-VERIFICATION-2026-12-01.md), [nhật ký thực hiện](IMPLEMENTATION-LOG.md).
-- [Đối chiếu Design System](DESIGN-SYSTEM-REVIEW.md), [nguồn skills](../../.agents/skills/STITCH-SKILLS-SOURCE.md).
+Các ZIP, HTML, ảnh và JSON nguồn được giữ nguyên nội dung trong lần sắp xếp thư mục. `.agents/skills/` vẫn ở gốc theo vị trí công cụ sử dụng; xem [nguồn Stitch skills](../../.agents/skills/STITCH-SKILLS-SOURCE.md).
 
-## Cách nhóm góp ý
-
-Thử đặt lịch, thay bác sĩ/ngày, gửi khi thiếu trường, thử lại sau lỗi; thử cả đồng ý và từ chối đổi giờ. Kiểm tra thông tin người đặt/người khám, giờ đã chốt và trạng thái có đúng nhau ở các màn hay không. Dùng bàn phím trong hộp thoại, kiểm tra nội dung dài ở mobile.
-
-Ghi màn hình, thao tác, kết quả mong đợi và kết quả thực tế; có thể dùng [mẫu issue góp ý thiết kế](../../.github/ISSUE_TEMPLATE/design-review.md). Dữ liệu và lỗi mạng trong demo là mô phỏng; không có backend hoặc gửi thông báo thật. Chưa tạo dữ liệu phỏng vấn/khảo sát người dùng.
+[Phân công thiết kế ban đầu](../team/Phan-cong-nhom-Design-System-Prototype-Stitch.docx). Góp ý ghi màn hình, thao tác, kết quả mong đợi/thực tế và bằng chứng bằng dữ liệu mẫu; dùng [issue template](../../.github/ISSUE_TEMPLATE/design-review.md).

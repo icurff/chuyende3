@@ -138,4 +138,4 @@ Lịch sử và thông tin kết quả giúp nhân viên biết việc nào còn
 
 Nên ưu tiên kiểm tra cách người đặt phân biệt chờ và xác nhận, cách hiểu lịch khi có thay đổi, rồi công việc phân bổ và tiếp nhận của nhân viên. Chưa có dữ liệu để xếp hạng theo tỷ lệ bỏ cuộc hoặc gọi đây là cải tiến đã chứng minh hiệu quả.
 
-Dùng phần hiện trạng giả định để chuẩn bị [phỏng vấn](../03-interview-guide.md), còn phần giải pháp đề xuất và ngoại lệ để chuẩn bị thử tác vụ. Khi có bằng chứng trực tiếp, cập nhật lại bước, nguồn, thời điểm và cả phản chứng. Bộ báo cáo hiện chưa chốt mô hình trạng thái hoặc phạm vi MVP; quyền, công suất, đổi/hủy và thông báo vẫn cần được xác nhận cùng người vận hành.
+Dùng phần hiện trạng giả định để chuẩn bị [phỏng vấn](../inputs/03-interview-guide.md), còn phần giải pháp đề xuất và ngoại lệ để chuẩn bị thử tác vụ. Khi có bằng chứng trực tiếp, cập nhật lại bước, nguồn, thời điểm và cả phản chứng. Bộ báo cáo hiện chưa chốt mô hình trạng thái hoặc phạm vi MVP; quyền, công suất, đổi/hủy và thông báo vẫn cần được xác nhận cùng người vận hành.

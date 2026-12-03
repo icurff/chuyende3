@@ -109,6 +109,6 @@ Nếu sau này có mô hình tài chính và giao dịch, có thể bổ sung do
 
 ## 10. Cách cập nhật Canvas
 
-Thứ tự khám phá nghiệp vụ vẫn là xác nhận giá trị vấn đề, kiểm tra công việc nhân viên rồi kiểm tra quy tắc và ngoại lệ, tương ứng VAL-01, USE-03 và FEA-01. Nghiên cứu tài chính, tiếp cận và vận hành cần tiến hành song song. Dùng [Interview Guide](../03-interview-guide.md) để hỏi trải nghiệm đã xảy ra, [Journey Map](./customer-journey-map.md) để chuẩn bị tình huống thử và các phép đo ở trên để ghi nhận kết quả.
+Thứ tự khám phá nghiệp vụ vẫn là xác nhận giá trị vấn đề, kiểm tra công việc nhân viên rồi kiểm tra quy tắc và ngoại lệ, tương ứng VAL-01, USE-03 và FEA-01. Nghiên cứu tài chính, tiếp cận và vận hành cần tiến hành song song. Dùng [Interview Guide](../inputs/03-interview-guide.md) để hỏi trải nghiệm đã xảy ra, [Journey Map](./customer-journey-map.md) để chuẩn bị tình huống thử và các phép đo ở trên để ghi nhận kết quả.
 
 Nếu chỉ thu được lời khen hoặc mô tả tính năng, các nhận định vẫn là giả thuyết. Nếu cách mới làm tăng việc chưa được giải thích, cần sửa phương án. Có thể khám phá wireframe và prototype từ những hướng hiện có, nhưng trước thiết kế chi tiết cần xác nhận quy trình, quyền, khả năng tiếp nhận và dữ liệu tại cơ sở; chưa có căn cứ để cam kết giá, lịch triển khai hoặc vận hành thật.

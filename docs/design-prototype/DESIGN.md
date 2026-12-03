@@ -378,13 +378,13 @@ Thư mục `assets` giữ nguyên file nguồn xuất từ project. Đây là d�
 
 | Mã | Nguồn tương đối | Nội dung |
 |---|---|---|
-| DS0 | [Design System gốc](./assets/an-tâm-healthcare-portal-design-system.md) | Palette, typography, spacing và ý đồ thiết kế khai báo |
-| S01 | [Chọn bác sĩ và thời gian](./assets/người-đặt-khám-chọn-bác-sĩ-và-thời-gian/code.html) | Card, ngày/giờ, form, tóm tắt, CTA |
-| S02 | [Kết quả gửi yêu cầu](./assets/người-đặt-khám-kết-quả-gửi-yêu-cầu-chờ-xác-nhận/code.html) | Trạng thái chờ và chi tiết yêu cầu mẫu |
-| S03 | [Đề nghị thời gian khác](./assets/người-đặt-khám-đề-nghị-thời-gian-khác/code.html) | Bối cảnh reschedule phía người đặt |
-| S04 | [Chi tiết yêu cầu nhân viên](./assets/nhân-viên-tiếp-nhận-chi-tiết-yêu-cầu-yc-1046/code.html) | Thông tin và xử lý yêu cầu |
-| S05 | [Danh sách yêu cầu](./assets/nhân-viên-tiếp-nhận-danh-sách-yêu-cầu/code.html) | Bộ lọc, bảng, badge, thao tác dòng |
-| S06 | [Kết quả xác nhận](./assets/nhân-viên-tiếp-nhận-kết-quả-xác-nhận-lịch/code.html) | Trạng thái đã xác nhận |
+| DS0 | [Design System gốc](./archive/2026-11-21/an-tâm-healthcare-portal-design-system.md) | Palette, typography, spacing và ý đồ thiết kế khai báo |
+| S01 | [Chọn bác sĩ và thời gian](./archive/2026-11-21/người-đặt-khám-chọn-bác-sĩ-và-thời-gian/code.html) | Card, ngày/giờ, form, tóm tắt, CTA |
+| S02 | [Kết quả gửi yêu cầu](./archive/2026-11-21/người-đặt-khám-kết-quả-gửi-yêu-cầu-chờ-xác-nhận/code.html) | Trạng thái chờ và chi tiết yêu cầu mẫu |
+| S03 | [Đề nghị thời gian khác](./archive/2026-11-21/người-đặt-khám-đề-nghị-thời-gian-khác/code.html) | Bối cảnh reschedule phía người đặt |
+| S04 | [Chi tiết yêu cầu nhân viên](./archive/2026-11-21/nhân-viên-tiếp-nhận-chi-tiết-yêu-cầu-yc-1046/code.html) | Thông tin và xử lý yêu cầu |
+| S05 | [Danh sách yêu cầu](./archive/2026-11-21/nhân-viên-tiếp-nhận-danh-sách-yêu-cầu/code.html) | Bộ lọc, bảng, badge, thao tác dòng |
+| S06 | [Kết quả xác nhận](./archive/2026-11-21/nhân-viên-tiếp-nhận-kết-quả-xác-nhận-lịch/code.html) | Trạng thái đã xác nhận |
 
 Đối chiếu tự động cho thấy đoạn cấu hình `globalThis.tailwind.config` của sáu HTML giống nhau. Điều này xác nhận tính nhất quán của cấu hình trong tập xuất, không chứng minh mọi component dùng đúng token hoặc mọi tương tác hoạt động.
 
@@ -419,7 +419,7 @@ Chưa đo biến thể opacity, chữ trên ảnh, trạng thái hover/disabled,
 
 ## 9. Trạng thái áp dụng và kiểm thử v1.2 — 01/12/2026
 
-Nguồn mới gồm 13 HTML và Design System, xuất sau các lượt sửa trực tiếp. Xem [nghiệm thu](COMPLETION-2026-12-01.md) và [ZIP nguồn cuối](snapshots/2026-12-01/completed/stitch-source.zip). Không tạo Design System trùng.
+Nguồn mới gồm 13 HTML và Design System, xuất sau các lượt sửa trực tiếp. Xem [nghiệm thu](reviews/COMPLETION-2026-12-01.md) và [ZIP nguồn cuối](evidence/2026-12-01/completed/stitch-source.zip). Không tạo Design System trùng.
 
 | Quy tắc/hạng mục | Đã kiểm chứng trên bản xuất/prototype local |
 |---|---|

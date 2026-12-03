@@ -18,7 +18,7 @@ Mỗi chân dung trình bày bối cảnh, công việc cần hoàn thành, khó
 
 **Căn cứ hiện có.** Hướng dẫn CarePlus có bước chọn bản thân hoặc thành viên gia đình (S13); các nguồn BookingCare, Medpro và YouMed công bố những điều kiện thay đổi khác nhau (S01, S04, S07). Điều này gợi ý rằng công việc có thể do cả người đặt và người khám phối hợp. Chưa thể suy ra tần suất đặt hộ hoặc mức khó khăn chỉ từ sự tồn tại của tính năng.
 
-**Tình huống và cách kiểm chứng.** Các tình huống nên dùng để nghiên cứu gồm tự đặt, đặt hộ người thân dùng chung số liên hệ, xin đổi khi giờ mới đã kín và nhận tin bác sĩ nghỉ trước khi đến. Có thể dùng câu hỏi B01–B09 của [Interview Guide](../03-interview-guide.md), sau đó quan sát cách người đặt giải thích xác nhận và tìm bước tiếp theo. Cần hỏi cả trường hợp cách hiện tại thuận lợi, thay vì chỉ tìm người đồng ý với ý tưởng sản phẩm.
+**Tình huống và cách kiểm chứng.** Các tình huống nên dùng để nghiên cứu gồm tự đặt, đặt hộ người thân dùng chung số liên hệ, xin đổi khi giờ mới đã kín và nhận tin bác sĩ nghỉ trước khi đến. Có thể dùng câu hỏi B01–B09 của [Interview Guide](../inputs/03-interview-guide.md), sau đó quan sát cách người đặt giải thích xác nhận và tìm bước tiếp theo. Cần hỏi cả trường hợp cách hiện tại thuận lợi, thay vì chỉ tìm người đồng ý với ý tưởng sản phẩm.
 
 ## 3. Người tiếp nhận và điều phối lịch — P02
 

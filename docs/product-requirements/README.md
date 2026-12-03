@@ -11,13 +11,13 @@ Phiên bản 0.2, ngày 02/12/2026 — đã review logic tài liệu theo yêu c
 | [USER-STORIES.md](USER-STORIES.md) | 16 stories với 64 Acceptance Criteria Given–When–Then |
 | [PRODUCT-BACKLOG.md](PRODUCT-BACKLOG.md) | Thứ tự đề xuất, phụ thuộc, rủi ro, refinement và cách chọn Sprint |
 | [TRACEABILITY.md](TRACEABILITY.md) | Nguồn → yêu cầu → story → màn hình; D01–D06 đã review logic |
-| [REVIEW-2026-12-02.md](REVIEW-2026-12-02.md) | Các lỗi v0.1, thay đổi v0.2 và giới hạn review |
+| [REVIEW-2026-12-02.md](reviews/REVIEW-2026-12-02.md) | Các lỗi v0.1, thay đổi v0.2 và giới hạn review |
 | [TEST-DATA.md](TEST-DATA.md) | Tình huống/dữ liệu giả và kết quả mong đợi; chưa phải kết quả chạy |
 
 ## Cách hiểu trạng thái
 
 - **Nguồn nghiên cứu/giả thuyết:** Vision, personas và problem statement định hướng; chưa có phỏng vấn/quan sát người thật.
-- **Hành vi prototype đã kiểm tra:** xem [nghiệm thu 01/12](../design-prototype/COMPLETION-2026-12-01.md). Kết quả đó không phải nghiệm thu phần mềm sẽ xây theo PRD mới.
+- **Hành vi prototype đã kiểm tra:** xem [nghiệm thu 01/12](../design-prototype/reviews/COMPLETION-2026-12-01.md). Kết quả đó không phải nghiệm thu phần mềm sẽ xây theo PRD mới.
 - **Quyết định đề xuất cho demo:** phạm vi, trạng thái và tiêu chí trong bộ này là phương án để nhóm review. Không gọi là chính sách được phòng khám xác nhận.
 - **Triển khai:** chưa có ứng dụng mới được viết trong giai đoạn tài liệu này. Story chưa được gán Done hoặc cam kết Sprint chỉ vì đã có HTML mẫu.
 
@@ -25,7 +25,7 @@ Khi sửa quy tắc, cập nhật BUSINESS-RULES, story/AC và backlog cùng nha
 
 ## Nguồn, skill và cách dùng
 
-Đầu vào: [Vision](../research-discovery/outputs/product-vision-v2.md), [Problem Statement](../research-discovery/outputs/problem-statement.md), [Personas](../research-discovery/outputs/user-personas.md), [giả định](../research-discovery/01-assumptions.md), [DESIGN.md v1.2](../design-prototype/DESIGN.md), [prototype local](../design-prototype/prototype/README.md) và [điều kiện đưa bằng chứng vào PRD](../research-discovery/outputs/need-validation-2026-12-02/06-team-and-prd-gate.md).
+Đầu vào: [Vision](../research-discovery/findings/product-vision-v2.md), [Problem Statement](../research-discovery/findings/problem-statement.md), [Personas](../research-discovery/findings/user-personas.md), [giả định](../research-discovery/inputs/01-assumptions.md), [DESIGN.md v1.2](../design-prototype/DESIGN.md), [prototype local](../../prototype/README.md) và [điều kiện đưa bằng chứng vào PRD](../research-discovery/validation/2026-12-02/06-team-and-prd-gate.md).
 
 Skill đã áp dụng: `prioritize-features`, file gốc `C:/Users/ACER/.codex/skills/prioritize-features/SKILL.md`; [bản trong repo](../../.agents/skills/prioritize-features/SKILL.md), nguồn [phuryn/pm-skills](https://github.com/phuryn/pm-skills). Đánh giá impact, effort, risk và alignment bằng định tính; ưu tiên mục tiêu demo và phụ thuộc, không tính điểm từ dữ liệu chưa có.
 
@@ -36,4 +36,4 @@ Các tài liệu PRD/User Stories do agent tổng hợp từ nguồn trên, cầ
 1. Người phụ trách đọc kết quả review v0.2 và xác nhận phạm vi/điểm khác nghiệp vụ thực tế nếu có; không cần lặp lại review tĩnh đã làm.
 2. Cả nhóm review các nhánh xác nhận/đổi giờ/từ chối, ghi điểm chưa đồng ý bằng mã BR/US/AC.
 3. Người triển khai và người kiểm tra chia task, ước lượng sau refinement; chưa chọn công nghệ, backend hoặc lịch Sprint bằng tài liệu này.
-4. Tiếp tục [tuyển người nghiên cứu](../research-discovery/outputs/need-validation-2026-12-02/README.md); cập nhật các nhận định khi có bằng chứng thật.
+4. Tiếp tục [tuyển người nghiên cứu](../research-discovery/validation/2026-12-02/README.md); cập nhật các nhận định khi có bằng chứng thật.

@@ -44,7 +44,7 @@ Tránh: “Anh/chị có thấy lịch hẹn hiện tại bất tiện không?�
 
 ## Phiên prototype tùy chọn — tách riêng, đề xuất 10–15 phút
 
-Chỉ làm sau phần nghiên cứu nhu cầu và khi có đồng ý. Ghi nhãn **UX-PROTOTYPE / TÁC VỤ MÔ PHỎNG**, không nhập vào số tình huống đời thực trong EXP-01. Dùng [demo local](../../../design-prototype/prototype/README.md), không cần preview hosted đang có lỗi.
+Chỉ làm sau phần nghiên cứu nhu cầu và khi có đồng ý. Ghi nhãn **UX-PROTOTYPE / TÁC VỤ MÔ PHỎNG**, không nhập vào số tình huống đời thực trong EXP-01. Dùng [demo local](../../../../prototype/README.md), không cần preview hosted đang có lỗi.
 
 - Người đặt: “Dùng thông tin giả trên thẻ tác vụ để gửi yêu cầu. Bây giờ bạn nghĩ mình đã có lịch chưa, vì sao? Nếu phòng khám đề nghị giờ khác, hãy cho biết giờ nào còn hiệu lực và bạn làm gì tiếp theo.”
 - Nhân viên: “Với yêu cầu mẫu đang chờ, hãy kiểm tra và xử lý theo quy tắc anh/chị vừa mô tả. Nếu quy trình ở đây không phù hợp, hãy chỉ chỗ khác biệt; không cần làm cho demo thành công.”

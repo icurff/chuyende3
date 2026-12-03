@@ -1,38 +1,57 @@
 # Healthcare Portal — Chuyên đề 3
 
-Tài liệu môn Quản lý dự án với Agile/Scrum của nhóm 9 thành viên. Repository tập hợp hồ sơ nghiên cứu, bản thiết kế và các skill để mọi người đọc, trao đổi và kiểm tra quyết định của nhóm.
+Hồ sơ môn Quản lý dự án với Agile/Scrum của nhóm 9 người. Cấu trúc được sắp xếp lại ngày **03/12/2026** để tách tài liệu hiện hành, lịch sử và bản demo chạy được.
 
-## Đọc từ đâu?
+## Mở nhanh
 
-| Nội dung | Đường dẫn |
+| Cần làm gì? | Mở ở đâu? |
 |---|---|
-| Research & Discovery và bộ đầu ra hiện hành | [Mục lục nghiên cứu](./docs/research-discovery/README.md) |
-| Product Requirements — PRD, User Stories và backlog | [Bộ yêu cầu v0.2](./docs/product-requirements/README.md) |
-| Design System & Prototype | [Mục lục thiết kế và cách góp ý](./docs/design-prototype/README.md) |
-| Quy tắc thiết kế tổng hợp từ Stitch | [DESIGN.md](./docs/design-prototype/DESIGN.md) |
-| Phương án giữ/cập nhật Design System | [Design System Review](./docs/design-prototype/DESIGN-SYSTEM-REVIEW.md) |
-| Phân công nhóm trên Stitch | [File Word](./docs/team/Phan-cong-nhom-Design-System-Prototype-Stitch.docx) |
-| Nguồn và cách dùng các Stitch skills được bổ sung | [Stitch Skills](./.agents/skills/STITCH-SKILLS-SOURCE.md) |
+| Xem PRD, User Stories và backlog trước Vibe Coding | [Product Requirements v0.2](docs/product-requirements/README.md) |
+| Xem quy tắc thiết kế chung | [DESIGN.md v1.2](docs/design-prototype/DESIGN.md) |
+| Chạy prototype trên máy | [Hướng dẫn demo](prototype/README.md), mở `prototype/Mo-Demo.cmd` |
+| Xem kết quả Research & Discovery | [Mục lục research](docs/research-discovery/README.md) |
+| Tuyển người và chuẩn bị phỏng vấn thật | [Bộ kiểm chứng nhu cầu](docs/research-discovery/validation/2026-12-02/README.md) |
+| Chuẩn bị báo cáo phần design/prototype | [Mục lục thiết kế](docs/design-prototype/README.md) và [nghiệm thu](docs/design-prototype/reviews/COMPLETION-2026-12-01.md) |
+| Tìm phân công và tài liệu nhóm | [Team](docs/team/README.md) |
+| Tra vị trí mới của các file cũ | [Bản đồ project](docs/PROJECT-MAP.md) |
+
+## Cấu trúc
+
+```text
+chuyende3/
+├── README.md
+├── prototype/                 # Bản HTML demo chạy được
+├── docs/
+│   ├── PROJECT-MAP.md         # Hướng dẫn và bảng vị trí cũ/mới
+│   ├── research-discovery/
+│   │   ├── inputs/            # 7 tài liệu đầu vào lịch sử
+│   │   ├── findings/          # 6 tài liệu tổng hợp research
+│   │   └── validation/        # Bộ chuẩn bị kiểm chứng nhu cầu theo ngày
+│   ├── design-prototype/
+│   │   ├── DESIGN.md          # Quy tắc thiết kế hiện hành
+│   │   ├── reviews/           # Nghiệm thu, review và nhật ký
+│   │   ├── evidence/          # Snapshot và bằng chứng kiểm tra
+│   │   └── archive/           # Tài nguyên xuất cũ
+│   ├── product-requirements/  # PRD, rules, stories, backlog, dữ liệu kiểm tra
+│   │   └── reviews/           # Báo cáo review yêu cầu
+│   └── team/                 # Tài liệu phối hợp nhóm
+├── .agents/skills/            # Skills và tài nguyên đi kèm
+└── .github/ISSUE_TEMPLATE/    # Mẫu góp ý
+```
+
+## Trạng thái hiện tại
+
+- Prototype có 6 màn desktop, 6 màn mobile và bảng thành phần; bản local có báo cáo kiểm tra riêng. Đây là HTML demo với dữ liệu giả, chưa có ứng dụng React/backend mới được triển khai.
+- PRD v0.2 đã review logic, gồm 16 stories/64 AC. Các AC mới chưa được nghiệm thu trên phần mềm; không dùng kết quả prototype cũ để tự gán Done.
+- Nhóm chưa tiếp cận người tham gia nghiên cứu; tài liệu research và thiết kế chưa chứng minh nhu cầu thị trường. Bộ validation đang ở giai đoạn chuẩn bị.
+- Trong lần kiểm tra 01/12, preview hosted stitched.dev trả 502. Hướng dẫn local là phương án demo; không tuyên bố lỗi máy chủ đã được sửa.
 
 Project Stitch: https://stitch.google.com/projects/17731225245642953956.
 
-## Trạng thái
+## Quy ước làm việc
 
-- Research & Discovery có tài liệu nền và bộ chuẩn bị kiểm chứng nhu cầu ngày 02/12/2026. Nhóm chưa tiếp cận được người tham gia; không coi AI nhập vai hoặc kiểm thử kỹ thuật là dữ liệu người dùng thật.
-- Prototype đã có 6 desktop, 6 mobile và state sheet; bản local và kết quả kiểm tra nằm trong [mục thiết kế](./docs/design-prototype/README.md). Snapshot cũ trong assets giữ để đối chiếu.
-- Preview hosted stitched.dev trả 502 trong lần kiểm tra 01/12; bản local là phương án demo đã kiểm tra. Chưa có backend hoặc hệ thống vận hành phòng khám thật.
-- [Product Requirements v0.2](./docs/product-requirements/README.md) là bản nháp đã review logic cho demo, gồm PRD, quy tắc trạng thái, 16 User Stories/64 AC, backlog và truy vết; xem báo cáo review trong thư mục đó. Chưa được nhóm duyệt, chưa ước lượng/chọn Sprint và chưa nghiệm thu triển khai theo AC mới.
-- Dữ liệu trong demo là mẫu; các quy tắc đề xuất chưa phải chính sách cơ sở được xác nhận. Không dùng mã yêu cầu hoặc tab vai trò của demo như cơ chế xác thực dùng thật.
+Đặt tài liệu đúng giai đoạn trong `docs/`; bản review vào `reviews/`, tài nguyên xuất cũ vào `archive/`, bằng chứng có ngày vào `evidence/`. Không dùng snapshot cũ như bản giao diện đang chạy. Giữ nguyên cấu trúc `.agents/skills/` để công cụ tìm được skills.
 
-## Góp ý cho nhóm
+Các file cá nhân, tài liệu đồ án khác và file khôi phục Word được giữ **chỉ trên máy** trong `local-only/`, được `.gitignore` loại khỏi repository. Không đưa dữ liệu người tham gia/bệnh nhân, khóa API hoặc bản ghi thô lên GitHub.
 
-Mở tab **Issues → New issue** và chọn mẫu **Góp ý thiết kế** nếu mẫu xuất hiện. Hoặc tạo issue có tiêu đề chỉ rõ màn hình/vấn đề và ghi:
-
-1. Màn hình hoặc đường dẫn tài liệu đang xem.
-2. Điều chưa rõ/sai và bước tái hiện nếu có.
-3. Ảnh đánh dấu hoặc đoạn nội dung liên quan, dùng dữ liệu mẫu.
-4. Kết quả mong đợi và đề xuất sửa, kèm lý do.
-
-Ưu tiên nhận xét về trạng thái lịch hẹn, phân biệt người đặt/người khám, luồng xử lý nhân viên, tính nhất quán component và bố cục. Tách lỗi quan sát được khỏi đề xuất cá nhân; chưa thử thì ghi rõ chưa thử.
-
-Người phụ trách tổng hợp và thống nhất thay đổi trước khi tích hợp vào project chính. Không cần mỗi thành viên tự tạo một Design System mới.
+Góp ý bằng [mẫu issue thiết kế](.github/ISSUE_TEMPLATE/design-review.md), kèm màn/tài liệu, bước tái hiện, điều mong đợi và bằng chứng dùng dữ liệu giả. Người phụ trách tổng hợp thay đổi trước khi tích hợp.

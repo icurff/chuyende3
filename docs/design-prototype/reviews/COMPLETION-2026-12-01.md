@@ -21,14 +21,14 @@ Các sửa trước vẫn được giữ: dữ liệu xuyên màn hình, xóa gi
 
 ## Bằng chứng cuối
 
-Nguồn kiểm tra: ZIP cuối tải từ Stitch, `stitch_c_ng_t_l_ch_kh_m_agile (7).zip`. Giữ nguyên tại [stitch-source.zip](snapshots/2026-12-01/completed/stitch-source.zip).
+Nguồn kiểm tra: ZIP cuối tải từ Stitch, `stitch_c_ng_t_l_ch_kh_m_agile (7).zip`. Giữ nguyên tại [stitch-source.zip](../evidence/2026-12-01/completed/stitch-source.zip).
 
 | Kiểm tra | Kết quả |
 |---|---|
-| Luồng desktop/mobile, dữ liệu và đổi lịch | 24/24 đạt — [flow-results.json](snapshots/2026-12-01/completed/flow-results.json) |
-| Trạng thái lỗi, tìm kiếm và bàn phím hộp thoại | 18/18 đạt — [state-results.json](snapshots/2026-12-01/completed/state-results.json) |
-| Mã không tồn tại, activeId hết hiệu lực, dữ liệu lưu hỏng, trạng thái và gửi nhiều yêu cầu | 27/27 đạt — [edge-results.json](snapshots/2026-12-01/completed/edge-results.json) |
-| Bản demo với server tĩnh thật, thao tác click/nhập bàn phím và CSS từ nguồn | 4 kiểm tra luồng đạt; 13/13 màn trả HTTP 200 và không tràn ngang — [prototype-results.json](snapshots/2026-12-01/completed/prototype-results.json) |
+| Luồng desktop/mobile, dữ liệu và đổi lịch | 24/24 đạt — [flow-results.json](../evidence/2026-12-01/completed/flow-results.json) |
+| Trạng thái lỗi, tìm kiếm và bàn phím hộp thoại | 18/18 đạt — [state-results.json](../evidence/2026-12-01/completed/state-results.json) |
+| Mã không tồn tại, activeId hết hiệu lực, dữ liệu lưu hỏng, trạng thái và gửi nhiều yêu cầu | 27/27 đạt — [edge-results.json](../evidence/2026-12-01/completed/edge-results.json) |
+| Bản demo với server tĩnh thật, thao tác click/nhập bàn phím và CSS từ nguồn | 4 kiểm tra luồng đạt; 13/13 màn trả HTTP 200 và không tràn ngang — [prototype-results.json](../evidence/2026-12-01/completed/prototype-results.json) |
 | Cú pháp JavaScript nội tuyến | 26 khối qua `node --check`, không lỗi cú pháp |
 | Đường dẫn bản demo | 13 màn được ánh xạ; không còn href tương đối tĩnh trỏ tới file thiếu |
 
@@ -36,9 +36,9 @@ Tổng 69 ca kiểm tra hành vi/trạng thái/bàn phím trong ba nhóm đầu.
 
 ## Mở demo cho nhóm
 
-Mở [Mo-Demo.cmd](prototype/Mo-Demo.cmd) trong thư mục `prototype`, hoặc làm theo [hướng dẫn](prototype/README.md). Chương trình mở Opera GX tại địa chỉ localhost và phục vụ các trang cùng origin để giữ trạng thái mô phỏng.
+Mở [Mo-Demo.cmd](../../../prototype/Mo-Demo.cmd) trong thư mục `prototype`, hoặc làm theo [hướng dẫn](../../../prototype/README.md). Chương trình mở Opera GX tại địa chỉ localhost và phục vụ các trang cùng origin để giữ trạng thái mô phỏng.
 
-Bản HTML được sao chép nguyên nội dung từ ZIP, chỉ đặt lại thư mục đúng đường dẫn đã khai báo; [route-manifest.json](prototype/route-manifest.json) ghi nguồn từng trang. Có trang bắt đầu để vào desktop/mobile/state sheet và đặt lại dữ liệu mô phỏng. Không dùng bản HTML cũ trong `assets` để trình diễn luồng mới.
+Bản HTML được sao chép nguyên nội dung từ ZIP, chỉ đặt lại thư mục đúng đường dẫn đã khai báo; [route-manifest.json](../../../prototype/route-manifest.json) ghi nguồn từng trang. Có trang bắt đầu để vào desktop/mobile/state sheet và đặt lại dữ liệu mô phỏng. Không dùng bản HTML cũ trong `assets` để trình diễn luồng mới.
 
 Trước buổi trình bày: đặt lại dữ liệu demo, thử một lượt desktop và một lượt mobile. Trình bày cả nhánh đồng ý lẫn từ chối đổi giờ; không mô tả gửi yêu cầu là đã đặt lịch thành công.
 

@@ -60,4 +60,4 @@ Ngoài ma trận không chuyển. Mở URL/tải lại không thay trạng thái
 
 Bản đề xuất nhắm một người trình diễn, một tab ghi dữ liệu tại một thời điểm trên máy demo. Revision/operationId giúp xác định lượt và phát hiện màn cũ, không phải tuyên bố đã giải quyết nhiều người ghi đồng thời. Backend, đăng nhập, quyền truy cập dùng thật và giao dịch đa người dùng vẫn ngoài phạm vi.
 
-Các quyết định v0.2 là kết quả review kỹ thuật/tài liệu của agent theo phạm vi đã được yêu cầu, chưa là phiếu phê duyệt của nhóm hoặc chính sách cơ sở. Chi tiết lỗi cũ và cách xử lý ở [REVIEW-2026-12-02.md](REVIEW-2026-12-02.md).
+Các quyết định v0.2 là kết quả review kỹ thuật/tài liệu của agent theo phạm vi đã được yêu cầu, chưa là phiếu phê duyệt của nhóm hoặc chính sách cơ sở. Chi tiết lỗi cũ và cách xử lý ở [REVIEW-2026-12-02.md](reviews/REVIEW-2026-12-02.md).

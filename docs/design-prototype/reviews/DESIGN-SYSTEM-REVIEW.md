@@ -4,7 +4,7 @@ Ngày rà soát: 21/11/2026. Project ID: `17731225245642953956`.
 
 ## Căn cứ
 
-Đã đọc skill `stitch::manage-design-system`, [DESIGN.md](./DESIGN.md) và tài nguyên xuất ở `assets/`. Chưa có Stitch MCP trong phiên, vì vậy chưa gọi được `list_design_systems` hoặc `get_project` để xác nhận asset ID, screen instance ID và liên kết áp dụng hiện hành.
+Đã đọc skill `stitch::manage-design-system`, [DESIGN.md](../DESIGN.md) và tài nguyên xuất ở `assets/`. Chưa có Stitch MCP trong phiên, vì vậy chưa gọi được `list_design_systems` hoặc `get_project` để xác nhận asset ID, screen instance ID và liên kết áp dụng hiện hành.
 
 Không nhầm một file Markdown Design System xuất ra với bằng chứng đầy đủ về danh tính tài sản Design System trên dịch vụ.
 
@@ -28,7 +28,7 @@ Không nhầm một file Markdown Design System xuất ra với bằng chứng �
 
 ## Màn hình có thể bị ảnh hưởng
 
-S01–S06 trong [mục lục thiết kế](./README.md) là phạm vi dự kiến nếu thay token chung: chọn lịch, chờ xác nhận, đề nghị đổi, chi tiết yêu cầu nhân viên, danh sách và kết quả xác nhận. Chưa xác nhận đây là danh sách đầy đủ của project hoặc đích áp dụng theo screen ID.
+S01–S06 trong [mục lục thiết kế](../README.md) là phạm vi dự kiến nếu thay token chung: chọn lịch, chờ xác nhận, đề nghị đổi, chi tiết yêu cầu nhân viên, danh sách và kết quả xác nhận. Chưa xác nhận đây là danh sách đầy đủ của project hoặc đích áp dụng theo screen ID.
 
 Sửa validation/loading chỉ nên nhắm component/màn hình liên quan, không coi là thay đổi toàn bộ theme. Các đề xuất responsive, contrast và keyboard cần kiểm tra riêng; chưa có kết quả chứng minh đã đạt.
 

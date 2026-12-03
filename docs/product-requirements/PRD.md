@@ -4,7 +4,7 @@
 
 ## 1. Bối cảnh và vấn đề
 
-Giả thuyết CP-01: người đặt và người tiếp nhận cần cùng hiểu yêu cầu đã được xác nhận chưa, lịch nào có hiệu lực và ai xử lý khi có thay đổi. Các tình huống SP-01–SP-04 trong [Problem Statement](../research-discovery/outputs/problem-statement.md) là đầu vào nghiên cứu, chưa phải sự việc đã quan sát tại cơ sở mục tiêu.
+Giả thuyết CP-01: người đặt và người tiếp nhận cần cùng hiểu yêu cầu đã được xác nhận chưa, lịch nào có hiệu lực và ai xử lý khi có thay đổi. Các tình huống SP-01–SP-04 trong [Problem Statement](../research-discovery/findings/problem-statement.md) là đầu vào nghiên cứu, chưa phải sự việc đã quan sát tại cơ sở mục tiêu.
 
 Nhóm đã có prototype 6 desktop + 6 mobile và state sheet. Kiểm thử kỹ thuật đã hỗ trợ tính nhất quán của một số luồng demo; chưa chứng minh giảm chờ, giảm việc hay người dùng muốn chuyển sang portal. Người phụ trách xác nhận ngày 02/12 chưa tiếp cận người tham gia. VAL-01, USE-03 và tính phù hợp nghiệp vụ của FEA-01 tiếp tục mở.
 
@@ -118,4 +118,4 @@ Chưa có quy tắc cơ sở thật về giờ hẹn, công suất, quyền duy�
 Nếu bằng chứng nghiên cứu trái giả thuyết, cập nhật CP/N, PRD/rules, stories và prototype liên quan; giữ dấu thay đổi và lý do. Không coi phần mềm đã làm là lý do buộc người dùng chấp nhận quy trình.
 ## 11. Kết quả review v0.2
 
-Đã sửa các mâu thuẫn tĩnh nêu trong [báo cáo review](REVIEW-2026-12-02.md). [TEST-DATA.md](TEST-DATA.md) cung cấp tình huống giả để kiểm tra 64 AC; không phải kết quả chạy. Review này không chọn Sprint, công nghệ, owner hoặc nâng trạng thái nghiên cứu thành validated.
+Đã sửa các mâu thuẫn tĩnh nêu trong [báo cáo review](reviews/REVIEW-2026-12-02.md). [TEST-DATA.md](TEST-DATA.md) cung cấp tình huống giả để kiểm tra 64 AC; không phải kết quả chạy. Review này không chọn Sprint, công nghệ, owner hoặc nâng trạng thái nghiên cứu thành validated.

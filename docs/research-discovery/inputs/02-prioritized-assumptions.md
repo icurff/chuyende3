@@ -45,7 +45,7 @@ Mức cao cần nghiên cứu sớm hoặc xử lý trước cam kết phụ thu
 
 ## 4. Phối hợp kiểm chứng
 
-Ba kế hoạch chi tiết bên dưới tập trung nghiệp vụ. Các luồng tài chính, vận hành, tiếp cận và nguồn lực có đầu ra riêng trong [Research Plan](./05-research-plan.md). Không coi hoàn thành ba giả định là đủ điều kiện phát hành sản phẩm. Trạng thái sau desk research xem [Discovery Review](./outputs/discovery-review.md).
+Ba kế hoạch chi tiết bên dưới tập trung nghiệp vụ. Các luồng tài chính, vận hành, tiếp cận và nguồn lực có đầu ra riêng trong [Research Plan](./05-research-plan.md). Không coi hoàn thành ba giả định là đủ điều kiện phát hành sản phẩm. Trạng thái sau desk research xem [Discovery Review](../findings/problem-statement.md#trang-thai-gia-dinh).
 
 ## 5. Kế hoạch kiểm chứng ưu tiên 1 — VAL-01
 

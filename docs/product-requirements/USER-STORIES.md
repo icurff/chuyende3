@@ -223,4 +223,4 @@ Nguồn: FR-15, NFR-06; BR-15; trang mở demo và trạng thái khôi phục.
 ## Ghi kết quả và chia task
 
 Mỗi story được chọn cho Sprint cần task triển khai, task kiểm tra và người nhận do nhóm tự xác nhận. Bằng chứng ghi theo `US-xx-ACn → phiên bản phần mềm → bước chạy → thực tế → đạt/chưa đạt → người/ngày thực`. Chưa có bảng kết quả triển khai mới trong tài liệu này. Không điền kết quả đạt chỉ vì đã có acceptance criteria.
-Dữ liệu kiểm tra hoàn toàn giả và các kết quả mong đợi ở [TEST-DATA.md](TEST-DATA.md). Các hàng AC mới bổ sung sau review chưa được chạy trên phần mềm; xem [review](REVIEW-2026-12-02.md).
+Dữ liệu kiểm tra hoàn toàn giả và các kết quả mong đợi ở [TEST-DATA.md](TEST-DATA.md). Các hàng AC mới bổ sung sau review chưa được chạy trên phần mềm; xem [review](reviews/REVIEW-2026-12-02.md).

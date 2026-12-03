@@ -6,27 +6,27 @@
 
 | Mã | Tài liệu | Điều được sử dụng và giới hạn |
 |---|---|---|
-| SRC-01 | [Problem Statement](../research-discovery/outputs/problem-statement.md) | CP-01, SP-01–SP-04, N01–N05; vấn đề/nhu cầu giả thuyết |
-| SRC-02 | [Product Vision](../research-discovery/outputs/product-vision-v2.md) và [Personas](../research-discovery/outputs/user-personas.md) | Hướng phối hợp lịch, hai vai trò chính; không coi persona là người được phỏng vấn |
-| SRC-03 | [Assumptions](../research-discovery/01-assumptions.md) và [ưu tiên](../research-discovery/02-prioritized-assumptions.md) | VAL-01/USE-03/FEA-01 và điều chưa kiểm chứng; không dùng số nhập vai làm baseline |
+| SRC-01 | [Problem Statement](../research-discovery/findings/problem-statement.md) | CP-01, SP-01–SP-04, N01–N05; vấn đề/nhu cầu giả thuyết |
+| SRC-02 | [Product Vision](../research-discovery/findings/product-vision-v2.md) và [Personas](../research-discovery/findings/user-personas.md) | Hướng phối hợp lịch, hai vai trò chính; không coi persona là người được phỏng vấn |
+| SRC-03 | [Assumptions](../research-discovery/inputs/01-assumptions.md) và [ưu tiên](../research-discovery/inputs/02-prioritized-assumptions.md) | VAL-01/USE-03/FEA-01 và điều chưa kiểm chứng; không dùng số nhập vai làm baseline |
 | SRC-04 | [DESIGN.md v1.2](../design-prototype/DESIGN.md) | Quy tắc form/component/mobile; phần tham chiếu chưa đo không tự thành đã đạt |
-| SRC-05 | [Nghiệm thu prototype](../design-prototype/COMPLETION-2026-12-01.md) và [manifest](../design-prototype/prototype/route-manifest.json) | Bản HTML và hành vi đã thử trong demo cũ; chưa phải nghiệm thu PRD mới |
-| SRC-06 | [Research status/gate](../research-discovery/outputs/need-validation-2026-12-02/06-team-and-prd-gate.md) | Nhóm chưa tiếp cận người thật; PRD lúc này là nháp giả thuyết cho demo |
+| SRC-05 | [Nghiệm thu prototype](../design-prototype/reviews/COMPLETION-2026-12-01.md) và [manifest](../../prototype/route-manifest.json) | Bản HTML và hành vi đã thử trong demo cũ; chưa phải nghiệm thu PRD mới |
+| SRC-06 | [Research status/gate](../research-discovery/validation/2026-12-02/06-team-and-prd-gate.md) | Nhóm chưa tiếp cận người thật; PRD lúc này là nháp giả thuyết cho demo |
 
-SRC-07: [Review v0.2](REVIEW-2026-12-02.md) và [tình huống nghiệm thu giả](TEST-DATA.md) là nguồn của quyết định kỹ thuật/logic mới, không phải bằng chứng người dùng.
+SRC-07: [Review v0.2](reviews/REVIEW-2026-12-02.md) và [tình huống nghiệm thu giả](TEST-DATA.md) là nguồn của quyết định kỹ thuật/logic mới, không phải bằng chứng người dùng.
 
 ## Màn hình tham chiếu hiện có
 
 | Mã | Màn hình | Desktop | Mobile |
 |---|---|---|---|
-| S01 | Chọn bác sĩ/giờ và form | [Desktop](../design-prototype/prototype/patient-booking/ChonBacSiVaThoiGian.html) | [Mobile](../design-prototype/prototype/patient-booking-mobile/ChonBacSiVaThoiGianMobile.html) |
-| S02 | Kết quả/trạng thái yêu cầu | [Desktop](../design-prototype/prototype/patient-status/KetQuaGuiYeuCau.html) | [Mobile](../design-prototype/prototype/patient-status-mobile/KetQuaGuiYeuCauMobile.html) |
-| S03 | Đề nghị và phản hồi đổi giờ | [Desktop](../design-prototype/prototype/patient-reschedule/KetQuaDeNghiThoiGianKhac.html) | [Mobile](../design-prototype/prototype/patient-reschedule-mobile/KetQuaDeNghiThoiGianKhacMobile.html) |
-| S04 | Chi tiết phía nhân viên | [Desktop](../design-prototype/prototype/staff-detail/ChiTietYeuCauNhanVien.html) | [Mobile](../design-prototype/prototype/staff-detail-mobile/ChiTietYeuCauNhanVienMobile.html) |
-| S05 | Danh sách phía nhân viên | [Desktop](../design-prototype/prototype/staff-requests/DanhSachYeuCau.html) | [Mobile](../design-prototype/prototype/staff-requests-mobile/DanhSachYeuCauMobile.html) |
-| S06 | Kết quả xác nhận | [Desktop](../design-prototype/prototype/staff-confirmed/KetQuaXacNhan.html) | [Mobile](../design-prototype/prototype/staff-confirmed-mobile/KetQuaXacNhanMobile.html) |
-| C01 | Bảng thành phần/trạng thái | [Sheet](../design-prototype/prototype/components/Sheet.html) | Không có sheet riêng |
-| L01 | Trang mở demo | [Trang bắt đầu](../design-prototype/prototype/index.html) | Cùng trang bắt đầu |
+| S01 | Chọn bác sĩ/giờ và form | [Desktop](../../prototype/patient-booking/ChonBacSiVaThoiGian.html) | [Mobile](../../prototype/patient-booking-mobile/ChonBacSiVaThoiGianMobile.html) |
+| S02 | Kết quả/trạng thái yêu cầu | [Desktop](../../prototype/patient-status/KetQuaGuiYeuCau.html) | [Mobile](../../prototype/patient-status-mobile/KetQuaGuiYeuCauMobile.html) |
+| S03 | Đề nghị và phản hồi đổi giờ | [Desktop](../../prototype/patient-reschedule/KetQuaDeNghiThoiGianKhac.html) | [Mobile](../../prototype/patient-reschedule-mobile/KetQuaDeNghiThoiGianKhacMobile.html) |
+| S04 | Chi tiết phía nhân viên | [Desktop](../../prototype/staff-detail/ChiTietYeuCauNhanVien.html) | [Mobile](../../prototype/staff-detail-mobile/ChiTietYeuCauNhanVienMobile.html) |
+| S05 | Danh sách phía nhân viên | [Desktop](../../prototype/staff-requests/DanhSachYeuCau.html) | [Mobile](../../prototype/staff-requests-mobile/DanhSachYeuCauMobile.html) |
+| S06 | Kết quả xác nhận | [Desktop](../../prototype/staff-confirmed/KetQuaXacNhan.html) | [Mobile](../../prototype/staff-confirmed-mobile/KetQuaXacNhanMobile.html) |
+| C01 | Bảng thành phần/trạng thái | [Sheet](../../prototype/components/Sheet.html) | Không có sheet riêng |
+| L01 | Trang mở demo | [Trang bắt đầu](../../prototype/index.html) | Cùng trang bắt đầu |
 
 Đọc HTML trên GitHub không chạy được app; dùng hướng dẫn demo. Mã S04/S05 giữ theo hồ sơ thiết kế, không đổi mã chỉ vì thứ tự flow khác.
 

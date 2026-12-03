@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-03",
+  "scope": "Reorganization smoke check; unchanged exported HTML on server in new location. External resources blocked; not full regression or PRD v0.2 acceptance.",
+  "http": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/route-manifest.json",
+      "status": 200
+    },
+    {
+      "route": "/components/Sheet.html",
+      "status": 200
+    },
+    {
+      "route": "/patient-booking/ChonBacSiVaThoiGian.html",
+      "status": 200
+    },
+    {
+      "route": "/patient-booking-mobile/ChonBacSiVaThoiGianMobile.html",
+      "status": 200
+    },
+    {
+      "route": "/patient-status/KetQuaGuiYeuCau.html",
+      "status": 200
+    },
+    {
+      "route": "/patient-status-mobile/KetQuaGuiYeuCauMobile.html",
+      "status": 200
+    },
+    {
+      "route": "/patient-reschedule/KetQuaDeNghiThoiGianKhac.html",
+      "status": 200
+    },
+    {
+      "route": "/patient-reschedule-mobile/KetQuaDeNghiThoiGianKhacMobile.html",
+      "status": 200
+    },
+    {
+      "route": "/staff-detail/ChiTietYeuCauNhanVien.html",
+      "status": 200
+    },
+    {
+      "route": "/staff-detail-mobile/ChiTietYeuCauNhanVienMobile.html",
+      "status": 200
+    },
+    {
+      "route": "/staff-requests/DanhSachYeuCau.html",
+      "status": 200
+    },
+    {
+      "route": "/staff-requests-mobile/DanhSachYeuCauMobile.html",
+      "status": 200
+    },
+    {
+      "route": "/staff-confirmed/KetQuaXacNhan.html",
+      "status": 200
+    },
+    {
+      "route": "/staff-confirmed-mobile/KetQuaXacNhanMobile.html",
+      "status": 200
+    }
+  ],
+  "booking_to_result_to_staff_detail": true,
+  "isolated_fake_data": true,
+  "runtime_errors": []
+}

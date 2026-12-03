@@ -16,12 +16,12 @@ Skill áp dụng: stitch::generate-design, file gốc `C:/Users/ACER/.codex/skil
 
 ## Bằng chứng kiểm tra
 
-Bản ZIP cuối: [stitch-after-fixes.zip](snapshots/2026-12-01/stitch-after-fixes.zip), lấy từ `stitch_c_ng_t_l_ch_kh_m_agile (5).zip` trong Downloads. Gồm 13 HTML (6 desktop, 6 mobile, 1 sheet) và Design System. Các con số dưới đây là kiểm thử kỹ thuật do agent thực hiện, không phải khảo sát người dùng.
+Bản ZIP cuối: [stitch-after-fixes.zip](../evidence/2026-12-01/stitch-after-fixes.zip), lấy từ `stitch_c_ng_t_l_ch_kh_m_agile (5).zip` trong Downloads. Gồm 13 HTML (6 desktop, 6 mobile, 1 sheet) và Design System. Các con số dưới đây là kiểm thử kỹ thuật do agent thực hiện, không phải khảo sát người dùng.
 
 | Kiểm tra | Kết quả |
 |---|---|
-| Luồng dữ liệu, đặt lịch, đổi giờ, quyết định và xác nhận | 24/24 đạt — [flow-results.json](snapshots/2026-12-01/flow-results.json) |
-| Lỗi/thử lại, lọc rỗng, hộp thoại và bàn phím | 18/18 đạt — [state-results.json](snapshots/2026-12-01/state-results.json) |
+| Luồng dữ liệu, đặt lịch, đổi giờ, quyết định và xác nhận | 24/24 đạt — [flow-results.json](../evidence/2026-12-01/flow-results.json) |
+| Lỗi/thử lại, lọc rỗng, hộp thoại và bàn phím | 18/18 đạt — [state-results.json](../evidence/2026-12-01/state-results.json) |
 | Cú pháp JavaScript nội tuyến | 26 khối qua node --check, 0 lỗi cú pháp |
 | Mở 12 màn trong trình duyệt kiểm thử | Không ghi nhận pageerror trong lượt kiểm tra luồng |
 

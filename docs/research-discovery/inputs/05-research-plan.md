@@ -4,7 +4,7 @@ Cập nhật 21/11/2026. Mục tiêu: quyết định sản phẩm nào đáng p
 
 ## Điểm xuất phát
 
-Đã có [desk research](./outputs/research-summary.md), 24 giả định, ba Proto-personas và kịch bản phỏng vấn. Chưa có bằng chứng trực tiếp từ cơ sở mục tiêu, baseline, khách hàng nhận thử hoặc kiểm chứng kỹ thuật. Không dùng mô phỏng như xác nhận nhu cầu.
+Đã có [desk research](../README.md), 24 giả định, ba Proto-personas và kịch bản phỏng vấn. Chưa có bằng chứng trực tiếp từ cơ sở mục tiêu, baseline, khách hàng nhận thử hoặc kiểm chứng kỹ thuật. Không dùng mô phỏng như xác nhận nhu cầu.
 
 ## Các luồng nghiên cứu
 
@@ -44,4 +44,4 @@ Nếu chưa tiếp cận được người thật, tiếp tục dùng tài liệ
 3. Trước pilot tại cơ sở: xác nhận người tiếp nhận, phạm vi, quy trình và hỗ trợ; đánh giá các ràng buộc dữ liệu/nghiệp vụ, tính đúng kỹ thuật, cách xử lý sự cố và tiêu chí dừng/tiếp tục.
 4. Trước mở rộng: đánh giá giá trị so với hiện trạng, duy trì sử dụng, chi phí phục vụ và khả năng vận hành lặp lại. Không dùng một phiên thử thành công làm bằng chứng cho toàn thị trường.
 
-Đây là tiêu chí lập kế hoạch, chưa phải hoạt động đã thực hiện hoặc cam kết triển khai. Cập nhật [Discovery Review](./outputs/discovery-review.md) khi có bằng chứng mới.
+Đây là tiêu chí lập kế hoạch, chưa phải hoạt động đã thực hiện hoặc cam kết triển khai. Cập nhật [Discovery Review](../findings/problem-statement.md#trang-thai-gia-dinh) khi có bằng chứng mới.

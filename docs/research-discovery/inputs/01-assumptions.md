@@ -25,7 +25,7 @@ D1 là tài liệu ý tưởng ban đầu được hồ sơ trước phân tích
 | E09 | D1 §855–884, Technical Discovery | NHOM + CHUA-RO. Đề xuất công nghệ/tích hợp; năng lực thực tế, chi phí và mức tiết kiệm chưa có dữ liệu xác nhận |
 
 
-Kết quả tra cứu nguồn công khai mới nằm trong [Evidence Log](./outputs/evidence-log.md) và [Discovery Review](./outputs/discovery-review.md). Không dùng ngân sách, lượt khám, thời gian thao tác hoặc mức tiết kiệm từ nhập vai làm dữ liệu lập kế hoạch.
+Kết quả tra cứu nguồn công khai mới nằm trong [Evidence Log](../findings/competitor-analysis.md#phu-luc-nguon) và [Discovery Review](../findings/problem-statement.md#trang-thai-gia-dinh). Không dùng ngân sách, lượt khám, thời gian thao tác hoặc mức tiết kiệm từ nhập vai làm dữ liệu lập kế hoạch.
 
 ## 3. Phạm vi và vai trò cần nghiên cứu
 
@@ -252,4 +252,4 @@ Thấp: chưa có bằng chứng trực tiếp phù hợp. Trung bình: có căn
 
 24 giả định là danh sách rủi ro, không phải kết quả khảo sát. VAL-01 và USE-03 còn thiếu bằng chứng trực tiếp; FEA-01 mới được nguồn công khai hỗ trợ ở việc nhận diện quy tắc/ngoại lệ. Chưa có giả định nào được xác thực toàn bộ.
 
-Tiếp tục theo [Research Plan](./05-research-plan.md): xác định cơ sở và người tham gia phù hợp, nghiên cứu tác vụ hiện tại, quy trình quyết định sử dụng, chi phí vận hành và nguồn lực. Thu baseline trước khi đặt mục tiêu cải thiện. Mỗi quyết định cần có người chịu trách nhiệm, nguồn và giới hạn áp dụng; xem [Discovery Review](./outputs/discovery-review.md) để theo dõi trạng thái.
+Tiếp tục theo [Research Plan](./05-research-plan.md): xác định cơ sở và người tham gia phù hợp, nghiên cứu tác vụ hiện tại, quy trình quyết định sử dụng, chi phí vận hành và nguồn lực. Thu baseline trước khi đặt mục tiêu cải thiện. Mỗi quyết định cần có người chịu trách nhiệm, nguồn và giới hạn áp dụng; xem [Discovery Review](../findings/problem-statement.md#trang-thai-gia-dinh) để theo dõi trạng thái.

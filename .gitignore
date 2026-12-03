@@ -1,0 +1,6 @@
+# Files kept only on this computer
+/local-only/
+
+# Word recovery and lock files
+~$*
+*.tmp.cvr

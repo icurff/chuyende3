@@ -92,13 +92,13 @@ Các nhu cầu này vẫn là giả thuyết. Chi tiết về người dùng n�
 
 Cả ba giả định đều có tác động và rủi ro cao theo đánh giá định tính. Mức tin tưởng trung bình của FEA-01 chỉ nói về việc đã nhận diện một phần quy tắc, không phải xác nhận khả thi toàn bộ. Không có dữ liệu để tính điểm ưu tiên; công sức được hiểu là phần có thể phải làm lại khi dựa trên giả định sai.
 
-Song song với ba việc này, cần chọn cơ sở và phân khúc cụ thể, xác định người quyết định dùng và chi trả, tìm hiểu dữ liệu, nguồn lực, chi phí và hỗ trợ. Dùng [Interview Guide](../03-interview-guide.md) để hỏi trải nghiệm đã xảy ra và [phép đo trong Canvas](./lean-canvas-v2.md) để chuẩn bị đánh giá giải pháp. Nếu công cụ hiện tại đáp ứng tốt và không có đánh đổi đáng kể, dự án cần điều chỉnh vấn đề hoặc định vị.
+Song song với ba việc này, cần chọn cơ sở và phân khúc cụ thể, xác định người quyết định dùng và chi trả, tìm hiểu dữ liệu, nguồn lực, chi phí và hỗ trợ. Dùng [Interview Guide](../inputs/03-interview-guide.md) để hỏi trải nghiệm đã xảy ra và [phép đo trong Canvas](./lean-canvas-v2.md) để chuẩn bị đánh giá giải pháp. Nếu công cụ hiện tại đáp ứng tốt và không có đánh đổi đáng kể, dự án cần điều chỉnh vấn đề hoặc định vị.
 
 <a id="trang-thai-gia-dinh"></a>
 
 ## 7. Phụ lục tra cứu trạng thái giả định
 
-Phần diễn giải trên tập trung vào những điều quan trọng để đọc như một báo cáo. Bảng dưới giữ đủ 24 mã để đối chiếu với [Assumptions](../01-assumptions.md) và [Prioritized Assumptions](../02-prioritized-assumptions.md). Đây là trạng thái sau nghiên cứu tài liệu ngày 21/11/2026; chưa có giả định nào được xác thực hoặc bác bỏ toàn bộ.
+Phần diễn giải trên tập trung vào những điều quan trọng để đọc như một báo cáo. Bảng dưới giữ đủ 24 mã để đối chiếu với [Assumptions](../inputs/01-assumptions.md) và [Prioritized Assumptions](../inputs/02-prioritized-assumptions.md). Đây là trạng thái sau nghiên cứu tài liệu ngày 21/11/2026; chưa có giả định nào được xác thực hoặc bác bỏ toàn bộ.
 
 | Mã | Trạng thái | Căn cứ hoặc phần còn thiếu |
 |---|---|---|
