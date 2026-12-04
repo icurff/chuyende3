@@ -69,7 +69,7 @@ const eventSchema = z.object({
   before: status.nullable(),
   after: status,
   at: z.iso.datetime(),
-  source: z.enum(['demo', 'fixture']),
+  source: z.enum(['demo', 'fixture', 'app']),
   detail: text,
   proposalId: text.optional(),
   time: timeSchema.optional(),
@@ -81,12 +81,14 @@ export const requestSchema = z
     submissionId: text,
     submissionSignature: text,
     revision: z.number().int().positive(),
-    doctorId: z.string().refine((id) => doctors.some((d) => d.id === id)),
+    doctorId: text,
     date: dateSchema,
     requestedTime: timeSchema,
     contactName: text,
     phone: text,
     patientName: text,
+    patientProfileId: text.optional(),
+    ownerId: text.optional(),
     note: z.string(),
     status,
     proposal: z.object({ id: text, time: timeSchema, reason: text }).optional(),
@@ -132,7 +134,7 @@ export const databaseSchema = z
   })
   .superRefine((db, ctx) => {
     const ids = db.requests.map((r) => r.id),
-      submissions = db.requests.map((r) => r.submissionId);
+      submissions = db.requests.map((r) => (r.ownerId ?? 'local') + ':' + r.submissionId);
     const held = db.requests
       .filter((r) => r.status === 'confirmed')
       .map((r) => [r.doctorId, r.date, r.confirmedTime].join('|'));
@@ -148,12 +150,20 @@ export type Request = z.infer<typeof requestSchema>;
 export type Database = z.infer<typeof databaseSchema>;
 export type BookingInput = Pick<
   Request,
-  'doctorId' | 'date' | 'requestedTime' | 'contactName' | 'phone' | 'patientName' | 'note'
+  | 'doctorId'
+  | 'date'
+  | 'requestedTime'
+  | 'contactName'
+  | 'phone'
+  | 'patientName'
+  | 'note'
+  | 'patientProfileId'
 >;
 type BaseCommand = { operationId: string };
 export type Command =
   | (BaseCommand & { type: 'create'; submissionId: string; input: BookingInput })
   | (BaseCommand & { type: 'confirm'; id: string; revision: number })
+  | (BaseCommand & { type: 'cancel'; id: string; revision: number; reason: string })
   | (BaseCommand & { type: 'propose'; id: string; revision: number; time: string; reason: string })
   | (BaseCommand & {
       type: 'respond';
@@ -165,7 +175,7 @@ export type Command =
 
 export function available(db: Database, doctorId: string, date: string, time: string) {
   return (
-    doctors.some((d) => d.id === doctorId) &&
+    doctorId.trim().length > 0 &&
     dateSchema.safeParse(date).success &&
     slots.includes(time) &&
     !db.requests.some(
@@ -181,7 +191,8 @@ export function execute(
   db: Database,
   command: Command,
   now = new Date().toISOString(),
-  source: 'demo' | 'fixture' = 'demo',
+  source: 'demo' | 'fixture' | 'app' = 'app',
+  actorRole?: 'patient' | 'staff',
 ): { db: Database; request: Request } {
   const signature = JSON.stringify(command);
   const previous = db.requests.find((r) =>
@@ -235,8 +246,14 @@ export function execute(
     record = structuredClone(found);
     before = record.status;
     record.revision++;
-    role = command.type === 'respond' ? 'patient' : 'staff';
-    if (command.type === 'confirm') {
+    role = command.type === 'respond' || command.type === 'cancel' ? 'patient' : 'staff';
+    if (command.type === 'cancel') {
+      if (record.status === 'cancelled' || !command.reason.trim())
+        throw Error('Cần yêu cầu còn hiệu lực và lý do hủy.');
+      record.status = 'cancelled';
+      delete record.confirmedTime;
+      detail = 'Đã hủy yêu cầu: ' + command.reason.trim();
+    } else if (command.type === 'confirm') {
       if (!['pending', 'reschedule_declined', 'reschedule_accepted'].includes(record.status))
         throw Error('Trạng thái này không cho phép xác nhận.');
       const time =
@@ -276,6 +293,7 @@ export function execute(
         : 'Người đặt từ chối giờ mới; giữ giờ mong muốn ban đầu.';
     }
   }
+  role = actorRole ?? role;
   record.events.push({
     eventId: crypto.randomUUID(),
     operationId: command.operationId,

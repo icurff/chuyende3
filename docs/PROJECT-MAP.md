@@ -1,5 +1,7 @@
 # Bản đồ project sau sắp xếp — 03/12/2026
 
+**Hiện hành 04/12/2026:** ứng dụng web ở [apps/web](../apps/web/README.md), backend chuẩn bị ở [supabase](../supabase/README.md), [screen map](implementation/FRONTEND-SCREEN-MAP.md) và [gallery](implementation/PRODUCT-GALLERY.md).
+
 Điểm vào chính là README ở gốc repository. Sắp xếp này đổi vị trí và liên kết tài liệu, không thay đổi nghiệp vụ hoặc viết ứng dụng mới.
 
 **Bổ sung 04/12/2026:** ứng dụng mới ở [apps/web](../apps/web/README.md); kế hoạch triển khai/backend ở [docs/implementation](implementation/README.md), phân công hiện hành ở [team](team/VIBE-CODING-3-DEVELOPERS.md).

@@ -1,5 +1,7 @@
 # Design System & Prototype
 
+**Giao diện web hiện hành:** [DESIGN-WEB-v2.md](DESIGN-WEB-v2.md) và [gallery web](../implementation/PRODUCT-GALLERY.md). Tài nguyên Stitch/HTML trước đây giữ nguyên theo ngày nguồn.
+
 Mục lục cập nhật 03/12/2026. Bản quy tắc hiện hành: [DESIGN.md v1.2](DESIGN.md). Project: [Cổng Đặt Lịch Khám Agile](https://stitch.google.com/projects/17731225245642953956).
 
 ## Đang dùng

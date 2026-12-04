@@ -1,5 +1,7 @@
 # Quy tắc nghiệp vụ — Healthcare Portal
 
+**Phiên bản giai đoạn trước:** đọc [PRD-WEB-v0.3.md](PRD-WEB-v0.3.md) để xem phạm vi sản phẩm cuối kỳ, Supabase và các quy tắc bổ sung. Giữ nội dung v0.2 bên dưới làm đường cơ sở; chưa tự đánh dấu mọi AC đã nghiệm thu.
+
 **v0.2 · 02/12/2026 · Đã review logic tài liệu, vẫn là đề xuất cho demo.** Chưa phải chính sách phòng khám hoặc bản đã nhóm phê duyệt. Review không đồng nghĩa phần mềm/prototype đã thực hiện các quy tắc mới.
 
 ## Thuật ngữ và dữ liệu dùng để quyết định

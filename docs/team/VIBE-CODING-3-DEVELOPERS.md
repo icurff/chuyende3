@@ -1,5 +1,7 @@
 # Phân công Vibe Coding: 3 người triển khai + người phụ trách QA
 
+**Cập nhật phạm vi 04/12:** dùng [phân công web + Supabase](VIBE-CODING-WEB-SUPABASE.md). Nội dung dưới đây là phương án trước khi mở rộng sản phẩm.
+
 **04/12/2026 — phương án theo yêu cầu mới.** Nhóm học phần vẫn có thể gồm 9 người; kế hoạch triển khai này chỉ chia cho **3 người làm sản phẩm**, còn **bạn giữ QA + sửa lỗi**. Chưa có tên người nhận hoặc estimate thật.
 
 ## Công nghệ và điểm bắt đầu chung

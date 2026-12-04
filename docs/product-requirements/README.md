@@ -1,5 +1,7 @@
 # Healthcare Portal — Product Requirements
 
+**Phạm vi hiện hành:** [PRD web v0.3](PRD-WEB-v0.3.md), mở rộng thành sản phẩm cuối kỳ và dùng Supabase. Bộ v0.2 bên dưới là đường cơ sở giai đoạn trước.
+
 Phiên bản 0.2, ngày 02/12/2026 — đã review logic tài liệu theo yêu cầu người phụ trách. **PRD NHÁP CHO DEMO HỌC PHẦN — chưa được nhóm phê duyệt và chưa được kiểm chứng nhu cầu người thật.** Nhóm đã yêu cầu chuyển sang giai đoạn PRD/User Stories; nghiên cứu nhu cầu tiếp tục song song.
 
 ## Đọc theo thứ tự

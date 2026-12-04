@@ -1,0 +1,18 @@
+{
+  "name": "healthcare-portal",
+  "private": true,
+  "version": "0.3.0",
+  "description": "Healthcare Portal web project for Agile/Scrum coursework",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "setup": "npm --prefix apps/web ci",
+    "dev": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/web run build",
+    "test": "npm --prefix apps/web test",
+    "test:e2e": "npm --prefix apps/web run test:e2e",
+    "test:db": "npm --prefix apps/web run test:db",
+    "format": "npm --prefix apps/web run format"
+  }
+}

@@ -8,8 +8,8 @@ import {
   Clock3,
   Search,
 } from 'lucide-react';
-import { useDemo } from '../data/DemoProvider';
-import { doctors, formatDate, groupOf } from '../domain/model';
+import { usePortal } from '../data/PortalProvider';
+import { formatDate, groupOf } from '../domain/model';
 import { Badge, PageTitle } from '../components/ui';
 const filters = [
   { id: 'all', label: 'Tất cả' },
@@ -18,10 +18,17 @@ const filters = [
   { id: 'confirmed', label: 'Đã xác nhận' },
 ];
 export function Reception() {
-  const { db } = useDemo(),
+  const { db, catalog } = usePortal(),
     [query, setQuery] = useState(''),
     [filter, setFilter] = useState('all');
   if (!db) return null;
+  const doctors = catalog
+    .filter((c) => c.kind === 'doctor')
+    .map((c) => ({
+      id: c.id,
+      name: String(c.data.name),
+      specialty: String(c.data.specialty ?? ''),
+    }));
   const found = db.requests.filter((r) =>
     [r.id, r.contactName, r.patientName].some((v) =>
       v.toLocaleLowerCase('vi').includes(query.trim().toLocaleLowerCase('vi')),
@@ -79,11 +86,11 @@ export function Reception() {
         <div className="list-heading">
           <div>
             <h2>Danh sách yêu cầu</h2>
-            <p className="muted small">Dữ liệu mô phỏng · một người trình diễn, một tab ghi</p>
+            <p className="muted small">Kiểm tra và xử lý yêu cầu đặt lịch</p>
           </div>
           <span className="small muted">
             <Clock3 size={14} />
-            Cập nhật trong phiên demo
+            Dữ liệu hiện hành
           </span>
         </div>
         <div className="list-toolbar">

@@ -14,7 +14,7 @@ export function seed(): Database {
       contactName: name + ' (mẫu)',
       patientName: name + ' (mẫu)',
       phone: 'SỐ-DEMO',
-      note: 'Tình huống giả định phục vụ demo học phần.',
+      note: 'Dữ liệu phát triển cục bộ; nhóm cần thay bằng thông tin được phép sử dụng.',
     };
     let result = execute(
       db,

@@ -1,172 +1,276 @@
-import { useEffect, useRef } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
+import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
-  ArrowUpRight,
+  Bell,
+  Building2,
   CalendarDays,
+  CalendarRange,
+  ChevronDown,
   ChevronRight,
   ClipboardList,
+  FileHeart,
   FlaskConical,
-  Heart,
+  HeartHandshake,
+  Home,
   LayoutDashboard,
-  RotateCcw,
+  LifeBuoy,
+  LogOut,
+  Menu,
+  MessageCircle,
+  Pill,
   Search,
+  Settings,
   ShieldCheck,
+  Sparkles,
   Stethoscope,
+  Users,
+  Wifi,
   X,
+  BarChart3,
+  Star,
+  Layers,
 } from 'lucide-react';
-import { useDemo } from '../data/DemoProvider';
+import { usePortal } from '../data/PortalProvider';
+import { roleLabels, type Role } from '../portal/types';
+import { Notice } from '../portal/ui';
 export function Shell() {
-  const location = useLocation(),
+  const { profile, isCloud, connection, error, loading, reload, signOut, reset, db } = usePortal(),
+    location = useLocation(),
     navigate = useNavigate();
-  const staff = location.pathname.startsWith('/tiep-nhan');
-  const { db, error, reset, reload } = useDemo();
+  const [menu, setMenu] = useState(false),
+    [query, setQuery] = useState(''),
+    [actionError, setActionError] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
-  const previousSession = useRef(db?.sessionId);
+  const role = profile?.role ?? 'patient',
+    staff = role !== 'patient';
+  const patientLinks = [
+    ['/tong-quan', 'Tổng quan', Home],
+    ['/bac-si', 'Đội ngũ bác sĩ', Stethoscope],
+    ['/co-so-y-te', 'Cơ sở y tế', Building2],
+    ['/dich-vu', 'Dịch vụ khám', Layers],
+    ['/dat-lich', 'Đặt lịch khám', CalendarDays],
+    ['/lich-hen', 'Lịch hẹn của tôi', CalendarRange],
+    ['/ho-so-y-te', 'Hồ sơ sức khỏe', FileHeart],
+    ['/ket-qua', 'Kết quả xét nghiệm', FlaskConical],
+    ['/gia-dinh', 'Hồ sơ gia đình', Users],
+    ['/tu-thuoc', 'Tủ thuốc', Pill],
+    ['/tin-nhan', 'Tin nhắn', MessageCircle],
+  ] as const;
+  const staffLinks =
+    role === 'doctor'
+      ? ([
+          ['/chuyen-mon', 'Tổng quan', LayoutDashboard],
+          ['/chuyen-mon/lich-kham', 'Lịch khám', CalendarRange],
+          ['/chuyen-mon/benh-nhan', 'Người bệnh', Users],
+          ['/chuyen-mon/ho-so', 'Hồ sơ & đơn thuốc', FileHeart],
+          ['/tin-nhan', 'Tin nhắn', MessageCircle],
+        ] as const)
+      : ([
+          ['/quan-ly', 'Tổng quan', LayoutDashboard],
+          ['/quan-ly/lich-hen', 'Yêu cầu đặt lịch', ClipboardList],
+          ['/quan-ly/lich-kham', 'Lịch làm việc', CalendarRange],
+          ['/quan-ly/tiep-don', 'Tiếp đón & hàng chờ', Users],
+          ['/quan-ly/benh-nhan', 'Người bệnh', FileHeart],
+          ...(role === 'admin'
+            ? ([
+                ['/quan-ly/bac-si', 'Quản lý bác sĩ', Stethoscope],
+                ['/quan-ly/dich-vu', 'Dịch vụ khám', Layers],
+                ['/quan-ly/co-so', 'Cơ sở y tế', Building2],
+                ['/quan-ly/danh-gia', 'Duyệt đánh giá', Star],
+                ['/quan-ly/thong-ke', 'Báo cáo', BarChart3],
+                ['/quan-ly/tai-khoan', 'Tài khoản & quyền', ShieldCheck],
+              ] as const)
+            : []),
+        ] as const);
+  const links = staff ? staffLinks : patientLinks;
   useEffect(() => {
-    if (previousSession.current && db && previousSession.current !== db.sessionId) {
-      navigate('/dat-lich');
-    }
-    previousSession.current = db?.sessionId;
-  }, [db?.sessionId, db, navigate]);
-  useEffect(() => {
+    setMenu(false);
     window.scrollTo(0, 0);
   }, [location.pathname]);
+  const search = (e: FormEvent) => {
+    e.preventDefault();
+    navigate('/bac-si?q=' + encodeURIComponent(query));
+    setQuery('');
+  };
   return (
-    <div className="app">
+    <div className={'app portal-app ' + (menu ? 'menu-open' : '')}>
+      <button className="menu-backdrop" aria-label="Đóng menu" onClick={() => setMenu(false)} />
       <aside className="sidebar">
-        <Link className="brand" to="/dat-lich">
+        <Link
+          className="brand"
+          to={staff ? (role === 'doctor' ? '/chuyen-mon' : '/quan-ly') : '/tong-quan'}
+        >
           <span className="brand-mark">
-            <Activity size={25} />
+            <Activity size={27} />
           </span>
           <span>
-            An Tâm<small>HEALTHCARE PORTAL</small>
+            An Tâm<span className="brand-plus">+</span>
+            <small>HEALTHCARE PORTAL</small>
           </span>
         </Link>
-        <div className="workspace-label">KHÔNG GIAN LÀM VIỆC</div>
-        <nav aria-label="Điều hướng chính">
-          <NavLink
-            to="/dat-lich"
-            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
-          >
-            <CalendarDays size={19} />
-            Đặt lịch khám
-            <ChevronRight size={15} />
-          </NavLink>
-          <NavLink
-            to="/tra-cuu"
-            className={({ isActive }) =>
-              isActive || location.pathname.startsWith('/yeu-cau/') ? 'nav-link active' : 'nav-link'
-            }
-          >
-            <Search size={19} />
-            Tra cứu yêu cầu
-          </NavLink>
-          <div className="nav-divider" />
-          <NavLink
-            to="/tiep-nhan"
-            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
-          >
-            <ClipboardList size={19} />
-            Bàn tiếp nhận
-          </NavLink>
-        </nav>
-        <div className="sidebar-note">
-          <span className="icon-tile">
-            <Heart size={20} />
-          </span>
-          <h3>
-            Một lịch hẹn rõ ràng.
-            <br />
-            Một trải nghiệm an tâm.
-          </h3>
-          <p>Gửi yêu cầu, theo dõi phản hồi và xác nhận thời gian khám.</p>
-          <Link to="/tra-cuu">
-            Theo dõi yêu cầu <ArrowUpRight size={15} />
-          </Link>
+        <div className="workspace-label">
+          {staff ? 'KHÔNG GIAN CHUYÊN MÔN' : 'CHĂM SÓC SỨC KHỎE'}
         </div>
-        <div className="sidebar-footer">
-          <FlaskConical size={16} />
-          <span>
-            Concept học phần<small>Chỉ dùng dữ liệu giả</small>
-          </span>
+        <nav aria-label="Điều hướng chính">
+          {links.map(([to, label, Icon]) => (
+            <NavLink
+              end={['/tong-quan', '/quan-ly', '/chuyen-mon'].includes(to)}
+              key={to}
+              to={to}
+              className={({ isActive }) => 'nav-link ' + (isActive ? 'active' : '')}
+            >
+              <Icon size={19} />
+              <span>{label}</span>
+              {to === '/lich-hen' && db && (
+                <small>{db.requests.filter((r) => r.status !== 'cancelled').length}</small>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+        {!staff && (
+          <Link to="/tro-ly" className="assistant-promo">
+            <span>
+              <Sparkles size={19} />
+              Góc hỗ trợ sức khỏe
+            </span>
+            <p>Tìm đúng dịch vụ và chuẩn bị cho lịch khám.</p>
+            <strong>
+              Khám phá <ChevronRight size={14} />
+            </strong>
+          </Link>
+        )}
+        <div className="sidebar-bottom">
+          <NavLink to="/cai-dat" className="nav-link">
+            <Settings size={18} />
+            <span>Cài đặt</span>
+          </NavLink>
+          <NavLink to="/ho-tro" className="nav-link">
+            <LifeBuoy size={18} />
+            <span>Trung tâm trợ giúp</span>
+          </NavLink>
+          <span className="sidebar-copyright">An Tâm Healthcare · 2026</span>
         </div>
       </aside>
       <div className="workspace">
         <header className="topbar">
-          <div className="breadcrumb">
-            <LayoutDashboard size={16} />
-            <span>Healthcare Portal</span>
-            <ChevronRight size={14} />
-            <strong>{staff ? 'Tiếp nhận' : 'Người đặt lịch'}</strong>
-          </div>
-          <div className="top-actions">
-            <span className="demo-pill">
-              <i />
-              DEMO
-            </span>
-            <div className="role-switch" aria-label="Chuyển vai trò trình diễn">
-              <Link className={!staff ? 'selected' : ''} to="/dat-lich">
-                Người đặt
-              </Link>
-              <Link className={staff ? 'selected' : ''} to="/tiep-nhan">
-                Lễ tân
-              </Link>
+          <div className="topbar-left">
+            <button
+              className="mobile-menu icon-button"
+              onClick={() => setMenu(!menu)}
+              aria-label="Mở menu"
+            >
+              {menu ? <X /> : <Menu />}
+            </button>
+            <div className="breadcrumb">
+              <HeartHandshake size={17} />
+              <span>Chăm sóc trọn vẹn</span>
+              <ChevronRight size={13} />
+              <strong>{roleLabels[role]}</strong>
             </div>
-            <span className="user-avatar">{staff ? 'LT' : 'ND'}</span>
+          </div>
+          <form className="global-search" onSubmit={search}>
+            <Search size={17} />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Tìm bác sĩ, chuyên khoa…"
+              aria-label="Tìm bác sĩ, chuyên khoa"
+            />
+          </form>
+          <div className="top-actions">
+            <Link className="notification-bell" to="/thong-bao" aria-label="Thông báo">
+              <Bell size={20} />
+              <i />
+            </Link>
+            <span className="top-separator" />
+            {profile ? (
+              <Link className="profile-link" to="/tai-khoan">
+                <span className="user-avatar">
+                  {profile.displayName.split(' ').at(-1)?.slice(0, 2).toUpperCase()}
+                </span>
+                <span>
+                  <strong>{profile.displayName}</strong>
+                  <small>{roleLabels[role]}</small>
+                </span>
+                <ChevronDown size={14} />
+              </Link>
+            ) : (
+              <Link className="button" to="/dang-nhap">
+                Đăng nhập
+              </Link>
+            )}
           </div>
         </header>
-        <div className="demo-banner">
-          <FlaskConical size={15} />
-          <span>
-            Bản concept tương tác · dữ liệu mô phỏng trên trình duyệt · chưa kết nối phòng khám
-          </span>
-          <button onClick={() => dialog.current?.showModal()}>
-            <RotateCcw size={13} />
-            Đặt lại demo
-          </button>
-        </div>
-        <main id="main-content" key={db?.sessionId ?? 'error'}>
-          {error ? (
+        {!isCloud && (
+          <div className="development-notice">
+            <span>
+              <Wifi size={14} />
+              Chưa kết nối Supabase · dữ liệu phát triển cục bộ
+            </span>
+            <Link to="/cai-dat">
+              Thiết lập kết nối <ChevronRight size={13} />
+            </Link>
+          </div>
+        )}
+        <main id="main-content">
+          {loading ? (
+            <section className="card loading-state">
+              <span className="loading-spinner" />
+              <h1>Đang tải không gian chăm sóc…</h1>
+            </section>
+          ) : error ? (
             <section className="card empty">
-              <h1>Không thể mở dữ liệu demo</h1>
-              <p className="error" role="alert">
-                {error}
-              </p>
+              <h1>Không thể tải dữ liệu</h1>
+              <Notice error>{error}</Notice>
               <div className="inline-actions">
-                <button className="button secondary" onClick={reload}>
-                  Đọc lại dữ liệu
+                <button className="button" onClick={() => void reload()}>
+                  Thử tải lại
                 </button>
-                <button className="button" onClick={() => dialog.current?.showModal()}>
-                  Khôi phục mẫu
-                </button>
+                {!isCloud && (
+                  <button className="button secondary" onClick={() => dialog.current?.showModal()}>
+                    Khôi phục dữ liệu phát triển
+                  </button>
+                )}
               </div>
             </section>
           ) : (
-            <Outlet />
+            <Suspense
+              fallback={
+                <section className="loading-state">
+                  <span className="loading-spinner" />
+                </section>
+              }
+            >
+              <Outlet />
+            </Suspense>
           )}
+          <Notice error>{actionError}</Notice>
         </main>
         <footer className="page-footer">
           <span>
-            <Stethoscope size={14} />
-            An Tâm · Demo Quản lý dự án Agile/Scrum
-          </span>
-          <span>
             <ShieldCheck size={14} />
-            Không nhập thông tin sức khỏe thật
+            An Tâm · Kết nối hành trình chăm sóc sức khỏe
+          </span>
+          <span className={'connection-status ' + connection}>
+            <i />
+            {isCloud
+              ? connection === 'live'
+                ? 'Đã kết nối realtime'
+                : connection === 'connecting'
+                  ? 'Đang kết nối'
+                  : connection === 'error'
+                    ? 'Kết nối cần kiểm tra'
+                    : 'Mất kết nối'
+              : 'Dữ liệu cục bộ'}
           </span>
         </footer>
       </div>
       <dialog ref={dialog} className="reset-dialog">
-        <div className="dialog-heading">
-          <h2>Đặt lại dữ liệu demo?</h2>
-          <button className="icon-button" aria-label="Đóng" onClick={() => dialog.current?.close()}>
-            <X size={20} />
-          </button>
-        </div>
+        <h2>Khôi phục dữ liệu phát triển?</h2>
         <p>
-          Các yêu cầu và thay đổi trên trình duyệt này sẽ được thay bằng dữ liệu mẫu. Thao tác này
-          chỉ dành cho bản demo.
+          Chỉ dữ liệu cục bộ của ứng dụng sẽ được thay bằng mẫu. Thao tác không áp dụng cho
+          Supabase.
         </p>
         <div className="inline-actions">
           <button className="button secondary" onClick={() => dialog.current?.close()}>
@@ -177,13 +281,48 @@ export function Shell() {
             onClick={() => {
               reset();
               dialog.current?.close();
-              navigate('/dat-lich');
+              navigate('/tong-quan');
             }}
           >
-            Đặt lại dữ liệu mẫu
+            Khôi phục
           </button>
         </div>
       </dialog>
+      <span className="sr-only" aria-live="polite">
+        {connection}
+      </span>
+      {profile && (
+        <button
+          className="logout-access"
+          onClick={() => {
+            void signOut()
+              .then(() => navigate('/dang-nhap'))
+              .catch((err) => setActionError(String(err)));
+          }}
+          aria-label="Đăng xuất"
+        >
+          <LogOut size={14} />
+        </button>
+      )}
     </div>
   );
+}
+export function Access({ roles }: { roles?: Role[] }) {
+  const { profile, isCloud, loading } = usePortal();
+  const location = useLocation();
+  if (loading) return null;
+  if (!profile && isCloud)
+    return <Navigate to={'/dang-nhap?next=' + encodeURIComponent(location.pathname)} replace />;
+  if (roles && profile && !roles.includes(profile.role))
+    return (
+      <section className="card empty">
+        <ShieldCheck size={32} />
+        <h1>Không có quyền truy cập</h1>
+        <p>Trang này dành cho {roles.map((r) => roleLabels[r]).join(', ')}.</p>
+        <Link className="button" to="/tong-quan">
+          Về trang tổng quan
+        </Link>
+      </section>
+    );
+  return <Outlet />;
 }

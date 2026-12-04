@@ -1,5 +1,7 @@
 # Backend đề xuất cho Healthcare Portal
 
+**Phương án lịch sử:** kiến trúc hiện hành dùng [Supabase](ARCHITECTURE-WEB-SUPABASE.md). Express/PostgreSQL riêng bên dưới là đề xuất trước khi người phụ trách chọn Supabase.
+
 **04/12/2026 · Đề xuất kỹ thuật để nhóm thống nhất, chưa triển khai backend.**
 
 ## Chọn Node.js + TypeScript + Express + PostgreSQL

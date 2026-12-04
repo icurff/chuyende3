@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-04",
+  "scope": "Healthcare Portal web v0.3; local development data only",
+  "build": "passed",
+  "unitTests": {
+    "passed": 16,
+    "failed": 0
+  },
+  "databaseChecks": {
+    "passed": 47,
+    "failed": 0,
+    "engine": "PGlite PostgreSQL; simulated Auth and Storage context"
+  },
+  "browserTests": {
+    "stats": {
+      "startTime": "2026-12-04T08:07:06.568Z",
+      "duration": 122220.22099999999,
+      "expected": 24,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "width": 375,
+        "height": 900
+      }
+    ],
+    "runner": "Playwright / Chrome headless",
+    "dataMode": "local"
+  },
+  "additionalRoleLandingChecks": 4,
+  "hostedSupabaseVerified": false,
+  "reason": "Group has not created a Supabase project yet"
+}

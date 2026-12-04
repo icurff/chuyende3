@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   CalendarDays,
   Check,
@@ -10,29 +10,51 @@ import {
   ShieldCheck,
   Stethoscope,
 } from 'lucide-react';
-import { useDemo } from '../data/DemoProvider';
-import { available, doctors, formatDate, slots } from '../domain/model';
+import { clinicAvailable } from '../portal/availability';
+import { usePortal } from '../data/PortalProvider';
+import { formatDate, slots } from '../domain/model';
 import { ErrorMessage, Forward, PageTitle, StepTitle } from '../components/ui';
-const dates = ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'];
+import { today, nextDays, val } from '../portal/types';
+const dates = [today(), ...nextDays(4)];
 export function Booking() {
-  const { db, run } = useDemo(),
+  const { db, run, catalog, entries, profile } = usePortal(),
     navigate = useNavigate();
-  const [doctorId, setDoctor] = useState(doctors[0].id),
+  const [params] = useSearchParams();
+  const member = entries.find((e) => e.kind === 'family' && e.id === params.get('member'));
+  const doctors = catalog
+    .filter((c) => c.kind === 'doctor' && c.data.active !== false)
+    .map((c) => ({
+      id: c.id,
+      name: val(c, 'name'),
+      initials: val(c, 'initials', 'BS'),
+      specialty: val(c, 'specialty'),
+      description: val(c, 'description'),
+      color: val(c, 'color', 'sage'),
+    }));
+  const [memberId, setMemberId] = useState(member?.id ?? '');
+  const [doctorId, setDoctor] = useState(params.get('doctor') || doctors[0]?.id || ''),
     [date, setDate] = useState(dates[0]),
     [time, setTime] = useState('');
-  const [contactName, setContactName] = useState(''),
-    [phone, setPhone] = useState(''),
-    [patientName, setPatientName] = useState(''),
-    [self, setSelf] = useState(true),
+  const [contactName, setContactName] = useState(profile?.displayName ?? ''),
+    [phone, setPhone] = useState(profile?.phone ?? ''),
+    [patientName, setPatientName] = useState(member ? val(member, 'name') : ''),
+    [self, setSelf] = useState(!member),
     [note, setNote] = useState('');
   const [error, setError] = useState(''),
     [busy, setBusy] = useState(false);
   const submissionId = useRef(crypto.randomUUID()),
     operationId = useRef(crypto.randomUUID()),
     signature = useRef('');
-  const doctor = doctors.find((d) => d.id === doctorId)!;
+  const doctor = doctors.find((d) => d.id === doctorId) ?? doctors[0];
   if (!db) return null;
-  function submit(e: FormEvent<HTMLFormElement>) {
+  if (!doctor)
+    return (
+      <section className="card empty">
+        <h1>Chưa có bác sĩ mở lịch</h1>
+        <p>Danh mục bác sĩ sẽ được hiển thị khi cơ sở cập nhật.</p>
+      </section>
+    );
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (busy) return;
     const input = {
@@ -43,6 +65,9 @@ export function Booking() {
       phone,
       patientName: self ? contactName : patientName,
       note,
+      patientProfileId: self
+        ? entries.find((e) => e.kind === 'family' && val(e, 'relation') === 'Bản thân')?.id
+        : memberId || undefined,
     };
     const next = JSON.stringify(input);
     if (signature.current && signature.current !== next) {
@@ -53,7 +78,7 @@ export function Booking() {
     setError('');
     setBusy(true);
     try {
-      const r = run({
+      const r = await run({
         type: 'create',
         input,
         submissionId: submissionId.current,
@@ -102,7 +127,7 @@ export function Booking() {
             <StepTitle
               number="01"
               title="Bạn muốn khám với bác sĩ nào?"
-              description="Danh sách bác sĩ giả định phục vụ demo."
+              description="Lựa chọn chuyên khoa và bác sĩ phù hợp."
             />
             <div className="doctor-grid">
               {doctors.map((d) => (
@@ -135,11 +160,11 @@ export function Booking() {
             <StepTitle
               number="02"
               title="Chọn ngày và khung giờ"
-              description="Lịch mẫu cố định · mỗi khung giờ có một chỗ."
+              description="Chọn ngày và giờ mong muốn; lịch được kiểm tra trước khi xác nhận."
             />
             <div className="date-header">
-              <strong>Tháng 12, 2026</strong>
-              <span className="muted small">Tuần lịch mẫu</span>
+              <strong>Lịch khám sắp tới</strong>
+              <span className="muted small">Ngày khám</span>
             </div>
             <div className="date-grid">
               {dates.map((d) => (
@@ -160,7 +185,7 @@ export function Booking() {
                     )}
                   </span>
                   <strong>{d.slice(-2)}</strong>
-                  <span>Tháng 12</span>
+                  <span>{d.slice(5, 7)}</span>
                 </button>
               ))}
             </div>
@@ -181,7 +206,7 @@ export function Booking() {
                   className={'slot ' + (time === t ? 'chosen' : '')}
                   type="button"
                   key={t}
-                  disabled={!available(db, doctorId, date, t)}
+                  disabled={!clinicAvailable(db, catalog, doctorId, date, t)}
                   aria-pressed={time === t}
                   onClick={() => {
                     setTime(t);
@@ -202,7 +227,7 @@ export function Booking() {
             <StepTitle
               number="03"
               title="Thông tin liên hệ và người khám"
-              description="Vui lòng chỉ nhập thông tin giả cho bản demo."
+              description="Thông tin người liên hệ có thể khác người được khám."
             />
             <div className="form-grid">
               <label>
@@ -213,7 +238,7 @@ export function Booking() {
                   onChange={(e) => setContactName(e.target.value)}
                   autoComplete="off"
                   required
-                  placeholder="Ví dụ: Nguyễn An (mẫu)"
+                  placeholder="Họ và tên người liên hệ"
                 />
               </label>
               <label>
@@ -225,7 +250,7 @@ export function Booking() {
                   onChange={(e) => setPhone(e.target.value)}
                   required
                   autoComplete="off"
-                  placeholder="Ví dụ: SỐ-DEMO"
+                  placeholder="Số điện thoại liên hệ"
                 />
               </label>
             </div>
@@ -242,13 +267,36 @@ export function Booking() {
             </fieldset>
             {!self && (
               <label className="field-space">
+                Chọn hồ sơ người thân
+                <select
+                  aria-label="Chọn hồ sơ người thân"
+                  value={memberId}
+                  onChange={(e) => {
+                    setMemberId(e.target.value);
+                    const selected = entries.find((m) => m.id === e.target.value);
+                    setPatientName(selected ? val(selected, 'name') : '');
+                  }}
+                >
+                  <option value="">Nhập thông tin người khác</option>
+                  {entries
+                    .filter((e) => e.kind === 'family')
+                    .map((e) => (
+                      <option value={e.id} key={e.id}>
+                        {val(e, 'name')} · {val(e, 'relation')}
+                      </option>
+                    ))}
+                </select>
+              </label>
+            )}
+            {!self && (
+              <label className="field-space">
                 Tên người được khám <span className="required">*</span>
                 <input
                   name="patientName"
                   value={patientName}
                   onChange={(e) => setPatientName(e.target.value)}
                   required
-                  placeholder="Họ và tên người khám (mẫu)"
+                  placeholder="Họ và tên người được khám"
                 />
               </label>
             )}
@@ -259,12 +307,10 @@ export function Booking() {
                 rows={3}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="Ghi chú tình huống demo; không nhập bệnh án hoặc thông tin nhạy cảm."
+                placeholder="Thông tin cần lưu ý cho lịch khám."
               />
             </label>
-            <p className="muted small">
-              Số liên hệ chỉ kiểm tra không bỏ trống trong demo; chưa xác minh số thật.
-            </p>
+            <p className="muted small">Kiểm tra thông tin liên hệ trước khi gửi yêu cầu.</p>
           </section>
         </div>
         <aside className="booking-summary">
@@ -273,11 +319,11 @@ export function Booking() {
               <CalendarDays size={20} />
               <h2>Yêu cầu của bạn</h2>
             </div>
-            <span className="summary-label">PHÒNG KHÁM MÔ PHỎNG</span>
+            <span className="summary-label">CƠ SỞ KHÁM</span>
             <h3>An Tâm Healthcare</h3>
             <p className="muted small">
               <MapPin size={14} />
-              Không phải cơ sở khám đang hoạt động
+              Thông tin lịch hẹn tại An Tâm
             </p>
             <hr />
             <div className="selected-doctor">
@@ -316,7 +362,7 @@ export function Booking() {
             </button>
             <div className="privacy-note">
               <ShieldCheck size={15} />
-              Dữ liệu chỉ lưu trên trình duyệt này.
+              Theo dõi phản hồi trong mục Lịch hẹn.
             </div>
           </div>
           <p className="summary-help">

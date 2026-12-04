@@ -1,5 +1,7 @@
 # User Stories — Healthcare Portal
 
+**Phiên bản giai đoạn trước:** đọc [PRD-WEB-v0.3.md](PRD-WEB-v0.3.md) để xem phạm vi sản phẩm cuối kỳ, Supabase và các quy tắc bổ sung. Giữ nội dung v0.2 bên dưới làm đường cơ sở; chưa tự đánh dấu mọi AC đã nghiệm thu.
+
 **v0.2 · Đã review logic · 16 stories, chưa được nhóm phê duyệt/ước lượng.** Tất cả AC là tiêu chí cần kiểm tra khi triển khai, không phải kết quả đã đạt. Dùng ma trận và mã BR ở [BUSINESS-RULES.md](BUSINESS-RULES.md); mức ưu tiên/phụ thuộc nằm trong [backlog](PRODUCT-BACKLOG.md).
 
 Mỗi story có ID để liên kết task và bằng chứng. GIVEN = bối cảnh; WHEN = thao tác; THEN = kết quả quan sát được. Chỉ gán Done sau nghiệm thu phần mềm thực tế, không dựa vào việc đã có thiết kế.

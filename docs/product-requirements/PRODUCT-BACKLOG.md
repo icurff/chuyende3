@@ -1,5 +1,7 @@
 # Product Backlog — Healthcare Portal
 
+**Phiên bản giai đoạn trước:** đọc [PRD-WEB-v0.3.md](PRD-WEB-v0.3.md) để xem phạm vi sản phẩm cuối kỳ, Supabase và các quy tắc bổ sung. Giữ nội dung v0.2 bên dưới làm đường cơ sở; chưa tự đánh dấu mọi AC đã nghiệm thu.
+
 **v0.2 · Đã review logic/ưu tiên, chưa phải Sprint Backlog.** Chưa có người nhận, estimate, story points hoặc ngày hoàn thành được nhóm xác nhận. Mọi story đang ở trạng thái **Cần review/refinement**; các cột dưới đây không phải số liệu nghiên cứu người dùng.
 
 ## Cách ưu tiên

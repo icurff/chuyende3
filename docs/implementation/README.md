@@ -1,29 +1,17 @@
-# Vibe Coding — bắt đầu bằng giao diện
+# Triển khai Healthcare Portal Web v0.3
 
-**Ngày:** 04/12/2026 · **Mục tiêu hiện tại:** xem concept và thử luồng trước khi nối backend.
+**Hiện hành 04/12/2026:** sản phẩm web cho bài cuối kỳ, mở rộng theo hướng MediCare Plus và dùng Supabase cho dữ liệu dùng chung.
 
-## Mở bản đang chạy
+- [Screen map và thao tác đầy đủ](FRONTEND-SCREEN-MAP.md).
+- [Gallery web hiện tại](PRODUCT-GALLERY.md).
+- [Kiến trúc React + Supabase](ARCHITECTURE-WEB-SUPABASE.md).
+- [Kết nối project Supabase của nhóm](../../supabase/README.md).
+- [Phân công 3 người + QA](../team/VIBE-CODING-WEB-SUPABASE.md).
+- [PRD web v0.3](../product-requirements/PRD-WEB-v0.3.md).
+- [Design web v2](../design-prototype/DESIGN-WEB-v2.md).
+- [Báo cáo kiểm tra](WEB-REVIEW-2026-12-04.md).
+- [Chạy frontend](../../apps/web/README.md).
 
-Ứng dụng mới: [apps/web](../../apps/web/README.md). Cài bằng `npm ci`, chạy `npm run dev` trong thư mục đó. Không cần chạy bản HTML cũ để mở React.
+Các tài liệu CONCEPT-GALLERY, CONCEPT-REVIEW và BACKEND-PROPOSAL ghi phương án giai đoạn trước. Đọc ngày/phiên bản nguồn; hiện tại không giới hạn sản phẩm ở ba trang hoặc một người thao tác. Backend chính là Supabase, Express dành cho tích hợp ngoài nếu cần về sau.
 
-Đã có các khu vực:
-- Người đặt: chọn bác sĩ/ngày/giờ, đặt cho mình/người thân, gửi yêu cầu.
-- Tra cứu: nhập mã, xem trạng thái, đồng ý/từ chối đề nghị giờ mới.
-- Lễ tân: danh sách/tìm/lọc, chi tiết, đề nghị giờ khác, xác nhận giờ khám.
-- Chung: lịch sử theo từng yêu cầu, nhãn trạng thái, lỗi dữ liệu, reset có xác nhận, responsive desktop/tablet/mobile.
-
-React dùng cùng một provider localStorage; không tách hai bộ dữ liệu theo vai trò. Bác sĩ/người đặt và lịch đều là mẫu. Chưa có backend hay xác thực thật. Không lấy kết quả UI làm bằng chứng nhu cầu người dùng.
-
-## Tài liệu để bắt đầu làm việc
-
-1. [Phân công 3 người triển khai, bạn phụ trách QA/sửa lỗi](../team/VIBE-CODING-3-DEVELOPERS.md).
-2. [Đề xuất backend và hợp đồng API](BACKEND-PROPOSAL.md).
-3. [Hướng dẫn chạy/test và cấu trúc mã](../../apps/web/README.md).
-4. [Báo cáo kiểm tra concept](CONCEPT-REVIEW-2026-12-04.md).
-5. [PRD và backlog gốc](../product-requirements/README.md).
-
-Bản giao diện được dựng theo [DESIGN.md](../design-prototype/DESIGN.md) và nghiệp vụ v0.2, không tuyên bố đã đồng bộ mới từ Stitch. Các HTML ở `prototype/` vẫn là tài nguyên tham chiếu lịch sử. Chưa đánh dấu toàn bộ 16 stories/64 AC Done.
-
-## Ranh giới giai đoạn này
-
-Cần xem lại concept cùng nhóm trước khi hoàn thiện chi tiết và tích hợp. Nghiên cứu nhu cầu thật vẫn thiếu người tham gia. Thời gian giao task và tên thành viên do nhóm bổ sung theo năng lực thực tế; tài liệu không tự gán tên hoặc estimate.
+Nhóm chưa tạo project Supabase tại thời điểm triển khai; vì vậy các dịch vụ hosted Auth/Realtime/Storage chưa được xác nhận chạy giữa nhiều máy. Mã tích hợp và migration đã chuẩn bị, kiểm tra cục bộ. Bộ dữ liệu phát triển không tự được nhập sang cloud.

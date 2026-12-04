@@ -1,0 +1,413 @@
+import { PGlite } from '@electric-sql/pglite';
+import { readFile, readdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+const db = new PGlite();
+let checks = 0;
+const ok = (condition, label) => {
+  assert.ok(condition, label);
+  checks++;
+  console.log('PASS ' + label);
+};
+const query = (sql, params = []) => db.query(sql, params);
+const fail = async (fn, label) => {
+  await assert.rejects(fn);
+  checks++;
+  console.log('PASS ' + label);
+};
+const ids = {
+  a: '10000000-0000-0000-0000-000000000001',
+  b: '10000000-0000-0000-0000-000000000002',
+  doctor: '10000000-0000-0000-0000-000000000003',
+  otherDoctor: '10000000-0000-0000-0000-000000000004',
+  admin: '10000000-0000-0000-0000-000000000005',
+  staff: '10000000-0000-0000-0000-000000000006',
+};
+const as = async (id) => {
+  await db.exec('reset role');
+  await query("select set_config('request.jwt.claim.sub',$1,false)", [id]);
+  await db.exec('set role authenticated');
+};
+const rpc = async (name, value) => {
+  const r = await query('select public.' + name + '($1::jsonb) as result', [JSON.stringify(value)]);
+  return r.rows[0].result;
+};
+const cmd = async (value) => rpc('portal_command', { operationId: randomUUID(), ...value });
+const entity = async (kind, data, existing, peerId) =>
+  rpc('portal_save_entry', {
+    id: existing?.id ?? randomUUID(),
+    kind,
+    data,
+    revision: existing?.revision ?? 0,
+    peerId: peerId ?? null,
+  });
+try {
+  await db.exec(
+    "create role anon nologin;create role authenticated nologin;create schema auth;create table auth.users(id uuid primary key,raw_user_meta_data jsonb not null default '{}');create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth,public to anon,authenticated;create schema storage;create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);create table storage.objects(id uuid default gen_random_uuid(),bucket_id text,name text);alter table storage.objects enable row level security;grant usage on schema storage to authenticated;grant select,insert,delete on storage.objects to authenticated;create function storage.foldername(name text) returns text[] language sql immutable as $$select string_to_array(regexp_replace(name,'/[^/]+$',''),'/')$$;",
+  );
+  const folder = new URL('../../../supabase/migrations/', import.meta.url);
+  for (const name of (await readdir(folder)).filter((n) => n.endsWith('.sql')).sort()) {
+    await db.exec(await readFile(new URL(name, folder), 'utf8'));
+    console.log('APPLIED ' + name);
+  }
+  await db.exec(await readFile(new URL('../../../supabase/seed.sql', import.meta.url), 'utf8'));
+  for (const [name, id] of Object.entries(ids))
+    await query('insert into auth.users(id,raw_user_meta_data) values($1,$2::jsonb)', [
+      id,
+      JSON.stringify({ display_name: 'QA ' + name, role: 'admin' }),
+    ]);
+  ok(
+    (await query('select role from public.portal_profiles where id=$1', [ids.a])).rows[0].role ===
+      'patient',
+    'signup cannot self-assign admin',
+  );
+  await query(
+    "update public.portal_profiles set role=case when id=$1 then 'doctor' when id=$2 then 'doctor' when id=$3 then 'admin' when id=$4 then 'reception' else role end",
+    [ids.doctor, ids.otherDoctor, ids.admin, ids.staff],
+  );
+  await query(
+    "update public.portal_catalog set data=data||jsonb_build_object('userId',$1::text,'workingDays','0,1,2,3,4,5,6') where id='bs-lan'",
+    [ids.doctor],
+  );
+  const date = (await query("select timezone('Asia/Ho_Chi_Minh',now())::date::text as day")).rows[0]
+    .day;
+  const input = {
+    doctorId: 'bs-lan',
+    date,
+    requestedTime: '09:30',
+    contactName: 'QA A',
+    phone: 'QA-NOT-A-REAL-NUMBER',
+    patientName: 'QA patient',
+    note: '',
+  };
+  await as(ids.a);
+  const createCommand = {
+    type: 'create',
+    operationId: randomUUID(),
+    submissionId: randomUUID(),
+    input,
+  };
+  const a = await rpc('portal_command', createCommand);
+  ok(a.status === 'pending' && !a.confirmedTime, 'submission remains pending');
+  const again = await rpc('portal_command', createCommand);
+  ok(again.id === a.id && again.events.length === 1, 'operation retry is idempotent');
+  const againSubmission = await cmd({ ...createCommand, operationId: randomUUID() });
+  ok(againSubmission.id === a.id, 'submission retry returns same request');
+  await fail(
+    () => rpc('portal_command', { ...createCommand, input: { ...input, patientName: 'changed' } }),
+    'conflicting idempotency content rejected',
+  );
+  await fail(
+    () => cmd({ type: 'confirm', id: a.id, revision: 1 }),
+    'patient cannot confirm own booking',
+  );
+  await fail(
+    () => query("update public.portal_profiles set role='admin' where id=$1", [ids.a]),
+    'direct role escalation denied',
+  );
+  await rpc('portal_update_profile', {
+    displayName: 'QA A',
+    phone: 'QA',
+    metadata: { role: 'admin' },
+    role: 'admin',
+  });
+  ok(
+    (await query('select role from public.portal_profiles')).rows[0].role === 'patient',
+    'profile RPC does not change trusted role',
+  );
+  await as(ids.b);
+  const b = await cmd({
+    type: 'create',
+    submissionId: randomUUID(),
+    input: { ...input, patientName: 'QA B' },
+  });
+  ok(
+    (await query('select id from public.portal_requests')).rows.length === 1,
+    'RLS hides another patient booking',
+  );
+  await fail(
+    () => cmd({ type: 'respond', id: a.id, revision: 1, proposalId: 'wrong', accept: true }),
+    'other patient cannot operate on booking',
+  );
+  await as(ids.staff);
+  const confirmedA = await cmd({ type: 'confirm', id: a.id, revision: 1 });
+  ok(
+    confirmedA.status === 'confirmed' && confirmedA.confirmedTime === '09:30',
+    'staff confirms correct original slot',
+  );
+  await fail(
+    () => cmd({ type: 'confirm', id: b.id, revision: 1 }),
+    'database prevents a second confirmation for same slot',
+  );
+  const proposedB = await cmd({
+    type: 'propose',
+    id: b.id,
+    revision: 1,
+    time: '10:00',
+    reason: 'QA reschedule',
+  });
+  await fail(
+    () =>
+      cmd({
+        type: 'propose',
+        id: b.id,
+        revision: proposedB.revision,
+        time: '10:30',
+        reason: 'overwrite',
+      }),
+    'waiting proposal cannot be overwritten',
+  );
+  await as(ids.b);
+  const acceptedB = await cmd({
+    type: 'respond',
+    id: b.id,
+    revision: proposedB.revision,
+    proposalId: proposedB.proposal.id,
+    accept: true,
+  });
+  ok(
+    acceptedB.status === 'reschedule_accepted' && !acceptedB.confirmedTime,
+    'acceptance does not auto-confirm',
+  );
+  await fail(
+    () =>
+      cmd({
+        type: 'respond',
+        id: b.id,
+        revision: acceptedB.revision,
+        proposalId: 'old',
+        accept: false,
+      }),
+    'stale proposal response rejected',
+  );
+  await as(ids.staff);
+  const finalB = await cmd({ type: 'confirm', id: b.id, revision: acceptedB.revision });
+  ok(
+    finalB.confirmedTime === '10:00' && finalB.requestedTime === '09:30',
+    'proposal confirmation preserves original time',
+  );
+  await fail(() => cmd({ type: 'confirm', id: b.id, revision: 1 }), 'stale revision rejected');
+  await as(ids.b);
+  const cancelled = await cmd({
+    type: 'cancel',
+    id: b.id,
+    revision: finalB.revision,
+    reason: 'QA cancellation',
+  });
+  ok(
+    cancelled.status === 'cancelled' && !cancelled.confirmedTime,
+    'cancellation clears current reservation',
+  );
+  await as(ids.a);
+  const c = await cmd({
+    type: 'create',
+    submissionId: randomUUID(),
+    input: { ...input, requestedTime: '10:00' },
+  });
+  await as(ids.staff);
+  const finalC = await cmd({ type: 'confirm', id: c.id, revision: c.revision });
+  ok(finalC.status === 'confirmed', 'cancelled slot can be confirmed for another request');
+  await as(ids.doctor);
+  await fail(
+    () =>
+      entity('record', {
+        requestId: a.id,
+        title: 'QA',
+        complaint: 'QA',
+        assessment: 'QA',
+        plan: 'QA',
+      }),
+    'record cannot be saved before check-in/examination',
+  );
+  await as(ids.staff);
+  const checkin = await entity('checkin', {
+    requestId: a.id,
+    date,
+    queueNumber: 999,
+    status: 'completed',
+  });
+  ok(
+    checkin.data.queueNumber === 1 && checkin.data.status === 'waiting',
+    'queue number and state are generated by server',
+  );
+  await fail(() => entity('checkin', { requestId: a.id }), 'duplicate check-in rejected');
+  const examining = await entity('checkin', { ...checkin.data, status: 'examining' }, checkin);
+  ok(examining.data.status === 'examining', 'staff can call patient into examination');
+  await as(ids.otherDoctor);
+  ok(
+    (await query('select id from public.portal_requests')).rows.length === 0,
+    'unassigned doctor cannot read appointments',
+  );
+  await fail(
+    () =>
+      entity('record', {
+        requestId: a.id,
+        title: 'QA',
+        complaint: 'QA',
+        assessment: 'QA',
+        plan: 'QA',
+      }),
+    'unassigned doctor cannot write clinical record',
+  );
+  await as(ids.doctor);
+  const record = await entity('record', {
+    requestId: a.id,
+    title: 'QA record',
+    complaint: 'QA fixture',
+    assessment: 'QA fixture only',
+    plan: 'QA plan',
+    prescription: 'No real medication',
+  });
+  ok(record.ownerId === ids.a, 'server derives clinical record owner from appointment');
+  await fail(
+    () => entity('record', { ...record.data, requestId: c.id }, record),
+    'existing clinical records cannot be reassigned',
+  );
+  ok(
+    (await query("select data from public.portal_entries where kind='checkin'")).rows[0].data
+      .status === 'completed',
+    'record and queue complete in one transaction',
+  );
+  await as(ids.a);
+  ok(
+    (await query("select id from public.portal_entries where kind='record'")).rows.length === 1,
+    'patient can read own clinical record',
+  );
+  await fail(
+    () => entity('record', { ...record.data, assessment: 'patient overwrite' }, record),
+    'patient cannot modify clinical record',
+  );
+  await fail(
+    () => cmd({ type: 'cancel', id: a.id, revision: confirmedA.revision, reason: 'QA' }),
+    'checked-in/completed appointment cannot be cancelled',
+  );
+  await as(ids.b);
+  const family = await entity('family', { name: 'QA private family', birthDate: '2000-01-01' });
+  await as(ids.a);
+  ok(
+    (await query('select id from public.portal_entries where id=$1', [family.id])).rows.length ===
+      0,
+    'family data hidden from other patient',
+  );
+  const sent = await entity('message', { body: 'QA private chat' }, undefined, ids.doctor);
+  ok(sent.ownerId === ids.a && sent.peerId === ids.doctor, 'message ownership assigned by server');
+  await as(ids.otherDoctor);
+  ok(
+    (await query("select id from public.portal_entries where kind='message'")).rows.length === 0,
+    'private chat hidden from unrelated doctor',
+  );
+  await as(ids.doctor);
+  ok(
+    (await query("select id from public.portal_entries where kind='message'")).rows.length === 1,
+    'recipient can read own conversation',
+  );
+  const file = ids.doctor + '/qa.pdf';
+  await query("insert into storage.objects(bucket_id,name) values('medical-documents',$1)", [file]);
+  await entity('lab', { requestId: a.id, title: 'QA lab', type: 'PDF', filePath: file });
+  await as(ids.a);
+  ok(
+    (await query('select name from storage.objects where name=$1', [file])).rows.length === 1,
+    'patient can read authorized result attachment',
+  );
+  await as(ids.b);
+  ok(
+    (await query('select name from storage.objects where name=$1', [file])).rows.length === 0,
+    'result file hidden from unrelated patient',
+  );
+  await fail(
+    () =>
+      query("insert into storage.objects(bucket_id,name) values('medical-documents',$1)", [
+        ids.b + '/bad.pdf',
+      ]),
+    'patient cannot upload clinician result files',
+  );
+  await as(ids.a);
+  const review = await entity('review', {
+    doctorId: 'bs-lan',
+    body: 'QA review',
+    rating: 5,
+    approved: true,
+  });
+  ok(review.data.approved === false, 'patient cannot self-publish review');
+  await as(ids.admin);
+  const approved = await entity('review', { ...review.data, approved: true }, review);
+  ok(approved.data.approved === true, 'admin can approve review');
+  await as(ids.b);
+  ok(
+    (await query('select id from public.portal_entries where id=$1', [review.id])).rows.length ===
+      1,
+    'approved review visible without exposing medical data',
+  );
+  await as(ids.admin);
+  const catalog = (await query("select * from public.portal_catalog where id='bs-lan'")).rows[0];
+  await rpc('portal_save_catalog', {
+    ...catalog,
+    data: { ...catalog.data, blockedTimes: '16:00' },
+  });
+  await fail(
+    () => rpc('portal_save_catalog', { ...catalog, data: { ...catalog.data, name: 'stale' } }),
+    'stale catalog edit rejected',
+  );
+  await as(ids.a);
+  await fail(
+    () =>
+      cmd({
+        type: 'create',
+        submissionId: randomUUID(),
+        input: { ...input, requestedTime: '16:00' },
+      }),
+    'catalog blocked slot enforced by server',
+  );
+  await as(ids.a);
+  await fail(
+    () => query('select public.portal_admin_users()'),
+    'patient cannot list administrative users',
+  );
+  await as(ids.admin);
+  await fail(
+    () => query('select public.portal_set_role($1,$2,$3)', [ids.admin, 'patient', 'admin']),
+    'last administrator cannot be demoted',
+  );
+  await query('select public.portal_set_role($1,$2,$3)', [ids.b, 'reception', 'patient']);
+  ok(
+    (await query('select public.portal_admin_users() as list')).rows[0].list.some(
+      (p) => p.id === ids.b && p.role === 'reception',
+    ),
+    'admin can grant role through trusted RPC',
+  );
+  await db.exec('reset role');
+  const messenger = '10000000-0000-0000-0000-000000000007';
+  await query('insert into auth.users(id,raw_user_meta_data) values($1,$2::jsonb)', [
+    messenger,
+    JSON.stringify({ display_name: 'QA initial chat' }),
+  ]);
+  await as(messenger);
+  await entity('message', { body: 'QA first contact without booking' }, undefined, ids.doctor);
+  await as(ids.doctor);
+  ok(
+    (await query('select public.portal_contacts() as list')).rows[0].list.some(
+      (p) => p.id === messenger,
+    ),
+    'first-time sender appears in clinician contacts',
+  );
+  console.log(
+    JSON.stringify({
+      passed: checks,
+      failed: 0,
+      engine: 'PGlite PostgreSQL',
+      scope: 'SQL migrations and policies locally; not hosted Supabase Auth/Realtime',
+    }),
+  );
+} catch (error) {
+  console.error(
+    JSON.stringify({
+      message: error.message,
+      code: error.code,
+      position: error.position,
+      where: error.where,
+    }),
+  );
+  process.exitCode = 1;
+} finally {
+  await db.close();
+}

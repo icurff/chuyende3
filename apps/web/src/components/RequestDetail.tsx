@@ -11,13 +11,14 @@ import {
   Send,
   UserRound,
 } from 'lucide-react';
-import { useDemo } from '../data/DemoProvider';
-import { available, doctors, formatDate, slots, type Command } from '../domain/model';
+import { clinicAvailable } from '../portal/availability';
+import { usePortal } from '../data/PortalProvider';
+import { formatDate, slots, type Command } from '../domain/model';
 import { Badge, Empty, ErrorMessage } from './ui';
 
 export function RequestDetail({ staff = false }: { staff?: boolean }) {
   const { id } = useParams(),
-    { db, run } = useDemo();
+    { db, run, catalog } = usePortal();
   const record = db?.requests.find((r) => r.id === id);
   const [error, setError] = useState(''),
     [time, setTime] = useState(''),
@@ -28,27 +29,33 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
   if (!record)
     return (
       <Empty title="Không tìm thấy yêu cầu" back={staff ? '/tiep-nhan' : '/tra-cuu'}>
-        Mã yêu cầu không tồn tại trong phiên demo này. Kiểm tra lại mã; dữ liệu có thể đã được đặt
-        lại.
+        Mã yêu cầu không tồn tại trong hệ thống. Kiểm tra lại mã; dữ liệu có thể đã được đặt lại.
       </Empty>
     );
-  const doctor = doctors.find((d) => d.id === record.doctorId)!;
+  const doctorRow = catalog.find((d) => d.id === record.doctorId);
+  const doctor = {
+    name: String(doctorRow?.data.name ?? record.doctorId),
+    initials: String(doctorRow?.data.initials ?? 'BS'),
+    color: String(doctorRow?.data.color ?? 'sage'),
+    specialty: String(doctorRow?.data.specialty ?? ''),
+  };
   const currentTime =
     record.status === 'reschedule_accepted' ? record.proposal?.time : record.requestedTime;
   const canConfirm = ['pending', 'reschedule_declined', 'reschedule_accepted'].includes(
     record.status,
   );
-  const slotFree = !!currentTime && available(db, record.doctorId, record.date, currentTime);
+  const slotFree =
+    !!currentTime && clinicAvailable(db, catalog, record.doctorId, record.date, currentTime);
   const recovery = record.status === 'reschedule_accepted' && !slotFree;
   const canPropose = ['pending', 'reschedule_declined'].includes(record.status) || recovery;
   const blocked =
     record.status === 'reschedule_accepted' ? record.proposal?.time : record.requestedTime;
-  function act(command: Command) {
+  async function act(command: Command) {
     setError('');
     setNotice('');
     try {
-      run(command);
-      setNotice('Đã lưu thay đổi trong phiên demo.');
+      await run(command);
+      setNotice('Đã lưu thay đổi.');
       setShowProposal(false);
       setTime('');
       setReason('');
@@ -105,12 +112,12 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                       : record.status === 'reschedule_declined'
                         ? 'Lễ tân sẽ tiếp tục xử lý yêu cầu'
                         : record.status === 'cancelled'
-                          ? 'Yêu cầu đã hủy trong dữ liệu mẫu'
+                          ? 'Yêu cầu đã hủy'
                           : 'Đang chờ lễ tân kiểm tra lịch'}
               </h2>
               <p className="muted">
                 {record.status === 'confirmed'
-                  ? 'Giờ xác nhận được hiển thị bên dưới. Demo không gửi SMS hoặc thông báo thật.'
+                  ? 'Giờ xác nhận được hiển thị bên dưới. Bạn có thể xem phiếu hẹn trong mục Lịch hẹn.'
                   : record.status === 'reschedule'
                     ? 'Hãy xem giờ được đề nghị và phản hồi. Đồng ý giờ mới vẫn cần lễ tân xác nhận.'
                     : 'Yêu cầu chưa giữ chỗ và chưa phải lịch khám đã xác nhận.'}
@@ -123,14 +130,14 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                 <CalendarDays size={19} />
                 Thông tin lịch khám
               </h2>
-              <span className="small muted">Dữ liệu mô phỏng</span>
+              <span className="small muted">Thông tin yêu cầu</span>
             </div>
             <div className="detail-doctor">
               <span className={'doctor-avatar ' + doctor.color}>{doctor.initials}</span>
               <div>
                 <span className="specialty">{doctor.specialty}</span>
                 <h3>{doctor.name}</h3>
-                <p className="muted small">An Tâm · Phòng khám mô phỏng</p>
+                <p className="muted small">An Tâm Healthcare</p>
               </div>
             </div>
             <div className="time-panels">
@@ -299,7 +306,9 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                       <option value="">Chọn khung giờ</option>
                       {slots
                         .filter(
-                          (t) => t !== blocked && available(db, record.doctorId, record.date, t),
+                          (t) =>
+                            t !== blocked &&
+                            clinicAvailable(db, catalog, record.doctorId, record.date, t),
                         )
                         .map((t) => (
                           <option key={t}>{t}</option>
@@ -313,7 +322,7 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                       onChange={(e) => setReason(e.target.value)}
                       rows={2}
                       required
-                      placeholder="Lý do của tình huống mô phỏng"
+                      placeholder="Lý do đề nghị thời gian khác"
                     />
                   </label>
                   <button className="button">
@@ -331,7 +340,7 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                 <Clock3 size={19} />
                 Lịch sử xử lý
               </h2>
-              <span className="small muted">Nhật ký demo</span>
+              <span className="small muted">Lịch sử cập nhật</span>
             </div>
             <ol className="timeline">
               {[...record.events].reverse().map((e) => (
@@ -346,7 +355,7 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                         timeStyle: 'short',
                         timeZone: 'Asia/Ho_Chi_Minh',
                       }).format(new Date(e.at))}{' '}
-                      · {e.source === 'fixture' ? 'Mẫu khởi tạo' : 'Thao tác demo'}
+                      · {e.source === 'fixture' ? 'Mẫu khởi tạo' : 'Cập nhật'}
                     </p>
                     {e.proposalId && (
                       <code className="event-code">Vòng {e.proposalId.slice(0, 8)}</code>
@@ -383,15 +392,15 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
             </dl>
             <div className="subtle-note">
               <Info size={15} />
-              Thông tin chỉ dùng cho demo. Chưa có phân quyền truy cập thật.
+              Thông tin được sử dụng để xử lý yêu cầu đặt lịch.
             </div>
           </section>
           <section className="next-card">
-            <h3>{staff ? 'Thử luồng với người đặt' : 'Bạn đang xem bản concept'}</h3>
+            <h3>{staff ? 'Thử luồng với người đặt' : 'Theo dõi lịch hẹn'}</h3>
             <p>
               {staff
                 ? 'Mở yêu cầu ở vai trò người đặt để thử phản hồi đề nghị đổi giờ.'
-                : 'Lưu mã yêu cầu để tìm lại trên cùng trình duyệt. Các thao tác không gửi thông báo thật.'}
+                : 'Lưu mã yêu cầu để tìm lại trên cùng trình duyệt. Kiểm tra trạng thái trước khi đến khám.'}
             </p>
             {staff ? (
               <Link className="text-link" to={'/yeu-cau/' + record.id}>

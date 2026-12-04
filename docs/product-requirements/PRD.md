@@ -1,5 +1,7 @@
 # PRD — Healthcare Portal
 
+**Phiên bản giai đoạn trước:** đọc [PRD-WEB-v0.3.md](PRD-WEB-v0.3.md) để xem phạm vi sản phẩm cuối kỳ, Supabase và các quy tắc bổ sung. Giữ nội dung v0.2 bên dưới làm đường cơ sở; chưa tự đánh dấu mọi AC đã nghiệm thu.
+
 **v0.2 · 02/12/2026 · Đã review logic tài liệu, vẫn là draft cho demo học phần.** Người sở hữu sản phẩm: người phụ trách nhóm, tên cần nhóm điền. Người duyệt nghiệp vụ: chưa có phòng khám được xác nhận. Nhóm 9 người; chưa cam kết công nghệ, ngân sách hoặc Sprint.
 
 ## 1. Bối cảnh và vấn đề

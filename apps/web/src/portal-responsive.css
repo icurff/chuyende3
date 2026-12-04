@@ -1,0 +1,1378 @@
+@media (max-width: 1250px) {
+  .portal-app .sidebar {
+    width: 220px;
+    padding: 25px 15px;
+  }
+  .portal-app .workspace {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+  }
+  .portal-app .topbar {
+    padding: 0 25px;
+    gap: 15px;
+  }
+  .portal-app .workspace main {
+    padding: 28px 25px;
+  }
+  .portal-app .breadcrumb {
+    display: none;
+  }
+  .global-search {
+    margin-left: 0;
+    flex: 1;
+    max-width: 290px;
+  }
+  .portal-app .development-notice {
+    padding: 7px 25px;
+  }
+  .home-top-grid {
+    grid-template-columns: minmax(0, 1fr) 255px;
+    gap: 17px;
+  }
+  .health-hero {
+    padding: 26px;
+  }
+  .health-hero h2 {
+    font-size: 28px;
+  }
+  .hero-illustration {
+    right: -35px;
+    width: 245px;
+  }
+  .health-hero > div:first-child {
+    max-width: 70%;
+  }
+  .quick-actions {
+    gap: 10px;
+  }
+  .quick-action {
+    padding: 17px 12px;
+    gap: 8px;
+  }
+  .quick-action strong {
+    font-size: 10px;
+  }
+  .quick-action small {
+    display: none;
+  }
+  .quick-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+  .specialty-grid {
+    gap: 9px;
+  }
+  .physician-grid {
+    gap: 13px;
+  }
+  .physician-content {
+    padding: 14px;
+  }
+  .physician-content h3 {
+    font-size: 12px;
+  }
+  .physician-meta {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .physician-actions {
+    gap: 6px;
+  }
+  .physician-actions .button {
+    font-size: 8px;
+    padding: 8px 4px;
+  }
+  .doctor-profile-hero {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .doctor-fee {
+    border-left: 0;
+    padding-left: 0;
+    margin-left: 0;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    width: 100%;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  .doctor-fee > strong {
+    margin: 0;
+  }
+  .doctor-fee .button {
+    margin-left: auto;
+  }
+  .operational-stats {
+    gap: 12px;
+  }
+  .operational-stats > .card {
+    padding: 18px 15px;
+  }
+  .portal-two-column {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 20px;
+  }
+  .family-grid,
+  .medicine-grid {
+    gap: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .queue-layout {
+    grid-template-columns: 310px minmax(0, 1fr);
+  }
+  .messenger {
+    grid-template-columns: 245px minmax(0, 1fr);
+  }
+  .auth-story {
+    padding: 40px;
+  }
+  .auth-story h1 {
+    font-size: 37px;
+  }
+  .auth-main {
+    padding: 30px 40px;
+  }
+}
+@media (max-width: 1000px) {
+  .home-top-grid {
+    grid-template-columns: 1fr;
+  }
+  .next-appointment {
+    display: none;
+  }
+  .health-hero {
+    min-height: 285px;
+  }
+  .hero-illustration {
+    right: 25px;
+  }
+  .health-hero > div:first-child {
+    max-width: 60%;
+  }
+  .quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quick-action small {
+    display: block;
+    font-size: 9px;
+  }
+  .quick-action strong {
+    font-size: 12px;
+  }
+  .specialty-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .specialty-grid a {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 8px;
+  }
+  .specialty-grid a > span {
+    height: 35px;
+    width: 35px;
+  }
+  .specialty-grid strong {
+    font-size: 10px;
+  }
+  .physician-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-bottom-grid {
+    gap: 15px;
+  }
+  .family-highlight,
+  .medicine-highlight {
+    padding: 22px 16px;
+    gap: 13px;
+  }
+  .home-bottom-grid h2 {
+    font-size: 16px;
+  }
+  .portal-two-column {
+    grid-template-columns: 1fr;
+  }
+  .portal-two-column > aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .operational-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .queue-layout {
+    grid-template-columns: 1fr;
+  }
+  .account-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .account-form .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+  .messenger {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+  .conversation strong {
+    font-size: 10px;
+  }
+  .conversation-main > header {
+    padding: 18px;
+  }
+  .message-list {
+    padding: 15px;
+  }
+  .message-bubble {
+    max-width: 90%;
+  }
+  .auth-layout {
+    grid-template-columns: 40% 60%;
+  }
+  .auth-story {
+    padding: 30px;
+  }
+  .auth-story h1 {
+    font-size: 32px;
+  }
+  .auth-story p {
+    font-size: 12px;
+  }
+  .auth-benefits span {
+    font-size: 10px;
+  }
+  .auth-main {
+    padding: 25px 30px;
+  }
+  .portal-app .booking-layout {
+    grid-template-columns: 1fr;
+  }
+  .portal-app .booking-summary {
+    position: static;
+  }
+}
+@media (max-width: 900px) {
+  .portal-app .sidebar {
+    width: 260px;
+    transform: translateX(-100%);
+    transition: transform 0.2s;
+    padding: 26px 20px;
+  }
+  .portal-app.menu-open .sidebar {
+    transform: translateX(0);
+  }
+  .portal-app .workspace {
+    margin: 0;
+    width: 100%;
+  }
+  .menu-open .menu-backdrop {
+    position: fixed;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: #152c4755;
+    backdrop-filter: blur(2px);
+    z-index: 40;
+  }
+  .mobile-menu {
+    display: grid;
+    color: #728ea8;
+    padding: 3px;
+  }
+  .portal-app .topbar {
+    height: 70px;
+  }
+  .portal-app .breadcrumb {
+    display: flex;
+  }
+  .global-search {
+    max-width: 235px;
+    margin-left: auto;
+  }
+  .profile-link > span:not(.user-avatar),
+  .profile-link > svg,
+  .top-separator {
+    display: none;
+  }
+  .portal-app .top-actions {
+    gap: 10px;
+  }
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+  .auth-story {
+    display: none;
+  }
+  .auth-main {
+    min-height: 100vh;
+    padding: 25px 30px;
+  }
+  .auth-form {
+    padding: 45px 0;
+  }
+}
+@media (max-width: 600px) {
+  .portal-app .sidebar {
+    position: fixed;
+    height: 100vh;
+    inset: 0 auto 0 0;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 19px;
+    width: 260px;
+  }
+  .portal-app .sidebar nav {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    gap: 3px;
+  }
+  .portal-app .workspace-label {
+    font-size: 9px;
+    margin: 30px 12px 13px;
+  }
+  .portal-app .brand {
+    font-size: 25px;
+  }
+  .portal-app .brand small {
+    font-size: 8px;
+  }
+  .portal-app .nav-link {
+    flex: none;
+    justify-content: flex-start;
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  .portal-app .nav-link svg {
+    height: 18px;
+    width: 18px;
+  }
+  .portal-app .topbar {
+    height: 65px;
+    padding: 0 18px;
+    gap: 12px;
+  }
+  .portal-app .top-actions {
+    width: auto;
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+  .portal-app .breadcrumb {
+    display: none;
+  }
+  .global-search {
+    max-width: none;
+    flex: 1;
+    margin-left: 0;
+    min-width: 0;
+    width: auto;
+    padding: 0 9px;
+  }
+  .global-search input {
+    font-size: 10px;
+    min-height: 34px;
+  }
+  .global-search input::placeholder {
+    font-size: 9px;
+  }
+  .global-search > svg {
+    width: 15px;
+  }
+  .profile-link .user-avatar {
+    height: 29px;
+    width: 29px;
+    font-size: 9px;
+  }
+  .notification-bell {
+    padding: 4px;
+  }
+  .notification-bell > svg {
+    width: 18px;
+  }
+  .portal-app .development-notice {
+    padding: 8px 18px;
+    font-size: 8px;
+    line-height: 1.7;
+    gap: 8px;
+  }
+  .development-notice > span {
+    align-items: flex-start;
+  }
+  .development-notice > span > svg {
+    width: 12px;
+    height: 12px;
+    margin-top: 2px;
+  }
+  .development-notice > a {
+    font-size: 0;
+  }
+  .development-notice > a > svg {
+    height: 15px;
+    width: 15px;
+  }
+  .portal-app .workspace main {
+    padding: 25px 17px 30px;
+  }
+  .portal-app .page-footer {
+    padding: 19px 18px;
+    font-size: 8px;
+  }
+  .portal-heading {
+    display: block;
+    margin-bottom: 23px;
+  }
+  .portal-heading h1 {
+    font-size: 24px;
+    line-height: 1.5;
+    letter-spacing: -0.65px;
+  }
+  .portal-heading p:not(.eyebrow) {
+    font-size: 11px;
+    line-height: 1.9;
+    margin-top: 8px;
+  }
+  .portal-heading .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .portal-heading > .button {
+    margin-top: 18px;
+    font-size: 11px;
+  }
+  .health-hero {
+    padding: 24px 20px;
+    min-height: 278px;
+    border-radius: 14px;
+  }
+  .health-hero > div:first-child {
+    max-width: 75%;
+  }
+  .health-hero h2 {
+    font-size: 27px;
+    margin: 16px 0 13px;
+  }
+  .hero-kicker {
+    font-size: 6px;
+    letter-spacing: 0.3px;
+  }
+  .hero-kicker svg {
+    width: 10px;
+  }
+  .health-hero p {
+    font-size: 9px;
+    max-width: 215px;
+  }
+  .hero-button {
+    font-size: 10px;
+    margin-top: 17px;
+    padding: 10px 13px;
+    min-height: 37px;
+  }
+  .hero-small {
+    font-size: 6px;
+    gap: 4px;
+  }
+  .hero-small > svg {
+    width: 9px;
+  }
+  .hero-illustration {
+    right: -40px;
+    bottom: -5px;
+    width: 190px;
+    height: 245px;
+    opacity: 0.9;
+  }
+  .hero-illustration > svg {
+    width: 190px;
+    height: 220px;
+  }
+  .hero-float {
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+    right: 44px;
+    top: 27px;
+  }
+  .hero-float > svg {
+    width: 18px;
+  }
+  .hero-float-calendar {
+    left: 4px;
+    bottom: 35px;
+    top: auto;
+    width: 29px;
+    height: 29px;
+  }
+  .hero-orbit {
+    inset: 35px -40px 0 -10px;
+  }
+  .hero-dot {
+    height: 7px;
+    width: 7px;
+    top: 13px;
+    left: 45px;
+  }
+  .quick-actions {
+    gap: 10px;
+    margin: 17px 0;
+  }
+  .quick-action {
+    padding: 15px 11px;
+    gap: 9px;
+  }
+  .quick-action .quick-icon {
+    height: 34px;
+    width: 34px;
+    border-radius: 9px;
+  }
+  .quick-action .quick-icon > svg {
+    width: 19px;
+  }
+  .quick-action strong {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  .quick-action small {
+    font-size: 7px;
+    margin-top: 2px;
+  }
+  .quick-action > svg {
+    display: none;
+  }
+  .section-title {
+    gap: 10px;
+    margin-bottom: 17px;
+  }
+  .section-title h2 {
+    font-size: 16px;
+  }
+  .section-title > a {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  .portal-section {
+    margin: 25px 0;
+  }
+  .specialty-grid {
+    gap: 9px;
+  }
+  .specialty-grid a {
+    flex-direction: column;
+    padding: 16px 5px;
+    gap: 10px;
+  }
+  .specialty-grid a > span {
+    height: 38px;
+    width: 38px;
+  }
+  .specialty-grid strong {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  .physician-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .physician-card {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .physician-card {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+  .physician-visual {
+    height: 100%;
+    min-height: 195px;
+    display: flex;
+    align-items: flex-end;
+  }
+  .portrait {
+    height: 125px;
+    width: 125px;
+    min-width: 125px;
+    margin-left: -10px;
+    margin-top: 0;
+  }
+  .verified-label {
+    font-size: 6px;
+    left: 6px;
+    bottom: 7px;
+    gap: 2px;
+    padding: 3px 4px;
+  }
+  .verified-label > svg {
+    width: 9px;
+  }
+  .favorite-button {
+    right: 8px;
+    top: 9px;
+    width: 25px;
+    height: 25px;
+  }
+  .favorite-button > svg {
+    width: 14px;
+  }
+  .physician-content {
+    padding: 17px 12px;
+  }
+  .physician-content .specialty {
+    font-size: 8px;
+  }
+  .physician-content h3 {
+    font-size: 13px;
+  }
+  .physician-content p {
+    font-size: 8px;
+    line-height: 1.9;
+    margin: 7px 0 10px;
+  }
+  .physician-meta {
+    display: block;
+    margin: 10px 0 13px;
+  }
+  .physician-meta > span {
+    font-size: 7px;
+    margin-bottom: 5px;
+  }
+  .physician-meta strong {
+    font-size: 11px;
+  }
+  .physician-actions .button {
+    font-size: 8px;
+    min-height: 31px;
+    padding: 7px 5px;
+  }
+  .home-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .family-highlight,
+  .medicine-highlight {
+    padding: 23px;
+    gap: 21px;
+  }
+  .home-bottom-grid h2 {
+    font-size: 19px;
+  }
+  .home-bottom-grid p {
+    font-size: 10px;
+  }
+  .assistant-wide {
+    padding: 16px;
+    gap: 12px;
+  }
+  .assistant-wide .quick-icon {
+    height: 34px;
+    width: 34px;
+  }
+  .assistant-wide h3 {
+    font-size: 11px;
+  }
+  .assistant-wide p {
+    font-size: 9px;
+    line-height: 1.9;
+  }
+  .assistant-wide > svg {
+    width: 16px;
+  }
+  .portal-search {
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+  }
+  .portal-search input {
+    font-size: 11px;
+  }
+  .catalog-toolbar {
+    display: block;
+  }
+  .catalog-toolbar > .button {
+    margin-top: 15px;
+    min-height: 37px;
+    font-size: 11px;
+  }
+  .pill-filters {
+    gap: 6px;
+  }
+  .pill-filters button,
+  .pill-filters > a {
+    font-size: 9px;
+    padding: 8px 10px;
+  }
+  .results-caption {
+    font-size: 10px;
+  }
+  .portal-two-column > aside {
+    display: block;
+  }
+  .portal-two-column .card + .card {
+    margin-top: 18px;
+  }
+  .doctor-profile-hero {
+    padding: 20px;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .portrait-large {
+    height: 105px;
+    width: 95px;
+    min-width: 95px;
+  }
+  .doctor-profile-hero > .portrait {
+    margin: 0;
+  }
+  .doctor-profile-hero > .portrait > span {
+    left: 38px;
+  }
+  .doctor-profile-hero > div:not(.portrait):not(.doctor-fee) {
+    flex: 1;
+    min-width: 0;
+  }
+  .doctor-profile-hero h1 {
+    font-size: 19px;
+  }
+  .doctor-profile-hero .specialty {
+    font-size: 9px;
+    margin: 0 0 7px;
+  }
+  .doctor-profile-hero .portal-heading p {
+    font-size: 10px;
+  }
+  .profile-credentials {
+    gap: 9px;
+  }
+  .profile-credentials span {
+    font-size: 9px;
+    line-height: 1.7;
+  }
+  .profile-credentials > span > svg {
+    height: 13px;
+    width: 13px;
+  }
+  .doctor-fee {
+    flex-wrap: wrap;
+    gap: 9px 15px;
+    min-width: 0;
+  }
+  .doctor-fee > span {
+    font-size: 9px;
+  }
+  .doctor-fee > strong {
+    font-size: 19px;
+  }
+  .doctor-fee .button {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 9px;
+  }
+  .facility-grid,
+  .service-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  .facility-art {
+    height: 170px;
+  }
+  .facility-art > span {
+    font-size: 16px;
+  }
+  .facility-detail {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .facility-detail .facility-art {
+    height: 180px;
+  }
+  .service-card p {
+    min-height: 0;
+  }
+  .service-card h2 {
+    font-size: 18px;
+  }
+  .family-grid,
+  .medicine-grid,
+  .records-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .member-card {
+    padding: 22px;
+  }
+  .member-card h2 {
+    font-size: 20px;
+  }
+  .member-card .inline-actions {
+    margin-top: 20px;
+  }
+  .add-member-card {
+    min-height: 180px;
+  }
+  .entry-facts {
+    gap: 17px 20px;
+  }
+  .entry-facts dt {
+    font-size: 10px;
+  }
+  .entry-facts dd {
+    font-size: 12px;
+  }
+  .record-card {
+    gap: 14px;
+    padding: 20px 17px;
+  }
+  .record-card h3 {
+    font-size: 14px;
+  }
+  .record-card p {
+    font-size: 10px;
+  }
+  .record-card > svg {
+    width: 15px;
+  }
+  .record-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+  }
+  .lab-row {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .lab-row > div {
+    flex: 1;
+    min-width: 170px;
+  }
+  .lab-row > .button {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 7px;
+  }
+  .lab-row h3 {
+    font-size: 14px;
+  }
+  .lab-row p {
+    font-size: 10px;
+  }
+  .log-overview {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .log-overview h2 {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .log-overview label {
+    font-size: 9px;
+    max-width: 137px;
+  }
+  .log-overview input {
+    font-size: 10px;
+    padding: 8px;
+    min-height: 36px;
+  }
+  .medication-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .medication-time {
+    font-size: 15px;
+  }
+  .medication-row > div {
+    flex: 1;
+    min-width: 140px;
+  }
+  .medication-row h3 {
+    font-size: 13px;
+  }
+  .medication-row p {
+    font-size: 10px;
+  }
+  .medication-row .button {
+    width: 100%;
+    font-size: 11px;
+  }
+  .appointment-item {
+    gap: 14px;
+    align-items: flex-start;
+    padding: 19px 15px;
+  }
+  .appointment-date {
+    min-width: 59px;
+    padding: 12px 7px;
+    border-radius: 10px;
+  }
+  .appointment-date strong {
+    font-size: 26px;
+  }
+  .appointment-date span {
+    font-size: 7px;
+  }
+  .appointment-date small {
+    font-size: 8px;
+  }
+  .appointment-content .section-title {
+    display: block;
+  }
+  .appointment-content .section-title code {
+    font-size: 8px;
+    display: block;
+    margin-top: 8px;
+  }
+  .appointment-content h2 {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .appointment-content > p {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+  .appointment-details {
+    gap: 5px;
+    font-size: 9px;
+    margin-top: 11px;
+  }
+  .appointment-content .inline-actions {
+    gap: 8px;
+  }
+  .appointment-content .button {
+    font-size: 9px;
+    min-height: 33px;
+    padding: 8px 10px;
+  }
+  .appointment-content .text-button {
+    font-size: 9px;
+    margin-top: 4px;
+  }
+  .appointment-detail-links {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .appointment-detail-links > div {
+    width: 100%;
+    gap: 8px;
+  }
+  .appointment-detail-links .button {
+    flex: 1;
+    font-size: 10px;
+    padding: 10px 7px;
+  }
+  .ticket-card {
+    padding: 27px 21px;
+  }
+  .ticket-card h2 {
+    font-size: 20px;
+  }
+  .ticket-facts strong {
+    font-size: 16px;
+  }
+  .ticket-qr {
+    width: 220px;
+    height: 220px;
+  }
+  .payment-option {
+    padding: 16px;
+    gap: 13px;
+  }
+  .payment-option strong {
+    font-size: 12px;
+  }
+  .payment-option p {
+    font-size: 10px;
+  }
+  .auth-main {
+    padding: 24px;
+  }
+  .auth-form h1 {
+    font-size: 25px;
+  }
+  .auth-form > p {
+    font-size: 11px;
+  }
+  .auth-form > label {
+    font-size: 12px;
+  }
+  .auth-security {
+    font-size: 8px !important;
+    line-height: 1.9;
+  }
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+  .account-card {
+    padding: 25px;
+  }
+  .account-form {
+    padding: 23px 18px;
+  }
+  .account-form .form-grid {
+    gap: 18px;
+  }
+  .settings-layout {
+    gap: 18px;
+  }
+  .settings-layout h2 {
+    font-size: 16px;
+  }
+  .settings-row {
+    gap: 12px;
+  }
+  .settings-row strong {
+    font-size: 11px;
+  }
+  .settings-row p {
+    font-size: 10px;
+  }
+  .settings-row .text-link {
+    font-size: 9px;
+    white-space: normal;
+    max-width: 110px;
+  }
+  .connection-card ol {
+    font-size: 10px;
+    line-height: 2.1;
+  }
+  .assistant-info {
+    padding: 20px;
+    gap: 14px;
+  }
+  .assistant-info h2 {
+    font-size: 16px;
+  }
+  .assistant-info p {
+    font-size: 10px;
+    line-height: 1.9;
+  }
+  .help-contact {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .help-contact > div {
+    flex: 1;
+    min-width: 200px;
+  }
+  .help-contact h2 {
+    font-size: 15px;
+  }
+  .help-contact p {
+    font-size: 10px;
+  }
+  .help-contact > .button {
+    width: 100%;
+    margin-left: 0;
+  }
+  .faq-list summary {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  .faq-list details > p {
+    font-size: 11px;
+  }
+  .notification-row {
+    gap: 12px;
+    padding: 18px 14px;
+    align-items: flex-start;
+  }
+  .notification-row .quick-icon {
+    height: 33px;
+    width: 33px;
+  }
+  .notification-row h3 {
+    font-size: 11px;
+  }
+  .notification-row p {
+    font-size: 9px;
+  }
+  .notification-row small {
+    font-size: 8px;
+  }
+  .notification-row > svg {
+    width: 14px;
+    margin-top: 5px;
+  }
+  .messenger {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 640px;
+  }
+  .messenger > aside {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    max-height: 200px;
+    padding: 15px;
+  }
+  .messenger-heading {
+    padding: 0 0 12px;
+  }
+  .messenger-heading h2 {
+    font-size: 14px;
+  }
+  .messenger > aside .portal-search {
+    margin-bottom: 9px;
+  }
+  .conversation {
+    display: inline-flex;
+    width: auto;
+    padding: 9px;
+    margin-right: 6px;
+    vertical-align: top;
+  }
+  .conversation .user-avatar {
+    height: 27px;
+    width: 27px;
+    font-size: 8px;
+  }
+  .conversation strong {
+    font-size: 10px;
+  }
+  .conversation small {
+    font-size: 8px;
+  }
+  .conversation-main {
+    height: 480px;
+  }
+  .conversation-main > header {
+    padding: 15px;
+  }
+  .conversation-main > header h2 {
+    font-size: 12px;
+  }
+  .conversation-main > header p {
+    font-size: 8px;
+  }
+  .message-bubble p {
+    font-size: 11px;
+  }
+  .message-compose {
+    padding: 12px;
+    gap: 8px;
+  }
+  .message-compose input {
+    font-size: 11px;
+  }
+  .message-compose .button {
+    height: 42px;
+    width: 42px;
+  }
+  .operational-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .operational-stats > .card {
+    padding: 17px 13px;
+    gap: 10px;
+  }
+  .operational-stats .card > div > span {
+    font-size: 9px;
+    line-height: 1.8;
+    max-width: 90px;
+  }
+  .operational-stats strong {
+    font-size: 27px;
+    margin-top: 7px;
+  }
+  .operational-stats .quick-icon {
+    height: 30px;
+    width: 30px;
+  }
+  .operational-stats .quick-icon > svg {
+    width: 18px;
+  }
+  .work-request-list {
+    padding: 0 15px;
+  }
+  .work-request-list > a {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px 0;
+  }
+  .work-request-list strong {
+    font-size: 11px;
+  }
+  .work-request-list small {
+    font-size: 8px;
+  }
+  .work-request-list .badge {
+    font-size: 7px;
+  }
+  .work-request-list > a > svg {
+    display: none;
+  }
+  .work-request-list > a > .user-avatar {
+    height: 30px;
+    width: 30px;
+  }
+  .action-list > a {
+    font-size: 11px;
+    line-height: 1.9;
+  }
+  .bar-row {
+    gap: 11px;
+  }
+  .bar-row > span {
+    font-size: 9px;
+    min-width: 105px;
+    max-width: 105px;
+    line-height: 1.8;
+  }
+  .bar-row strong {
+    font-size: 10px;
+    min-width: 15px;
+  }
+  .bar-row > div {
+    height: 7px;
+  }
+  .distribution-chart {
+    padding: 20px 15px;
+  }
+  .calendar-toolbar {
+    display: block;
+    padding: 20px 16px;
+  }
+  .calendar-toolbar > label {
+    max-width: none;
+    margin-bottom: 15px;
+  }
+  .calendar-toolbar > label:last-child {
+    margin-bottom: 0;
+  }
+  .calendar-day-pills {
+    gap: 6px;
+    margin: 20px 0;
+  }
+  .calendar-day-pills button {
+    padding: 9px 3px;
+    border-radius: 8px;
+    gap: 4px;
+  }
+  .calendar-day-pills span {
+    font-size: 8px;
+  }
+  .calendar-day-pills strong {
+    font-size: 19px;
+  }
+  .calendar-event {
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 19px 15px;
+  }
+  .event-time {
+    font-size: 19px;
+  }
+  .calendar-event > div {
+    flex: 1;
+    min-width: 180px;
+  }
+  .calendar-event h3 {
+    font-size: 12px;
+  }
+  .calendar-event p {
+    font-size: 9px;
+  }
+  .calendar-event .badge {
+    margin-left: 0;
+  }
+  .calendar-event > svg {
+    margin-left: auto;
+  }
+  .queue-scanner {
+    padding: 23px 18px;
+  }
+  .scanner-symbol {
+    margin: 7px auto 22px;
+    width: 110px;
+    height: 110px;
+  }
+  .queue-scanner p {
+    font-size: 10px;
+  }
+  .queue-row {
+    gap: 12px;
+    padding: 17px 15px;
+  }
+  .queue-number {
+    height: 40px;
+    min-width: 40px;
+    font-size: 21px;
+  }
+  .queue-row h3 {
+    font-size: 12px;
+  }
+  .queue-row > .button {
+    width: 100%;
+    margin-top: 5px;
+  }
+  .patient-row,
+  .management-row {
+    padding: 20px 16px;
+    gap: 13px;
+    flex-wrap: wrap;
+  }
+  .patient-row > div,
+  .management-row > div {
+    flex: 1;
+    min-width: 190px;
+  }
+  .patient-row h3,
+  .management-row h3 {
+    font-size: 12px;
+  }
+  .patient-row p,
+  .management-row p {
+    font-size: 10px;
+  }
+  .patient-row .badge,
+  .management-row .soft-tag {
+    margin-left: 0;
+  }
+  .management-row .button {
+    margin-left: auto;
+  }
+  .portal-app .doctor-grid {
+    grid-template-columns: 1fr;
+  }
+  .portal-app .booking-layout {
+    grid-template-columns: 1fr;
+  }
+  .portal-app .page-title h1 {
+    font-size: 24px;
+  }
+  .portal-app .summary-card {
+    padding: 23px;
+  }
+  .portal-app .detail-title h1 {
+    font-size: 23px;
+  }
+  .edit-modal {
+    padding: 22px 18px;
+  }
+  .edit-modal h2 {
+    font-size: 17px;
+  }
+  .edit-fields label {
+    font-size: 12px;
+  }
+}
+@media print {
+  .sidebar,
+  .topbar,
+  .development-notice,
+  .page-footer,
+  .button,
+  .mobile-menu {
+    display: none !important;
+  }
+  .portal-app .workspace {
+    margin: 0;
+    width: 100%;
+  }
+  .ticket-card {
+    box-shadow: none;
+  }
+}
