@@ -1,6 +1,6 @@
 # Healthcare Portal — Ưu tiên giả định
 
-Cập nhật 21/11/2026. Áp dụng `prioritize-assumptions` cho [24 giả định](./01-assumptions.md). Đây là đánh giá định tính và kế hoạch nghiên cứu, chưa phải kết quả kiểm chứng hoặc phê duyệt MVP.
+Áp dụng `prioritize-assumptions` cho [24 giả định](./01-assumptions.md). Đây là đánh giá định tính và kế hoạch nghiên cứu, chưa phải kết quả kiểm chứng hoặc phê duyệt MVP.
 
 ## 1. Mục tiêu
 

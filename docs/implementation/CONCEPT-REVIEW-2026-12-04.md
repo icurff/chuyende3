@@ -1,4 +1,4 @@
-# Kiểm tra frontend concept — 04/12/2026
+# Kiểm tra frontend concept
 
 ## Kết quả và phạm vi
 

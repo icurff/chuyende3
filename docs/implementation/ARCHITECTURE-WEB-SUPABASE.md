@@ -1,7 +1,5 @@
 # Kiến trúc web và Supabase
 
-**04/12/2026 · v0.3.**
-
 ```mermaid
 flowchart LR
     Web["React + TypeScript + Vite"] --> Auth["Supabase Auth"]

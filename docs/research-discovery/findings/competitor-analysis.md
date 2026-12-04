@@ -1,97 +1,26 @@
-# Healthcare Portal — Phân tích đối thủ và giải pháp hiện có
+# Healthcare Portal — Đối chiếu nguồn tham khảo
 
-Cập nhật ngày 21/11/2026.
+## Mục đích
 
-## 1. Phạm vi phân tích
+Hiểu cách các nguồn đang thu thập mô tả đặt khám, phối hợp cơ sở và hồ sơ; dùng làm câu hỏi nghiên cứu/thiết kế cho Healthcare Portal web. Chưa có thử nghiệm cạnh tranh hoặc dữ liệu người dùng chứng minh nhóm vượt trội.
 
-Báo cáo xem xét những cách người bệnh đặt khám và những công cụ nhân viên dùng để điều phối lịch tại phòng khám tư nhân nhỏ và vừa. Dự án ưu tiên hiểu một cơ sở độc lập trước, nhưng chưa chọn chuyên khoa hoặc quy mô hoạt động cụ thể. Bộ nguồn S01–S14 được kế thừa từ vòng nghiên cứu tài liệu ngày 21/11/2026; lần chỉnh cách trình bày này không đăng nhập hoặc kiểm nghiệm lại sản phẩm đối thủ.
+## Nhóm tham khảo
 
-Việc so sánh tập trung vào công việc: người đặt có biết kết quả và cách thay đổi không; nhân viên có đối chiếu được khả năng nhận và bàn giao tại quầy không; các kênh web, điện thoại, trò chuyện và khách trực tiếp phối hợp ra sao; điều kiện triển khai, hỗ trợ và dữ liệu có phù hợp cơ sở không. Đây là tiêu chí nghiên cứu, chưa phải trọng số được khách hàng xác nhận.
-
-Nguồn công bố cho biết sản phẩm tự mô tả điều gì, chưa xác nhận hiệu quả vận hành hoặc mức hài lòng. Báo cáo chưa có dữ liệu đủ để xếp hạng thị phần, tăng trưởng, nguồn vốn hay gọi sản phẩm nào là tốt nhất. Không dùng số khách nhà cung cấp tự công bố để suy ra quy mô thị trường.
-
-## 2. Các loại lựa chọn cần phân biệt
-
-Nhóm thứ nhất là công cụ dành cho cơ sở, gồm BookingCare DX, YouMed HCP, Nano Smart Clinic, KiotViet và ứng viên Medpro Clinic còn hạn chế xác minh. Chúng cạnh tranh ở công việc tiếp nhận, quản lý lịch và có thể kèm các phân hệ khác. Cần so đúng dòng sản phẩm, không gán mọi tính năng của một thương hiệu cho cùng một gói.
-
-Nhóm thứ hai là nền tảng đặt khám cho người bệnh như BookingCare, Medpro và YouMed. Chúng được xem xét ở việc tìm cơ sở, gửi thông tin, nhận kết quả và xử lý thay đổi. Một thương hiệu có thể cung cấp cả hai phía; chính sách đặt khám bệnh viện chưa tự áp dụng cho sản phẩm quản lý phòng mạch.
-
-Kênh riêng của đơn vị khám như ứng dụng CarePlus giúp tham chiếu trải nghiệm trong hệ thống đó, nhưng không phải phần mềm có thể mua cho mọi phòng khám. Điện thoại, Zalo, Messenger và phần mềm cơ sở đang dùng cũng có thể bổ trợ hoặc thay thế portal. Sổ, Excel và lịch giấy là những khả năng cần hỏi thêm, chưa có quan sát về mức sử dụng trong phân khúc mục tiêu.
-
-## 3. Năm công cụ phía cơ sở
-
-Bảng dưới giúp xác định điểm cần đọc sâu. Nội dung có căn cứ ở mức công bố; “chưa rõ” không có nghĩa đối thủ thiếu tính năng.
-
-| Công cụ | Điểm đã thấy trong nguồn | Điểm cần kiểm tra tiếp |
+| Nguồn | Vai trò trong project | Giới hạn |
 |---|---|---|
-| BookingCare DX | Website đặt khám và quản trị cho cơ sở; gói miễn phí được công bố (S03) | Điều kiện gói, hỗ trợ, quyền duyệt và ngoại lệ |
-| YouMed HCP / Doctor Workspace | Công cụ phía bác sĩ/phòng khám; bài S09 có giá theo thời điểm (S08/S09) | Phân biệt dòng sản phẩm, báo giá hiện tại và đồng bộ |
-| Nano Smart Clinic | Nhắm phòng khám nhỏ/vừa, mô tả nhiều kênh và vai trò kiêm nhiệm (S10) | Tổng chi phí, cách triển khai và thao tác đổi/hủy |
-| KiotViet phòng khám | Có hướng dẫn tạo/sửa/hủy lịch và công bố cảnh báo (S11/S12) | Gói chuyên ngành, tích hợp và hiệu quả khi vận hành |
-| Medpro Clinic | Chỉ mục mô tả lịch hẹn và gói dịch vụ (S06) | Trang đích, điều kiện gói và liên thông còn hạn chế xác minh |
+| [MediCare Plus](https://github.com/nguyenthaison2408/medicare-plus) | Hướng chức năng: bốn vai trò, lịch/QR/tiếp đón, gia đình, hồ sơ, thuốc, chat; chuyển concept sang web | Kết quả/test/đóng góp của dự án đó thuộc nguồn; không cộng vào kết quả nhóm |
+| BookingCare — S01/S02/S03 | Nguồn đã thu về đặt, phản hồi/thay đổi và quản trị | Nội dung công bố, không phải bằng chứng nhu cầu tại cơ sở mục tiêu |
+| Medpro — S04/S05/S06 | Nguồn đã thu về phiếu khám/quy trình và quản lý cơ sở | Phạm vi/chính sách phụ thuộc dịch vụ; giữ giới hạn truy cập S06 |
+| YouMed — S07/S08/S09 | Nguồn đã thu về đặt hộ, công cụ cơ sở và hồ sơ | Không suy thị phần, giá hiện hành hoặc trải nghiệm từ bài giới thiệu |
+| S10–S14 | Bối cảnh phần mềm/quy trình/kênh cơ sở trong desk research ban đầu | Chưa quan sát quy trình của khách hàng Healthcare Portal |
 
-### BookingCare DX
+Các nguồn công khai bên dưới giữ mô tả và mốc truy cập của bằng chứng đã thu. Chưa tra cứu lại để khẳng định thông tin hiện hành trong việc thống nhất tài liệu.
 
-Trang gói chuyển đổi số công bố website đặt khám và phần quản trị lịch, bác sĩ, nội dung cho bệnh viện hoặc phòng khám (S03). Điều này cho thấy BookingCare có công cụ phía cơ sở bên cạnh luồng đặt khám phía người bệnh; không thể mô tả nền tảng chỉ phục vụ bệnh nhân.
+## Liên hệ với phạm vi sản phẩm
 
-Trang có công bố gói miễn phí, nhưng điều kiện, giới hạn, hạ tầng và hỗ trợ chưa được xác minh. Quyền duyệt và cách xử lý ngoại lệ trong gói cũng chưa đủ rõ. Vì vậy, không thể dùng chữ miễn phí để kết luận tổng chi phí triển khai hoặc mức phù hợp với cơ sở mục tiêu.
+Nhóm chọn xây hành trình từ đặt lịch đến đọc kết quả, thay vì dừng ở yêu cầu hẹn. Việc có nguồn tham khảo giúp lập màn và quy tắc cần kiểm chứng; vẫn cần nghiên cứu N01–N07 và A01/A04, đồng thời kiểm thử cloud A08.
 
-### YouMed HCP và Doctor Workspace
-
-YouMed công bố công cụ cho bác sĩ và phòng khám, có khả năng xem lịch và hồ sơ bên cạnh đặt khám cho người bệnh (S08). Bài giới thiệu Doctor Workspace ghi mức 3.000.000 đồng/năm và được cập nhật ngày 18/12/2025 (S09). Đây là giá trong một bài có thời điểm, chưa phải báo giá xác nhận ngày nghiên cứu.
-
-Cần tránh đồng nhất HCP, Clinic và Workspace thành cùng một gói. Chi tiết đồng bộ nhiều kênh, điều kiện triển khai và hỗ trợ còn cần kiểm tra. Sự hiện diện của công cụ phía cơ sở giúp mở rộng tập cạnh tranh, chưa chứng minh khả năng sử dụng hoặc mức giảm việc tại một phòng khám cụ thể.
-
-### Nano Smart Clinic
-
-Nano Smart Clinic nhắm phòng khám nhỏ, vừa và ngoài giờ; trang tính năng mô tả tiếp đón kiêm thu ngân cùng lịch hẹn qua website, ứng dụng, SMS và tổng đài (S10). Phạm vi công cụ rộng có thể phù hợp cơ sở muốn quản lý nhiều công việc trong một nơi, nhưng đây là suy luận về khả năng phù hợp, chưa phải mức hài lòng đã đo.
-
-Nguồn có hướng tư vấn và hỗ trợ trực tiếp, còn báo giá, mô hình cài đặt tương đương, công chuyển đổi và thao tác đổi/hủy cụ thể chưa được xác nhận đầy đủ. Không nên suy nhiều phân hệ là khó dùng, cũng không dùng lời quảng cáo nhanh hoặc tiết kiệm làm số đo độc lập.
-
-### KiotViet chuyên ngành phòng khám
-
-Tài liệu KiotViet mô tả nhân viên tạo lịch, chọn người phụ trách, lưu lịch và bắt đầu khám bằng các thao tác khác nhau; phần di động có sửa và hủy (S11). Trang sản phẩm còn công bố cảnh báo trùng, quá tải và nhắc hẹn (S12). Nguồn hướng dẫn là căn cứ hữu ích để đối chiếu công việc nhân viên.
-
-Website có dùng thử và tư vấn, nhưng gói chuyên ngành, phí thông báo và khả năng tích hợp chưa được xác nhận. Chưa có thử nghiệm đồng thời hoặc số đo năng suất. Một số nhận xét và câu hỏi trên trang tiếp thị liên quan spa/salon, nên không dùng chúng như bằng chứng trải nghiệm phòng khám.
-
-### Medpro Clinic
-
-Nội dung chỉ mục mô tả lịch hẹn, quản trị lịch bác sĩ và gói Free/Pro của Medpro Clinic (S06). Tuy nhiên, trang đích chưa trả nội dung đủ để đọc qua công cụ trong vòng nghiên cứu. Do đó, đây là ứng viên cạnh tranh có mức kiểm tra thấp hơn những nguồn đã mở đọc được.
-
-Giá, điều kiện và mô hình triển khai chưa được xác nhận. Nội dung chỉ mục còn chưa nhất quán về khả năng liên thông, nên không dùng để kết luận đã có hoặc thiếu tích hợp. Quy định phiếu khám Medpro dành cho bệnh viện cũng không được chuyển nguyên sang Clinic.
-
-Nhìn chung, các sản phẩm có hệ công cụ rộng có thể khiến cơ sở ưu tiên giữ phần mềm chung thay vì thêm một portal lịch riêng. Đây là rủi ro cần nghiên cứu. Healthcare Portal chỉ đáng được chọn nếu giá trị phù hợp vượt công sức chuyển đổi hoặc duy trì thêm công cụ, chứ không chỉ vì có một giao diện khác.
-
-## 4. Điều thấy được từ quy trình phía người đặt
-
-BookingCare hướng dẫn chọn cơ sở hoặc bác sĩ, gửi thông tin và nhận xác nhận; có hỗ trợ thay đổi, đổi bác sĩ được hướng dẫn hủy rồi đặt mới, còn tại cơ sở vẫn có bước xác nhận thông tin (S01). FAQ lưu ý giờ khám thực tế có thể lệch giờ hẹn (S02). Các mô tả này không xác nhận cách duyệt nội bộ hoặc việc mọi lượt khám đều bắt đầu đúng phút.
-
-Medpro mô tả chọn thông tin, hồ sơ, thanh toán và mã/phiếu trong luồng hướng dẫn, cùng điều kiện hủy và ngoại lệ (S04/S05). Một số đoạn có mốc giờ khác nhau và phụ thuộc cơ sở. YouMed cũng có điều kiện thanh toán hoặc hủy khác nhau trong các mục FAQ dành nhiều nội dung cho bệnh viện; mốc 16h30 được ghi theo ngày đặt, không được tự sửa thành ngày khám (S07).
-
-Hướng dẫn YouMed tại Bình An mô tả bác sĩ, ngày, giờ và nhiều cách liên hệ, nhưng chưa đủ thông tin để lấp toàn bộ bước đổi/hủy hoặc bàn giao nội bộ (S14). CarePlus công bố chọn bản thân hoặc gia đình, nhận chi tiết lịch, đổi/hủy và hỗ trợ qua trò chuyện trong bối cảnh chuỗi phòng khám (S13).
-
-Những quy trình trên thuộc các bối cảnh riêng. Chúng giúp biết câu hỏi nào cần làm rõ, không tạo thành một chính sách chuẩn ghép cho cơ sở mục tiêu. Khi nguồn chưa đủ thông tin về một tính năng, kết luận đúng là chưa rõ, không phải sản phẩm không có tính năng đó.
-
-## 5. Điện thoại, trò chuyện và công cụ đang dùng
-
-Điện thoại có thể giúp giải thích ngoại lệ và hỗ trợ người không tự dùng web. Zalo hoặc Messenger có thể thuận tiện cho trao đổi và lưu hội thoại. Tuy nhiên, vẫn cần biết ai tiếp nhận, ai quyết định và kết quả được cập nhật vào nguồn lịch nào. Việc có nhiều kênh chưa tự chứng minh nhân viên nhập trùng hoặc dữ liệu bị phân mảnh.
-
-Sổ, Excel hoặc lịch giấy có thể linh hoạt và quen thuộc, nhưng chưa có quan sát để đánh giá mức sử dụng, lỗi hoặc công sức duy trì. Phần mềm đang dùng có thể là nguồn lịch được tin cậy và liên kết với các công việc khác. Cần tìm hiểu quyền truy cập, khả năng xuất/nhập, định danh, tích hợp và hỗ trợ trước khi đề xuất thay thế.
-
-Chi phí đổi cách làm bao gồm thời gian học, cấu hình, kiểm tra dữ liệu, hỗ trợ và công việc phải làm song song. Nghiên cứu nên ghi cả điều đang hoạt động tốt, rồi so tình huống tương đương thay vì mặc định công cụ cũ kém hơn. Một ứng dụng tập trung chưa chắc giảm việc nếu nhân viên vẫn phải ghi lại ở những nơi khác.
-
-## 6. Cơ hội cho Healthcare Portal
-
-1. **Rõ kết quả đặt và bước tiếp theo.** Cơ hội đầu tiên là giúp người đặt hiểu rõ yêu cầu chờ, lịch đã xác nhận và bước tiếp theo. Cơ sở lập luận là sự khác nhau về điều kiện và ý nghĩa giờ hẹn trong nguồn, gắn với R02/R03 và hướng SH-01. Cần thử cách người đặt giải thích xác nhận và kết quả thay đổi. Nếu họ đã hiểu và lựa chọn hiện tại đáp ứng tốt, hướng này chưa đủ làm khác biệt có giá trị.
-
-2. **Theo dõi thay đổi tới người xử lý.** Cơ hội thứ hai là theo dõi thay đổi tới người chịu trách nhiệm, gắn với R02/R04 và SH-03. Có thể truy lại một ca đổi lịch hoặc bác sĩ nghỉ rồi thử cách cập nhật, bàn giao và liên hệ. Nếu cách mới chỉ lặp lại công việc cũ hoặc không giải quyết khó khăn thực tế, phải điều chỉnh phương án.
-
-3. **Phù hợp cách tiếp nhận của cơ sở.** Cơ hội thứ ba là phù hợp với cách một cơ sở phối hợp hẹn trước và khách trực tiếp. Tài liệu về nhân viên, nhiều kênh và vai trò kiêm nhiệm là lý do để nghiên cứu việc này (S10/S11/S14; SH-02 và SH-04). Cần so nguồn công suất và việc đối chiếu tại quầy. Nếu phải duy trì thêm một nguồn không đáng công, có thể cần sửa giải pháp hoặc xem xét tích hợp trước.
-
-Định vị đang được đề xuất là hỗ trợ cơ sở điều phối yêu cầu, lịch đã xác nhận và thay đổi tới lúc tiếp nhận, với người chịu trách nhiệm cùng lịch sử rõ. Đây là giả thuyết lựa chọn, chưa phải lợi thế cạnh tranh được chứng minh hoặc tuyên bố đối thủ không làm được.
-
-Trước quyết định tự xây, mua hoặc tích hợp, cần so tác vụ tương đương, chính sách, tổng chi phí và điều kiện triển khai. Cũng cần theo dõi khả năng đối thủ đổi gói, mở rộng quy trình và lợi thế của hệ phần mềm chung; đây là kịch bản rủi ro, không phải dự báo có dữ liệu cho 12–18 tháng. [Canvas](./lean-canvas-v2.md) và [hành trình đề xuất](./customer-journey-map.md) cần thay đổi nếu kiểm chứng không hỗ trợ các cơ hội này.
-
+Chưa xác định lợi thế khó sao chép, mức giá bán hoặc hiệu quả sử dụng. [Vision](product-vision-v2.md) và [Canvas](lean-canvas-v2.md) trình bày giá trị dự kiến, không dùng sự tồn tại của đối thủ để xác nhận nhu cầu.
 
 <a id="phu-luc-nguon"></a>
 

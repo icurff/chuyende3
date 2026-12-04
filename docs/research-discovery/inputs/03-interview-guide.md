@@ -1,6 +1,6 @@
 # Healthcare Portal — Kịch bản phỏng vấn nghiên cứu người dùng
 
-Ngày lập: 17/11/2026; cập nhật định hướng: 21/11/2026, múi giờ Asia/Saigon. Trạng thái: hướng dẫn chuẩn bị, chưa thực hiện phỏng vấn và chưa có câu trả lời.
+Trạng thái: hướng dẫn chuẩn bị, chưa thực hiện phỏng vấn và chưa có câu trả lời.
 
 ## 1. Skill, đầu vào và mục tiêu
 

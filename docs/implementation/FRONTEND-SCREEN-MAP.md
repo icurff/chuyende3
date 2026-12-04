@@ -1,6 +1,6 @@
 # Screen map — Healthcare Portal Web v0.3
 
-**04/12/2026.** Các đường dẫn dưới đây là màn React đã triển khai. Màn có thao tác lưu dùng provider chung; khi có Supabase sẽ gọi RPC/RLS. Mã đã có không đồng nghĩa dịch vụ cloud đã được cấu hình hoặc nghiệm thu.
+Các đường dẫn dưới đây là màn React đã triển khai. Màn có thao tác lưu dùng provider chung; khi có Supabase sẽ gọi RPC/RLS. Mã đã có không đồng nghĩa dịch vụ cloud đã được cấu hình hoặc nghiệm thu.
 
 ## Người bệnh và trang công khai
 

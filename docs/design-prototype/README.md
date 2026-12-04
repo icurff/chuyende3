@@ -1,39 +1,37 @@
 # Design System & Prototype
 
-**Giao diện web hiện hành:** [DESIGN-WEB-v2.md](DESIGN-WEB-v2.md) và [gallery web](../implementation/PRODUCT-GALLERY.md). Tài nguyên Stitch/HTML trước đây giữ nguyên theo ngày nguồn.
+Thiết kế cho Healthcare Portal web bốn vai trò. Dùng bố cục desktop có sidebar và menu thu gọn trên màn nhỏ; màu medical blue/clinical teal theo hướng MediCare Plus.
 
-Mục lục cập nhật 03/12/2026. Bản quy tắc hiện hành: [DESIGN.md v1.2](DESIGN.md). Project: [Cổng Đặt Lịch Khám Agile](https://stitch.google.com/projects/17731225245642953956).
-
-## Đang dùng
-
-| Cần xem | Đường dẫn |
+| Đầu ra | Nơi đọc |
 |---|---|
-| Màu, chữ, bố cục, component và trạng thái áp dụng | [DESIGN.md](DESIGN.md) |
-| Chạy bản demo HTML | [prototype/README.md](../../prototype/README.md) — thư mục ở gốc repository |
-| Nghiệm thu bản demo ngày 01/12 | [COMPLETION-2026-12-01.md](reviews/COMPLETION-2026-12-01.md) |
-| Bằng chứng cuối | [evidence/2026-12-01/completed/](evidence/2026-12-01/completed/) |
-| PRD/User Stories sau review | [Product Requirements v0.2](../product-requirements/README.md) |
+| Màu, chữ, bố cục, component và trạng thái | [DESIGN.md](DESIGN.md) |
+| Màn hình theo vai trò | [Screen Map](../implementation/FRONTEND-SCREEN-MAP.md) |
+| Giao diện React đang phát triển | [apps/web](../../apps/web/README.md) |
+| Ảnh để nhóm review | [Gallery](../implementation/PRODUCT-GALLERY.md) |
+| Hành trình và ngoại lệ | [Customer Journey](../research-discovery/findings/customer-journey-map.md) |
+| Điều kiện hành vi | [Business Rules](../product-requirements/BUSINESS-RULES.md) |
 
-Prototype có 6 desktop, 6 mobile và 1 component/state sheet. Báo cáo kỹ thuật thuộc phiên bản prototype ngày 01/12; các yêu cầu mới của PRD v0.2 chưa tự được áp dụng vào HTML này. Trong lần kiểm tra hosted 01/12 có lỗi 502; dùng hướng dẫn local để trình diễn.
+## Trình tự thiết kế và review
 
-## Reviews — lịch sử và căn cứ
+1. Gắn mỗi màn với persona, tác vụ và trạng thái dữ liệu.
+2. Dùng token/component chung; không tạo bộ màu/label riêng cho từng vai trò.
+3. Kiểm tra luồng dọc: người bệnh gửi → lễ tân đổi/chốt → QR/tiếp đón → bác sĩ ghi → người bệnh đọc.
+4. Review các luồng gia đình, thuốc, chat, danh mục, quyền và lỗi.
+5. Thử kích thước 375/768/1440, focus/label/modal và hướng xử lý khi empty/error/conflict.
+6. Ghi feedback gắn route, thao tác, expected/actual và ảnh; chuyển thành task có owner.
 
-| Tài liệu | Vai trò |
-|---|---|
-| [DESIGN-SYSTEM-REVIEW.md](reviews/DESIGN-SYSTEM-REVIEW.md) | Đối chiếu và phương án tránh Design System trùng |
-| [REVIEW-2026-12-01.md](reviews/REVIEW-2026-12-01.md) | Các vấn đề trước sửa |
-| [FIX-VERIFICATION-2026-12-01.md](reviews/FIX-VERIFICATION-2026-12-01.md) | Kiểm chứng vòng sửa trước |
-| [COMPLETION-2026-12-01.md](reviews/COMPLETION-2026-12-01.md) | Kết quả bản cuối đã kiểm tra |
-| [IMPLEMENTATION-LOG.md](reviews/IMPLEMENTATION-LOG.md) | Nhật ký triển khai thiết kế/prototype |
+## Kịch bản prototype để nhóm xem
 
-Không lấy báo cáo trước sửa làm hiện trạng mới nhất. Không lấy 69 ca kỹ thuật làm số người dùng hoặc bằng chứng nhu cầu.
+- Người bệnh tìm bác sĩ, đặt hộ, giải thích trạng thái sau gửi và phản hồi đổi giờ.
+- Lễ tân tìm yêu cầu, thử hết chỗ/stale, tiếp đón đúng ngày và gọi khám.
+- Bác sĩ mở lịch được phân công, lưu phiếu/đơn thuốc và tải kết quả.
+- Người bệnh mở hồ sơ/tệp, thuốc và chat đúng tài khoản.
+- Quản trị sửa danh mục/quyền; tài khoản còn lại nhận thay đổi được phép.
 
-## Evidence và archive
+Khi chưa có Supabase, các thao tác chạy trên dữ liệu phát triển cục bộ. Muốn kiểm tra dùng chung phải dùng môi trường cloud và tài khoản riêng; công cụ đổi vai trò local không chứng minh phân quyền thật.
 
-- `evidence/2026-12-01/completed/`: ZIP nguồn cuối, JSON kết quả và ảnh chụp được báo cáo nghiệm thu tham chiếu.
-- Các file khác cùng ngày ở `evidence/2026-12-01/`: bằng chứng các vòng trước, giữ để đối chiếu.
-- [archive/2026-11-21/](archive/2026-11-21/README.md): Design System gốc và sáu HTML xuất cũ, tên tiếng Việt giữ nguyên. Không dùng để chạy luồng mới.
+## Tài nguyên tham khảo
 
-Các ZIP, HTML, ảnh và JSON nguồn được giữ nguyên nội dung trong lần sắp xếp thư mục. `.agents/skills/` vẫn ở gốc theo vị trí công cụ sử dụng; xem [nguồn Stitch skills](../../.agents/skills/STITCH-SKILLS-SOURCE.md).
+[Project Stitch](https://stitch.google.com/projects/17731225245642953956), [HTML prototype](../../prototype/README.md), reviews/evidence/archive giữ dấu vết giai đoạn thiết kế. Thay đổi React chưa tự đồng bộ ngược sang Stitch. [Bản nguồn tài liệu](../archive/README.md) và Git giúp đối chiếu khi cần.
 
-[Phân công thiết kế ban đầu](../team/Phan-cong-nhom-Design-System-Prototype-Stitch.docx). Góp ý ghi màn hình, thao tác, kết quả mong đợi/thực tế và bằng chứng bằng dữ liệu mẫu; dùng [issue template](../../.github/ISSUE_TEMPLATE/design-review.md).
+[Tiếp theo: Product Requirements](../product-requirements/README.md).

@@ -1,6 +1,6 @@
 # Healthcare Portal — Giả định nghiên cứu sản phẩm
 
-Ngày lập: 17/11/2026. Cập nhật định hướng: 21/11/2026. Trạng thái: giả định cần kiểm chứng, chưa phê duyệt MVP.
+Trạng thái: giả định cần kiểm chứng, chưa phê duyệt MVP.
 
 ## 1. Mục tiêu và phương pháp
 

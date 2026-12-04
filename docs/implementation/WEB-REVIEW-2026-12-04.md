@@ -1,4 +1,4 @@
-# Kiểm tra Healthcare Portal Web v0.3 — 04/12/2026
+# Kiểm tra Healthcare Portal Web v0.3
 
 ## Kết quả
 

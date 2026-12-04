@@ -2,15 +2,17 @@
 
 Project web cho bài cuối kỳ môn **Quản lý dự án với Agile/Scrum**. Frontend React + TypeScript + Vite; backend dùng **Supabase Auth, PostgreSQL/RLS, RPC, Storage và Realtime**.
 
-Phiên bản web v0.3 mở rộng từ concept đặt lịch ban đầu theo hướng chức năng của [MediCare Plus](https://github.com/nguyenthaison2408/medicare-plus). Nhóm học phần có 9 người; kế hoạch triển khai hiện tại gồm **3 thành viên phát triển + người phụ trách QA/sửa lỗi**.
+Sản phẩm web phát triển theo hướng chức năng của [MediCare Plus](https://github.com/nguyenthaison2408/medicare-plus). Nhóm học phần có 9 người; kế hoạch triển khai hiện tại gồm **3 thành viên phát triển + người phụ trách QA/sửa lỗi**.
 
 ## Xem và chạy sản phẩm
 
+- [Lộ trình các bước của project](docs/PROJECT-ROADMAP.md).
+- [Bảng nhận việc chi tiết cho ba thành viên](docs/team/TASK-TRACKER.md).
 - [Gallery giao diện web mới](docs/implementation/PRODUCT-GALLERY.md).
 - [Danh sách màn hình và thao tác](docs/implementation/FRONTEND-SCREEN-MAP.md).
 - [Kết nối Supabase để dùng chung nhiều tài khoản](supabase/README.md).
 - [Phân công hiện hành](docs/team/VIBE-CODING-WEB-SUPABASE.md).
-- [Phạm vi sản phẩm v0.3](docs/product-requirements/PRD-WEB-v0.3.md).
+- [Phạm vi và yêu cầu sản phẩm](docs/product-requirements/PRD.md).
 
 Cần Node.js 22.12 trở lên. Chạy từ gốc repository:
 
@@ -21,7 +23,7 @@ npm run dev
 
 Mở URL Vite in trong terminal, mặc định http://127.0.0.1:5173. Giữ terminal chạy khi xem ứng dụng.
 
-Nhóm **chưa tạo project Supabase** tại thời điểm triển khai 04/12/2026. Khi chưa có cấu hình, giao diện dùng dữ liệu phát triển cục bộ và hiển thị trạng thái này. Chuyển vai trò tại **Cài đặt → Xem giao diện theo vai trò** để thử các khu vực. Đây không phải đăng nhập hoặc phân quyền thật.
+Chưa có cấu hình Supabase hosted được nhóm kiểm chứng trong thông tin hiện có. Khi chưa có cấu hình, giao diện dùng dữ liệu phát triển cục bộ và hiển thị trạng thái này. Chuyển vai trò tại **Cài đặt → Xem giao diện theo vai trò** để thử các khu vực. Đây không phải đăng nhập hoặc phân quyền thật.
 
 Sau khi cấu hình Supabase, tài khoản đăng nhập qua Auth, quyền kiểm tra tại database và thay đổi cập nhật qua Realtime. Dữ liệu cục bộ không tự tải lên cloud. Chi tiết tại [supabase/README.md](supabase/README.md).
 
@@ -65,6 +67,6 @@ prototype/                      # HTML tham chiếu giai đoạn thiết kế tr
 .agents/skills/                 # Skills nhóm đã tìm hiểu
 ```
 
-Tài liệu và ảnh của giai đoạn trước được giữ với ngày/phiên bản nguồn. [Bản đồ project](docs/PROJECT-MAP.md) giúp tra vị trí file cũ. Không dùng số ca kiểm thử hoặc kết quả của dự án tham khảo để nghiệm thu dự án này.
+Có thể tra cứu bản nguồn tài liệu tại [archive](docs/archive/README.md) và Git. [Bản đồ project](docs/PROJECT-MAP.md) giúp tra vị trí file cũ. Không dùng số ca kiểm thử hoặc kết quả của dự án tham khảo để nghiệm thu dự án này.
 
 Nhóm chưa có phỏng vấn người dùng thật được xác minh; phần nghiên cứu vẫn cần bổ sung. Dùng dữ liệu giả cho phát triển và kiểm tra; khóa bí mật, biến môi trường thật, dữ liệu bệnh nhân hoặc bản ghi nghiên cứu thô không đưa lên GitHub.

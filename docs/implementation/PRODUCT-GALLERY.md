@@ -1,6 +1,6 @@
 # Giao diện Healthcare Portal Web v0.3
 
-**04/12/2026.** Bản web được mở rộng cho bài cuối kỳ, theo hướng chức năng của [MediCare Plus](https://github.com/nguyenthaison2408/medicare-plus). Các ảnh chụp từ ứng dụng React hiện tại; dữ liệu hiển thị là dữ liệu phát triển cục bộ khi nhóm chưa tạo Supabase.
+Bản web được mở rộng cho bài cuối kỳ, theo hướng chức năng của [MediCare Plus](https://github.com/nguyenthaison2408/medicare-plus). Các ảnh chụp từ ứng dụng React hiện tại; dữ liệu hiển thị là dữ liệu phát triển cục bộ khi nhóm chưa tạo Supabase.
 
 Mở [hướng dẫn chạy](../../apps/web/README.md) để bấm thử. Khi chưa có Supabase, vào **Cài đặt → Xem giao diện theo vai trò** để xem lễ tân, bác sĩ và quản trị.
 

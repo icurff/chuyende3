@@ -1,6 +1,6 @@
 # 05 — Sổ bằng chứng và quyết định
 
-Ngày lập: 02/12/2026. **Chưa có bằng chứng người dùng mới được thu thập trong đợt này.** Theo người phụ trách, nhóm chưa tiếp cận được ai. Các bảng dưới đây không chứa kết quả giả.
+Chưa có bằng chứng người dùng mới được thu thập trong đợt này.** Theo người phụ trách, nhóm chưa tiếp cận được ai. Các bảng dưới đây không chứa kết quả giả.
 
 ## Phân biệt bằng chứng hiện có
 

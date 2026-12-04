@@ -1,6 +1,6 @@
 # Healthcare Portal — Lean Canvas
 
-Cập nhật 21/11/2026. Canvas phục vụ phát triển và vận hành sản phẩm thực tế. Các ô là giả thuyết; chưa xác nhận mô hình kinh doanh, khách hàng trả phí hoặc KPI. Xem [Lean Canvas v2](../findings/lean-canvas-v2.md) để có lập luận và nguồn chi tiết.
+Canvas phục vụ phát triển và vận hành sản phẩm thực tế. Các ô là giả thuyết; chưa xác nhận mô hình kinh doanh, khách hàng trả phí hoặc KPI. Xem [Lean Canvas v2](../findings/lean-canvas-v2.md) để có lập luận và nguồn chi tiết.
 
 | Thành phần | Giả thuyết và hướng nghiên cứu | Rủi ro chính |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Healthcare Portal — Kế hoạch Research & Discovery
 
-Cập nhật 21/11/2026. Mục tiêu: quyết định sản phẩm nào đáng phát triển, cho ai, và dưới điều kiện nào có thể vận hành bền vững. Chưa ấn định nhân sự, thời lượng, ngân sách hoặc ngày triển khai khi chưa có dữ liệu nguồn lực.
+Mục tiêu: quyết định sản phẩm nào đáng phát triển, cho ai, và dưới điều kiện nào có thể vận hành bền vững. Chưa ấn định nhân sự, thời lượng, ngân sách hoặc ngày triển khai khi chưa có dữ liệu nguồn lực.
 
 ## Điểm xuất phát
 

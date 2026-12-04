@@ -1,6 +1,6 @@
 # Healthcare Portal — Personas giả thuyết (Proto-personas)
 
-Ngày lập: 17/11/2026; cập nhật định hướng: 21/11/2026. Chưa có phỏng vấn, khảo sát hoặc quan sát người thật được cung cấp.
+Chưa có phỏng vấn, khảo sát hoặc quan sát người thật được cung cấp.
 
 ## 1. Nguồn và cách đọc
 

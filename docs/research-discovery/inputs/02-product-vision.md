@@ -1,6 +1,6 @@
 # Healthcare Portal — Product Vision
 
-Cập nhật 21/11/2026. Định hướng sản phẩm cần tiếp tục kiểm chứng. Bản [Vision v2](../findings/product-vision-v2.md) giải thích lựa chọn bằng nguồn nghiên cứu.
+Định hướng sản phẩm cần tiếp tục kiểm chứng. Bản [Vision v2](../findings/product-vision-v2.md) giải thích lựa chọn bằng nguồn nghiên cứu.
 
 ## Tầm nhìn
 

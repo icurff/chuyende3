@@ -1,6 +1,6 @@
 # Kết nối Supabase cho Healthcare Portal
 
-**04/12/2026:** nhóm chưa có project Supabase. Repository đã có client, migration, seed và kiểm tra SQL cục bộ; chưa triển khai lên một project hosted.
+Repository đã có client, migration, seed và kiểm tra SQL cục bộ. Chưa có cấu hình Supabase hosted được nhóm kiểm chứng trong thông tin hiện có.
 
 Kiến trúc hiện hành: **React/Vite → Supabase Auth + Data API/RPC + PostgreSQL/RLS + Realtime + Storage riêng tư**. Supabase đã có PostgreSQL, không cần dựng một database rời cho luồng hiện tại. Node/Express hoặc Edge Functions có thể bổ sung cho dịch vụ ngoài cần giữ khóa server như thanh toán/AI; các dịch vụ đó chưa được cấu hình.
 
