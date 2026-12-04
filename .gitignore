@@ -4,3 +4,13 @@
 # Word recovery and lock files
 ~$*
 *.tmp.cvr
+
+# Application dependencies, builds and local test artifacts
+**/node_modules/
+**/dist/
+**/*.tsbuildinfo
+**/test-results/
+**/playwright-report/
+**/.env
+**/.env.*
+!**/.env.example

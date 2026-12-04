@@ -2,6 +2,8 @@
 
 Điểm vào chính là README ở gốc repository. Sắp xếp này đổi vị trí và liên kết tài liệu, không thay đổi nghiệp vụ hoặc viết ứng dụng mới.
 
+**Bổ sung 04/12/2026:** ứng dụng mới ở [apps/web](../apps/web/README.md); kế hoạch triển khai/backend ở [docs/implementation](implementation/README.md), phân công hiện hành ở [team](team/VIBE-CODING-3-DEVELOPERS.md).
+
 ## Nên đọc gì?
 
 1. Muốn code: [PRD](product-requirements/PRD.md) → [quy tắc](product-requirements/BUSINESS-RULES.md) → [User Stories](product-requirements/USER-STORIES.md) → [backlog](product-requirements/PRODUCT-BACKLOG.md).
@@ -32,7 +34,7 @@ Các đường dẫn dưới đây tính từ gốc repo; cột đường dẫn 
 - Bằng chứng kỹ thuật có ngày, nguồn và phiên bản đặt vào `evidence/`. Không sửa ZIP/ảnh/JSON để khớp một kết luận mong muốn.
 - Research ghi rõ nguồn, giả thuyết và mức chưa biết; bộ chuẩn bị theo ngày vào `validation/`. Dữ liệu người thật thô không công khai trong repository.
 - Thư mục `.agents/skills/` giữ cấu trúc chuẩn và nội dung skill; [mục lục skills](../.agents/skills/README.md) chỉ để tra cứu.
-- `prototype/` hiện là HTML demo đã xuất, chưa phải ứng dụng Vibe Coding mới. Chọn vị trí app mới khi nhóm chốt kế hoạch triển khai; không tạo nhầm trong thư mục dự án vku-survey.
+- `prototype/` hiện là HTML demo đã xuất, chưa phải ứng dụng Vibe Coding mới. Từ 04/12 app React mới nằm ở apps/web; không tạo trong thư mục dự án vku-survey.
 
 ## Bảo toàn và giới hạn
 
