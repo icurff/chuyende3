@@ -7,7 +7,7 @@
     "failed": 0
   },
   "databaseChecks": {
-    "passed": 47,
+    "passed": 49,
     "failed": 0,
     "engine": "PGlite PostgreSQL; simulated Auth and Storage context"
   },

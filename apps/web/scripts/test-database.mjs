@@ -268,6 +268,11 @@ try {
       .status === 'completed',
     'record and queue complete in one transaction',
   );
+  await as(ids.staff);
+  ok(
+    (await query("select id from public.portal_entries where kind='record'")).rows.length === 0,
+    'reception cannot read clinical notes',
+  );
   await as(ids.a);
   ok(
     (await query("select id from public.portal_entries where kind='record'")).rows.length === 1,
@@ -308,6 +313,11 @@ try {
   ok(
     (await query('select name from storage.objects where name=$1', [file])).rows.length === 1,
     'patient can read authorized result attachment',
+  );
+  await as(ids.staff);
+  ok(
+    (await query('select name from storage.objects where name=$1', [file])).rows.length === 0,
+    'reception cannot read private clinical attachments',
   );
   await as(ids.b);
   ok(

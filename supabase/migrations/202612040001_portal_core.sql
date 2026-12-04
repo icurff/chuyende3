@@ -78,7 +78,8 @@ create function public.portal_entry_visible(item public.portal_entries) returns 
  select case
  when item.kind='review' then coalesce((item.data->>'approved')::boolean,false) or item.owner_id=auth.uid() or public.portal_role()='admin'
  when item.kind='message' then item.owner_id=auth.uid() or item.peer_id=auth.uid()
- when item.kind in ('record','lab','checkin') then item.owner_id=auth.uid() or public.portal_can_read_request(item.data->>'requestId')
+ when item.kind in ('record','lab') then item.owner_id=auth.uid() or public.portal_role()='admin' or (public.portal_role()='doctor' and public.portal_can_read_request(item.data->>'requestId'))
+ when item.kind='checkin' then item.owner_id=auth.uid() or public.portal_can_read_request(item.data->>'requestId')
  else item.owner_id=auth.uid()
  end
 $$;

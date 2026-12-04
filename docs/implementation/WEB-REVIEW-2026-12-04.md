@@ -4,7 +4,7 @@
 
 - Build TypeScript/Vite thành công; tải nhóm route bằng lazy loading.
 - **16/16 unit test**: schema/quy tắc booking, đổi giờ/idempotency/stale, lịch theo danh mục và hủy.
-- **47/47 kiểm tra PostgreSQL cục bộ**: năm migration, RLS, Auth context, idempotency, chốt slot, tiếp đón/hồ sơ, chat, Storage, duyệt đánh giá và quyền quản trị.
+- **49/49 kiểm tra PostgreSQL cục bộ**: năm migration, RLS, Auth context, idempotency, chốt slot, tiếp đón/hồ sơ, chat, Storage, duyệt đánh giá và quyền quản trị.
 - **24/24 browser test**: 8 kịch bản × desktop 1440×1000, tablet 768×1024, mobile 375×900 trên Chrome headless.
 - Kiểm tra bổ sung điều hướng trang đầu cho bốn vai trò: đạt, không có pageerror trong kịch bản.
 - Đã xem ảnh dashboard desktop/mobile, bác sĩ, gia đình và quản trị. Các nhóm route trong kịch bản không tràn ngang toàn trang.
