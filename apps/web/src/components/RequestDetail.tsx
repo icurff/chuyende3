@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  Ban,
   CalendarDays,
   Check,
   CircleCheck,
@@ -13,25 +14,51 @@ import {
 } from 'lucide-react';
 import { clinicAvailable } from '../portal/availability';
 import { usePortal } from '../data/PortalProvider';
-import { formatDate, slots, type Command } from '../domain/model';
-import { Badge, Empty, ErrorMessage } from './ui';
+import { formatDate, slots, type Command, type Request } from '../domain/model';
+import { today, val } from '../portal/types';
+import { explainError } from '../portal/staffApi';
+import { Badge, ConfirmDialog, Empty, ErrorMessage, QueueBadge } from './ui';
 
 export function RequestDetail({ staff = false }: { staff?: boolean }) {
   const { id } = useParams(),
-    { db, run, catalog } = usePortal();
+    location = useLocation(),
+    { db, run, catalog, entries, reload } = usePortal();
   const record = db?.requests.find((r) => r.id === id);
   const [error, setError] = useState(''),
     [time, setTime] = useState(''),
     [reason, setReason] = useState(''),
-    [showProposal, setShowProposal] = useState(false);
+    [cancelReason, setCancelReason] = useState(''),
+    [showProposal, setShowProposal] = useState(false),
+    [showCancel, setShowCancel] = useState(false),
+    [confirming, setConfirming] = useState(false),
+    [busy, setBusy] = useState(false),
+    [unclear, setUnclear] = useState(false),
+    // Phiên bản người dùng đang xem. Nếu dữ liệu realtime đổi revision → buộc xem lại trước khi thao tác.
+    [seen, setSeen] = useState<number | undefined>(record?.revision);
   const [notice, setNotice] = useState('');
+  useEffect(() => {
+    setSeen(record?.revision);
+    setError('');
+    setNotice('');
+    setShowProposal(false);
+    setShowCancel(false);
+    // Chỉ chạy khi đổi sang yêu cầu khác; revision mới của cùng yêu cầu phải hiện cảnh báo stale.
+  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (seen === undefined && record) setSeen(record.revision);
+  }, [seen, record]);
+  const backList = (location.state as { back?: string } | null)?.back?.startsWith('?')
+    ? '/quan-ly/lich-hen' + (location.state as { back: string }).back
+    : '/quan-ly/lich-hen';
   if (!db) return null;
   if (!record)
     return (
-      <Empty title="Không tìm thấy yêu cầu" back={staff ? '/tiep-nhan' : '/tra-cuu'}>
-        Mã yêu cầu không tồn tại trong hệ thống. Kiểm tra lại mã; dữ liệu có thể đã được đặt lại.
+      <Empty title="Không tìm thấy yêu cầu" back={staff ? '/quan-ly/lich-hen' : '/tra-cuu'}>
+        Mã yêu cầu <code>{id}</code> không tồn tại hoặc tài khoản không có quyền xem. Kiểm tra lại
+        mã; hệ thống không mở yêu cầu gần giống.
       </Empty>
     );
+  const stale = staff && seen !== undefined && seen !== record.revision;
   const doctorRow = catalog.find((d) => d.id === record.doctorId);
   const doctor = {
     name: String(doctorRow?.data.name ?? record.doctorId),
@@ -50,22 +77,47 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
   const canPropose = ['pending', 'reschedule_declined'].includes(record.status) || recovery;
   const blocked =
     record.status === 'reschedule_accepted' ? record.proposal?.time : record.requestedTime;
-  async function act(command: Command) {
+  const checkin = entries.find((e) => e.kind === 'checkin' && val(e, 'requestId') === record.id);
+  const hasRecord = entries.some((e) => e.kind === 'record' && val(e, 'requestId') === record.id);
+  const cancelLock =
+    record.status === 'cancelled'
+      ? 'Yêu cầu đã hủy.'
+      : record.date < today()
+        ? 'Lịch đã qua ngày khám.'
+        : checkin || hasRecord
+          ? 'Người bệnh đã được tiếp đón hoặc đã có phiếu khám.'
+          : '';
+  async function act(command: Command, success = 'Đã lưu thay đổi.'): Promise<Request | undefined> {
+    if (busy) return;
+    setBusy(true);
     setError('');
     setNotice('');
+    setUnclear(false);
     try {
-      await run(command);
-      setNotice('Đã lưu thay đổi.');
+      const saved = await run(command);
+      // Chỉ báo thành công sau khi server/kho dữ liệu trả kết quả đã lưu.
+      setSeen(saved.revision);
+      setNotice(success);
       setShowProposal(false);
+      setShowCancel(false);
       setTime('');
       setReason('');
+      setCancelReason('');
+      return saved;
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Chưa lưu được thay đổi.');
+      const message = explainError(e);
+      setError(message);
+      if (/Mất kết nối/.test(message)) setUnclear(true);
+      throw Error(message);
+    } finally {
+      setBusy(false);
     }
   }
+  const quiet = (p: Promise<unknown>) => void p.catch(() => undefined);
+  const backTo = staff ? backList : '/tra-cuu';
   return (
     <>
-      <Link to={staff ? '/tiep-nhan' : '/tra-cuu'} className="text-link back-link">
+      <Link to={backTo} className="text-link back-link">
         <ArrowLeft size={16} />
         {staff ? 'Danh sách yêu cầu' : 'Tra cứu yêu cầu'}
       </Link>
@@ -85,6 +137,17 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
         </div>
         <Badge status={record.status} />
       </div>
+      {stale && (
+        <div className="warning-note stale-banner" role="alert">
+          <span>
+            Yêu cầu vừa được cập nhật ở nơi khác (phiên bản {seen} → {record.revision}). Xem lại
+            trạng thái và lịch sử bên dưới trước khi thao tác.
+          </span>
+          <button className="button secondary" onClick={() => setSeen(record.revision)}>
+            Tôi đã xem bản mới
+          </button>
+        </div>
+      )}
       {notice && (
         <p className="success-notice" role="status">
           <Check size={17} />
@@ -104,7 +167,9 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
             <div>
               <h2>
                 {record.status === 'confirmed'
-                  ? 'Hẹn gặp bạn tại lịch khám đã chốt'
+                  ? staff
+                    ? 'Lịch đã chốt, chờ tiếp đón đúng ngày'
+                    : 'Hẹn gặp bạn tại lịch khám đã chốt'
                   : record.status === 'reschedule'
                     ? 'Có đề nghị thời gian khám mới'
                     : record.status === 'reschedule_accepted'
@@ -117,7 +182,9 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
               </h2>
               <p className="muted">
                 {record.status === 'confirmed'
-                  ? 'Giờ xác nhận được hiển thị bên dưới. Bạn có thể xem phiếu hẹn trong mục Lịch hẹn.'
+                  ? staff
+                    ? 'Người bệnh xuất trình phiếu hẹn/QR tại quầy tiếp đón trong ngày khám.'
+                    : 'Giờ xác nhận được hiển thị bên dưới. Bạn có thể xem phiếu hẹn trong mục Lịch hẹn.'
                   : record.status === 'reschedule'
                     ? 'Hãy xem giờ được đề nghị và phản hồi. Đồng ý giờ mới vẫn cần lễ tân xác nhận.'
                     : 'Yêu cầu chưa giữ chỗ và chưa phải lịch khám đã xác nhận.'}
@@ -149,6 +216,12 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                 <span>Giờ mong muốn ban đầu</span>
                 <strong>{record.requestedTime}</strong>
               </div>
+              {staff && record.proposal && record.status !== 'confirmed' && (
+                <div>
+                  <span>Giờ đề nghị hiện hành</span>
+                  <strong>{record.proposal.time}</strong>
+                </div>
+              )}
               {record.status === 'confirmed' && (
                 <div className="confirmed-time">
                   <span>Giờ đã xác nhận</span>
@@ -159,6 +232,12 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                 </div>
               )}
             </div>
+            {staff && checkin && (
+              <p className="muted small checkin-line">
+                Tiếp đón: số <strong>{val(checkin, 'queueNumber')}</strong>{' '}
+                <QueueBadge status={val(checkin, 'status')} />
+              </p>
+            )}
           </section>
           {record.proposal && (
             <section className="card proposal-card">
@@ -186,15 +265,18 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                   <div className="inline-actions">
                     <button
                       className="button"
+                      disabled={busy}
                       onClick={() =>
-                        act({
-                          type: 'respond',
-                          id: record.id,
-                          revision: record.revision,
-                          proposalId: record.proposal!.id,
-                          accept: true,
-                          operationId: crypto.randomUUID(),
-                        })
+                        quiet(
+                          act({
+                            type: 'respond',
+                            id: record.id,
+                            revision: record.revision,
+                            proposalId: record.proposal!.id,
+                            accept: true,
+                            operationId: crypto.randomUUID(),
+                          }),
+                        )
                       }
                     >
                       <Check size={16} />
@@ -202,15 +284,18 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                     </button>
                     <button
                       className="button secondary"
+                      disabled={busy}
                       onClick={() =>
-                        act({
-                          type: 'respond',
-                          id: record.id,
-                          revision: record.revision,
-                          proposalId: record.proposal!.id,
-                          accept: false,
-                          operationId: crypto.randomUUID(),
-                        })
+                        quiet(
+                          act({
+                            type: 'respond',
+                            id: record.id,
+                            revision: record.revision,
+                            proposalId: record.proposal!.id,
+                            accept: false,
+                            operationId: crypto.randomUUID(),
+                          }),
+                        )
                       }
                     >
                       Giữ yêu cầu giờ ban đầu
@@ -231,7 +316,7 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
             </section>
           )}
           {staff && (
-            <section className="card processing-card">
+            <section className="card processing-card" aria-busy={busy}>
               <div className="card-title">
                 <h2>
                   <Send size={19} />
@@ -241,10 +326,11 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
               {canConfirm ? (
                 <>
                   <p className="muted">
-                    Giờ cần xác nhận: <strong>{currentTime}</strong> ·{' '}
+                    Giờ cần xác nhận: <strong>{currentTime}</strong>
+                    {record.status === 'reschedule_accepted' && ' (giờ người đặt đã đồng ý)'} ·{' '}
                     {slotFree
-                      ? 'Hiện còn chỗ trong lịch mẫu.'
-                      : 'Đã hết chỗ; cần chọn giờ thay thế.'}
+                      ? 'Hiện còn chỗ trong lịch.'
+                      : 'Đã hết chỗ hoặc bác sĩ ngừng nhận; cần chọn giờ thay thế.'}
                   </p>
                   {recovery && (
                     <p className="warning-note">
@@ -254,15 +340,8 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                   <div className="inline-actions">
                     <button
                       className="button"
-                      disabled={!slotFree}
-                      onClick={() =>
-                        act({
-                          type: 'confirm',
-                          id: record.id,
-                          revision: record.revision,
-                          operationId: crypto.randomUUID(),
-                        })
-                      }
+                      disabled={!slotFree || busy || stale}
+                      onClick={() => setConfirming(true)}
                     >
                       <Check size={16} />
                       Xác nhận lịch khám
@@ -270,6 +349,8 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                     {canPropose && (
                       <button
                         className="button secondary"
+                        disabled={busy || stale}
+                        aria-expanded={showProposal}
                         onClick={() => setShowProposal(!showProposal)}
                       >
                         <RefreshCw size={16} />
@@ -281,8 +362,10 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
               ) : (
                 <p className="muted">
                   {record.status === 'reschedule'
-                    ? 'Chờ người đặt phản hồi trước khi xử lý tiếp.'
-                    : 'Yêu cầu đã kết thúc; các thao tác được khóa.'}
+                    ? 'Chờ người đặt phản hồi trước khi xử lý tiếp. Không thể gửi đề nghị chồng lên vòng đang chờ.'
+                    : record.status === 'confirmed'
+                      ? 'Lịch đã chốt. Không đổi giờ đã chốt; nếu cần, hủy theo điều kiện và để người đặt gửi yêu cầu mới.'
+                      : 'Yêu cầu đã kết thúc; các thao tác được khóa.'}
                 </p>
               )}
               {showProposal && canPropose && (
@@ -290,14 +373,19 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                   className="proposal-form"
                   onSubmit={(e) => {
                     e.preventDefault();
-                    act({
-                      type: 'propose',
-                      id: record.id,
-                      revision: record.revision,
-                      time,
-                      reason,
-                      operationId: crypto.randomUUID(),
-                    });
+                    quiet(
+                      act(
+                        {
+                          type: 'propose',
+                          id: record.id,
+                          revision: record.revision,
+                          time,
+                          reason,
+                          operationId: crypto.randomUUID(),
+                        },
+                        'Đã gửi đề nghị ' + time + '. Chờ người đặt phản hồi.',
+                      ),
+                    );
                   }}
                 >
                   <label>
@@ -325,22 +413,87 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                       placeholder="Lý do đề nghị thời gian khác"
                     />
                   </label>
-                  <button className="button">
+                  <button className="button" disabled={busy || stale || !time || !reason.trim()}>
                     <Send size={16} />
-                    Gửi đề nghị mới
+                    {busy ? 'Đang gửi…' : 'Gửi đề nghị mới'}
                   </button>
                 </form>
+              )}
+              {record.status !== 'cancelled' && (
+                <div className="cancel-zone">
+                  {!showCancel ? (
+                    <button
+                      className="text-link danger-link"
+                      disabled={!!cancelLock || busy || stale}
+                      title={cancelLock || undefined}
+                      onClick={() => setShowCancel(true)}
+                    >
+                      <Ban size={15} />
+                      Hủy yêu cầu thay người đặt
+                    </button>
+                  ) : (
+                    <form
+                      className="proposal-form"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        quiet(
+                          act(
+                            {
+                              type: 'cancel',
+                              id: record.id,
+                              revision: record.revision,
+                              reason: cancelReason,
+                              operationId: crypto.randomUUID(),
+                            },
+                            'Đã hủy yêu cầu. Lịch sử được giữ nguyên.',
+                          ),
+                        );
+                      }}
+                    >
+                      <label>
+                        Lý do hủy (người đặt sẽ thấy)
+                        <textarea
+                          rows={2}
+                          required
+                          value={cancelReason}
+                          onChange={(e) => setCancelReason(e.target.value)}
+                          placeholder="Ví dụ: người đặt gọi điện xin hủy"
+                        />
+                      </label>
+                      <div className="inline-actions">
+                        <button
+                          type="button"
+                          className="button secondary"
+                          disabled={busy}
+                          onClick={() => setShowCancel(false)}
+                        >
+                          Không hủy
+                        </button>
+                        <button className="button danger" disabled={busy || !cancelReason.trim()}>
+                          {busy ? 'Đang hủy…' : 'Xác nhận hủy'}
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                  {cancelLock && <p className="muted small">Không thể hủy: {cancelLock}</p>}
+                </div>
               )}
             </section>
           )}
           <ErrorMessage>{error}</ErrorMessage>
+          {unclear && (
+            <button className="button secondary" onClick={() => void reload()}>
+              <RefreshCw size={15} />
+              Tải lại để kiểm tra kết quả
+            </button>
+          )}
           <section className="card">
             <div className="card-title">
               <h2>
                 <Clock3 size={19} />
                 Lịch sử xử lý
               </h2>
-              <span className="small muted">Lịch sử cập nhật</span>
+              <span className="small muted">{record.events.length} sự kiện</span>
             </div>
             <ol className="timeline">
               {[...record.events].reverse().map((e) => (
@@ -349,7 +502,7 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                   <div>
                     <strong>{e.detail}</strong>
                     <p className="small muted">
-                      {e.role === 'staff' ? 'Lễ tân' : 'Người đặt'} ·{' '}
+                      {e.role === 'staff' ? 'Nhân viên' : 'Người đặt'} ·{' '}
                       {new Intl.DateTimeFormat('vi-VN', {
                         dateStyle: 'short',
                         timeStyle: 'short',
@@ -396,15 +549,17 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
             </div>
           </section>
           <section className="next-card">
-            <h3>{staff ? 'Thử luồng với người đặt' : 'Theo dõi lịch hẹn'}</h3>
+            <h3>{staff ? 'Bước tiếp theo' : 'Theo dõi lịch hẹn'}</h3>
             <p>
               {staff
-                ? 'Mở yêu cầu ở vai trò người đặt để thử phản hồi đề nghị đổi giờ.'
+                ? record.status === 'confirmed'
+                  ? 'Đến ngày khám, tiếp đón bằng mã yêu cầu hoặc QR để cấp số thứ tự.'
+                  : 'Người đặt nhận thay đổi trong mục Lịch hẹn của họ.'
                 : 'Lưu mã yêu cầu để tìm lại trên cùng trình duyệt. Kiểm tra trạng thái trước khi đến khám.'}
             </p>
             {staff ? (
-              <Link className="text-link" to={'/yeu-cau/' + record.id}>
-                Xem phía người đặt →
+              <Link className="text-link" to="/quan-ly/tiep-don">
+                Mở quầy tiếp đón →
               </Link>
             ) : (
               <Link className="text-link" to="/dat-lich">
@@ -414,6 +569,39 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
           </section>
         </aside>
       </div>
+      {confirming && currentTime && (
+        <ConfirmDialog
+          title="Xác nhận lịch khám?"
+          confirmLabel={'Chốt ' + currentTime}
+          onCancel={() => setConfirming(false)}
+          onConfirm={async () => {
+            await act(
+              {
+                type: 'confirm',
+                id: record.id,
+                revision: record.revision,
+                operationId: crypto.randomUUID(),
+              },
+              'Đã xác nhận lịch khám lúc ' + currentTime + '.',
+            );
+            setConfirming(false);
+          }}
+        >
+          <p>
+            <strong>{record.patientName}</strong> · {doctor.name}
+          </p>
+          <p>
+            {formatDate(record.date)} lúc <strong>{currentTime}</strong>
+            {record.status === 'reschedule_accepted'
+              ? ` (giờ đề nghị đã được đồng ý; giờ gốc ${record.requestedTime})`
+              : ' (giờ mong muốn ban đầu)'}
+          </p>
+          <p className="muted small">
+            Hệ thống kiểm tra lại chỗ trống tại thời điểm lưu. Nếu đã có người chốt trước, thao tác
+            bị từ chối và yêu cầu không thay đổi.
+          </p>
+        </ConfirmDialog>
+      )}
     </>
   );
 }

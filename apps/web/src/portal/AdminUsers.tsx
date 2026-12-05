@@ -1,44 +1,65 @@
-import { useEffect, useState } from 'react';
-import { Users } from 'lucide-react';
-import { supabase } from '../lib/supabase';
-import { Heading, NoData, Notice } from './ui';
+import { useCallback, useEffect, useState } from 'react';
+import { RefreshCw, Users } from 'lucide-react';
+import { usePortal } from '../data/PortalProvider';
+import { ConfirmDialog } from '../components/ui';
+import { Heading, NoData, Notice, SearchInput } from './ui';
 import { roleLabels, type Role } from './types';
-type Member = { id: string; display_name: string; role: Role; phone: string };
+import {
+  explainError,
+  isMockBackend,
+  listAccounts,
+  setAccountRole,
+  type Account,
+} from './staffApi';
+
+/** FE2-10 — Danh sách tài khoản và cấp vai trò. Quyền thật do server quyết định. */
 export function AdminUsers() {
-  const [members, setMembers] = useState<Member[]>([]),
+  const { profile } = usePortal();
+  const [members, setMembers] = useState<Account[] | null>(null),
     [error, setError] = useState(''),
     [notice, setNotice] = useState(''),
-    [busy, setBusy] = useState(''),
-    [selection, setSelection] = useState<Record<string, Role>>({});
-  async function load() {
-    if (!supabase) return;
-    const result = await supabase.rpc('portal_admin_users');
-    if (result.error) {
-      setError(result.error.message);
-      return;
+    [loading, setLoading] = useState(true),
+    [query, setQuery] = useState(''),
+    [roleFilter, setRoleFilter] = useState<Role | 'all'>('all'),
+    [selection, setSelection] = useState<Record<string, Role>>({}),
+    [pending, setPending] = useState<{ member: Account; next: Role } | null>(null);
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      setMembers(await listAccounts(profile?.role));
+      setSelection({});
+    } catch (err) {
+      setError(explainError(err));
+      setMembers(null);
+    } finally {
+      setLoading(false);
     }
-    setMembers(result.data ?? []);
-  }
+  }, [profile?.role]);
   useEffect(() => {
     void load();
-  }, []);
-  async function update(member: Member) {
-    if (!supabase) return;
-    setBusy(member.id);
+  }, [load]);
+  const adminCount = members?.filter((m) => m.role === 'admin').length ?? 0;
+  const q = query.trim().toLocaleLowerCase('vi');
+  const list = (members ?? []).filter(
+    (m) =>
+      (roleFilter === 'all' || m.role === roleFilter) &&
+      [m.display_name, m.id, m.phone].some((v) => (v ?? '').toLocaleLowerCase('vi').includes(q)),
+  );
+  async function apply(member: Account, next: Role) {
     setError('');
+    setNotice('');
     try {
-      const result = await supabase.rpc('portal_set_role', {
-        target_id: member.id,
-        new_role: selection[member.id] ?? member.role,
-        expected_role: member.role,
-      });
-      if (result.error) throw result.error;
-      setNotice('Đã cập nhật quyền cho ' + member.display_name + '.');
+      // expected_role = vai trò đang hiển thị → server từ chối nếu người khác vừa đổi (stale).
+      await setAccountRole(profile?.role, member.id, next, member.role);
+      setNotice(
+        `Đã đổi vai trò của ${member.display_name}: ${roleLabels[member.role]} → ${roleLabels[next]}.`,
+      );
+      setPending(null);
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Không thể cập nhật quyền.');
-    } finally {
-      setBusy('');
+      const message = explainError(err);
+      if (/người khác cập nhật/.test(message)) await load();
+      throw Error(message);
     }
   }
   return (
@@ -47,59 +68,133 @@ export function AdminUsers() {
         overline="QUẢN TRỊ TRUY CẬP"
         title="Tài khoản & phân quyền"
         description="Cấp quyền người bệnh, lễ tân, bác sĩ hoặc quản trị cho tài khoản đã đăng ký."
+        action={
+          <button className="button secondary" onClick={() => void load()} disabled={loading}>
+            <RefreshCw size={16} />
+            Tải lại
+          </button>
+        }
       />
+      {isMockBackend && (
+        <p className="warning-note" role="status">
+          Chưa kết nối Supabase — đang dùng danh sách tài khoản <strong>mẫu</strong> để thử giao
+          diện. Thay đổi ở đây không tạo hay cấp quyền cho người dùng thật, và không đổi vai trò của
+          phiên xem thử hiện tại.
+        </p>
+      )}
       <Notice error>{error}</Notice>
       <Notice>{notice}</Notice>
-      {!supabase ? (
+      <div className="list-toolbar catalog-toolbar">
+        <SearchInput value={query} onChange={setQuery} placeholder="Tìm tên, UID hoặc số liên hệ" />
+        <label className="inline-filter">
+          Vai trò
+          <select
+            value={roleFilter}
+            onChange={(e) => setRoleFilter(e.target.value as Role | 'all')}
+          >
+            <option value="all">Tất cả</option>
+            {Object.entries(roleLabels).map(([value, label]) => (
+              <option value={value} key={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {loading && !members ? (
+        <section className="card loading-state">
+          <span className="loading-spinner" />
+        </section>
+      ) : members === null ? (
         <section className="card">
-          <NoData title="Cần kết nối Supabase để quản lý tài khoản">
-            Tài khoản thật được tạo qua Supabase Auth. Công cụ xem vai trò cục bộ không tạo hoặc cấp
-            quyền cho người dùng thật.
+          <NoData title="Chưa tải được danh sách tài khoản">
+            Chỉ quản trị viên mới xem được danh sách. Kiểm tra kết nối rồi bấm “Tải lại”.
           </NoData>
         </section>
-      ) : members.length ? (
+      ) : list.length ? (
         <div className="management-list">
-          {members.map((m) => (
-            <article className="card management-row" key={m.id}>
-              <span className="quick-icon blue">
-                <Users size={23} />
-              </span>
-              <div>
-                <h3>{m.display_name}</h3>
-                <code>{m.id}</code>
-                <p>{m.phone || 'Chưa có số liên hệ'}</p>
-              </div>
-              <label>
-                Vai trò
-                <select
-                  aria-label={'Vai trò của ' + m.display_name}
-                  value={selection[m.id] ?? m.role}
-                  onChange={(e) => setSelection({ ...selection, [m.id]: e.target.value as Role })}
+          {list.map((m) => {
+            const chosen = selection[m.id] ?? m.role;
+            const lastAdmin = m.role === 'admin' && adminCount <= 1;
+            return (
+              <article className="card management-row" key={m.id}>
+                <span className="quick-icon blue" aria-hidden="true">
+                  <Users size={23} />
+                </span>
+                <div>
+                  <h3>
+                    {m.display_name}
+                    {m.id === profile?.id && <span className="soft-tag">Bạn</span>}
+                  </h3>
+                  <code>{m.id}</code>
+                  <p>
+                    {roleLabels[m.role]} · {m.phone || 'Chưa có số liên hệ'}
+                  </p>
+                  {lastAdmin && (
+                    <small className="muted">Quản trị viên cuối cùng — không thể hạ quyền.</small>
+                  )}
+                </div>
+                <label>
+                  Vai trò mới
+                  <select
+                    aria-label={'Vai trò của ' + m.display_name}
+                    value={chosen}
+                    onChange={(e) => setSelection({ ...selection, [m.id]: e.target.value as Role })}
+                  >
+                    {Object.entries(roleLabels).map(([value, label]) => (
+                      <option value={value} key={value} disabled={lastAdmin && value !== 'admin'}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button
+                  className="button secondary"
+                  disabled={!!pending || chosen === m.role}
+                  onClick={() => setPending({ member: m, next: chosen })}
                 >
-                  {Object.entries(roleLabels).map(([value, label]) => (
-                    <option value={value} key={value}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <button
-                className="button secondary"
-                disabled={!!busy || (selection[m.id] ?? m.role) === m.role}
-                onClick={() => void update(m)}
-              >
-                {busy === m.id ? 'Đang lưu…' : 'Lưu quyền'}
-              </button>
-            </article>
-          ))}
+                  Lưu quyền
+                </button>
+              </article>
+            );
+          })}
         </div>
       ) : (
-        <NoData title="Chưa tải được danh sách tài khoản" />
+        <NoData title="Không có tài khoản khớp bộ lọc" />
       )}
       <div className="info-panel">
         Không thể hạ quyền quản trị viên cuối cùng. Quyền được kiểm tra tại database; thay đổi giao
-        diện hoặc metadata tài khoản không cấp thêm quyền.
+        diện hoặc metadata tài khoản không cấp thêm quyền. Tài khoản mới đăng ký luôn là Người bệnh.
       </div>
+      {pending && (
+        <ConfirmDialog
+          title="Đổi vai trò tài khoản?"
+          confirmLabel="Đổi vai trò"
+          danger={pending.member.role === 'admin' || pending.next === 'admin'}
+          onCancel={() => setPending(null)}
+          onConfirm={() => apply(pending.member, pending.next)}
+        >
+          <p>
+            <strong>{pending.member.display_name}</strong>: {roleLabels[pending.member.role]} →{' '}
+            <strong>{roleLabels[pending.next]}</strong>
+          </p>
+          {pending.next === 'admin' && (
+            <p className="warning-note">
+              Quản trị viên có toàn quyền danh mục, tài khoản và dữ liệu chuyên môn.
+            </p>
+          )}
+          {pending.member.id === profile?.id && (
+            <p className="warning-note">
+              Bạn đang đổi vai trò của chính mình; có thể mất quyền vào trang này.
+            </p>
+          )}
+          {pending.next === 'doctor' && (
+            <p className="muted small">
+              Sau khi cấp, gắn UID này vào hồ sơ bác sĩ ở “Quản lý bác sĩ” để bác sĩ thấy lịch.
+            </p>
+          )}
+        </ConfirmDialog>
+      )}
     </>
   );
 }

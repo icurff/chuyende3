@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { PortalProvider, usePortal } from './data/PortalProvider';
-import { Shell, Access } from './components/Shell';
+import { Shell, Access, NotFound } from './components/Shell';
 import { Booking } from './pages/Booking';
 import { Lookup } from './pages/Lookup';
 import { Reception } from './pages/Reception';
@@ -79,7 +79,6 @@ const Analytics = lazy(() => import('./portal/StaffPages').then((m) => ({ defaul
 const ClinicalRecords = lazy(() =>
   import('./portal/StaffPages').then((m) => ({ default: m.ClinicalRecords })),
 );
-import { NoData } from './portal/ui';
 const AdminUsers = lazy(() =>
   import('./portal/AdminUsers').then((m) => ({ default: m.AdminUsers })),
 );
@@ -176,19 +175,7 @@ export default function App() {
                 <Route path="/chuyen-mon/benh-nhan/:id" element={<PatientDetail />} />
                 <Route path="/chuyen-mon/ho-so" element={<ClinicalRecords />} />
               </Route>
-              <Route
-                path="*"
-                element={
-                  <NoData
-                    title="Không tìm thấy trang"
-                    action={
-                      <a className="button" href="/tong-quan">
-                        Về trang tổng quan
-                      </a>
-                    }
-                  />
-                }
-              />
+              <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
         </Suspense>

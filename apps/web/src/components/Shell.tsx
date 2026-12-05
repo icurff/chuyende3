@@ -88,19 +88,31 @@ export function Shell() {
     setMenu(false);
     window.scrollTo(0, 0);
   }, [location.pathname]);
+  useEffect(() => {
+    if (!menu) return;
+    const close = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenu(false);
+    };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [menu]);
+  const searchTarget =
+    role === 'doctor'
+      ? '/chuyen-mon/benh-nhan?q='
+      : role === 'reception' || role === 'admin'
+        ? '/quan-ly/lich-hen?q='
+        : '/bac-si?q=';
+  const searchLabel = staff ? 'Tìm mã yêu cầu, tên người khám…' : 'Tìm bác sĩ, chuyên khoa…';
   const search = (e: FormEvent) => {
     e.preventDefault();
-    navigate('/bac-si?q=' + encodeURIComponent(query));
+    navigate(searchTarget + encodeURIComponent(query.trim()));
     setQuery('');
   };
   return (
     <div className={'app portal-app ' + (menu ? 'menu-open' : '')}>
       <button className="menu-backdrop" aria-label="Đóng menu" onClick={() => setMenu(false)} />
       <aside className="sidebar">
-        <Link
-          className="brand"
-          to={staff ? (role === 'doctor' ? '/chuyen-mon' : '/quan-ly') : '/tong-quan'}
-        >
+        <Link className="brand" to={homeFor(role)}>
           <span className="brand-mark">
             <Activity size={27} />
           </span>
@@ -158,7 +170,8 @@ export function Shell() {
             <button
               className="mobile-menu icon-button"
               onClick={() => setMenu(!menu)}
-              aria-label="Mở menu"
+              aria-label={menu ? 'Đóng menu' : 'Mở menu'}
+              aria-expanded={menu}
             >
               {menu ? <X /> : <Menu />}
             </button>
@@ -174,8 +187,8 @@ export function Shell() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Tìm bác sĩ, chuyên khoa…"
-              aria-label="Tìm bác sĩ, chuyên khoa"
+              placeholder={searchLabel}
+              aria-label={searchLabel}
             />
           </form>
           <div className="top-actions">
@@ -307,6 +320,18 @@ export function Shell() {
     </div>
   );
 }
+/** Trang chủ theo vai trò — dùng cho logo, 404 và trang không có quyền. */
+export function homeFor(role?: Role) {
+  return role === 'doctor'
+    ? '/chuyen-mon'
+    : role === 'admin' || role === 'reception'
+      ? '/quan-ly'
+      : '/tong-quan';
+}
+/**
+ * Guard giao diện: chỉ ẩn/chặn điều hướng cho đúng vai trò.
+ * KHÔNG thay thế kiểm tra quyền ở server (RLS/RPC) — dữ liệu vẫn phải bị từ chối tại database.
+ */
 export function Access({ roles }: { roles?: Role[] }) {
   const { profile, isCloud, loading } = usePortal();
   const location = useLocation();
@@ -315,14 +340,33 @@ export function Access({ roles }: { roles?: Role[] }) {
     return <Navigate to={'/dang-nhap?next=' + encodeURIComponent(location.pathname)} replace />;
   if (roles && profile && !roles.includes(profile.role))
     return (
-      <section className="card empty">
-        <ShieldCheck size={32} />
+      <section className="card empty" role="alert">
+        <ShieldCheck size={32} aria-hidden="true" />
         <h1>Không có quyền truy cập</h1>
-        <p>Trang này dành cho {roles.map((r) => roleLabels[r]).join(', ')}.</p>
-        <Link className="button" to="/tong-quan">
-          Về trang tổng quan
+        <p>
+          Trang này dành cho {roles.map((r) => roleLabels[r]).join(', ')}. Tài khoản hiện tại có vai
+          trò {roleLabels[profile.role]}.
+        </p>
+        <Link className="button" to={homeFor(profile.role)}>
+          Về trang làm việc của tôi
         </Link>
       </section>
     );
   return <Outlet />;
+}
+export function NotFound() {
+  const { profile } = usePortal();
+  const location = useLocation();
+  return (
+    <section className="card empty">
+      <Search size={32} aria-hidden="true" />
+      <h1>Không tìm thấy trang</h1>
+      <p>
+        Đường dẫn <code>{location.pathname}</code> không tồn tại hoặc đã được đổi.
+      </p>
+      <Link className="button" to={homeFor(profile?.role)}>
+        Về trang làm việc của tôi
+      </Link>
+    </section>
+  );
 }
