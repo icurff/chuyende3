@@ -74,7 +74,7 @@ Sau mỗi phiên thật, chỉ cập nhật khi có ghi chép được phép s�
 | Tài liệu | Khuyến nghị FE1-01 | Lý do |
 |---|---|---|
 | [Product Vision](product-vision-v2.md) | Giữ nguyên; tiếp tục gắn nhãn giá trị dự kiến | Vision đã nói rõ giá trị là định hướng cần kiểm chứng và không tuyên bố giảm chờ/chi phí hay cải thiện kết quả |
-| [P01](user-personas.md#p01) | Giữ nguyên proto-persona; không thêm tuổi, tên, trích dẫn hoặc tần suất | Persona hiện đã ghi rõ là giả thuyết và có mục “điểm cần kiểm chứng” |
+| [P01](user-personas.md) | Giữ nguyên proto-persona; không thêm tuổi, tên, trích dẫn hoặc tần suất | Persona hiện đã ghi rõ là giả thuyết và có mục “điểm cần kiểm chứng” |
 | [Customer Journey](customer-journey-map.md) | Giữ nguyên như hành trình giải pháp dự kiến; chưa đổi thành “hiện trạng” | Journey hiện đã nêu rõ quy trình thực tế cần phỏng vấn/quan sát và các điểm cần kiểm chứng |
 
 **Điều kiện để đề xuất sửa:** có bằng chứng từ người tham gia phù hợp với đúng vai trò; mô tả sự việc đã xảy ra; phân biệt lời kể/quan sát với suy luận; ghi cả phản chứng và giới hạn. Nếu dữ liệu mới mâu thuẫn, cập nhật giả thuyết và giải thích lý do thay vì làm cho bằng chứng khớp với thiết kế sẵn có.
