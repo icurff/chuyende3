@@ -30,7 +30,7 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
     [cancelReason, setCancelReason] = useState(''),
     [showProposal, setShowProposal] = useState(false),
     [showCancel, setShowCancel] = useState(false),
-    [confirming, setConfirming] = useState(false),
+    [confirming, setConfirming] = useState<{ id: string; revision: number } | null>(null),
     [busy, setBusy] = useState(false),
     [unclear, setUnclear] = useState(false),
     // Phiên bản người dùng đang xem. Nếu dữ liệu realtime đổi revision → buộc xem lại trước khi thao tác.
@@ -341,7 +341,7 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                     <button
                       className="button"
                       disabled={!slotFree || busy || stale}
-                      onClick={() => setConfirming(true)}
+                      onClick={() => setConfirming({ id: record.id, revision: record.revision })}
                     >
                       <Check size={16} />
                       Xác nhận lịch khám
@@ -569,39 +569,43 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
           </section>
         </aside>
       </div>
-      {confirming && currentTime && (
-        <ConfirmDialog
-          title="Xác nhận lịch khám?"
-          confirmLabel={'Chốt ' + currentTime}
-          onCancel={() => setConfirming(false)}
-          onConfirm={async () => {
-            await act(
-              {
-                type: 'confirm',
-                id: record.id,
-                revision: record.revision,
-                operationId: crypto.randomUUID(),
-              },
-              'Đã xác nhận lịch khám lúc ' + currentTime + '.',
-            );
-            setConfirming(false);
-          }}
-        >
-          <p>
-            <strong>{record.patientName}</strong> · {doctor.name}
-          </p>
-          <p>
-            {formatDate(record.date)} lúc <strong>{currentTime}</strong>
-            {record.status === 'reschedule_accepted'
-              ? ` (giờ đề nghị đã được đồng ý; giờ gốc ${record.requestedTime})`
-              : ' (giờ mong muốn ban đầu)'}
-          </p>
-          <p className="muted small">
-            Hệ thống kiểm tra lại chỗ trống tại thời điểm lưu. Nếu đã có người chốt trước, thao tác
-            bị từ chối và yêu cầu không thay đổi.
-          </p>
-        </ConfirmDialog>
-      )}
+      {confirming &&
+        confirming.id === record.id &&
+        confirming.revision === record.revision &&
+        !stale &&
+        currentTime && (
+          <ConfirmDialog
+            title="Xác nhận lịch khám?"
+            confirmLabel={'Chốt ' + currentTime}
+            onCancel={() => setConfirming(null)}
+            onConfirm={async () => {
+              await act(
+                {
+                  type: 'confirm',
+                  id: confirming.id,
+                  revision: confirming.revision,
+                  operationId: crypto.randomUUID(),
+                },
+                'Đã xác nhận lịch khám lúc ' + currentTime + '.',
+              );
+              setConfirming(null);
+            }}
+          >
+            <p>
+              <strong>{record.patientName}</strong> · {doctor.name}
+            </p>
+            <p>
+              {formatDate(record.date)} lúc <strong>{currentTime}</strong>
+              {record.status === 'reschedule_accepted'
+                ? ` (giờ đề nghị đã được đồng ý; giờ gốc ${record.requestedTime})`
+                : ' (giờ mong muốn ban đầu)'}
+            </p>
+            <p className="muted small">
+              Hệ thống kiểm tra lại chỗ trống tại thời điểm lưu. Nếu đã có người chốt trước, thao
+              tác bị từ chối và yêu cầu không thay đổi.
+            </p>
+          </ConfirmDialog>
+        )}
     </>
   );
 }

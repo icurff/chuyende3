@@ -293,3 +293,31 @@ export function canSeeRequest(
   return false;
 }
 export const isToday = (date: string) => date === today();
+
+/** Reserve the tab during the click, then navigate after private URL resolution. */
+export async function openLabWindow(entry: Entry): Promise<void> {
+  const tab = window.open('about:blank', '_blank');
+  if (!tab)
+    throw Error(
+      'Tr\u00ecnh duy\u1ec7t \u0111\u00e3 ch\u1eb7n c\u1eeda s\u1ed5. H\u00e3y cho ph\u00e9p m\u1edf t\u1ec7p v\u00e0 th\u1eed l\u1ea1i.',
+    );
+  tab.opener = null;
+  let objectUrl = '';
+  try {
+    let url = await openLabFile(entry);
+    if (url.startsWith('data:')) {
+      const response = await fetch(url);
+      objectUrl = URL.createObjectURL(await response.blob());
+      url = objectUrl;
+    }
+    tab.location.replace(url);
+    if (objectUrl) {
+      const disposable = objectUrl;
+      window.setTimeout(() => URL.revokeObjectURL(disposable), 60_000);
+    }
+  } catch (error) {
+    tab.close();
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    throw error;
+  }
+}

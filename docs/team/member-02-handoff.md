@@ -24,7 +24,7 @@ Mọi kết quả dưới đây chạy ở **chế độ cục bộ** (chưa có
 - `npx tsc -b`: không lỗi
 - `npm test`: 27/27 pass (11 test mới trong `staffFilters.test.ts`)
 - `npm run build`: thành công
-- `npm run test:e2e`: 27/27 pass (9 kịch bản × desktop/tablet/mobile)
+- `npm run test:e2e`: 33/33 pass (11 kịch bản × desktop/tablet/mobile)
 
 ## Tình trạng theo task
 
@@ -60,3 +60,9 @@ Mọi kết quả dưới đây chạy ở **chế độ cục bộ** (chưa có
 - [x] Focus nhìn thấy được; Esc đóng menu; dialog dùng `<dialog>` gốc
 - [x] Route không tồn tại / không có quyền có đường quay về trang của đúng vai trò
 - [ ] Rà tương phản màu của badge (cỡ chữ 9px) cùng TV1
+
+## Sửa lỗi sau review
+
+- Hộp xác nhận giữ mã yêu cầu/revision lúc mở; đóng khi dữ liệu thay đổi, yêu cầu xem lại trước khi chốt.
+- Hai màn bác sĩ dùng chung hàm mở tệp: mở tab trong sự kiện bấm, tệp cục bộ dùng Blob URL, báo lỗi khi popup bị chặn và dọn tài nguyên khi lỗi.
+- Kiểm tra: build và 27 unit test đạt; 33 E2E đạt trên desktop/tablet/mobile, gồm hai kịch bản chống tái phát. Kết quả thuộc môi trường cục bộ.

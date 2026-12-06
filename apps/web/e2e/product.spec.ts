@@ -406,3 +406,108 @@ test('corrupt local data blocks actions and empty data is not silently replaced'
   await page.getByRole('button', { name: 'Khôi phục', exact: true }).click();
   await expect(page.locator('.health-hero')).toBeVisible();
 });
+
+test('confirmation closes when another tab changes the appointment revision', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/tong-quan');
+  const id = await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('antam.portal.local.v2')!);
+    return s.db.requests.find((r: { status: string }) => r.status === 'pending').id;
+  });
+  await role(page, 'reception');
+  await page.goto('/quan-ly/lich-hen/' + id);
+  await page
+    .getByRole('button', { name: 'X\u00e1c nh\u1eadn l\u1ecbch kh\u00e1m', exact: true })
+    .click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  const other = await context.newPage();
+  await other.goto('/tong-quan');
+  await other.evaluate(async (id: string) => {
+    // Exercise actual domain transitions, emulating an update from a second desk and the patient.
+    // @ts-expect-error Vite browser module path, not a TypeScript filesystem import.
+    const { execute } = await import('/src/domain/model.ts');
+    const key = 'antam.portal.local.v2';
+    const state = JSON.parse(localStorage.getItem(key)!);
+    const r = state.db.requests.find((r: { id: string }) => r.id === id);
+    let next = execute(state.db, {
+      type: 'propose',
+      id,
+      revision: r.revision,
+      time: '10:30',
+      reason: 'QA concurrent update',
+      operationId: crypto.randomUUID(),
+    });
+    next = execute(next.db, {
+      type: 'respond',
+      id,
+      revision: next.request.revision,
+      proposalId: next.request.proposal.id,
+      accept: true,
+      operationId: crypto.randomUUID(),
+    });
+    state.db = next.db;
+    localStorage.setItem(key, JSON.stringify(state));
+  }, id);
+  await expect(page.locator('.stale-banner')).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(
+    page.getByRole('button', { name: 'X\u00e1c nh\u1eadn l\u1ecbch kh\u00e1m', exact: true }),
+  ).toBeDisabled();
+  await page.locator('.stale-banner button').click();
+  await page
+    .getByRole('button', { name: 'X\u00e1c nh\u1eadn l\u1ecbch kh\u00e1m', exact: true })
+    .click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Ch\u1ed1t 10:30' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('.confirmed-time')).toContainText('10:30');
+  await other.close();
+});
+
+test('staff attachments open as viewable blobs and blocked popups show an error', async ({
+  page,
+}) => {
+  await page.goto('/tong-quan');
+  const id = await page.evaluate(() => {
+    const key = 'antam.portal.local.v2';
+    const state = JSON.parse(localStorage.getItem(key)!);
+    const r = state.db.requests.find((r: { status: string }) => r.status === 'confirmed');
+    state.profile = { ...state.profile, id: 'doctor-lan', role: 'doctor' };
+    const canvas = document.createElement('canvas');
+    canvas.width = 10;
+    canvas.height = 10;
+    state.entries.push({
+      id: 'qa-attachment-review',
+      kind: 'lab',
+      ownerId: 'local-patient',
+      revision: 1,
+      createdAt: new Date().toISOString(),
+      data: {
+        requestId: r.id,
+        title: 'QA attachment',
+        filePath: 'mock://qa/image.png',
+        fileData: canvas.toDataURL('image/png'),
+      },
+    });
+    localStorage.setItem(key, JSON.stringify(state));
+    return r.id;
+  });
+  for (const route of ['/chuyen-mon/ho-so?request=' + id, '/chuyen-mon/benh-nhan/' + id]) {
+    await page.goto(route);
+    const opened = page.waitForEvent('popup');
+    await page.getByRole('button', { name: /M\u1edf t\u1ec7p/ }).click();
+    const popup = await opened;
+    await expect(popup).toHaveURL(/^blob:/);
+    await expect(popup.locator('img')).toBeVisible();
+    expect(
+      await popup.locator('img').evaluate((img) => (img as HTMLImageElement).naturalWidth),
+    ).toBe(10);
+    await popup.close();
+  }
+  await page.evaluate(() => {
+    window.open = () => null;
+  });
+  await page.getByRole('button', { name: /M\u1edf t\u1ec7p/ }).click();
+  await expect(page.getByRole('alert')).toContainText('ch\u1eb7n c\u1eeda s\u1ed5');
+});

@@ -11,7 +11,7 @@ import {
   explainError,
   isMockBackend,
   LAB_FILE_MAX,
-  openLabFile,
+  openLabWindow,
   removeLabFile,
   uploadLabFile,
   validateLabFile,
@@ -151,7 +151,7 @@ export function ClinicalRecords() {
   async function open(e: Entry) {
     setFileError('');
     try {
-      window.open(await openLabFile(e), '_blank', 'noopener');
+      await openLabWindow(e);
     } catch (err) {
       setFileError(explainError(err));
     }

@@ -6,7 +6,7 @@ import { Badge, QueueBadge } from '../../components/ui';
 import { formatDate } from '../../domain/model';
 import { Heading, NoData, Notice, SearchInput, Section } from '../ui';
 import { nextDays, today, val, type Entry } from '../types';
-import { assignedDoctorIds, canSeeRequest, explainError, openLabFile } from '../staffApi';
+import { assignedDoctorIds, canSeeRequest, explainError, openLabWindow } from '../staffApi';
 
 const weekday = (d: string) =>
   new Intl.DateTimeFormat('vi-VN', { weekday: 'short' }).format(new Date(d + 'T12:00:00'));
@@ -262,8 +262,7 @@ export function PatientDetail() {
   async function open(e: Entry) {
     setFileError('');
     try {
-      const url = await openLabFile(e);
-      window.open(url, '_blank', 'noopener');
+      await openLabWindow(e);
     } catch (err) {
       setFileError(explainError(err));
     }
