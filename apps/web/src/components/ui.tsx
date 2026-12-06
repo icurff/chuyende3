@@ -1,14 +1,91 @@
-import { ArrowLeft, ArrowRight, Check, Clock3 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Ban, Check, Clock3, Stethoscope } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { labels, type Status } from '../domain/model';
+/** Badge trạng thái yêu cầu — bộ nhãn duy nhất, lấy từ domain `labels`. */
 export function Badge({ status }: { status: Status }) {
-  const Icon = status === 'confirmed' ? Check : Clock3;
+  const Icon = status === 'confirmed' ? Check : status === 'cancelled' ? Ban : Clock3;
   return (
     <span className={'badge status-' + status}>
-      <Icon size={13} />
+      <Icon size={13} aria-hidden="true" />
       {labels[status]}
     </span>
+  );
+}
+const queueText: Record<string, string> = {
+  waiting: 'Đang chờ',
+  examining: 'Đang khám',
+  completed: 'Đã khám',
+};
+/** Badge trạng thái hàng chờ (checkin) — dùng chung cho quầy, lịch và phiếu khám. */
+export function QueueBadge({ status }: { status: string }) {
+  const Icon = status === 'completed' ? Check : status === 'examining' ? Stethoscope : Clock3;
+  return (
+    <span className={'badge queue-' + (queueText[status] ? status : 'waiting')}>
+      <Icon size={13} aria-hidden="true" />
+      {queueText[status] ?? 'Đang chờ'}
+    </span>
+  );
+}
+/** Hộp xác nhận trước thao tác quan trọng; khoá nút trong lúc lưu và không đóng khi lỗi. */
+export function ConfirmDialog({
+  title,
+  children,
+  confirmLabel = 'Xác nhận',
+  danger = false,
+  onCancel,
+  onConfirm,
+}: {
+  title: string;
+  children: ReactNode;
+  confirmLabel?: string;
+  danger?: boolean;
+  onCancel: () => void;
+  onConfirm: () => Promise<void>;
+}) {
+  const ref = useRef<HTMLDialogElement>(null),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState('');
+  useEffect(() => {
+    ref.current?.showModal();
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      className="edit-modal confirm-dialog"
+      aria-labelledby="confirm-dialog-title"
+      onCancel={(e) => {
+        e.preventDefault();
+        if (!busy) onCancel();
+      }}
+    >
+      <h2 id="confirm-dialog-title">{title}</h2>
+      <div className="confirm-body">{children}</div>
+      <ErrorMessage>{error}</ErrorMessage>
+      <div className="inline-actions">
+        <button type="button" className="button secondary" disabled={busy} onClick={onCancel}>
+          Quay lại
+        </button>
+        <button
+          type="button"
+          className={'button ' + (danger ? 'danger' : '')}
+          disabled={busy}
+          autoFocus
+          onClick={async () => {
+            setBusy(true);
+            setError('');
+            try {
+              await onConfirm();
+            } catch (err) {
+              setError(err instanceof Error ? err.message : String(err));
+              setBusy(false);
+            }
+          }}
+        >
+          {busy ? 'Đang lưu…' : confirmLabel}
+        </button>
+      </div>
+    </dialog>
   );
 }
 export function PageTitle({

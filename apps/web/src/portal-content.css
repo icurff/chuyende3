@@ -1188,3 +1188,185 @@
   background: #e1f1e9;
   color: #64a38d;
 }
+
+/* ---- TV2: thành phần chung cho khu vực lễ tân / bác sĩ / quản trị ---- */
+.badge.queue-waiting {
+  background: #fdf1d5;
+  color: #8b642a;
+}
+.badge.queue-examining {
+  background: #e6f1fb;
+  color: #1f5f8b;
+}
+.badge.queue-completed {
+  background: #e5f4ea;
+  color: #38764e;
+}
+.button.danger {
+  background: #b3261e;
+  border-color: #b3261e;
+  color: #fff;
+}
+.button.danger:hover {
+  background: #8c1d17;
+  border-color: #8c1d17;
+}
+.danger-link {
+  color: #b3261e;
+  background: none;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+}
+.danger-link:disabled {
+  color: #9aa3ad;
+  cursor: not-allowed;
+}
+:is(
+  .button,
+  .danger-link,
+  .filter-tabs button,
+  .stat-card,
+  .calendar-day-pills button
+):focus-visible,
+.management-row select:focus-visible {
+  outline: 3px solid #7cb7e3;
+  outline-offset: 2px;
+}
+.stale-banner {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.cancel-zone {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed #e3eaf2;
+}
+.checkin-line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+.confirm-dialog {
+  max-width: 480px;
+}
+.confirm-dialog .confirm-body p {
+  margin: 8px 0;
+}
+.clear-search {
+  border: 0;
+  background: none;
+  padding: 2px;
+  cursor: pointer;
+}
+.inline-filter {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+.queue-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.queue-number.muted-number {
+  font-size: 13px;
+  color: #6b7a88;
+  background: #f1f4f7;
+  min-width: 56px;
+}
+.expected-title {
+  margin-top: 28px;
+}
+.queue-row > .badge {
+  margin-left: auto;
+}
+.calendar-event.tentative {
+  border-style: dashed;
+  opacity: 0.9;
+}
+.stat-hint {
+  display: block;
+  font-size: 10px;
+  margin-top: 4px;
+}
+.tag-warning {
+  background: #fff6df;
+  color: #82652e;
+  margin-left: 8px;
+}
+.clinical-lab-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.clinical-lab-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid #e3eaf2;
+  border-radius: 8px;
+}
+.clinical-lab-list li > div {
+  display: grid;
+  gap: 4px;
+}
+.upload-progress {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.upload-progress progress {
+  width: 100%;
+  height: 8px;
+}
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.report-table th,
+.report-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e3eaf2;
+}
+.report-table td:not(:first-child),
+.report-table th:not(:first-child) {
+  text-align: right;
+}
+@media (max-width: 640px) {
+  .stale-banner .button,
+  .processing-card .inline-actions .button,
+  .queue-row .button {
+    width: 100%;
+    justify-content: center;
+  }
+  .clinical-lab-list li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .inline-filter {
+    display: flex;
+  }
+}
+.queue-row > div + .button {
+  margin-left: auto;
+}
+.mobile-request > small {
+  display: block;
+  margin: 4px 0 8px;
+}

@@ -146,6 +146,8 @@ test('booking, rescheduling, QR ticket and cancellation work end to end', async 
   await role(page, 'reception');
   await page.goto('/quan-ly/lich-hen/' + id);
   await page.getByRole('button', { name: 'Xác nhận lịch khám', exact: true }).click();
+  await expect(page.getByRole('dialog')).toContainText('giờ đề nghị đã được đồng ý');
+  await page.getByRole('dialog').getByRole('button', { name: 'Chốt 10:00' }).click();
   await expect(page.locator('.confirmed-time')).toContainText('10:00');
   await role(page, 'patient');
   await page.goto('/phieu-hen/' + id);
@@ -230,6 +232,10 @@ test('check-in, examination and clinical record reach the patient', async ({ pag
   await role(page, 'reception');
   await page.goto('/quan-ly/lich-hen/' + id);
   await page.getByRole('button', { name: 'Xác nhận lịch khám', exact: true }).click();
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: /^Chốt / })
+    .click();
   await expect(page.locator('.detail-title .badge')).toHaveText('Đã xác nhận');
   await page.goto('/quan-ly/tiep-don');
   await page.getByLabel('Mã yêu cầu / nội dung QR').fill('ANTAM:' + id);
@@ -311,6 +317,72 @@ test('catalog changes reach patient views; missing IDs and missing cloud are exp
   await expect(page.getByRole('alert')).toContainText('chưa kết nối Supabase');
 });
 
+test('clinical web (TV2): desk filters, scope guards, queue rules and mocked role admin', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  const id = await book(page, 'QA scope patient');
+  await role(page, 'reception');
+  // BR-W19: từ khoá + trạng thái giữ trên URL; count tính trước status.
+  await page.goto('/quan-ly/lich-hen?q=qa%20scope&trang-thai=confirmed');
+  await expect(page.locator('main')).toContainText('Không có yêu cầu ở trạng thái này');
+  await page.getByRole('button', { name: /^Tất cả/ }).click();
+  await expect(page.locator('main')).toContainText(id);
+  await page.goto('/quan-ly/lich-hen?q=khong-ton-tai-xyz');
+  await expect(page.locator('main')).toContainText('Không có yêu cầu khớp từ khoá');
+  // Quầy: chưa xác nhận thì không cấp số.
+  await page.goto('/quan-ly/tiep-don');
+  await page.getByLabel('Mã yêu cầu / nội dung QR').fill(id.toLowerCase());
+  await page.getByRole('button', { name: 'Kiểm tra và tiếp đón' }).click();
+  await expect(page.getByRole('alert')).toContainText('chưa được xác nhận');
+  await page.getByLabel('Mã yêu cầu / nội dung QR').fill('YC-KHONGCO');
+  await page.getByRole('button', { name: 'Kiểm tra và tiếp đón' }).click();
+  await expect(page.getByRole('alert')).toContainText('Không tìm thấy mã YC-KHONGCO');
+  // Lễ tân không thấy nội dung lâm sàng.
+  await page.goto('/quan-ly/benh-nhan/' + id);
+  await expect(page.locator('main')).toContainText('chỉ hiển thị cho bác sĩ được phân công');
+  // Bác sĩ không được phân công không mở được qua URL (booking mặc định là BS. Lan).
+  await page.evaluate(() => {
+    const key = 'antam.portal.local.v2';
+    const state = JSON.parse(localStorage.getItem(key)!);
+    state.profile = { ...state.profile, id: 'doctor-minh', role: 'doctor', displayName: 'QA' };
+    localStorage.setItem(key, JSON.stringify(state));
+  });
+  await page.goto('/chuyen-mon/benh-nhan/' + id);
+  await expect(page.locator('main')).toContainText('không thuộc phạm vi được phân công');
+  await page.goto('/chuyen-mon/ho-so?request=' + id);
+  await expect(page.locator('main')).toContainText(
+    'Không tìm thấy lịch đã xác nhận được phân công',
+  );
+  // Route không tồn tại.
+  await page.goto('/khong-co-trang-nay');
+  await expect(page.getByRole('heading', { name: 'Không tìm thấy trang' })).toBeVisible();
+  // Admin: danh sách tài khoản mock + không hạ admin cuối.
+  await role(page, 'admin');
+  await page.goto('/quan-ly/tai-khoan');
+  await expect(page.locator('main')).toContainText('tài khoản mẫu');
+  const adminRow = page.locator('.management-row').filter({ hasText: 'Quản trị viên (mẫu)' });
+  await expect(adminRow).toContainText('Quản trị viên cuối cùng');
+  const newUser = page.locator('.management-row').filter({ hasText: 'Tài khoản mới đăng ký' });
+  await newUser.getByRole('combobox').selectOption('reception');
+  await newUser.getByRole('button', { name: 'Lưu quyền' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Đổi vai trò' }).click();
+  await expect(page.locator('main')).toContainText('Người bệnh → Lễ tân');
+  // Danh mục: UID không phải tài khoản bác sĩ bị chặn, giữ nguyên form.
+  await page.goto('/quan-ly/bac-si');
+  await page
+    .locator('.management-row')
+    .filter({ hasText: 'BS. Nguyễn Ngọc Lan' })
+    .getByRole('button', { name: 'Chỉnh sửa' })
+    .click();
+  const modal = page.getByRole('dialog');
+  await modal.getByLabel(/UID tài khoản bác sĩ/).fill('mock-new-user');
+  await modal.getByRole('button', { name: 'Lưu thay đổi' }).click();
+  await expect(modal.getByRole('alert')).toContainText('chưa phải tài khoản có vai trò Bác sĩ');
+  await expect(modal.getByLabel(/UID tài khoản bác sĩ/)).toHaveValue('mock-new-user');
+  expect(errors).toEqual([]);
+});
 test('corrupt local data blocks actions and empty data is not silently replaced', async ({
   page,
 }) => {
@@ -333,4 +405,109 @@ test('corrupt local data blocks actions and empty data is not silently replaced'
   await page.getByRole('button', { name: 'Khôi phục dữ liệu phát triển' }).click();
   await page.getByRole('button', { name: 'Khôi phục', exact: true }).click();
   await expect(page.locator('.health-hero')).toBeVisible();
+});
+
+test('confirmation closes when another tab changes the appointment revision', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/tong-quan');
+  const id = await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('antam.portal.local.v2')!);
+    return s.db.requests.find((r: { status: string }) => r.status === 'pending').id;
+  });
+  await role(page, 'reception');
+  await page.goto('/quan-ly/lich-hen/' + id);
+  await page
+    .getByRole('button', { name: 'X\u00e1c nh\u1eadn l\u1ecbch kh\u00e1m', exact: true })
+    .click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  const other = await context.newPage();
+  await other.goto('/tong-quan');
+  await other.evaluate(async (id: string) => {
+    // Exercise actual domain transitions, emulating an update from a second desk and the patient.
+    // @ts-expect-error Vite browser module path, not a TypeScript filesystem import.
+    const { execute } = await import('/src/domain/model.ts');
+    const key = 'antam.portal.local.v2';
+    const state = JSON.parse(localStorage.getItem(key)!);
+    const r = state.db.requests.find((r: { id: string }) => r.id === id);
+    let next = execute(state.db, {
+      type: 'propose',
+      id,
+      revision: r.revision,
+      time: '10:30',
+      reason: 'QA concurrent update',
+      operationId: crypto.randomUUID(),
+    });
+    next = execute(next.db, {
+      type: 'respond',
+      id,
+      revision: next.request.revision,
+      proposalId: next.request.proposal.id,
+      accept: true,
+      operationId: crypto.randomUUID(),
+    });
+    state.db = next.db;
+    localStorage.setItem(key, JSON.stringify(state));
+  }, id);
+  await expect(page.locator('.stale-banner')).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(
+    page.getByRole('button', { name: 'X\u00e1c nh\u1eadn l\u1ecbch kh\u00e1m', exact: true }),
+  ).toBeDisabled();
+  await page.locator('.stale-banner button').click();
+  await page
+    .getByRole('button', { name: 'X\u00e1c nh\u1eadn l\u1ecbch kh\u00e1m', exact: true })
+    .click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Ch\u1ed1t 10:30' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('.confirmed-time')).toContainText('10:30');
+  await other.close();
+});
+
+test('staff attachments open as viewable blobs and blocked popups show an error', async ({
+  page,
+}) => {
+  await page.goto('/tong-quan');
+  const id = await page.evaluate(() => {
+    const key = 'antam.portal.local.v2';
+    const state = JSON.parse(localStorage.getItem(key)!);
+    const r = state.db.requests.find((r: { status: string }) => r.status === 'confirmed');
+    state.profile = { ...state.profile, id: 'doctor-lan', role: 'doctor' };
+    const canvas = document.createElement('canvas');
+    canvas.width = 10;
+    canvas.height = 10;
+    state.entries.push({
+      id: 'qa-attachment-review',
+      kind: 'lab',
+      ownerId: 'local-patient',
+      revision: 1,
+      createdAt: new Date().toISOString(),
+      data: {
+        requestId: r.id,
+        title: 'QA attachment',
+        filePath: 'mock://qa/image.png',
+        fileData: canvas.toDataURL('image/png'),
+      },
+    });
+    localStorage.setItem(key, JSON.stringify(state));
+    return r.id;
+  });
+  for (const route of ['/chuyen-mon/ho-so?request=' + id, '/chuyen-mon/benh-nhan/' + id]) {
+    await page.goto(route);
+    const opened = page.waitForEvent('popup');
+    await page.getByRole('button', { name: /M\u1edf t\u1ec7p/ }).click();
+    const popup = await opened;
+    await expect(popup).toHaveURL(/^blob:/);
+    await expect(popup.locator('img')).toBeVisible();
+    expect(
+      await popup.locator('img').evaluate((img) => (img as HTMLImageElement).naturalWidth),
+    ).toBe(10);
+    await popup.close();
+  }
+  await page.evaluate(() => {
+    window.open = () => null;
+  });
+  await page.getByRole('button', { name: /M\u1edf t\u1ec7p/ }).click();
+  await expect(page.getByRole('alert')).toContainText('ch\u1eb7n c\u1eeda s\u1ed5');
 });
