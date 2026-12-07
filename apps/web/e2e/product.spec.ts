@@ -166,6 +166,48 @@ test('booking, rescheduling, QR ticket and cancellation work end to end', async 
   await page.goto('/phieu-hen/' + id);
   await expect(page.locator('.ticket-qr')).toHaveCount(0);
 });
+test('booking uses a valid requested doctor and shows its real catalog facility', async ({
+  page,
+}) => {
+  await page.goto('/dat-lich?doctor=not-a-real-doctor');
+  const firstDoctor = page.locator('.doctor-card').filter({ hasText: 'BS. Nguyễn Ngọc Lan' });
+  await expect(firstDoctor).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.summary-card')).toContainText('An Tâm Medical Center');
+
+  await page.goto('/dat-lich?doctor=bs-thao');
+  const selectedDoctor = page.locator('.doctor-card').filter({ hasText: 'BS. Võ Phương Thảo' });
+  await expect(selectedDoctor).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.summary-card')).toContainText('An Tâm Family Clinic');
+  await expect(page.locator('.summary-card')).toContainText('Khu vực Cẩm Lệ, Đà Nẵng');
+});
+
+test('booking trims required contact data and detaches a family ID when patient name is edited', async ({
+  page,
+}) => {
+  await page.goto('/dat-lich?member=family-mother');
+  await expect(page.getByLabel('Chọn hồ sơ người thân')).toHaveValue('family-mother');
+  await page.getByLabel('Tên người được khám').fill('Tên đã chỉnh sửa');
+  await expect(page.getByLabel('Chọn hồ sơ người thân')).toHaveValue('');
+
+  await page.getByRole('button', { name: '09:30', exact: true }).click();
+  await page.locator('[name=contactName]').fill('   ');
+  await page.getByRole('button', { name: 'Gửi yêu cầu đặt lịch', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('Vui lòng nhập họ và tên người liên hệ.');
+
+  await page.locator('[name=contactName]').fill('QA Contact');
+  await page.locator('[name=phone]').fill(' 0900000000 ');
+  await page.getByRole('button', { name: 'Gửi yêu cầu đặt lịch', exact: true }).click();
+  await expect(page).toHaveURL(/\/yeu-cau\/YC-/);
+  const request = await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('antam.portal.local.v2')!);
+    return state.db.requests[0];
+  });
+  expect(request.contactName).toBe('QA Contact');
+  expect(request.phone).toBe('0900000000');
+  expect(request.patientName).toBe('Tên đã chỉnh sửa');
+  expect(request.patientProfileId).toBeUndefined();
+});
+
 test('family create/edit and member booking retain the right patient', async ({ page }) => {
   await page.goto('/gia-dinh');
   await page.getByRole('button', { name: 'Thêm thành viên', exact: true }).click();
