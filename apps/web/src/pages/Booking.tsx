@@ -70,7 +70,7 @@ export function Booking() {
       setDoctor(next);
       setTime('');
     }
-  }, [params, catalog]);
+  }, [params]);
   useEffect(() => {
     if (!params.has('member')) {
       setMemberId('');
@@ -84,7 +84,7 @@ export function Booking() {
     setMemberId(selected?.id ?? '');
     setPatientName(selected ? val(selected, 'name') : '');
     setSelf(false);
-  }, [params, entries]);
+  }, [params]);
   if (!db) return null;
   if (!doctor)
     return (
