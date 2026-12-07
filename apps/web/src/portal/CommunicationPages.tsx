@@ -293,7 +293,7 @@ const faqs = [
   },
   {
     q: 'Tôi có thể hủy lịch khi nào?',
-    a: 'Bạn có thể gửi yêu cầu hủy khi lịch còn hợp lệ và chưa được tiếp đón hoặc bắt đầu khám; cần nêu lý do. Khi đã qua ngày hẹn, đã tiếp đón hoặc đã khám, nút hủy sẽ bị khóa. Nếu cần hỗ trợ, hãy liên hệ cơ sở khám.',
+    a: 'Bạn có thể gửi yêu cầu hủy khi lịch còn hợp lệ và chưa được tiếp đón hoặc bắt đầu khám; cần nêu lý do. Hệ thống không cho phép hủy lịch đã qua ngày hẹn, đã tiếp đón hoặc đã khám. Nếu giao diện vẫn còn nút hủy, thao tác gửi đi cũng sẽ bị từ chối. Nếu cần hỗ trợ, hãy liên hệ cơ sở khám.',
     to: '/lich-hen',
     label: 'Quản lý lịch hẹn',
   },
@@ -323,13 +323,13 @@ const faqs = [
   },
   {
     q: 'Website đã hỗ trợ thanh toán trực tuyến chưa?',
-    a: 'Hiện chưa cấu hình cổng thanh toán trực tuyến. Bạn có thể chọn thanh toán tại cơ sở; trạng thái sẽ là chưa thanh toán cho đến khi có xác nhận thu tiền thực tế.',
+    a: 'Hiện chưa cấu hình cổng thanh toán trực tuyến. Bạn có thể chọn thanh toán tại cơ sở; website hiện chỉ lưu lựa chọn thanh toán tại cơ sở với trạng thái chưa thanh toán, chưa có luồng xác nhận thu tiền.',
     to: '/lich-hen',
     label: 'Xem lịch khám',
   },
   {
     q: 'Vì sao máy khác chưa thấy thay đổi của tôi?',
-    a: 'Nhóm cần tạo project Supabase và cấu hình kết nối. Khi chưa kết nối, dữ liệu phát triển chỉ lưu trên trình duyệt. Sau khi kết nối, người dùng xem và sửa dữ liệu theo vai trò được cấp.',
+    a: 'Kiểm tra trạng thái kết nối và tài khoản trên từng thiết bị. Khi chưa kết nối, dữ liệu chỉ lưu trên trình duyệt đó. Khi có kết nối, dữ liệu hiển thị theo tài khoản và vai trò; thay đổi của người khác chỉ xuất hiện nếu bạn có quyền xem.',
     to: '/cai-dat',
     label: 'Kiểm tra kết nối',
   },

@@ -3,12 +3,12 @@
 ## 1. Cập nhật nội dung trợ giúp
 
 FAQ được bổ sung các câu trả lời về:
-- Điều kiện hủy lịch và trường hợp nút hủy bị khóa.
+- Điều kiện hủy lịch và việc backend từ chối lịch đã qua ngày, đã tiếp đón hoặc đã khám; giao diện hiện có thể vẫn còn nút hủy sau tiếp đón.
 - Thời điểm có QR (chỉ sau khi confirmed) và giới hạn dữ liệu trong QR.
 - Loại tệp kết quả hỗ trợ: PDF/PNG/JPG tối đa 2 MB; signed URL cloud có thời hạn.
 - Giới hạn trợ lý: tìm trong FAQ tĩnh, không phải AI y tế, không chẩn đoán/kê đơn.
 - Tin nhắn không phải kênh cấp cứu.
-- Thanh toán online chưa tích hợp; phương thức tại cơ sở vẫn là unpaid cho đến khi có xác nhận thu tiền.
+- Thanh toán online chưa tích hợp; phương thức tại cơ sở lưu trạng thái unpaid, chưa có luồng xác nhận thu tiền.
 
 Các câu trả lời phải được giữ đồng bộ với screen map, RPC/Storage policy và UI. Không biến nội dung hướng dẫn thành tuyên bố tính năng đã nghiệm thu trên cloud.
 
@@ -27,9 +27,9 @@ Các câu trả lời phải được giữ đồng bộ với screen map, RPC/S
 | FE1-09 | [PR #14](https://github.com/icurff/chuyende3/pull/14) — Draft | Medicine/dose local validation, count, history lock | [Issue #13](https://github.com/icurff/chuyende3/issues/13) server-side medicine/dose integrity |
 | FE1-10 | [PR #15](https://github.com/icurff/chuyende3/pull/15) — Draft | Message send guard, contacts, notification read | Build/test, two-user chat/RLS/Realtime |
 | FE1-11 | [PR #16](https://github.com/icurff/chuyende3/pull/16) — Draft | Return URL, unread bell, responsive/keyboard/cross-tab tests | Build/test, capture screenshots, zoom/screen-reader, hosted reconnect |
-| FE1-12 | [PR #17](https://github.com/icurff/chuyende3/pull/17) — Draft | FAQ accuracy, handoff guide and limitations | Build/test, final evidence and team acceptance |
+| FE1-12 | [PR #17](https://github.com/icurff/chuyende3/pull/17) | FAQ, hướng dẫn cấu hình và giới hạn bàn giao | Kiểm thử cục bộ ghi ở mục 7; hosted QA và nghiệm thu nhóm vẫn mở |
 
-**Quan trọng:** các PR #4–#16 hiện đang Draft và chưa merge. Test được bổ sung trong PR là mã kiểm thử, không phải kết quả test đã chạy. Các PR có thể cùng sửa E2E/tracker; khi tích hợp cần merge tuần tự, cập nhật nhánh và giải quyết conflict nếu GitHub báo có.
+**Phạm vi:** PR #17 chỉ cập nhật FAQ và tài liệu bàn giao trên nền main; không chứa mã của các PR #4–#16 đang Draft. Kết quả kiểm thử PR #17 không chứng minh các thay đổi trong những PR đó đã chạy hoặc đã được nghiệm thu. Các PR có thể cùng sửa E2E/tracker; mỗi PR cần review và kiểm thử riêng khi tích hợp. PR #17 có thể merge độc lập; bảng trên không yêu cầu gộp các PR tính năng khác vào lần merge này.
 
 ## 3. Cách chạy local
 
@@ -56,14 +56,14 @@ Chụp ảnh sản phẩm sau khi Vite đang chạy tại `http://127.0.0.1:5173
 npm --prefix apps/web run capture:product
 ```
 
-Ảnh và `visual-result.json` được ghi vào `docs/implementation/evidence/2026-12-07/product/` theo script đã cập nhật trong PR #16.
+Script hiện có trong PR #17 ghi ảnh và `visual-result.json` vào `docs/implementation/evidence/2026-12-04/product/`. Thay đổi đường dẫn trong PR #16 chưa được merge, vì vậy chưa dùng đường dẫn của PR đó làm đầu ra hiện hành. Chưa chụp ảnh bổ sung trong lần review PR #17.
 
 ## 4. Hosted QA
 
-1. Tạo Supabase project của nhóm và áp dụng toàn bộ migration theo thứ tự.
-2. Cấu hình `VITE_SUPABASE_URL` và `VITE_SUPABASE_ANON_KEY` trong file env local, không commit secrets.
+1. Project Supabase của nhóm đã có 5 bảng `portal_*` và Realtime bật cho 4 bảng ứng dụng. Kiểm tra trạng thái migration trước khi áp dụng phần còn thiếu; không chạy lại toàn bộ migration khởi tạo trên schema đã tồn tại. Bảng `portal_catalog` được kiểm tra trực tiếp trong Table Editor đang có 0 bản ghi, cần người quản lý nạp danh mục đã xác nhận trước khi kiểm thử đặt lịch cloud. Xem [runbook Supabase](../../supabase/README.md).
+2. Sao chép `apps/web/.env.example` thành `apps/web/.env.local`, điền `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY`, rồi khởi động lại Vite. Legacy anon key, nếu dùng, cũng đặt dưới tên biến `VITE_SUPABASE_PUBLISHABLE_KEY`; không dùng biến `VITE_SUPABASE_ANON_KEY`. Chỉ dùng khóa public ở frontend, không đưa secret/service_role key vào biến `VITE_*` hoặc commit file env.
 3. Cấu hình Auth redirect URL cho đăng ký và reset password.
-4. Tạo ít nhất hai tài khoản QA riêng (patient A, patient B) và tài khoản doctor/reception theo quyền được cấp.
+4. Chuẩn bị các tài khoản QA hư cấu patient A, patient B, doctor, reception và admin theo [runbook](../../supabase/README.md#2b-tạo-tài-khoản-qa-và-kiểm-tra-hosted). Trong lần kiểm tra dashboard trước đó, Auth chưa có tài khoản; hiện chưa có thông tin đăng nhập QA để chạy kiểm thử hosted. Không dùng dữ liệu bệnh nhân thật.
 5. Xác minh RLS: user B không đọc profile, family, message, record, file hoặc payment của user A.
 6. Xác minh booking transaction/idempotency, two-user slot contention, check-in/cancel lock, storage signed URL expiry và Realtime reconnect.
 7. Ghi lại browser, role, thời gian, request ID giả, actual result và ảnh/log. Không đưa bệnh án/dữ liệu người thật lên GitHub.
@@ -82,7 +82,7 @@ npm --prefix apps/web run capture:product
 
 ## 6. Điều kiện nghiệm thu cuối
 
-- [ ] PR #4–#17 đã review, test và merge theo thứ tự.
+- [ ] Từng PR #4–#17 được review và kiểm thử trên đúng mã nguồn trước khi merge; tích hợp theo phụ thuộc thực tế, không coi merge FAQ là nghiệm thu các tính năng còn Draft.
 - [ ] Build, unit, E2E, DB tests và format check đều có log pass.
 - [ ] Ảnh 375/768/1440 và visual review được lưu.
 - [ ] Zoom 200%, keyboard, focus, labels và screen reader được kiểm tra.
@@ -92,4 +92,30 @@ npm --prefix apps/web run capture:product
 - [ ] Research người thật được thực hiện hoặc vẫn ghi rõ chưa xác thực.
 - [ ] Nhóm xác nhận tên/giá/dữ liệu seed và giới hạn nội dung trước demo.
 
-**Trạng thái bàn giao:** hoàn thành rà soát, cập nhật mã và tài liệu trong các nhánh/PR nêu trên; chưa nghiệm thu cuối vì chưa chạy kiểm thử trong runtime, chưa có ảnh, chưa có hosted Supabase proof và còn phụ thuộc TV2/TV3.
+**Trạng thái bàn giao:** PR #17 chỉ bàn giao FAQ và tài liệu đã đối chiếu với mã nguồn/backend. Kiểm thử cục bộ của PR được ghi riêng ở mục 7. Toàn bộ phần patient chưa nghiệm thu cuối: PR tính năng khác còn mở, chưa có ảnh bổ sung, hosted Supabase proof hoặc UAT; còn phụ thuộc TV2/TV3. Dữ liệu cloud trống không được thay bằng fixture để báo kiểm thử hosted thành công.
+
+## 7. Kiểm thử bản sửa PR #17
+
+Các kiểm tra dưới đây chạy trên nhánh PR #17 sau khi sửa FAQ và hướng dẫn; không phải kết quả của các PR tính năng còn Draft.
+
+| Kiểm tra | Kết quả | Phạm vi |
+|---|---|---|
+| `npm run build` | Pass | TypeScript và bundle production |
+| `npm test` | 27/27 pass | Unit test cục bộ |
+| `npm run test:db` | 49/49 pass | Migration, RPC và RLS trên PGlite; không kết nối database hosted |
+| `npm run test:cloud-scripts` | 12/12 pass | Fetch stub của script, không chứng minh dịch vụ cloud thật |
+| `playwright test --workers=1` trong `apps/web` | 33/33 pass, không retry | Chrome; desktop 1440, tablet 768, mobile 375; dữ liệu fixture |
+| Prettier | Pass | File FAQ theo cấu hình mặc định; toàn frontend với `--end-of-line auto` để chấp nhận CRLF của worktree Windows |
+| `git diff --check` | Pass | Không có lỗi whitespace trong bản sửa |
+
+Lệnh kiểm tra định dạng toàn frontend, chạy trong `apps/web`:
+
+```powershell
+node node_modules/prettier/bin/prettier.cjs --check src e2e scripts "*.ts" "*.json" index.html README.md --end-of-line auto
+```
+
+Lần review trước có 2 ca E2E desktop hết thời gian khi chạy song song; cả 33 ca của bản sửa đã chạy lại thành công với một worker. Không tăng timeout hay bỏ qua ca lỗi.
+
+**Backend hosted:** đã đọc trực tiếp dashboard/Table Editor: có 5 bảng, Realtime bật cho 4 bảng ứng dụng, `portal_catalog` có 0 bản ghi. Chưa có cấu hình frontend thực tế hoặc thông tin đăng nhập QA để chạy hosted verification; chưa tạo tài khoản, nạp seed hoặc thay đổi dữ liệu live trong lần sửa này.
+
+**Deployment:** Vercel của head trước khi sửa đang báo failure. Log thuộc team Vercel mà người phụ trách review chưa có quyền truy cập. Sau khi push bản sửa phải kiểm tra deployment của đúng SHA mới; không dùng build cục bộ để ghi deployment đã pass. Chỉ merge sau khi xử lý được lỗi deployment hoặc có quyết định riêng của người quản lý repository về check này.
