@@ -204,8 +204,14 @@ test('family profiles with duplicate names stay distinct by ID and self profile 
 
   const duplicateCards = page.locator('.member-card').filter({ hasText: 'QA Same Name' });
   await expect(duplicateCards).toHaveCount(2);
-  const firstHref = await duplicateCards.nth(0).getByRole('link', { name: 'Xem hồ sơ' }).getAttribute('href');
-  const secondHref = await duplicateCards.nth(1).getByRole('link', { name: 'Xem hồ sơ' }).getAttribute('href');
+  const firstHref = await duplicateCards
+    .nth(0)
+    .getByRole('link', { name: 'Xem hồ sơ' })
+    .getAttribute('href');
+  const secondHref = await duplicateCards
+    .nth(1)
+    .getByRole('link', { name: 'Xem hồ sơ' })
+    .getAttribute('href');
   expect(firstHref).toBeTruthy();
   expect(secondHref).toBeTruthy();
   expect(firstHref).not.toBe(secondHref);
@@ -223,7 +229,11 @@ test('family profiles with duplicate names stay distinct by ID and self profile 
           ownerId: 'local-patient',
           peerId: null,
           revision: 1,
-          data: { patientProfileId: firstId, title: 'QA record first profile', date: '2026-01-01' },
+          data: {
+            patientProfileId: firstId,
+            title: 'QA record first profile',
+            date: '2026-01-01',
+          },
           createdAt: '2026-01-01T00:00:00.000Z',
         },
         {
@@ -232,7 +242,11 @@ test('family profiles with duplicate names stay distinct by ID and self profile 
           ownerId: 'local-patient',
           peerId: null,
           revision: 1,
-          data: { patientProfileId: secondId, title: 'QA record second profile', date: '2026-01-02' },
+          data: {
+            patientProfileId: secondId,
+            title: 'QA record second profile',
+            date: '2026-01-02',
+          },
           createdAt: '2026-01-02T00:00:00.000Z',
         },
       );
