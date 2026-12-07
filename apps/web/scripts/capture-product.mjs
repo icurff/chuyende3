@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const target = new URL(
-  '../../../docs/implementation/evidence/2026-12-04/product/',
+  '../../../docs/implementation/evidence/2026-12-07/product/',
   import.meta.url,
 );
 await mkdir(target, { recursive: true });
@@ -30,6 +30,10 @@ try {
   await capture('/tong-quan', 375, 'home-mobile.png');
   await capture('/bac-si', 1440, 'doctors-desktop.png');
   await capture('/gia-dinh', 375, 'family-mobile.png');
+  await capture('/dat-lich', 768, 'booking-tablet.png');
+  await capture('/lich-hen', 375, 'appointments-mobile.png');
+  await capture('/ho-so-y-te', 1440, 'records-desktop.png');
+  await capture('/tin-nhan', 375, 'messages-mobile.png');
   await page.goto('http://127.0.0.1:5173/cai-dat');
   await page.locator('.development-tools select').selectOption('admin');
   await capture('/quan-ly', 1440, 'admin-desktop.png');
