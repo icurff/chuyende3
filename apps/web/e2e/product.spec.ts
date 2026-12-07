@@ -188,14 +188,18 @@ test('doctor search, specialty filters and favorites persist for the current pat
   await expect(page.locator('.physician-card')).toHaveCount(1);
   await expect(page.locator('.physician-card')).toContainText('BS. Phạm Anh Khoa');
   await page.getByRole('button', { name: 'Bỏ lưu bác sĩ' }).click();
-  await expect(page.getByRole('button', { name: 'Lưu bác sĩ' })).toBeVisible();
+  await expect(savedDoctor.getByRole('button', { name: 'Lưu bác sĩ' })).toBeVisible();
   await page.getByRole('button', { name: 'Đang xem đã lưu' }).click();
   await expect(page.getByRole('heading', { name: 'Không tìm thấy bác sĩ' })).toBeVisible();
 
   await page.goto('/bac-si');
-  await page.getByRole('textbox', { name: 'Tìm tên bác sĩ hoặc chuyên khoa' }).fill('Phạm Anh Khoa');
+  await page
+    .getByRole('textbox', { name: 'Tìm tên bác sĩ hoặc chuyên khoa' })
+    .fill('Phạm Anh Khoa');
   await expect(page.locator('.physician-card')).toHaveCount(1);
-  await page.getByRole('textbox', { name: 'Tìm tên bác sĩ hoặc chuyên khoa' }).fill('khong-co-bac-si');
+  await page
+    .getByRole('textbox', { name: 'Tìm tên bác sĩ hoặc chuyên khoa' })
+    .fill('khong-co-bac-si');
   await expect(page.getByRole('heading', { name: 'Không tìm thấy bác sĩ' })).toBeVisible();
   await page.goto('/bac-si?specialty=' + encodeURIComponent('Da liễu'));
   await expect(page.locator('.physician-card')).toHaveCount(1);
@@ -239,10 +243,16 @@ test('patient catalog screens show explicit empty states', async ({ page }) => {
     localStorage.setItem(key, JSON.stringify(state));
   });
   await page.goto('/tong-quan');
-  await expect(page.getByRole('heading', { name: 'Chưa có chuyên khoa đang nhận lịch' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Chưa có bác sĩ đang nhận lịch' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Chưa có chuyên khoa đang nhận lịch' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Chưa có bác sĩ đang nhận lịch' }),
+  ).toBeVisible();
   await page.goto('/dich-vu');
-  await expect(page.getByRole('heading', { name: 'Chưa có dịch vụ đang được cung cấp' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Chưa có dịch vụ đang được cung cấp' }),
+  ).toBeVisible();
   await page.goto('/co-so-y-te');
   await expect(page.getByRole('heading', { name: 'Không tìm thấy cơ sở' })).toBeVisible();
 });
