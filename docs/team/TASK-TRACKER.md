@@ -8,7 +8,7 @@ Mỗi task được mô tả trong file của thành viên. Điền tên thật,
 |---|---|---|---|---|---|---|
 | [FE1-01](member-01-patient-web.md#fe1-01) | TV1 | A | Rà nghiên cứu phía người bệnh | [thuan09523](https://github.com/thuan09523) | Chờ QA | [PR #1](https://github.com/icurff/chuyende3/pull/1); [bản rà soát](../research-discovery/findings/patient-research-review-fe1-01.md). Chưa phỏng vấn người thật. |
 | [FE1-02](member-01-patient-web.md#fe1-02) | TV1 | A | Review thiết kế các màn người bệnh | [trống] | Chưa nhận | [trống] |
-| [FE1-03](member-01-patient-web.md#fe1-03) | TV1 | B | Hoàn thiện Auth và tài khoản | [trống] | Chưa nhận | [trống] |
+| [FE1-03](member-01-patient-web.md#fe1-03) | TV1 | B | Hoàn thiện Auth và tài khoản | [thuan09523](https://github.com/thuan09523) | Đang làm | [Tài liệu FE1-03](patient-auth-account-fe1-03.md); E2E đã bổ sung cho local profile/preferences và lỗi thiếu cấu hình Auth. Chưa chạy test/build; hosted email và quyền chưa kiểm chứng. |
 | [FE1-04](member-01-patient-web.md#fe1-04) | TV1 | C | Danh mục, chi tiết và bác sĩ đã lưu | [trống] | Chưa nhận | [trống] |
 | [FE1-05](member-01-patient-web.md#fe1-05) | TV1 | C | Đặt lịch và định danh người khám | [trống] | Chưa nhận | [trống] |
 | [FE1-06](member-01-patient-web.md#fe1-06) | TV1 | C | Theo dõi, phản hồi, hủy, QR và chi phí | [trống] | Chưa nhận | [trống] |
