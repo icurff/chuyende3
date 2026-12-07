@@ -7,7 +7,7 @@ Mỗi task được mô tả trong file của thành viên. Điền tên thật,
 | Task | Mảng | Chặng | Công việc | Người nhận | Trạng thái | PR / bằng chứng / chặn |
 |---|---|---|---|---|---|---|
 | [FE1-01](member-01-patient-web.md#fe1-01) | TV1 | A | Rà nghiên cứu phía người bệnh | [thuan09523](https://github.com/thuan09523) | Chờ QA | [PR #1](https://github.com/icurff/chuyende3/pull/1); [bản rà soát](../research-discovery/findings/patient-research-review-fe1-01.md). Chưa phỏng vấn người thật. |
-| [FE1-02](member-01-patient-web.md#fe1-02) | TV1 | A | Review thiết kế các màn người bệnh | [trống] | Chưa nhận | [trống] |
+| [FE1-02](member-01-patient-web.md#fe1-02) | TV1 | A | Review thiết kế các màn người bệnh | thuan09523 | Chờ QA | [Review FE1-02](../design-prototype/patient-ui-review-fe1-02.md); [PR #4](https://github.com/icurff/chuyende3/pull/4). Rà soát tĩnh; visual QA 375/768/1440, zoom/accessibility và ảnh còn chờ. |
 | [FE1-03](member-01-patient-web.md#fe1-03) | TV1 | B | Hoàn thiện Auth và tài khoản | [trống] | Chưa nhận | [trống] |
 | [FE1-04](member-01-patient-web.md#fe1-04) | TV1 | C | Danh mục, chi tiết và bác sĩ đã lưu | [trống] | Chưa nhận | [trống] |
 | [FE1-05](member-01-patient-web.md#fe1-05) | TV1 | C | Đặt lịch và định danh người khám | [trống] | Chưa nhận | [trống] |
