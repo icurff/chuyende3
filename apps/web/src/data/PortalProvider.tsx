@@ -438,7 +438,7 @@ export function PortalProvider({ children }: { children: ReactNode }) {
             item.id === medicineId &&
             item.ownerId === state.profile.id,
         ) ||
-        !/^\\d{4}-\\d{2}-\\d{2}$/.test(doseDate) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(doseDate) ||
         doseDate > today() ||
         typeof data.taken !== 'boolean'
       )
