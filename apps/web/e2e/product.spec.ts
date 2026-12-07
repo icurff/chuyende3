@@ -207,7 +207,9 @@ test('medicine logging and two-way private local conversations persist', async (
     .getByRole('button', { name: 'Ghi nhận đã dùng' })
     .click();
   await page.reload();
-  const medicationRow = page.locator('.medication-row').filter({ hasText: 'QA fictional medicine' });
+  const medicationRow = page
+    .locator('.medication-row')
+    .filter({ hasText: 'QA fictional medicine' });
   await expect(medicationRow).toContainText('Đã ghi nhận');
   await expect(page.locator('.log-overview h2')).toContainText('1/1 lượt hôm nay');
   await medicationRow.getByRole('button', { name: 'Đã ghi nhận' }).click();
