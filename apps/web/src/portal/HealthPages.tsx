@@ -426,13 +426,20 @@ export function Labs() {
           </div>
           <Notice error>{error}</Notice>
           {loadingFile ? (
-            <p role="status" className="muted">Đang tạo liên kết bảo mật cho tệp kết quả…</p>
+            <p role="status" className="muted">
+              Đang tạo liên kết bảo mật cho tệp kết quả…
+            </p>
           ) : url ? (
             <a className="button" href={url} target="_blank" rel="noreferrer">
               Mở tệp kết quả <Download size={16} />
             </a>
           ) : error ? (
-            <button className="button secondary" onClick={() => void open(selected)}>
+            <button
+              className="button secondary"
+              onClick={() => {
+                if (selected) void open(selected);
+              }}
+            >
               Thử tạo liên kết lại
             </button>
           ) : (
