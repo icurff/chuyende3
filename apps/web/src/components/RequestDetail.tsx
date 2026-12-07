@@ -429,7 +429,7 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                       onClick={() => setShowCancel(true)}
                     >
                       <Ban size={15} />
-                      Hủy yêu cầu thay người đặt
+                      {staff ? 'Hủy yêu cầu thay người đặt' : 'Hủy yêu cầu'}
                     </button>
                   ) : (
                     <form
@@ -555,7 +555,7 @@ export function RequestDetail({ staff = false }: { staff?: boolean }) {
                 ? record.status === 'confirmed'
                   ? 'Đến ngày khám, tiếp đón bằng mã yêu cầu hoặc QR để cấp số thứ tự.'
                   : 'Người đặt nhận thay đổi trong mục Lịch hẹn của họ.'
-                : 'Lưu mã yêu cầu để tìm lại trên cùng trình duyệt. Kiểm tra trạng thái trước khi đến khám.'}
+                : 'Lưu mã yêu cầu và đăng nhập đúng tài khoản để theo dõi trạng thái trước khi đến khám.'}
             </p>
             {staff ? (
               <Link className="text-link" to="/quan-ly/tiep-don">
