@@ -413,6 +413,28 @@ export function PortalProvider({ children }: { children: ReactNode }) {
         throw Error('Cần tiếp đón và bắt đầu khám trước khi lưu phiếu.');
       entity.ownerId = 'local-patient';
     }
+    if (kind === 'message') {
+      const peerId = entity.peerId;
+      const validPeer =
+        state.profile.role === 'doctor'
+          ? peerId === 'local-patient'
+          : ['patient', 'admin', 'reception'].includes(state.profile.role) &&
+            state.catalog.some(
+              (item) =>
+                item.kind === 'doctor' &&
+                item.data.active !== false &&
+                val(item, 'userId') === peerId,
+            );
+      const body = String(data.body ?? '').trim();
+      if (
+        !validPeer ||
+        !peerId ||
+        peerId === state.profile.id ||
+        body.length < 1 ||
+        body.length > 4000
+      )
+        throw Error('Người nhận hoặc nội dung tin nhắn chưa hợp lệ.');
+    }
     if (kind === 'checkin') {
       const request = state.db.requests.find((r) => r.id === String(data.requestId));
       if (!request || request.status !== 'confirmed' || request.date !== today())
