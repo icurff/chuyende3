@@ -44,6 +44,14 @@ export function Family() {
     [editing, setEditing] = useState<Entry | null | undefined>(undefined),
     [error, setError] = useState('');
   const list = entries.filter((e) => e.kind === 'family');
+  const hasSelfProfile = list.some((entry) => val(entry, 'relation') === 'Bản thân');
+  const fields = familyFields.map((field) =>
+    field.name === 'relation' &&
+    hasSelfProfile &&
+    val(editing ?? undefined, 'relation') !== 'Bản thân'
+      ? { ...field, options: field.options?.filter((option) => option !== 'Bản thân') }
+      : field,
+  );
   return (
     <>
       <Heading
@@ -114,7 +122,7 @@ export function Family() {
       {editing !== undefined && (
         <EditModal
           title={editing ? 'Chỉnh sửa hồ sơ' : 'Thêm thành viên gia đình'}
-          fields={familyFields}
+          fields={fields}
           initial={editing?.data}
           onClose={() => setEditing(undefined)}
           onSave={(data) => saveEntry('family', data, editing ?? undefined)}
