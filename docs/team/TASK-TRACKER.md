@@ -17,7 +17,7 @@ Mỗi task được mô tả trong file của thành viên. Điền tên thật,
 | [FE1-09](member-01-patient-web.md#fe1-09) | TV1 | E | Tủ thuốc và nhật ký | [trống] | Chưa nhận | [trống] |
 | [FE1-10](member-01-patient-web.md#fe1-10) | TV1 | E | Chat và thông báo phía người bệnh | [trống] | Chưa nhận | [trống] |
 | [FE1-11](member-01-patient-web.md#fe1-11) | TV1 | E | Tích hợp và chất lượng frontend patient | [trống] | Chưa nhận | [trống] |
-| [FE1-12](member-01-patient-web.md#fe1-12) | TV1 | E | Hướng dẫn và bàn giao người bệnh | [trống] | Chưa nhận | [trống] |
+| [FE1-12](member-01-patient-web.md#fe1-12) | TV1 | E | Hướng dẫn và bàn giao người bệnh | [thuan09523](https://github.com/thuan09523) | Chờ QA | [Tài liệu bàn giao FE1-12](patient-handoff-fe1-12.md); [PR #17](https://github.com/icurff/chuyende3/pull/17) chỉ bổ sung FAQ và bàn giao. Kết quả kiểm thử cục bộ ở mục 7 của tài liệu; PR #4–#16 còn Draft, chưa nghiệm thu tính năng; ảnh bổ sung và hosted QA còn mở (catalog cloud trống, chưa có tài khoản QA). |
 | [FE2-01](member-02-clinical-web.md#fe2-01) | TV2 | A | Rà quy trình lễ tân, bác sĩ và quản trị | [trống] | Chưa nhận | [trống] |
 | [FE2-02](member-02-clinical-web.md#fe2-02) | TV2 | A | Design System, component và điều hướng chung | [trống] | Chưa nhận | [trống] |
 | [FE2-03](member-02-clinical-web.md#fe2-03) | TV2 | C | Danh sách và chi tiết yêu cầu lễ tân | [trống] | Chưa nhận | [trống] |
