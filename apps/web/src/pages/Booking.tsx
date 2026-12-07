@@ -72,7 +72,12 @@ export function Booking() {
     }
   }, [params, catalog]);
   useEffect(() => {
-    if (!params.has('member')) return;
+    if (!params.has('member')) {
+      setMemberId('');
+      setPatientName('');
+      setSelf(true);
+      return;
+    }
     const selected = entries.find(
       (entry) => entry.kind === 'family' && entry.id === params.get('member'),
     );
