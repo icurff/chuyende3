@@ -216,8 +216,11 @@ test('medicine logging and two-way private local conversations persist', async (
   await page.getByLabel('Ngày theo dõi').fill('2026-12-03');
   await expect(page.locator('.log-overview h2')).toContainText('0/1 lượt ngày 03/12/2026');
   await page.getByLabel('Ngày theo dõi').fill('2026-12-04');
-  await page.locator('.medication-row').filter({ hasText: 'QA fictional medicine' })
-    .getByRole('button', { name: 'Ghi nhận đã dùng' }).click();
+  const currentMedicationRow = page
+    .locator('.medication-row')
+    .filter({ hasText: 'QA fictional medicine' });
+  await currentMedicationRow.getByRole('button', { name: 'Ghi nhận đã dùng' }).click();
+  await expect(currentMedicationRow).toContainText('Đã ghi nhận');
   const doseCount = await page.evaluate(() => {
     const state = JSON.parse(localStorage.getItem('antam.portal.local.v2')!);
     return state.entries.filter(
