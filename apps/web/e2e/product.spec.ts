@@ -340,12 +340,15 @@ test('patient account profile and notification preferences persist in local mode
   const notifications = page.getByRole('switch', { name: 'Thông báo trong ứng dụng' });
   const initial = await notifications.getAttribute('aria-checked');
   await notifications.click();
-  await expect(notifications).toHaveAttribute('aria-checked', initial === 'true' ? 'false' : 'true');
+  await expect(notifications).toHaveAttribute(
+    'aria-checked',
+    initial === 'true' ? 'false' : 'true',
+  );
   const changed = await notifications.getAttribute('aria-checked');
   await page.reload();
   await expect(
     page.getByRole('switch', { name: 'Thông báo trong ứng dụng' }),
-  ).toHaveAttribute('aria-checked', changed!);
+  ).toHaveAttribute('aria-checked', changed ?? '');
 });
 
 test('registration rejects whitespace-only profile fields and cloud auth never fakes success', async ({
