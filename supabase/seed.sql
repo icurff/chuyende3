@@ -14,3 +14,7 @@ insert into public.portal_catalog(id,kind,revision,data) values('service-cardio'
 insert into public.portal_catalog(id,kind,revision,data) values('service-child','service',1,'{"name":"Khám nhi khoa","specialty":"Nhi khoa","price":200000,"duration":30,"description":"Dịch vụ mẫu cần nhóm xác nhận thông tin và mức phí.","active":true}'::jsonb) on conflict(id) do nothing;
 insert into public.portal_catalog(id,kind,revision,data) values('service-skin','service',1,'{"name":"Khám da liễu","specialty":"Da liễu","price":300000,"duration":30,"description":"Dịch vụ mẫu cần nhóm xác nhận thông tin và mức phí.","active":true}'::jsonb) on conflict(id) do nothing;
 commit;
+
+-- Tài khoản Auth/QA không tạo trong seed.sql vì cần Auth Admin API.
+-- Dùng apps/web/scripts/seed-cloud.mjs sau khi áp dụng migration và seed này.
+

@@ -30,19 +30,19 @@ Mỗi task được mô tả trong file của thành viên. Điền tên thật,
 | [FE2-10](member-02-clinical-web.md#fe2-10) | TV2 | B | Tài khoản, quyền và duyệt đánh giá | [trống] | Chưa nhận | [trống] |
 | [FE2-11](member-02-clinical-web.md#fe2-11) | TV2 | E | Dashboard và báo cáo | [trống] | Chưa nhận | [trống] |
 | [FE2-12](member-02-clinical-web.md#fe2-12) | TV2 | E | Tích hợp chuyên môn và bàn giao | [trống] | Chưa nhận | [trống] |
-| [BE-01](member-03-supabase.md#be-01) | TV3 | A | Chốt hợp đồng dữ liệu và rủi ro | [trống] | Chưa nhận | [trống] |
-| [BE-02](member-03-supabase.md#be-02) | TV3 | B | Tạo project, migration và seed | [trống] | Chưa nhận | [trống] |
-| [BE-03](member-03-supabase.md#be-03) | TV3 | B | Auth và cấu hình môi trường | [trống] | Chưa nhận | [trống] |
-| [BE-04](member-03-supabase.md#be-04) | TV3 | B | Vai trò và liên kết tài khoản bác sĩ | [trống] | Chưa nhận | [trống] |
-| [BE-05](member-03-supabase.md#be-05) | TV3 | C | RPC đặt lịch và trạng thái | [trống] | Chưa nhận | [trống] |
-| [BE-06](member-03-supabase.md#be-06) | TV3 | D | RPC dữ liệu gia đình, thuốc, tiếp đón và phiếu | [trống] | Chưa nhận | [trống] |
-| [BE-07](member-03-supabase.md#be-07) | TV3 | B/xuyên suốt | Kiểm chứng RLS và quyền trực tiếp | [trống] | Chưa nhận | [trống] |
-| [BE-08](member-03-supabase.md#be-08) | TV3 | D | Storage private và tệp kết quả | [trống] | Chưa nhận | [trống] |
-| [BE-09](member-03-supabase.md#be-09) | TV3 | E | Chat, liên hệ và dữ liệu cập nhật | [trống] | Chưa nhận | [trống] |
-| [BE-10](member-03-supabase.md#be-10) | TV3 | B–E | Realtime và vòng đời phiên | [trống] | Chưa nhận | [trống] |
-| [BE-11](member-03-supabase.md#be-11) | TV3 | C/D | Xung đột, transaction và retry | [trống] | Chưa nhận | [trống] |
-| [BE-12](member-03-supabase.md#be-12) | TV3 | E | Môi trường deploy và truy cập chung | [trống] | Chưa nhận | [trống] |
-| [BE-13](member-03-supabase.md#be-13) | TV3 | E | Tài liệu vận hành và bàn giao cấu hình | [trống] | Chưa nhận | [trống] |
-| [BE-14](member-03-supabase.md#be-14) | TV3 | E | Ghép luồng và bàn giao cho QA | [trống] | Chưa nhận | [trống] |
+| [BE-01](member-03-supabase.md#be-01) | TV3 | A | Chốt hợp đồng dữ liệu và rủi ro | [trống] | Chờ review | [SUPABASE-CONTRACT.md](../implementation/SUPABASE-CONTRACT.md); chờ TV1/TV2 chốt 6 câu hỏi mục 9. |
+| [BE-02](member-03-supabase.md#be-02) | TV3 | B | Tạo project, migration và seed | [trống] | Đang làm | [preflight.md](../implementation/evidence/2026-12-07/cloud/preflight.md), `supabase/config.jsonc`, `seed.sql`. **Chặn hosted:** cần `supabase login` + DB password để `db push --remote`. |
+| [BE-03](member-03-supabase.md#be-03) | TV3 | B | Auth và cấu hình môi trường | [trống] | Đang làm | `apps/web/.env.example`, `lib/supabase.ts`. **Chặn hosted:** cần cấu hình Site/Redirect URLs và thử signup/reset thật. |
+| [BE-04](member-03-supabase.md#be-04) | TV3 | B | Vai trò và liên kết tài khoản bác sĩ | [trống] | Đang làm | `apps/web/scripts/seed-cloud.mjs`. **Chặn hosted:** cần BE-02 + `SUPABASE_SERVICE_ROLE_KEY`. |
+| [BE-05](member-03-supabase.md#be-05) | TV3 | C | RPC đặt lịch và trạng thái | [trống] | Chờ QA | SQL + ma trận lệnh trong [SUPABASE-CONTRACT.md](../implementation/SUPABASE-CONTRACT.md); local `test:db` pass; chờ verify cloud. |
+| [BE-06](member-03-supabase.md#be-06) | TV3 | D | RPC dữ liệu gia đình, thuốc, tiếp đón và phiếu | [trống] | Chờ QA | SQL + bảng rule theo `kind` trong [SUPABASE-CONTRACT.md](../implementation/SUPABASE-CONTRACT.md); local `test:db` pass; chờ verify cloud. |
+| [BE-07](member-03-supabase.md#be-07) | TV3 | B/xuyên suốt | Kiểm chứng RLS và quyền trực tiếp | [trống] | Đang làm | `apps/web/scripts/verify-cloud.mjs`, local `test:db` pass. **Chặn hosted:** cần chạy `verify:cloud -- --write` trên cloud. |
+| [BE-08](member-03-supabase.md#be-08) | TV3 | D | Storage private và tệp kết quả | [trống] | Đang làm | Migration 004 + `verify-cloud.mjs` (đã thêm ca doctor signed URL + dọn tệp). **Chặn hosted:** chờ migration 004 lên cloud. |
+| [BE-09](member-03-supabase.md#be-09) | TV3 | E | Chat, liên hệ và dữ liệu cập nhật | [trống] | Chờ QA | Migration 003 + `portal_contacts`; local `test:db` pass; chờ thử 2 tài khoản trên cloud. |
+| [BE-10](member-03-supabase.md#be-10) | TV3 | B–E | Realtime và vòng đời phiên | [trống] | Đang làm | `PortalProvider.tsx` + migration 004. **Chặn hosted:** chờ thử 2 trình duyệt trên cloud. |
+| [BE-11](member-03-supabase.md#be-11) | TV3 | C/D | Xung đột, transaction và retry | [trống] | Đang làm | Advisory lock/unique index/idempotency; local `test:db` pass; chờ thử đa kết nối cloud. |
+| [BE-12](member-03-supabase.md#be-12) | TV3 | E | Môi trường deploy và truy cập chung | [trống] | Đang làm | `vercel.json`, [VERCEL-DEPLOY.md](../implementation/VERCEL-DEPLOY.md). **Chặn:** chưa deploy Vercel / chưa có URL thật. |
+| [BE-13](member-03-supabase.md#be-13) | TV3 | E | Tài liệu vận hành và bàn giao cấu hình | [trống] | Chờ review | [supabase/README.md](../../supabase/README.md) (đã bổ sung mục dọn dữ liệu QA), `.env.example`. |
+| [BE-14](member-03-supabase.md#be-14) | TV3 | E | Ghép luồng và bàn giao cho QA | [trống] | Chưa nhận | Chờ BE-02..BE-12 trên cloud và phối hợp FE1/FE2. |
 
 QA/sửa lỗi ghi theo bug và AC liên quan, không giao thêm module phát triển riêng cho người phụ trách. [Phân công và bàn giao](VIBE-CODING-WEB-SUPABASE.md).

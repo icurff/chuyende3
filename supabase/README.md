@@ -23,7 +23,62 @@ Project mới: chạy từng file bên dưới bằng SQL Editor; mỗi file có
 
 Đây là migration khởi tạo cho project mới. Với database đã có schema `portal_*`, đối chiếu trạng thái trước khi chạy; không chạy lại toàn bộ để sửa lỗi một phần. Nếu dùng Supabase CLI, quản lý migration ledger theo workflow của nhóm.
 
+### Dùng Supabase CLI (khuyến nghị)
+
+Repository đã có `supabase/config.jsonc` (CLI v3). Chỉ người quản lý project chạy các lệnh có quyền ghi:
+
+```powershell
+npx supabase login
+npx supabase link --project-ref dqtmyvhmziiqctrqgtmg
+npx supabase migration list --remote
+npx supabase db push --remote --dry-run
+npx supabase db push --remote
+```
+
+`db push` sẽ hỏi mật khẩu database của project; nhập trực tiếp, không lưu vào file hay chat. Nếu `migration list` cho thấy migration đã được áp dụng, dừng lại và đối chiếu thay vì chạy lại. Sau khi push, kiểm tra `seed.sql` đã có dữ liệu chưa; nếu chưa, chạy `seed.sql` một lần bằng SQL Editor. Không dùng `db reset` trên project đang có dữ liệu cần giữ.
+
+Nếu CLI gặp lỗi transaction/ledger, áp dụng từng file 001–005 bằng SQL Editor (mỗi file đã có `begin/commit`), rồi ghi ledger bằng:
+
+```powershell
+npx supabase migration repair --status applied --remote 202612040001 202612040002 202612040003 202612040004 202612040005
+```
+
+Chỉ chạy `repair` sau khi đã xác minh schema thực sự tồn tại; không dùng để che lỗi migration.
+
+Kiểm tra nhanh schema/bucket bằng publishable key (không cần tài khoản QA):
+
+```powershell
+npm run probe:cloud
+```
+
+Lệnh trả mã 0 khi `portal_catalog` đọc được; 404 nghĩa là migration chưa áp dụng hoặc schema chưa expose.
+
 Seed có cơ sở/bác sĩ/dịch vụ mẫu để nhóm thay thế thông tin đã xác nhận; không tạo tài khoản, bệnh án hoặc hồ sơ bệnh nhân. Tài khoản bác sĩ chưa được liên kết trong seed.
+
+## 2b. Tạo tài khoản QA và kiểm tra hosted
+
+Sau khi migration + seed đã áp dụng, tạo tài khoản kiểm thử bằng script. Script dùng **service_role/secret key** để tạo Auth user đã xác nhận email, gán role và liên kết bác sĩ; khóa chỉ đặt trong biến môi trường trên máy quản trị.
+
+```powershell
+# Đặt trong apps/web/.env.cloud.local (đã bị Git bỏ qua) hoặc shell:
+# SUPABASE_SERVICE_ROLE_KEY=...
+# QA_SEED_PASSWORD=...   (tối thiểu 12 ký tự, không dùng mật khẩu thật)
+$env:SUPABASE_SERVICE_ROLE_KEY = '<secret key>'
+$env:QA_SEED_PASSWORD = '<mat khau QA>'
+npm run seed:cloud -- --yes
+```
+
+Script tạo các tài khoản hư cấu `qa.patient.a@…`, `qa.patient.b@…`, `qa.reception@…`, `qa.doctor@…`, `qa.admin@…` (mặc định domain `example.com`), gán role trong `portal_profiles` và liên kết `bs-lan` với tài khoản doctor. Chạy lại an toàn: user đã tồn tại sẽ được cập nhật role. `--yes` là bắt buộc để tránh chạy nhầm project; chỉ dùng cho project QA, không dùng cho production.
+
+Kiểm tra hosted:
+
+```powershell
+$env:QA_SEED_PASSWORD = '<mat khau QA>'
+npm run verify:cloud              # chỉ đọc
+npm run verify:cloud -- --write   # tạo thêm một yêu cầu QA để kiểm tra cách ly
+```
+
+Kết quả in ra dạng PASS/FAIL và JSON; không chứa token hay mật khẩu. `--write` để lại một yêu cầu `pending` trong project, cần dọn theo runbook trước khi bàn giao.
 
 ## 3. Cấu hình frontend
 
@@ -105,4 +160,54 @@ Dùng tài khoản kiểm thử và dữ liệu giả:
 
 `npm run test:db` kiểm tra SQL/RLS bằng PostgreSQL PGlite với Auth/Storage giả lập ngữ cảnh. Kết quả này chưa kiểm chứng dịch vụ hosted, WebSocket Realtime, email hoặc tải đồng thời nhiều kết nối.
 
+`npm run test:e2e` luôn chạy ở chế độ fixture: Playwright khởi động Vite với `VITE_SUPABASE_*` rỗng, kể cả khi `apps/web/.env.local` đang trỏ project hosted. Dùng `npm run verify:cloud` cho kiểm tra hosted; không dùng test browser fixture làm bằng chứng cloud.
+
+## 9. Dọn dữ liệu QA trước khi bàn giao
+
+Không dùng `supabase db reset` trên project hosted đang có dữ liệu cần giữ. Để dọn dữ liệu kiểm thử do `seed:cloud` và `verify:cloud -- --write` tạo ra, người giữ dashboard chạy SQL sau trong SQL Editor (kiểm tra trước `select` để tránh xóa nhầm dữ liệu thật):
+
+```sql
+-- 1. Xóa dữ liệu phát sinh của các tài khoản QA (thay domain nếu khác example.com)
+with qa_users as (
+  select id from auth.users
+  where email like 'qa.%@example.com'
+)
+delete from public.portal_entries
+where owner_id in (select id from qa_users)
+   or peer_id in (select id from qa_users);
+
+with qa_users as (
+  select id from auth.users
+  where email like 'qa.%@example.com'
+)
+delete from public.portal_requests
+where owner_id in (select id from qa_users);
+
+with qa_users as (
+  select id from auth.users
+  where email like 'qa.%@example.com'
+)
+delete from public.portal_operations
+where actor_id in (select id from qa_users);
+
+-- 2. Gỡ liên kết userId khỏi catalog nếu cần thay bằng bác sĩ thật
+update public.portal_catalog
+set data = data - 'userId',
+    revision = revision + 1
+where id = 'bs-lan'
+  and data->>'userId' in (select id::text from auth.users where email = 'qa.doctor@example.com');
+```
+
+Nếu có tệp QA trong bucket `medical-documents`, xóa trực tiếp trong **Storage → medical-documents** theo prefix UUID của tài khoản QA. Sau khi dọn xong, có thể xóa các user `qa.*@example.com` trong **Authentication → Users** nếu không còn dùng cho QA.
+
 Nguồn kỹ thuật: [Auth](https://supabase.com/docs/guides/auth), [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [Postgres Changes](https://supabase.com/docs/guides/realtime/postgres-changes), [Database Functions](https://supabase.com/docs/guides/database/functions).
+
+## Kiểm thử script cloud trước khi chạy hosted
+
+`npm run test:cloud-scripts` chạy 12 ca hồi quy với HTTP stub; không kết nối Supabase thật. Các ca bao phủ scope phiên, chế độ chỉ đọc, lỗi quyền/cleanup, trạng thái bucket, public key và xung đột revision khi seed.
+
+- `verify:cloud` mặc định chỉ đọc dữ liệu nghiệp vụ; vẫn đăng nhập/đăng xuất tài khoản QA.
+- Chỉ `--write` mới tạo yêu cầu, thử hủy chéo và upload. Yêu cầu QA vừa tạo được hủy khi kết thúc, giữ lịch sử; lỗi dọn tệp được báo FAIL.
+- `probe:cloud` báo `bucketReady: null`, `storageState: unknown` khi không đủ quyền đọc metadata bucket. Kết quả này chưa xác nhận Storage sẵn sàng.
+
+Kết quả stub/local không thay cho Auth, Realtime, Storage và RLS trên project hosted.
