@@ -166,6 +166,97 @@ test('booking, rescheduling, QR ticket and cancellation work end to end', async 
   await page.goto('/phieu-hen/' + id);
   await expect(page.locator('.ticket-qr')).toHaveCount(0);
 });
+test('doctor search, specialty filters and favorites persist for the current patient', async ({
+  page,
+}) => {
+  await page.goto('/bac-si');
+  const doctor = page.locator('.physician-card').filter({ hasText: 'BS. Phạm Anh Khoa' });
+  await expect(doctor).toBeVisible();
+  await doctor.getByRole('button', { name: 'Lưu bác sĩ' }).click();
+  await expect(doctor.getByRole('button', { name: 'Bỏ lưu bác sĩ' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.reload();
+  const savedDoctor = page.locator('.physician-card').filter({ hasText: 'BS. Phạm Anh Khoa' });
+  await expect(savedDoctor.getByRole('button', { name: 'Bỏ lưu bác sĩ' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+
+  await page.getByRole('button', { name: 'Bác sĩ đã lưu' }).click();
+  await expect(page.locator('.physician-card')).toHaveCount(1);
+  await expect(page.locator('.physician-card')).toContainText('BS. Phạm Anh Khoa');
+  await page.getByRole('button', { name: 'Bỏ lưu bác sĩ' }).click();
+  await expect(savedDoctor.getByRole('button', { name: 'Lưu bác sĩ' })).toBeVisible();
+  await page.getByRole('button', { name: 'Đang xem đã lưu' }).click();
+  await expect(page.getByRole('heading', { name: 'Không tìm thấy bác sĩ' })).toBeVisible();
+
+  await page.goto('/bac-si');
+  await page
+    .getByRole('textbox', { name: 'Tìm tên bác sĩ hoặc chuyên khoa' })
+    .fill('Phạm Anh Khoa');
+  await expect(page.locator('.physician-card')).toHaveCount(1);
+  await page
+    .getByRole('textbox', { name: 'Tìm tên bác sĩ hoặc chuyên khoa' })
+    .fill('khong-co-bac-si');
+  await expect(page.getByRole('heading', { name: 'Không tìm thấy bác sĩ' })).toBeVisible();
+  await page.goto('/bac-si?specialty=' + encodeURIComponent('Da liễu'));
+  await expect(page.locator('.physician-card')).toHaveCount(1);
+  await expect(page.locator('.physician-card')).toContainText('BS. Phạm Anh Khoa');
+});
+
+test('inactive and unknown catalog IDs do not appear as available patient choices', async ({
+  page,
+}) => {
+  await page.goto('/tong-quan');
+  await page.evaluate(() => {
+    const key = 'antam.portal.local.v2';
+    const state = JSON.parse(localStorage.getItem(key)!);
+    state.catalog = state.catalog.map((item: { id: string; data: Record<string, unknown> }) =>
+      item.id === 'bs-khoa' || item.id === 'an-tam-center'
+        ? { ...item, data: { ...item.data, active: false } }
+        : item,
+    );
+    localStorage.setItem(key, JSON.stringify(state));
+  });
+  await page.goto('/bac-si/bs-khoa');
+  await expect(page.getByRole('heading', { name: 'Không tìm thấy bác sĩ' })).toBeVisible();
+  await page.goto('/co-so-y-te/an-tam-center');
+  await expect(page.getByRole('heading', { name: 'Không tìm thấy cơ sở' })).toBeVisible();
+  await page.goto('/bac-si/unknown-doctor');
+  await expect(page.getByRole('heading', { name: 'Không tìm thấy bác sĩ' })).toBeVisible();
+  await page.goto('/co-so-y-te/unknown-facility');
+  await expect(page.getByRole('heading', { name: 'Không tìm thấy cơ sở' })).toBeVisible();
+});
+
+test('patient catalog screens show explicit empty states', async ({ page }) => {
+  await page.goto('/tong-quan');
+  await page.evaluate(() => {
+    const key = 'antam.portal.local.v2';
+    const state = JSON.parse(localStorage.getItem(key)!);
+    state.catalog = state.catalog.map((item: { kind: string; data: Record<string, unknown> }) =>
+      ['doctor', 'facility', 'service'].includes(item.kind)
+        ? { ...item, data: { ...item.data, active: false } }
+        : item,
+    );
+    localStorage.setItem(key, JSON.stringify(state));
+  });
+  await page.goto('/tong-quan');
+  await expect(
+    page.getByRole('heading', { name: 'Chưa có chuyên khoa đang nhận lịch' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Chưa có bác sĩ đang nhận lịch' }),
+  ).toBeVisible();
+  await page.goto('/dich-vu');
+  await expect(
+    page.getByRole('heading', { name: 'Chưa có dịch vụ đang được cung cấp' }),
+  ).toBeVisible();
+  await page.goto('/co-so-y-te');
+  await expect(page.getByRole('heading', { name: 'Không tìm thấy cơ sở' })).toBeVisible();
+});
+
 test('family create/edit and member booking retain the right patient', async ({ page }) => {
   await page.goto('/gia-dinh');
   await page.getByRole('button', { name: 'Thêm thành viên', exact: true }).click();
