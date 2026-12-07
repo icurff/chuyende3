@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowRight,
@@ -345,23 +345,46 @@ export function Labs() {
   const { entries } = usePortal(),
     [selected, setSelected] = useState<Entry | null>(null),
     [url, setUrl] = useState(''),
-    [error, setError] = useState('');
+    [error, setError] = useState(''),
+    [loadingFile, setLoadingFile] = useState(false);
+  const openVersion = useRef(0);
   const list = entries.filter((e) => e.kind === 'lab');
   async function open(e: Entry) {
+    const version = ++openVersion.current;
     setSelected(e);
     setUrl('');
     setError('');
+    setLoadingFile(false);
     if (val(e, 'fileData')) {
       setUrl(val(e, 'fileData'));
       return;
     }
-    if (val(e, 'filePath') && supabase) {
+    if (!val(e, 'filePath')) return;
+    if (!supabase) {
+      setError('Không thể mở tệp cloud khi chưa kết nối Supabase.');
+      return;
+    }
+    setLoadingFile(true);
+    try {
       const result = await supabase.storage
         .from('medical-documents')
         .createSignedUrl(val(e, 'filePath'), 60);
-      if (result.error) setError(result.error.message);
-      else setUrl(result.data.signedUrl);
+      if (version !== openVersion.current) return;
+      if (result.error) throw result.error;
+      setUrl(result.data.signedUrl);
+    } catch (err) {
+      if (version === openVersion.current)
+        setError(err instanceof Error ? err.message : 'Không thể tạo liên kết tệp kết quả.');
+    } finally {
+      if (version === openVersion.current) setLoadingFile(false);
     }
+  }
+  function closeFile() {
+    openVersion.current++;
+    setSelected(null);
+    setUrl('');
+    setError('');
+    setLoadingFile(false);
   }
   return (
     <>
@@ -397,15 +420,21 @@ export function Labs() {
         <div className="card file-viewer">
           <div className="section-title">
             <h2>{val(selected, 'title')}</h2>
-            <button className="button secondary" onClick={() => setSelected(null)}>
+            <button className="button secondary" onClick={closeFile}>
               Đóng kết quả
             </button>
           </div>
           <Notice error>{error}</Notice>
-          {url ? (
+          {loadingFile ? (
+            <p role="status" className="muted">Đang tạo liên kết bảo mật cho tệp kết quả…</p>
+          ) : url ? (
             <a className="button" href={url} target="_blank" rel="noreferrer">
               Mở tệp kết quả <Download size={16} />
             </a>
+          ) : error ? (
+            <button className="button secondary" onClick={() => void open(selected)}>
+              Thử tạo liên kết lại
+            </button>
           ) : (
             <NoData title="Chưa có tệp đính kèm">{val(selected, 'description')}</NoData>
           )}
