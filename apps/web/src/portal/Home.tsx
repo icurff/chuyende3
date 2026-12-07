@@ -161,18 +161,18 @@ export function Home() {
         {specialties.length ? (
           <div className="specialty-grid">
             {specialties.map((s, i) => (
-            <Link to={'/bac-si?specialty=' + encodeURIComponent(s)} key={s}>
-              <span className={['blue', 'teal', 'orange', 'purple'][i % 4]}>
-                {i % 3 === 0 ? (
-                  <Heart size={23} />
-                ) : i % 3 === 1 ? (
-                  <Activity size={23} />
-                ) : (
-                  <Stethoscope size={23} />
-                )}
-              </span>
-              <strong>{s}</strong>
-            </Link>
+              <Link to={'/bac-si?specialty=' + encodeURIComponent(s)} key={s}>
+                <span className={['blue', 'teal', 'orange', 'purple'][i % 4]}>
+                  {i % 3 === 0 ? (
+                    <Heart size={23} />
+                  ) : i % 3 === 1 ? (
+                    <Activity size={23} />
+                  ) : (
+                    <Stethoscope size={23} />
+                  )}
+                </span>
+                <strong>{s}</strong>
+              </Link>
             ))}
           </div>
         ) : (
