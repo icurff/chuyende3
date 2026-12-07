@@ -15,7 +15,7 @@ Mỗi task được mô tả trong file của thành viên. Điền tên thật,
 | [FE1-07](member-01-patient-web.md#fe1-07) | TV1 | C | Hồ sơ gia đình CRUD | [trống] | Chưa nhận | [trống] |
 | [FE1-08](member-01-patient-web.md#fe1-08) | TV1 | D | Đọc phiếu khám, đơn thuốc và kết quả | [trống] | Chưa nhận | [trống] |
 | [FE1-09](member-01-patient-web.md#fe1-09) | TV1 | E | Tủ thuốc và nhật ký | [trống] | Chưa nhận | [trống] |
-| [FE1-10](member-01-patient-web.md#fe1-10) | TV1 | E | Chat và thông báo phía người bệnh | [trống] | Chưa nhận | [trống] |
+| [FE1-10](member-01-patient-web.md#fe1-10) | TV1 | E | Chat và thông báo phía người bệnh | [thuan09523](https://github.com/thuan09523) | Đang làm | [Tài liệu FE1-10](patient-messaging-notifications-fe1-10.md); khóa gửi/đổi hội thoại, local contact validation và mark-read persistence; E2E đã thêm nhưng chưa chạy. Hosted two-user/RLS/Realtime chưa kiểm chứng. |
 | [FE1-11](member-01-patient-web.md#fe1-11) | TV1 | E | Tích hợp và chất lượng frontend patient | [trống] | Chưa nhận | [trống] |
 | [FE1-12](member-01-patient-web.md#fe1-12) | TV1 | E | Hướng dẫn và bàn giao người bệnh | [trống] | Chưa nhận | [trống] |
 | [FE2-01](member-02-clinical-web.md#fe2-01) | TV2 | A | Rà quy trình lễ tân, bác sĩ và quản trị | [trống] | Chưa nhận | [trống] |
