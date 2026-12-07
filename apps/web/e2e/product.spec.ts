@@ -196,6 +196,8 @@ test('medicine logging and two-way private local conversations persist', async (
   await modal.getByLabel('Người sử dụng').fill('QA patient');
   await modal.getByLabel('Liều theo đơn đã được kê').fill('QA fixture only');
   await modal.getByLabel('Giờ nhắc').fill('08:00');
+  await modal.getByLabel('Số lượng còn').fill('5');
+  await modal.getByLabel('Hạn sử dụng').fill('2026-12-03');
   await modal.getByLabel('Hướng dẫn theo đơn').fill('Not a real prescription');
   await modal.getByRole('button', { name: 'Lưu thay đổi' }).click();
   await page.goto('/nhat-ky-thuoc');
@@ -205,9 +207,38 @@ test('medicine logging and two-way private local conversations persist', async (
     .getByRole('button', { name: 'Ghi nhận đã dùng' })
     .click();
   await page.reload();
+  const medicationRow = page.locator('.medication-row').filter({ hasText: 'QA fictional medicine' });
+  await expect(medicationRow).toContainText('Đã ghi nhận');
+  await expect(page.locator('.log-overview h2')).toContainText('1/1 lượt hôm nay');
+  await medicationRow.getByRole('button', { name: 'Đã ghi nhận' }).click();
+  await page.reload();
+  await expect(page.locator('.log-overview h2')).toContainText('0/1 lượt hôm nay');
+  await page.getByLabel('Ngày theo dõi').fill('2026-12-03');
+  await expect(page.locator('.log-overview h2')).toContainText('0/1 lượt ngày 03/12/2026');
+  await page.getByLabel('Ngày theo dõi').fill('2026-12-04');
+  await page.locator('.medication-row').filter({ hasText: 'QA fictional medicine' })
+    .getByRole('button', { name: 'Ghi nhận đã dùng' }).click();
+  const doseCount = await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('antam.portal.local.v2')!);
+    return state.entries.filter(
+      (entry: { kind: string; data: { medicineId?: string; date?: string } }) =>
+        entry.kind === 'dose' &&
+        entry.data.date === '2026-12-04' &&
+        state.entries.some(
+          (medicine: { kind: string; id: string; data: { name?: string } }) =>
+            medicine.kind === 'medicine' &&
+            medicine.id === entry.data.medicineId &&
+            medicine.data.name === 'QA fictional medicine',
+        ),
+    ).length;
+  });
+  expect(doseCount).toBe(1);
+  await page.goto('/tu-thuoc');
+  const medicationCard = page.locator('.medicine-card').filter({ hasText: 'QA fictional medicine' });
+  await expect(medicationCard).toContainText('Ngày hết hạn đã qua: 2026-12-03');
   await expect(
-    page.locator('.medication-row').filter({ hasText: 'QA fictional medicine' }),
-  ).toContainText('Đã ghi nhận');
+    medicationCard.getByRole('button', { name: 'Xóa thuốc QA fictional medicine' }),
+  ).toBeDisabled();
   await page.goto('/tin-nhan');
   await page.getByRole('textbox', { name: 'Nội dung tin nhắn' }).fill('QA patient message');
   await page.getByRole('button', { name: 'Gửi tin nhắn', exact: true }).click();
