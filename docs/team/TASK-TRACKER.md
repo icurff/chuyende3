@@ -16,7 +16,7 @@ Mỗi task được mô tả trong file của thành viên. Điền tên thật,
 | [FE1-08](member-01-patient-web.md#fe1-08) | TV1 | D | Đọc phiếu khám, đơn thuốc và kết quả | [trống] | Chưa nhận | [trống] |
 | [FE1-09](member-01-patient-web.md#fe1-09) | TV1 | E | Tủ thuốc và nhật ký | [trống] | Chưa nhận | [trống] |
 | [FE1-10](member-01-patient-web.md#fe1-10) | TV1 | E | Chat và thông báo phía người bệnh | [trống] | Chưa nhận | [trống] |
-| [FE1-11](member-01-patient-web.md#fe1-11) | TV1 | E | Tích hợp và chất lượng frontend patient | [trống] | Chưa nhận | [trống] |
+| [FE1-11](member-01-patient-web.md#fe1-11) | TV1 | E | Tích hợp và chất lượng frontend patient | [thuan09523](https://github.com/thuan09523) | Đang làm | [Tài liệu FE1-11](patient-integration-quality-fe1-11.md); unread bell, return URL, responsive/keyboard/cross-tab E2E và capture script đã cập nhật. Chưa chạy build/test/capture hoặc hosted QA. |
 | [FE1-12](member-01-patient-web.md#fe1-12) | TV1 | E | Hướng dẫn và bàn giao người bệnh | [trống] | Chưa nhận | [trống] |
 | [FE2-01](member-02-clinical-web.md#fe2-01) | TV2 | A | Rà quy trình lễ tân, bác sĩ và quản trị | [trống] | Chưa nhận | [trống] |
 | [FE2-02](member-02-clinical-web.md#fe2-02) | TV2 | A | Design System, component và điều hướng chung | [trống] | Chưa nhận | [trống] |
