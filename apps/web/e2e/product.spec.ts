@@ -317,6 +317,25 @@ test('catalog changes reach patient views; missing IDs and missing cloud are exp
   await expect(page.getByRole('alert')).toContainText('chưa kết nối Supabase');
 });
 
+test('patient records remain read-only and missing result files are explicit', async ({
+  page,
+}) => {
+  await page.goto('/ho-so-y-te/record-example');
+  await expect(page.getByRole('heading', { name: 'Phiếu khám tổng quát' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Xuất thông tin' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Chỉnh sửa|Lưu thay đổi/ })).toHaveCount(0);
+
+  await page.goto('/ket-qua');
+  const missingFile = page
+    .locator('.lab-row')
+    .filter({ hasText: 'Phiếu kết quả xét nghiệm mẫu' });
+  await missingFile.getByRole('button', { name: 'Xem kết quả' }).click();
+  await expect(page.getByRole('heading', { name: 'Chưa có tệp đính kèm' })).toBeVisible();
+  await expect(page.locator('.file-viewer')).toContainText(
+    'Tài liệu minh họa cách lưu và xem kết quả.',
+  );
+});
+
 test('clinical web (TV2): desk filters, scope guards, queue rules and mocked role admin', async ({
   page,
 }) => {
