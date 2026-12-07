@@ -32,6 +32,28 @@ describe('catalog and calendar availability', () => {
       ),
     ).toBe(false);
   });
+  it('rejects past same-day slots using the clinic time zone', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-04T02:00:00Z')); // 09:00 in Asia/Ho_Chi_Minh
+    expect(clinicAvailable(empty, defaultCatalog, 'bs-lan', '2026-12-04', '08:30')).toBe(false);
+    expect(clinicAvailable(empty, defaultCatalog, 'bs-lan', '2026-12-04', '09:00')).toBe(false);
+    expect(clinicAvailable(empty, defaultCatalog, 'bs-lan', '2026-12-04', '09:30')).toBe(true);
+    expect(clinicAvailable(empty, defaultCatalog, 'bs-lan', '2026-12-05', '08:00')).toBe(true);
+  });
+  it('rejects doctors attached to an inactive or missing facility', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-04T02:00:00Z'));
+    const inactiveFacility = defaultCatalog.map((item) =>
+      item.id === 'an-tam-center'
+        ? { ...item, data: { ...item.data, active: false } }
+        : item,
+    );
+    expect(
+      clinicAvailable(empty, inactiveFacility, 'bs-lan', '2026-12-07', '09:30'),
+    ).toBe(false);
+    const missingFacility = defaultCatalog.filter((item) => item.id !== 'an-tam-center');
+    expect(clinicAvailable(empty, missingFacility, 'bs-lan', '2026-12-07', '09:30')).toBe(false);
+  });
   it('releases a confirmed slot on explicit cancellation and preserves history', () => {
     const created = execute(empty, {
       type: 'create',

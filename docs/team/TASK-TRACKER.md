@@ -10,7 +10,7 @@ Mỗi task được mô tả trong file của thành viên. Điền tên thật,
 | [FE1-02](member-01-patient-web.md#fe1-02) | TV1 | A | Review thiết kế các màn người bệnh | [trống] | Chưa nhận | [trống] |
 | [FE1-03](member-01-patient-web.md#fe1-03) | TV1 | B | Hoàn thiện Auth và tài khoản | [trống] | Chưa nhận | [trống] |
 | [FE1-04](member-01-patient-web.md#fe1-04) | TV1 | C | Danh mục, chi tiết và bác sĩ đã lưu | [trống] | Chưa nhận | [trống] |
-| [FE1-05](member-01-patient-web.md#fe1-05) | TV1 | C | Đặt lịch và định danh người khám | [trống] | Chưa nhận | [trống] |
+| [FE1-05](member-01-patient-web.md#fe1-05) | TV1 | C | Đặt lịch và định danh người khám | [thuan09523](https://github.com/thuan09523) | Đang làm | [Tài liệu FE1-05](patient-booking-identity-fe1-05.md); client validation/availability và E2E đã bổ sung, chưa chạy. [Issue #7](https://github.com/icurff/chuyende3/issues/7) yêu cầu TV3 bổ sung server-side facility/time checks. |
 | [FE1-06](member-01-patient-web.md#fe1-06) | TV1 | C | Theo dõi, phản hồi, hủy, QR và chi phí | [trống] | Chưa nhận | [trống] |
 | [FE1-07](member-01-patient-web.md#fe1-07) | TV1 | C | Hồ sơ gia đình CRUD | [trống] | Chưa nhận | [trống] |
 | [FE1-08](member-01-patient-web.md#fe1-08) | TV1 | D | Đọc phiếu khám, đơn thuốc và kết quả | [trống] | Chưa nhận | [trống] |

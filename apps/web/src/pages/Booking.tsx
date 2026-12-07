@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   CalendarDays,
@@ -23,16 +23,33 @@ export function Booking() {
   const member = entries.find((e) => e.kind === 'family' && e.id === params.get('member'));
   const doctors = catalog
     .filter((c) => c.kind === 'doctor' && c.data.active !== false)
-    .map((c) => ({
-      id: c.id,
-      name: val(c, 'name'),
-      initials: val(c, 'initials', 'BS'),
-      specialty: val(c, 'specialty'),
-      description: val(c, 'description'),
-      color: val(c, 'color', 'sage'),
-    }));
+    .flatMap((c) => {
+      const facility = catalog.find(
+        (item) =>
+          item.kind === 'facility' &&
+          item.id === val(c, 'facilityId') &&
+          item.data.active !== false,
+      );
+      if (!facility) return [];
+      return [
+        {
+          id: c.id,
+          name: val(c, 'name'),
+          initials: val(c, 'initials', 'BS'),
+          specialty: val(c, 'specialty'),
+          description: val(c, 'description'),
+          color: val(c, 'color', 'sage'),
+          facilityName: val(facility, 'name'),
+          facilityAddress: val(facility, 'address'),
+        },
+      ];
+    });
   const [memberId, setMemberId] = useState(member?.id ?? '');
-  const [doctorId, setDoctor] = useState(params.get('doctor') || doctors[0]?.id || ''),
+  const requestedDoctorId = params.get('doctor');
+  const initialDoctorId = doctors.some((d) => d.id === requestedDoctorId)
+    ? requestedDoctorId!
+    : (doctors[0]?.id ?? '');
+  const [doctorId, setDoctor] = useState(initialDoctorId),
     [date, setDate] = useState(dates[0]),
     [time, setTime] = useState('');
   const [contactName, setContactName] = useState(profile?.displayName ?? ''),
@@ -46,6 +63,28 @@ export function Booking() {
     operationId = useRef(crypto.randomUUID()),
     signature = useRef('');
   const doctor = doctors.find((d) => d.id === doctorId) ?? doctors[0];
+  useEffect(() => {
+    const requested = params.get('doctor');
+    const next = doctors.some((d) => d.id === requested) ? requested! : (doctors[0]?.id ?? '');
+    if (next !== doctorId) {
+      setDoctor(next);
+      setTime('');
+    }
+  }, [params]);
+  useEffect(() => {
+    if (!params.has('member')) {
+      setMemberId('');
+      setPatientName('');
+      setSelf(true);
+      return;
+    }
+    const selected = entries.find(
+      (entry) => entry.kind === 'family' && entry.id === params.get('member'),
+    );
+    setMemberId(selected?.id ?? '');
+    setPatientName(selected ? val(selected, 'name') : '');
+    setSelf(false);
+  }, [params]);
   if (!db) return null;
   if (!doctor)
     return (
@@ -57,14 +96,31 @@ export function Booking() {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (busy) return;
+    const selectedPatientName = self ? contactName : patientName;
+    if (!contactName.trim()) {
+      setError('Vui lòng nhập họ và tên người liên hệ.');
+      return;
+    }
+    if (!phone.trim()) {
+      setError('Vui lòng nhập số điện thoại liên hệ.');
+      return;
+    }
+    if (!selectedPatientName.trim()) {
+      setError('Vui lòng nhập họ và tên người được khám.');
+      return;
+    }
+    if (memberId && !entries.some((entry) => entry.kind === 'family' && entry.id === memberId)) {
+      setError('Hồ sơ người thân đã thay đổi. Vui lòng chọn lại hồ sơ.');
+      return;
+    }
     const input = {
-      doctorId,
+      doctorId: doctor.id,
       date,
       requestedTime: time,
-      contactName,
-      phone,
-      patientName: self ? contactName : patientName,
-      note,
+      contactName: contactName.trim(),
+      phone: phone.trim(),
+      patientName: selectedPatientName.trim(),
+      note: note.trim(),
       patientProfileId: self
         ? entries.find((e) => e.kind === 'family' && val(e, 'relation') === 'Bản thân')?.id
         : memberId || undefined,
@@ -206,7 +262,7 @@ export function Booking() {
                   className={'slot ' + (time === t ? 'chosen' : '')}
                   type="button"
                   key={t}
-                  disabled={!clinicAvailable(db, catalog, doctorId, date, t)}
+                  disabled={!clinicAvailable(db, catalog, doctor.id, date, t)}
                   aria-pressed={time === t}
                   onClick={() => {
                     setTime(t);
@@ -234,6 +290,7 @@ export function Booking() {
                 Người liên hệ <span className="required">*</span>
                 <input
                   name="contactName"
+                  maxLength={120}
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
                   autoComplete="off"
@@ -246,6 +303,7 @@ export function Booking() {
                 <input
                   name="phone"
                   type="tel"
+                  maxLength={40}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   required
@@ -293,8 +351,12 @@ export function Booking() {
                 Tên người được khám <span className="required">*</span>
                 <input
                   name="patientName"
+                  maxLength={120}
                   value={patientName}
-                  onChange={(e) => setPatientName(e.target.value)}
+                  onChange={(e) => {
+                    setPatientName(e.target.value);
+                    setMemberId('');
+                  }}
                   required
                   placeholder="Họ và tên người được khám"
                 />
@@ -320,10 +382,10 @@ export function Booking() {
               <h2>Yêu cầu của bạn</h2>
             </div>
             <span className="summary-label">CƠ SỞ KHÁM</span>
-            <h3>An Tâm Healthcare</h3>
+            <h3>{doctor.facilityName}</h3>
             <p className="muted small">
               <MapPin size={14} />
-              Thông tin lịch hẹn tại An Tâm
+              {doctor.facilityAddress || 'Địa chỉ cơ sở chưa được cập nhật'}
             </p>
             <hr />
             <div className="selected-doctor">
