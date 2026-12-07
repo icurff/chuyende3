@@ -27,7 +27,7 @@ Các câu trả lời phải được giữ đồng bộ với screen map, RPC/S
 | FE1-09 | [PR #14](https://github.com/icurff/chuyende3/pull/14) — Draft | Medicine/dose local validation, count, history lock | [Issue #13](https://github.com/icurff/chuyende3/issues/13) server-side medicine/dose integrity |
 | FE1-10 | [PR #15](https://github.com/icurff/chuyende3/pull/15) — Draft | Message send guard, contacts, notification read | Build/test, two-user chat/RLS/Realtime |
 | FE1-11 | [PR #16](https://github.com/icurff/chuyende3/pull/16) — Draft | Return URL, unread bell, responsive/keyboard/cross-tab tests | Build/test, capture screenshots, zoom/screen-reader, hosted reconnect |
-| FE1-12 | PR đang chuẩn bị | FAQ accuracy, handoff guide and limitations | Build/test, final evidence and team acceptance |
+| FE1-12 | [PR #17](https://github.com/icurff/chuyende3/pull/17) — Draft | FAQ accuracy, handoff guide and limitations | Build/test, final evidence and team acceptance |
 
 **Quan trọng:** các PR #4–#16 hiện đang Draft và chưa merge. Test được bổ sung trong PR là mã kiểm thử, không phải kết quả test đã chạy. Các PR có thể cùng sửa E2E/tracker; khi tích hợp cần merge tuần tự, cập nhật nhánh và giải quyết conflict nếu GitHub báo có.
 
