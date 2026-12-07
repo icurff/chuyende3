@@ -12,7 +12,7 @@ Mỗi task được mô tả trong file của thành viên. Điền tên thật,
 | [FE1-04](member-01-patient-web.md#fe1-04) | TV1 | C | Danh mục, chi tiết và bác sĩ đã lưu | [trống] | Chưa nhận | [trống] |
 | [FE1-05](member-01-patient-web.md#fe1-05) | TV1 | C | Đặt lịch và định danh người khám | [trống] | Chưa nhận | [trống] |
 | [FE1-06](member-01-patient-web.md#fe1-06) | TV1 | C | Theo dõi, phản hồi, hủy, QR và chi phí | [trống] | Chưa nhận | [trống] |
-| [FE1-07](member-01-patient-web.md#fe1-07) | TV1 | C | Hồ sơ gia đình CRUD | [trống] | Chưa nhận | [trống] |
+| [FE1-07](member-01-patient-web.md#fe1-07) | TV1 | C | Hồ sơ gia đình CRUD | [thuan09523](https://github.com/thuan09523) | Đang làm | [Tài liệu FE1-07](patient-family-profiles-fe1-07.md); UI chặn self profile trùng và E2E kiểm tra trùng tên/ID. Chưa chạy test; [Issue #10](https://github.com/icurff/chuyende3/issues/10) cần TV3 enforce uniqueness phía server. |
 | [FE1-08](member-01-patient-web.md#fe1-08) | TV1 | D | Đọc phiếu khám, đơn thuốc và kết quả | [trống] | Chưa nhận | [trống] |
 | [FE1-09](member-01-patient-web.md#fe1-09) | TV1 | E | Tủ thuốc và nhật ký | [trống] | Chưa nhận | [trống] |
 | [FE1-10](member-01-patient-web.md#fe1-10) | TV1 | E | Chat và thông báo phía người bệnh | [trống] | Chưa nhận | [trống] |
