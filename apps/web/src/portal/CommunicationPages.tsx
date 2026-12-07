@@ -35,7 +35,9 @@ export function Messages() {
           },
         ]
       : catalog
-          .filter((c) => c.kind === 'doctor')
+          .filter(
+            (c) => c.kind === 'doctor' && c.data.active !== false && !!val(c, 'userId'),
+          )
           .map((c) => ({
             id: val(c, 'userId'),
             displayName: val(c, 'name'),
@@ -95,6 +97,8 @@ export function Messages() {
             <button
               className={'conversation ' + (peer?.id === p.id ? 'active' : '')}
               key={p.id}
+              disabled={busy}
+              aria-pressed={peer?.id === p.id}
               onClick={() => {
                 setSelected(p.id);
                 setBody('');
@@ -174,6 +178,7 @@ export function Messages() {
                   maxLength={4000}
                   placeholder="Nhập nội dung tin nhắn…"
                   aria-label="Nội dung tin nhắn"
+                  disabled={busy}
                   required
                 />
                 <button
@@ -195,7 +200,9 @@ export function Messages() {
 }
 export function Notifications() {
   const { db, entries, saveEntry, profile } = usePortal(),
-    [error, setError] = useState('');
+    [error, setError] = useState(''),
+    [message, setMessage] = useState(''),
+    [busy, setBusy] = useState(false);
   const read = entries.find(
       (e) => e.kind === 'preference' && val(e, 'key') === 'notificationsReadAt',
     ),
@@ -203,6 +210,25 @@ export function Notifications() {
   const events = (db?.requests ?? [])
     .flatMap((r) => r.events.map((e) => ({ ...e, request: r })))
     .sort((a, b) => b.at.localeCompare(a.at));
+  const unreadCount = events.filter((event) => event.at > at).length;
+  async function markRead() {
+    if (busy || unreadCount === 0) return;
+    setBusy(true);
+    setError('');
+    setMessage('');
+    try {
+      await saveEntry(
+        'preference',
+        { key: 'notificationsReadAt', at: new Date().toISOString() },
+        read,
+      );
+      setMessage('Đã đánh dấu các thông báo hiện tại là đã đọc.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Không thể cập nhật trạng thái thông báo.');
+    } finally {
+      setBusy(false);
+    }
+  }
   return (
     <>
       <Heading
@@ -212,20 +238,16 @@ export function Notifications() {
         action={
           <button
             className="button secondary"
-            onClick={() => {
-              void saveEntry(
-                'preference',
-                { key: 'notificationsReadAt', at: new Date().toISOString() },
-                read,
-              ).catch((err) => setError(String(err)));
-            }}
+            disabled={busy || unreadCount === 0}
+            onClick={() => void markRead()}
           >
             <CheckCheck size={16} />
-            Đánh dấu đã đọc
+            {busy ? 'Đang lưu…' : 'Đánh dấu đã đọc'}
           </button>
         }
       />
       <Notice error>{error}</Notice>
+      <Notice>{message}</Notice>
       <div className="notification-list">
         {events.map((e) => (
           <Link
