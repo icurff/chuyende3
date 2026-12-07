@@ -253,9 +253,13 @@ export function DoctorDetail() {
                 <br />
                 {val(facility, 'address')}
               </p>
-              <Link className="text-link" to={'/co-so-y-te/' + facility?.id}>
-                Xem cơ sở <ArrowRight size={14} />
-              </Link>
+              {facility ? (
+                <Link className="text-link" to={'/co-so-y-te/' + facility.id}>
+                  Xem cơ sở <ArrowRight size={14} />
+                </Link>
+              ) : (
+                <p className="muted">Thông tin cơ sở chưa được cập nhật.</p>
+              )}
             </div>
           </Section>
           <Section title="Gửi đánh giá">
@@ -355,7 +359,9 @@ export function Facilities() {
 export function FacilityDetail() {
   const { id } = useParams(),
     { catalog } = usePortal();
-  const f = catalog.find((c) => c.kind === 'facility' && c.id === id);
+  const f = catalog.find(
+    (c) => c.kind === 'facility' && c.id === id && c.data.active !== false,
+  );
   if (!f) return <NoData title="Không tìm thấy cơ sở" />;
   return (
     <>
@@ -413,7 +419,7 @@ export function Services() {
       />
       <div className="service-grid">
         {services.map((s) => (
-            <article key={s.id} className="card service-card">
+          <article key={s.id} className="card service-card">
               <span className="service-symbol">
                 <Stethoscope size={27} />
               </span>
