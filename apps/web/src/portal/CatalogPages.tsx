@@ -420,26 +420,26 @@ export function Services() {
       <div className="service-grid">
         {services.map((s) => (
           <article key={s.id} className="card service-card">
-              <span className="service-symbol">
-                <Stethoscope size={27} />
+            <span className="service-symbol">
+              <Stethoscope size={27} />
+            </span>
+            <span className="specialty">{val(s, 'specialty')}</span>
+            <h2>{val(s, 'name')}</h2>
+            <p>{val(s, 'description')}</p>
+            <div className="service-price">
+              <strong>{money(num(s, 'price'))}</strong>
+              <span>
+                <Clock3 size={14} />
+                {num(s, 'duration')} phút
               </span>
-              <span className="specialty">{val(s, 'specialty')}</span>
-              <h2>{val(s, 'name')}</h2>
-              <p>{val(s, 'description')}</p>
-              <div className="service-price">
-                <strong>{money(num(s, 'price'))}</strong>
-                <span>
-                  <Clock3 size={14} />
-                  {num(s, 'duration')} phút
-                </span>
-              </div>
-              <Link
-                className="button secondary full"
-                to={'/bac-si?specialty=' + encodeURIComponent(val(s, 'specialty'))}
-              >
-                Chọn bác sĩ <ArrowRight size={16} />
-              </Link>
-            </article>
+            </div>
+            <Link
+              className="button secondary full"
+              to={'/bac-si?specialty=' + encodeURIComponent(val(s, 'specialty'))}
+            >
+              Chọn bác sĩ <ArrowRight size={16} />
+            </Link>
+          </article>
           ))}
       </div>
       {!services.length && <NoData title="Chưa có dịch vụ đang được cung cấp" />}
