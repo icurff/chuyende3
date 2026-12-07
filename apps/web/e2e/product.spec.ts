@@ -188,6 +188,74 @@ test('family create/edit and member booking retain the right patient', async ({ 
   await page.reload();
   await expect(page.locator('.member-card').filter({ hasText: 'QA family edited' })).toBeVisible();
 });
+test('family profiles with duplicate names stay distinct by ID and self profile is unique', async ({
+  page,
+}) => {
+  await page.goto('/gia-dinh');
+  for (const relation of ['Mẹ', 'Con']) {
+    await page.getByRole('button', { name: 'Thêm thành viên', exact: true }).click();
+    const modal = page.getByRole('dialog');
+    await modal.getByLabel('Họ và tên').fill('QA Same Name');
+    await modal.getByLabel('Quan hệ').selectOption(relation);
+    await modal.getByLabel('Ngày sinh').fill('2015-01-01');
+    await modal.getByRole('button', { name: 'Lưu thay đổi' }).click();
+    await expect(modal).toHaveCount(0);
+  }
+
+  const duplicateCards = page.locator('.member-card').filter({ hasText: 'QA Same Name' });
+  await expect(duplicateCards).toHaveCount(2);
+  const firstHref = await duplicateCards.nth(0).getByRole('link', { name: 'Xem hồ sơ' }).getAttribute('href');
+  const secondHref = await duplicateCards.nth(1).getByRole('link', { name: 'Xem hồ sơ' }).getAttribute('href');
+  expect(firstHref).toBeTruthy();
+  expect(secondHref).toBeTruthy();
+  expect(firstHref).not.toBe(secondHref);
+  const firstId = firstHref!.split('/').at(-1)!;
+  const secondId = secondHref!.split('/').at(-1)!;
+
+  await page.evaluate(
+    ({ firstId, secondId }) => {
+      const key = 'antam.portal.local.v2';
+      const state = JSON.parse(localStorage.getItem(key)!);
+      state.entries.push(
+        {
+          id: 'qa-family-record-first',
+          kind: 'record',
+          ownerId: 'local-patient',
+          peerId: null,
+          revision: 1,
+          data: { patientProfileId: firstId, title: 'QA record first profile', date: '2026-01-01' },
+          createdAt: '2026-01-01T00:00:00.000Z',
+        },
+        {
+          id: 'qa-family-record-second',
+          kind: 'record',
+          ownerId: 'local-patient',
+          peerId: null,
+          revision: 1,
+          data: { patientProfileId: secondId, title: 'QA record second profile', date: '2026-01-02' },
+          createdAt: '2026-01-02T00:00:00.000Z',
+        },
+      );
+      localStorage.setItem(key, JSON.stringify(state));
+    },
+    { firstId, secondId },
+  );
+
+  await page.goto(firstHref!);
+  await expect(page.locator('main')).toContainText('QA record first profile');
+  await expect(page.locator('main')).not.toContainText('QA record second profile');
+  await page.goto(secondHref!);
+  await expect(page.locator('main')).toContainText('QA record second profile');
+  await expect(page.locator('main')).not.toContainText('QA record first profile');
+
+  await page.goto('/gia-dinh');
+  await page.getByRole('button', { name: 'Thêm thành viên', exact: true }).click();
+  const modal = page.getByRole('dialog');
+  const relationOptions = await modal.getByLabel('Quan hệ').locator('option').allTextContents();
+  expect(relationOptions).not.toContain('Bản thân');
+  await modal.getByRole('button', { name: 'Hủy', exact: true }).click();
+});
+
 test('medicine logging and two-way private local conversations persist', async ({ page }) => {
   await page.goto('/tu-thuoc');
   await page.getByRole('button', { name: 'Thêm thuốc', exact: true }).click();
