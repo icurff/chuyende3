@@ -13,6 +13,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createClient } from '@supabase/supabase-js';
+import { assertPublicKey, permissionDenied } from './cloud-check-utils.mjs';
 
 const repoRoot = resolve(import.meta.dirname, '../../..');
 const write = process.argv.includes('--write');
@@ -55,8 +56,11 @@ function fail(message) {
 
 if (!url || !publicKey) fail('Thiếu SUPABASE_URL hoặc publishable key trong môi trường.');
 if (!password) fail('Thiếu QA_SEED_PASSWORD (mật khẩu đã dùng khi chạy seed:cloud).');
-if (publicKey.startsWith('sb_secret_') || publicKey.startsWith('service_role'))
-  fail('verify:cloud chỉ dùng publishable key, không dùng secret/service_role.');
+try {
+  assertPublicKey(publicKey);
+} catch (error) {
+  fail(error.message);
+}
 
 const accounts = {
   patientA: `qa.patient.a@${emailDomain}`,
@@ -121,6 +125,9 @@ async function check(name, fn) {
 }
 
 const anon = makeClient();
+const session = {};
+let createdRequestId = null;
+let requestRevision = 1;
 
 try {
   await check('anon đọc được catalog đã seed', async () => {
@@ -132,12 +139,14 @@ try {
 
   await check('anon không đọc được yêu cầu đặt lịch', async () => {
     const { data, error } = await anon.from('portal_requests').select('id').limit(1);
-    if (error) return `bị chặn (${error.message})`;
+    if (error) {
+      if (!permissionDenied(error)) throw error;
+      return `bị chặn (${error.message})`;
+    }
     if (data?.length) throw new Error('Anon đọc được portal_requests.');
     return '0 dòng';
   });
 
-  const session = {};
   for (const [key, email] of Object.entries(accounts)) {
     await check(`đăng nhập ${key}`, async () => {
       session[key] = await signIn(email);
@@ -145,7 +154,13 @@ try {
     });
   }
 
-  if (!session.patientA || !session.patientB || !session.reception || !session.doctor)
+  if (
+    !session.patientA ||
+    !session.patientB ||
+    !session.reception ||
+    !session.doctor ||
+    !session.admin
+  )
     throw new Error('Thiếu phiên đăng nhập; bỏ qua các kiểm tra phụ thuốc.');
 
   await check('patient chỉ đọc profile của mình', async () => {
@@ -190,6 +205,7 @@ try {
   await check('patient thường không gọi được portal_admin_users', async () => {
     const { error } = await session.patientA.client.rpc('portal_admin_users');
     if (!error) throw new Error('RPC quản trị không chặn patient.');
+    if (!permissionDenied(error)) throw error;
     return 'bị chặn';
   });
 
@@ -218,6 +234,8 @@ try {
         const { data, error } = await session.patientA.client.rpc('portal_command', { command });
         if (!error && data?.id) {
           requestId = data.id;
+          createdRequestId = data.id;
+          requestRevision = data.revision;
           requestDoctor = data.doctorId ?? doctorCatalogId;
           return `${data.id} · ${date} ${candidate}`;
         }
@@ -230,7 +248,7 @@ try {
     try {
       const { data, error } = await session.patientA.client
         .from('portal_requests')
-        .select('id,doctor_id')
+        .select('id,doctor_id,revision')
         .limit(1)
         .maybeSingle();
       if (error) throw new Error(error.message);
@@ -292,19 +310,22 @@ try {
       );
     }
 
-    await check('patient B không hủy được yêu cầu của patient A', async () => {
-      const { error } = await session.patientB.client.rpc('portal_command', {
-        command: {
-          type: 'cancel',
-          operationId: crypto.randomUUID(),
-          id: requestId,
-          revision: 1,
-          reason: 'Kiểm tra chặn hủy chéo tài khoản',
-        },
+    if (write) {
+      await check('patient B không hủy được yêu cầu của patient A', async () => {
+        const { error } = await session.patientB.client.rpc('portal_command', {
+          command: {
+            type: 'cancel',
+            operationId: crypto.randomUUID(),
+            id: requestId,
+            revision: requestRevision,
+            reason: 'Kiểm tra chặn hủy chéo tài khoản',
+          },
+        });
+        if (!error) throw new Error('Patient B hủy được yêu cầu của patient A.');
+        if (!permissionDenied(error)) throw error;
+        return `bị chặn (${error.message})`;
       });
-      if (!error) throw new Error('Patient B hủy được yêu cầu của patient A.');
-      return `bị chặn (${error.message})`;
-    });
+    }
   }
 
   await check('lễ tân không đọc được phiếu khám/kết quả', async () => {
@@ -324,39 +345,60 @@ try {
       .select('id')
       .eq('kind', 'message')
       .eq('owner_id', session.patientA.id)
+      .neq('peer_id', session.patientB.id)
       .limit(5);
     if (error) throw new Error(error.message);
     if (data?.length) throw new Error('Patient B thấy tin nhắn của patient A.');
     return '0 dòng';
   });
 
-  await check('patient không upload được tệp y tế', async () => {
-    const { error } = await session.patientA.client.storage
-      .from('medical-documents')
-      .upload(
-        `${session.patientA.id}/qa-${Date.now()}.pdf`,
-        new Blob(['%PDF-1.4 QA'], { type: 'application/pdf' }),
-        { contentType: 'application/pdf', upsert: false },
-      );
-    if (!error) throw new Error('Patient upload được tệp vào bucket bệnh án.');
-    if (/bucket not found/i.test(error.message))
-      throw new Error('Bucket medical-documents chưa tồn tại: migration 004 chưa áp dụng.');
-    return `bị chặn (${error.message})`;
-  });
+  if (write) {
+    await check('patient không upload được tệp y tế', async () => {
+      const path = `${session.patientA.id}/qa-${crypto.randomUUID()}.pdf`;
+      const { error } = await session.patientA.client.storage
+        .from('medical-documents')
+        .upload(path, new Blob(['%PDF-1.4 QA'], { type: 'application/pdf' }), {
+          contentType: 'application/pdf',
+          upsert: false,
+        });
+      if (!error) {
+        const cleanup = await session.patientA.client.storage
+          .from('medical-documents')
+          .remove([path]);
+        throw new Error(
+          'Unauthorized upload succeeded' +
+            (cleanup.error ? '; cleanup failed: ' + cleanup.error.message : '; test file removed'),
+        );
+      }
+      if (!permissionDenied(error)) throw error;
+      if (/bucket not found/i.test(error.message))
+        throw new Error('Bucket medical-documents chưa tồn tại: migration 004 chưa áp dụng.');
+      return `bị chặn (${error.message})`;
+    });
 
-  await check('lễ tân không upload được tệp y tế', async () => {
-    const { error } = await session.reception.client.storage
-      .from('medical-documents')
-      .upload(
-        `${session.reception.id}/qa-${Date.now()}.pdf`,
-        new Blob(['%PDF-1.4 QA'], { type: 'application/pdf' }),
-        { contentType: 'application/pdf', upsert: false },
-      );
-    if (!error) throw new Error('Lễ tân upload được tệp vào bucket bệnh án.');
-    if (/bucket not found/i.test(error.message))
-      throw new Error('Bucket medical-documents chưa tồn tại: migration 004 chưa áp dụng.');
-    return `bị chặn (${error.message})`;
-  });
+    await check('lễ tân không upload được tệp y tế', async () => {
+      const path = `${session.reception.id}/qa-${crypto.randomUUID()}.pdf`;
+      const { error } = await session.reception.client.storage
+        .from('medical-documents')
+        .upload(path, new Blob(['%PDF-1.4 QA'], { type: 'application/pdf' }), {
+          contentType: 'application/pdf',
+          upsert: false,
+        });
+      if (!error) {
+        const cleanup = await session.reception.client.storage
+          .from('medical-documents')
+          .remove([path]);
+        throw new Error(
+          'Unauthorized upload succeeded' +
+            (cleanup.error ? '; cleanup failed: ' + cleanup.error.message : '; test file removed'),
+        );
+      }
+      if (!permissionDenied(error)) throw error;
+      if (/bucket not found/i.test(error.message))
+        throw new Error('Bucket medical-documents chưa tồn tại: migration 004 chưa áp dụng.');
+      return `bị chặn (${error.message})`;
+    });
+  }
 
   if (write) {
     await check('doctor upload tệp y tế, tạo signed URL và dọn tệp', async () => {
@@ -372,13 +414,17 @@ try {
         const { data: signed, error: signError } = await bucket.createSignedUrl(path, 60);
         if (signError || !signed?.signedUrl)
           throw new Error(`Không tạo được signed URL: ${signError?.message ?? 'rỗng'}`);
-        const { data: leaked } = await session.patientB.client.storage
+        const { data: leaked, error: deniedError } = await session.patientB.client.storage
           .from('medical-documents')
           .createSignedUrl(path, 60);
+        if (deniedError && !permissionDenied(deniedError)) throw deniedError;
+        if (!deniedError && !leaked?.signedUrl)
+          throw new Error('No permission result from signed URL check');
         if (leaked?.signedUrl)
           throw new Error('Patient B tạo được signed URL cho tệp không được phân quyền.');
       } finally {
-        await bucket.remove([path]).catch(() => undefined);
+        const { error: cleanupError } = await bucket.remove([path]);
+        if (cleanupError) throw new Error('QA file cleanup failed: ' + cleanupError.message);
       }
       return 'signed URL OK, patient B bị chặn, đã dọn tệp';
     });
@@ -386,6 +432,29 @@ try {
 } catch (error) {
   record('luồng kiểm tra', false, error.message);
 } finally {
+  if (createdRequestId && session.patientA) {
+    await check('cleanup QA appointment', async () => {
+      const { data, error } = await session.patientA.client
+        .from('portal_requests')
+        .select('data')
+        .eq('id', createdRequestId)
+        .single();
+      if (error) throw error;
+      if (data.data.status !== 'cancelled') {
+        const { error: cancelError } = await session.patientA.client.rpc('portal_command', {
+          command: {
+            type: 'cancel',
+            id: createdRequestId,
+            revision: data.data.revision,
+            operationId: crypto.randomUUID(),
+            reason: 'QA cleanup',
+          },
+        });
+        if (cancelError) throw cancelError;
+      }
+      return createdRequestId + ' cancelled; retained in audit history';
+    });
+  }
   await Promise.all(
     Object.values(session).map(({ client }) => client.auth.signOut().catch(() => undefined)),
   );

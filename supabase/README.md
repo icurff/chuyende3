@@ -194,9 +194,20 @@ where actor_id in (select id from qa_users);
 update public.portal_catalog
 set data = data - 'userId',
     revision = revision + 1
-where id = 'bs-lan' and data ? 'userId';
+where id = 'bs-lan'
+  and data->>'userId' in (select id::text from auth.users where email = 'qa.doctor@example.com');
 ```
 
 Nếu có tệp QA trong bucket `medical-documents`, xóa trực tiếp trong **Storage → medical-documents** theo prefix UUID của tài khoản QA. Sau khi dọn xong, có thể xóa các user `qa.*@example.com` trong **Authentication → Users** nếu không còn dùng cho QA.
 
 Nguồn kỹ thuật: [Auth](https://supabase.com/docs/guides/auth), [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [Postgres Changes](https://supabase.com/docs/guides/realtime/postgres-changes), [Database Functions](https://supabase.com/docs/guides/database/functions).
+
+## Kiểm thử script cloud trước khi chạy hosted
+
+`npm run test:cloud-scripts` chạy 12 ca hồi quy với HTTP stub; không kết nối Supabase thật. Các ca bao phủ scope phiên, chế độ chỉ đọc, lỗi quyền/cleanup, trạng thái bucket, public key và xung đột revision khi seed.
+
+- `verify:cloud` mặc định chỉ đọc dữ liệu nghiệp vụ; vẫn đăng nhập/đăng xuất tài khoản QA.
+- Chỉ `--write` mới tạo yêu cầu, thử hủy chéo và upload. Yêu cầu QA vừa tạo được hủy khi kết thúc, giữ lịch sử; lỗi dọn tệp được báo FAIL.
+- `probe:cloud` báo `bucketReady: null`, `storageState: unknown` khi không đủ quyền đọc metadata bucket. Kết quả này chưa xác nhận Storage sẵn sàng.
+
+Kết quả stub/local không thay cho Auth, Realtime, Storage và RLS trên project hosted.

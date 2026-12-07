@@ -139,14 +139,14 @@ async function upsertAccount(account) {
       throw new Error(
         `Không tìm thấy user ${account.email} dù Auth báo đã tồn tại. Kiểm tra dashboard.`,
       );
-    const { error: updateError } = await admin.auth.admin.updateUserById(user.id, {
+    const { data: updated, error: updateError } = await admin.auth.admin.updateUserById(user.id, {
       password,
       email_confirm: true,
       user_metadata: { display_name: account.displayName },
     });
-    if (updateError)
+    if (updateError || !updated)
       throw new Error(
-        `Không cập nhật được mật khẩu QA cho ${account.email}: ${updateError.message}`,
+        `Không cập nhật được mật khẩu QA cho ${account.email}: ${updateError?.message ?? 'Catalog revision conflict'}`,
       );
   }
 
@@ -191,18 +191,20 @@ async function linkDoctor(doctorId) {
       changed: false,
     };
 
-  const { error: updateError } = await admin
+  const { data: updated, error: updateError } = await admin
     .from('portal_catalog')
     .update({
       revision: catalog.revision + 1,
       data: { ...catalog.data, userId: doctorId, active: true },
     })
     .eq('id', doctorCatalogId)
-    .eq('revision', catalog.revision);
+    .eq('revision', catalog.revision)
+    .select('id,revision')
+    .maybeSingle();
 
-  if (updateError)
+  if (updateError || !updated)
     throw new Error(
-      `Không liên kết được ${doctorCatalogId}: ${updateError.message}. ` +
+      `Không liên kết được ${doctorCatalogId}: ${updateError?.message ?? 'Catalog revision conflict'}. ` +
         'Có thể revision vừa đổi; chạy lại script.',
     );
 

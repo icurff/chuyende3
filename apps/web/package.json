@@ -17,7 +17,8 @@
     "seed:cloud": "node scripts/seed-cloud.mjs",
     "verify:cloud": "node scripts/verify-cloud.mjs",
     "probe:cloud": "node scripts/probe-cloud.mjs",
-    "capture:product": "node scripts/capture-product.mjs"
+    "capture:product": "node scripts/capture-product.mjs",
+    "test:cloud-scripts": "node scripts/test-cloud-checks.mjs"
   },
   "engines": {
     "node": ">=22.12.0"

@@ -7,6 +7,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { assertPublicKey, bucketState } from './cloud-check-utils.mjs';
 
 const repoRoot = resolve(import.meta.dirname, '../../..');
 
@@ -42,8 +43,10 @@ if (!url || !key) {
   console.error('LỖI: thiếu SUPABASE_URL hoặc publishable key.');
   process.exit(1);
 }
-if (key.startsWith('sb_secret_')) {
-  console.error('LỖI: probe:cloud chỉ dùng publishable key.');
+try {
+  assertPublicKey(key);
+} catch (error) {
+  console.error(error.message);
   process.exit(1);
 }
 
@@ -70,13 +73,15 @@ results.push(await probe('/storage/v1/bucket/medical-documents'));
 for (const result of results) console.log(`${result.status}  ${result.path}`);
 
 const schemaReady = results[1].status === 200;
-const bucketReady = !/NoSuchBucket|Bucket not found/i.test(results[3].body);
+const storageState = bucketState(results[3]);
+const bucketReady = storageState === 'ready' ? true : storageState === 'missing' ? false : null;
 console.log(
   JSON.stringify(
     {
       project: url,
       schemaReady,
       bucketReady,
+      storageState,
       authReady: results[0].status === 200,
       note: schemaReady
         ? 'Schema đã hiện; chạy seed:cloud rồi verify:cloud.'
@@ -86,4 +91,6 @@ console.log(
     2,
   ),
 );
-process.exit(schemaReady ? 0 : 1);
+process.exit(
+  schemaReady && results[0].status === 200 && !['missing', 'error'].includes(storageState) ? 0 : 1,
+);

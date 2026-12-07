@@ -40,10 +40,10 @@ event role:      patient | staff
 | `portal_update_profile` | `profile_data jsonb` | `void` | authenticated; chỉ profile của mình |
 | `portal_admin_users` | — | `jsonb` array | admin |
 | `portal_set_role` | `target_id uuid, new_role text, expected_role text` | `void` | admin |
-| `portal_slots` | — | `text[]` | **chưa grant** cho client |
+| `portal_slots` | — | `text[]` | Migration chưa REVOKE EXECUTE từ PUBLIC; kiểm tra ACL trên hosted |
 | `portal_available` | `doctor text, day text, slot text` | `boolean` | **chưa grant** cho client |
 
-`portal_slots`/`portal_available` hiện chỉ dùng nội bộ trong function. Nếu FE cần gọi trực tiếp, phải thêm grant bằng migration mới và thông báo TV1/TV2.
+Frontend hiện không gọi trực tiếp `portal_slots`/`portal_available`; hai function được dùng trong RPC. Nếu FE cần gọi trực tiếp, phải thêm grant bằng migration mới và thông báo TV1/TV2.
 
 ### 3.1. `portal_command`
 
@@ -80,8 +80,9 @@ type Command =
 
 ```ts
 type EntryInput = {
-  id?: string;          // có khi sửa
+  id: string;           // UUID do client tạo; giữ nguyên khi sửa
   kind: EntryKind;
+  peerId?: string;      // UUID người nhận; bắt buộc khi kind = message
   revision: number;     // 0 khi tạo
   data: Record<string, unknown>;
 };
@@ -161,7 +162,7 @@ Publication `supabase_realtime` gồm: `portal_profiles`, `portal_catalog`, `por
 - Bucket `medical-documents`: private, tối đa 2 MB, chỉ `application/pdf`, `image/png`, `image/jpeg`.
 - Path: `<auth.uid()>/<file>`.
 - Upload: doctor/admin.
-- Read: chủ folder, admin, doctor được phân công qua entry `lab`.
+- Read: chủ folder hoặc người có quyền đọc entry `lab` (gồm patient sở hữu hồ sơ, doctor được phân công, admin).
 - Không lưu nội dung tệp vào `data`; chỉ `filePath`.
 - Signed URL ngắn hạn; không public bucket để “sửa lỗi”.
 
