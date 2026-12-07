@@ -124,6 +124,35 @@ test('notification read state is reflected in the global bell', async ({ page })
   await expect(page.locator('.notification-bell i')).toHaveCount(0);
 });
 
+test('patient keyboard focus, skip link and form labels are accessible', async ({ page }) => {
+  await page.goto('/tong-quan');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip-link')).toBeFocused();
+  const skipTop = await page.locator('.skip-link').evaluate((element) => getComputedStyle(element).top);
+  expect(skipTop).toBe('10px');
+
+  await page.goto('/dat-lich');
+  await expect(page.getByLabel('Tên người liên hệ')).toBeVisible();
+  await expect(page.getByLabel('Số điện thoại liên hệ')).toBeVisible();
+  await expect(page.getByLabel('Tên người được khám')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Gửi yêu cầu đặt lịch' })).toBeVisible();
+});
+
+test('local provider changes propagate to another open tab without sample fallback', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/tong-quan');
+  const secondTab = await context.newPage();
+  await secondTab.goto('/tong-quan');
+  await page.goto('/tai-khoan');
+  await page.getByLabel('Họ và tên').fill('QA Cross Tab Patient');
+  await page.getByRole('button', { name: 'Lưu thông tin' }).click();
+  await expect(page.locator('.account-card h2')).toHaveText('QA Cross Tab Patient');
+  await expect(secondTab.locator('.profile-link')).toContainText('QA Cross Tab Patient');
+  await secondTab.close();
+});
+
 test('staff, doctor and admin pages render with role guards', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
