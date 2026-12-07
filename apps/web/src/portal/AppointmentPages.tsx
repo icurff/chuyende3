@@ -22,6 +22,7 @@ export function Appointments() {
     [query, setQuery] = useState(''),
     [cancelId, setCancelId] = useState<string | null>(null);
   const completedIds = entries.filter((e) => e.kind === 'record').map((e) => val(e, 'requestId'));
+  const checkedInIds = entries.filter((e) => e.kind === 'checkin').map((e) => val(e, 'requestId'));
   const requests = (db?.requests ?? []).filter(
     (r) =>
       (tab === 'cancelled'
@@ -97,6 +98,7 @@ export function Appointments() {
                   )}
                   {r.status !== 'cancelled' &&
                     !completedIds.includes(r.id) &&
+                    !checkedInIds.includes(r.id) &&
                     r.date >= today() && (
                       <button className="text-button danger" onClick={() => setCancelId(r.id)}>
                         <XCircle size={14} />
@@ -181,6 +183,8 @@ export function Ticket() {
     checkin = entries.find((e) => e.kind === 'checkin' && val(e, 'requestId') === id);
   useEffect(() => {
     let active = true;
+    setQr('');
+    setError('');
     if (r?.status === 'confirmed')
       void QRCode.toDataURL('ANTAM:' + r.id, {
         width: 280,
@@ -287,6 +291,9 @@ export function Payment() {
           </div>
           <Notice error>{error}</Notice>
           <Notice>{message}</Notice>
+          {r.status === 'cancelled' && (
+            <p className="muted small">Yêu cầu đã hủy; không thể lưu phương thức thanh toán.</p>
+          )}
           <button
             disabled={busy || r.status === 'cancelled'}
             className="button"
