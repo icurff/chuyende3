@@ -73,6 +73,57 @@ test('patient pages, detail pages and auth screens render without errors or over
   }
   expect(errors).toEqual([]);
 });
+test('patient routes stay within viewport at 375, 768 and 1440 pixels', async ({ page }) => {
+  const routes = [
+    '/tong-quan',
+    '/bac-si',
+    '/dat-lich',
+    '/lich-hen',
+    '/ho-so-y-te',
+    '/gia-dinh',
+    '/tu-thuoc',
+    '/nhat-ky-thuoc',
+    '/tin-nhan',
+    '/thong-bao',
+    '/tai-khoan',
+    '/cai-dat',
+    '/ho-tro',
+  ];
+  for (const width of [375, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of routes) {
+      await page.goto(route);
+      await expect(page.locator('main h1').last()).toBeVisible();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        width + 'px: ' + route,
+      ).toBe(true);
+    }
+    if (width <= 900) {
+      const menu = page.locator('.mobile-menu');
+      await menu.click();
+      await expect(menu).toHaveAttribute('aria-expanded', 'true');
+      await page.keyboard.press('Escape');
+      await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    }
+  }
+  await page.goto('/route-khong-ton-tai');
+  await expect(page.getByRole('heading', { name: 'Không tìm thấy trang' })).toBeVisible();
+});
+
+test('notification read state is reflected in the global bell', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-04T04:00:00Z'));
+  await page.goto('/thong-bao');
+  await expect(page.locator('.notification-row.unread')).not.toHaveCount(0);
+  await page.getByRole('button', { name: 'Đánh dấu đã đọc' }).click();
+  await expect(page.locator('.notification-row.unread')).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('.notification-row.unread')).toHaveCount(0);
+  await page.goto('/tong-quan');
+  await expect(page.getByRole('link', { name: 'Thông báo' })).toBeVisible();
+  await expect(page.locator('.notification-bell i')).toHaveCount(0);
+});
+
 test('staff, doctor and admin pages render with role guards', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
