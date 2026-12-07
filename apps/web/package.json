@@ -14,6 +14,9 @@
     "format:check": "prettier --check src e2e scripts *.ts *.json index.html README.md",
     "capture:concept": "node scripts/capture-concept.mjs",
     "test:db": "node scripts/test-database.mjs",
+    "seed:cloud": "node scripts/seed-cloud.mjs",
+    "verify:cloud": "node scripts/verify-cloud.mjs",
+    "probe:cloud": "node scripts/probe-cloud.mjs",
     "capture:product": "node scripts/capture-product.mjs"
   },
   "engines": {
