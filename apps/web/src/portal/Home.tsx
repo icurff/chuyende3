@@ -21,6 +21,8 @@ import { Badge } from '../components/ui';
 import { today, val } from './types';
 export function Home() {
   const { profile, db, entries, catalog } = usePortal();
+  const activeDoctors = catalog.filter((c) => c.kind === 'doctor' && c.data.active !== false);
+  const specialties = [...new Set(activeDoctors.map((c) => val(c, 'specialty')))];
   const upcoming = db?.requests.filter((r) => r.status !== 'cancelled' && r.date >= today()) ?? [];
   const next = [...upcoming].sort((a, b) =>
     (a.date + a.requestedTime).localeCompare(b.date + b.requestedTime),
@@ -156,14 +158,9 @@ export function Home() {
         ))}
       </div>
       <Section title="Tìm khám theo chuyên khoa" to="/bac-si">
-        <div className="specialty-grid">
-          {[
-            ...new Set(
-              catalog
-                .filter((c) => c.kind === 'doctor' && c.data.active !== false)
-                .map((c) => val(c, 'specialty')),
-            ),
-          ].map((s, i) => (
+        {specialties.length ? (
+          <div className="specialty-grid">
+            {specialties.map((s, i) => (
             <Link to={'/bac-si?specialty=' + encodeURIComponent(s)} key={s}>
               <span className={['blue', 'teal', 'orange', 'purple'][i % 4]}>
                 {i % 3 === 0 ? (
@@ -176,18 +173,22 @@ export function Home() {
               </span>
               <strong>{s}</strong>
             </Link>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <NoData title="Chưa có chuyên khoa đang nhận lịch" />
+        )}
       </Section>
       <Section title="Bác sĩ đồng hành" to="/bac-si">
-        <div className="physician-grid">
-          {catalog
-            .filter((c) => c.kind === 'doctor' && c.data.active !== false)
-            .slice(0, 3)
-            .map((d) => (
+        {activeDoctors.length ? (
+          <div className="physician-grid">
+            {activeDoctors.slice(0, 3).map((d) => (
               <DoctorCard doctor={d} key={d.id} />
             ))}
-        </div>
+          </div>
+        ) : (
+          <NoData title="Chưa có bác sĩ đang nhận lịch" />
+        )}
       </Section>
       <div className="home-bottom-grid">
         <section className="family-highlight">
