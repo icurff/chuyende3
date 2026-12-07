@@ -160,7 +160,7 @@ Dùng tài khoản kiểm thử và dữ liệu giả:
 
 `npm run test:db` kiểm tra SQL/RLS bằng PostgreSQL PGlite với Auth/Storage giả lập ngữ cảnh. Kết quả này chưa kiểm chứng dịch vụ hosted, WebSocket Realtime, email hoặc tải đồng thời nhiều kết nối.
 
-`npm run test:e2e` luôn chạy ở chế độ fixture: Playwright khởi động Vite với `VITE_SUPABASE_*` rỗng, kể cả khi `apps/web/.env.local` đang trỏ project hosted. Dùng `npm run verify:cloud` cho kiểm tra hosted; không dùng test browser fixture làm bằng chứng cloud.
+`npm run test:e2e` luôn chạy ở chế độ fixture: Playwright khởi động Vite với các biến `VITE_SUPABASE_*` và `NEXT_PUBLIC_SUPABASE_*` được ứng dụng sử dụng để trống, kể cả khi `apps/web/.env.local` đang trỏ project hosted. Dùng `npm run verify:cloud` cho kiểm tra hosted; không dùng test browser fixture làm bằng chứng cloud.
 
 ## 9. Dọn dữ liệu QA trước khi bàn giao
 

@@ -21,7 +21,13 @@ export default defineConfig({
     url: 'http://127.0.0.1:5174',
     // E2E luôn chạy ở chế độ fixture, kể cả khi .env.local đang trỏ Supabase hosted.
     // Cổng riêng 5174 để không dùng nhầm dev server đang mở ở 5173.
-    env: { VITE_SUPABASE_URL: '', VITE_SUPABASE_PUBLISHABLE_KEY: '' },
+    env: {
+      VITE_SUPABASE_URL: '',
+      VITE_SUPABASE_PUBLISHABLE_KEY: '',
+      NEXT_PUBLIC_SUPABASE_URL: '',
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: '',
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: '',
+    },
     reuseExistingServer: false,
   },
 });

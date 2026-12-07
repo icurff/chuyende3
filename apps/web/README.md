@@ -18,6 +18,8 @@ Nếu clone repo ở vị trí khác, đổi đường dẫn tương ứng. Ho�
 
 Khai báo `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` trong `.env.local`, sau khi áp dụng migration/seed theo [hướng dẫn](../../supabase/README.md).
 
+Trên Vercel, có thể dùng các biến sẵn có `NEXT_PUBLIC_SUPABASE_URL` và `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (hoặc `NEXT_PUBLIC_SUPABASE_ANON_KEY`). Nếu có một trong hai biến `VITE_SUPABASE_*`, ứng dụng ưu tiên cặp `VITE_SUPABASE_*` và báo lỗi nếu cặp này chưa đầy đủ. Chỉ sử dụng URL và key công khai.
+
 Không có cấu hình: dùng bộ dữ liệu phát triển cục bộ `antam.portal.local.v2`, giữ dữ liệu đặt lịch từ bản concept cũ nếu hợp lệ. Có thể xem bốn vai trò ở Cài đặt. Thay đổi cục bộ được cập nhật giữa các tab cùng origin; chưa đồng bộ sang máy khác.
 
 Có cấu hình hợp lệ: dùng Auth, RPC và dữ liệu qua RLS. Không tự trộn fixture vào kết quả cloud trống hoặc khi cloud lỗi. Đổi tài khoản xóa dữ liệu tài khoản trước khỏi state; form giữ khi token refresh cùng người dùng. Secret/service-role key bị chặn tại lớp cấu hình frontend.
