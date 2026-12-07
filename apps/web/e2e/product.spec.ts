@@ -153,6 +153,17 @@ test('booking, rescheduling, QR ticket and cancellation work end to end', async 
   await page.goto('/phieu-hen/' + id);
   await expect(page.locator('.ticket-qr')).toBeVisible();
   expect(await page.locator('.ticket-qr').getAttribute('src')).toMatch(/^data:image\/png/);
+  await page.goto('/thanh-toan/' + id);
+  await page.getByRole('button', { name: 'Lưu phương thức thanh toán' }).click();
+  await expect(page.locator('.success-notice')).toContainText('Chưa có khoản tiền được thu');
+  const paymentStatus = await page.evaluate((requestId) => {
+    const state = JSON.parse(localStorage.getItem('antam.portal.local.v2')!);
+    return state.entries.find(
+      (entry: { kind: string; data: { requestId?: string } }) =>
+        entry.kind === 'payment' && entry.data.requestId === requestId,
+    )?.data.status;
+  }, id);
+  expect(paymentStatus).toBe('unpaid');
   await page.goto('/dat-lich');
   await expect(page.getByRole('button', { name: '10:00', exact: true })).toBeDisabled();
   await page.goto('/lich-hen');
@@ -246,6 +257,12 @@ test('check-in, examination and clinical record reach the patient', async ({ pag
     .filter({ hasText: id })
     .getByRole('button', { name: 'Gọi vào khám' })
     .click();
+  await role(page, 'patient');
+  await page.goto('/lich-hen');
+  const checkedInAppointment = page.locator('.appointment-item').filter({ hasText: id });
+  await expect(checkedInAppointment.getByRole('button', { name: 'Hủy lịch' })).toHaveCount(0);
+  await page.goto('/lich-hen/' + id);
+  await expect(page.getByRole('button', { name: 'Hủy yêu cầu' })).toBeDisabled();
   await role(page, 'doctor');
   await page.goto('/chuyen-mon/ho-so?request=' + id);
   await page.getByRole('button', { name: 'Tạo phiếu khám', exact: true }).click();
