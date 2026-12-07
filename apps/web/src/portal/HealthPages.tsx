@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowRight,
@@ -419,7 +419,7 @@ const medicineFields: Field[] = [
   { name: 'patientName', label: 'Người sử dụng', required: true },
   { name: 'quantity', label: 'Liều theo đơn đã được kê', required: true },
   { name: 'time', label: 'Giờ nhắc', type: 'time', required: true },
-  { name: 'stock', label: 'Số lượng còn', type: 'number', min: '0' },
+  { name: 'stock', label: 'Số lượng còn', type: 'number', min: '0', step: '1' },
   { name: 'expiry', label: 'Hạn sử dụng', type: 'date' },
   { name: 'instruction', label: 'Hướng dẫn theo đơn', type: 'textarea', required: true },
 ];
@@ -449,43 +449,61 @@ export function Medicines() {
       </div>
       <Notice error>{error}</Notice>
       <div className="medicine-grid">
-        {list.map((e) => (
-          <article className="card medicine-card" key={e.id}>
-            <div className="section-title">
-              <span className="quick-icon teal">
-                <Pill size={25} />
-              </span>
-              <span className="soft-tag">{val(e, 'stock', '0')} còn lại</span>
-            </div>
-            <h2>{val(e, 'name')}</h2>
-            <p>{val(e, 'patientName')}</p>
-            <EntryFacts
-              entry={e}
-              fields={[
-                ['quantity', 'Liều theo đơn'],
-                ['time', 'Giờ nhắc'],
-                ['expiry', 'Hạn dùng'],
-              ]}
-            />
-            <p className="medicine-instruction">{val(e, 'instruction')}</p>
-            <div className="inline-actions">
-              <button className="button secondary" onClick={() => setEditing(e)}>
-                <Pencil size={15} />
-                Chỉnh sửa
-              </button>
-              <button
-                className="icon-button danger"
-                aria-label="Xóa thuốc"
-                onClick={() => {
-                  if (window.confirm('Xóa thuốc khỏi tủ thuốc?'))
-                    void removeEntry(e).catch((err) => setError(String(err)));
-                }}
-              >
-                <Trash2 size={17} />
-              </button>
-            </div>
-          </article>
-        ))}
+        {list.map((e) => {
+          const hasDoseHistory = entries.some(
+            (dose) => dose.kind === 'dose' && val(dose, 'medicineId') === e.id,
+          );
+          const expired = !!val(e, 'expiry') && val(e, 'expiry') < today();
+          return (
+            <article className="card medicine-card" key={e.id}>
+              <div className="section-title">
+                <span className="quick-icon teal">
+                  <Pill size={25} />
+                </span>
+                <span className="soft-tag">{val(e, 'stock', '0')} còn lại</span>
+              </div>
+              <h2>{val(e, 'name')}</h2>
+              <p>{val(e, 'patientName')}</p>
+              <EntryFacts
+                entry={e}
+                fields={[
+                  ['quantity', 'Liều theo đơn'],
+                  ['time', 'Giờ nhắc'],
+                  ['expiry', 'Hạn dùng'],
+                ]}
+              />
+              <p className="medicine-instruction">{val(e, 'instruction')}</p>
+              {expired && (
+                <p className="warning-note" role="status">
+                  Ngày hết hạn đã qua: {val(e, 'expiry')}
+                </p>
+              )}
+              {hasDoseHistory && (
+                <p className="muted small">
+                  Thuốc đã có nhật ký sử dụng; giữ hồ sơ để không làm mất liên kết lịch sử.
+                </p>
+              )}
+              <div className="inline-actions">
+                <button className="button secondary" onClick={() => setEditing(e)}>
+                  <Pencil size={15} />
+                  Chỉnh sửa
+                </button>
+                <button
+                  className="icon-button danger"
+                  aria-label={'Xóa thuốc ' + val(e, 'name')}
+                  disabled={hasDoseHistory}
+                  title={hasDoseHistory ? 'Không thể xóa thuốc đã có nhật ký sử dụng.' : undefined}
+                  onClick={() => {
+                    if (window.confirm('Xóa thuốc khỏi tủ thuốc?'))
+                      void removeEntry(e).catch((err) => setError(String(err)));
+                  }}
+                >
+                  <Trash2 size={17} />
+                </button>
+              </div>
+            </article>
+          );
+        })}
       </div>
       {!list.length && (
         <NoData title="Tủ thuốc đang trống">
@@ -507,11 +525,44 @@ export function Medicines() {
 export function MedicationLog() {
   const { entries, saveEntry } = usePortal(),
     [date, setDate] = useState(today()),
-    [error, setError] = useState('');
-  const meds = entries.filter((e) => e.kind === 'medicine'),
-    taken = entries.filter(
-      (e) => e.kind === 'dose' && val(e, 'date') === date && e.data.taken === true,
-    );
+    [error, setError] = useState(''),
+    [busyIds, setBusyIds] = useState<string[]>([]);
+  const busyRef = useRef(new Set<string>());
+  const meds = entries.filter((e) => e.kind === 'medicine');
+  const takenCount = meds.filter((medicine) =>
+    entries.some(
+      (entry) =>
+        entry.kind === 'dose' &&
+        val(entry, 'medicineId') === medicine.id &&
+        val(entry, 'date') === date &&
+        entry.data.taken === true,
+    ),
+  ).length;
+  const periodLabel =
+    date === today()
+      ? 'lượt hôm nay'
+      : 'lượt ngày ' +
+        new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short' }).format(
+          new Date(date + 'T12:00:00'),
+        );
+  async function toggleDose(medicine: Entry, dose: Entry | undefined, checked: boolean) {
+    if (busyRef.current.has(medicine.id)) return;
+    if (date > today()) {
+      setError('Không thể ghi nhận sử dụng thuốc cho ngày trong tương lai.');
+      return;
+    }
+    busyRef.current.add(medicine.id);
+    setBusyIds([...busyRef.current]);
+    setError('');
+    try {
+      await saveEntry('dose', { medicineId: medicine.id, date, taken: !checked }, dose);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Không thể lưu nhật ký sử dụng.');
+    } finally {
+      busyRef.current.delete(medicine.id);
+      setBusyIds([...busyRef.current]);
+    }
+  }
   return (
     <>
       <Heading
@@ -528,7 +579,7 @@ export function MedicationLog() {
         <div>
           <span className="eyebrow">ĐÃ GHI NHẬN</span>
           <h2>
-            {taken.length}/{meds.length} lượt hôm nay
+            {takenCount}/{meds.length} {periodLabel}
           </h2>
         </div>
         <label>
@@ -557,14 +608,15 @@ export function MedicationLog() {
               </div>
               <button
                 className={'button ' + (checked ? 'secondary' : '')}
-                onClick={() => {
-                  void saveEntry('dose', { medicineId: m.id, date, taken: !checked }, dose).catch(
-                    (err) => setError(String(err)),
-                  );
-                }}
+                disabled={busyIds.includes(m.id)}
+                onClick={() => void toggleDose(m, dose, checked)}
               >
                 <Check size={16} />
-                {checked ? 'Đã ghi nhận' : 'Ghi nhận đã dùng'}
+                {busyIds.includes(m.id)
+                  ? 'Đang lưu…'
+                  : checked
+                    ? 'Đã ghi nhận'
+                    : 'Ghi nhận đã dùng'}
               </button>
             </article>
           );

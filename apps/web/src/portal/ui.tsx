@@ -124,6 +124,7 @@ export type Field = {
   placeholder?: string;
   min?: string;
   max?: string;
+  step?: string;
 };
 export function EditModal({
   title,
@@ -229,6 +230,7 @@ export function EditModal({
                   required={f.required}
                   min={f.min}
                   max={f.max}
+                  step={f.step}
                   placeholder={f.placeholder}
                 />
               )}

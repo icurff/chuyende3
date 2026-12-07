@@ -413,6 +413,53 @@ export function PortalProvider({ children }: { children: ReactNode }) {
         throw Error('Cần tiếp đón và bắt đầu khám trước khi lưu phiếu.');
       entity.ownerId = 'local-patient';
     }
+    if (kind === 'medicine') {
+      const stock = Number(data.stock ?? 0);
+      if (
+        state.profile.role !== 'patient' ||
+        !String(data.name ?? '').trim() ||
+        !String(data.patientName ?? '').trim() ||
+        !String(data.quantity ?? '').trim() ||
+        !/^\d{2}:\d{2}$/.test(String(data.time ?? '')) ||
+        !String(data.instruction ?? '').trim() ||
+        (String(data.expiry ?? '') !== '' &&
+          !/^\d{4}-\d{2}-\d{2}$/.test(String(data.expiry))) ||
+        !Number.isInteger(stock) ||
+        stock < 0
+      )
+        throw Error('Thông tin thuốc chưa hợp lệ.');
+    }
+    if (kind === 'dose') {
+      const medicineId = String(data.medicineId ?? '');
+      const doseDate = String(data.date ?? '');
+      if (
+        state.profile.role !== 'patient' ||
+        !state.entries.some(
+          (item) =>
+            item.kind === 'medicine' &&
+            item.id === medicineId &&
+            item.ownerId === state.profile.id,
+        ) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(doseDate) ||
+        doseDate > today() ||
+        typeof data.taken !== 'boolean'
+      )
+        throw Error('Nhật ký sử dụng thuốc chưa hợp lệ.');
+      if (
+        old &&
+        old.kind === 'dose' &&
+        (val(old, 'medicineId') !== medicineId || val(old, 'date') !== doseDate)
+      )
+        throw Error('Không thể chuyển nhật ký sang thuốc hoặc ngày khác.');
+      const duplicate = state.entries.find(
+        (item) =>
+          item.kind === 'dose' &&
+          item.id !== entity.id &&
+          val(item, 'medicineId') === medicineId &&
+          val(item, 'date') === doseDate,
+      );
+      if (duplicate) throw Error('Ngày này đã có nhật ký cho thuốc. Hãy tải lại dữ liệu.');
+    }
     if (kind === 'checkin') {
       const request = state.db.requests.find((r) => r.id === String(data.requestId));
       if (!request || request.status !== 'confirmed' || request.date !== today())
@@ -450,6 +497,13 @@ export function PortalProvider({ children }: { children: ReactNode }) {
       throw Error('Không được xóa dữ liệu này.');
     const current = state.entries.find((e) => e.id === entry.id);
     if (current?.revision !== entry.revision) throw Error('Dữ liệu đã thay đổi.');
+    if (
+      entry.kind === 'medicine' &&
+      state.entries.some(
+        (dose) => dose.kind === 'dose' && val(dose, 'medicineId') === entry.id,
+      )
+    )
+      throw Error('Không thể xóa thuốc đã có nhật ký sử dụng.');
     persist({ ...state, entries: state.entries.filter((e) => e.id !== entry.id) });
   };
   const saveCatalog = async (item: CatalogItem) => {
