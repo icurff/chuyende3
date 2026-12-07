@@ -457,50 +457,50 @@ export function Medicines() {
           return (
             <article className="card medicine-card" key={e.id}>
               <div className="section-title">
-              <span className="quick-icon teal">
-                <Pill size={25} />
-              </span>
-              <span className="soft-tag">{val(e, 'stock', '0')} còn lại</span>
-            </div>
-            <h2>{val(e, 'name')}</h2>
-            <p>{val(e, 'patientName')}</p>
-            <EntryFacts
-              entry={e}
-              fields={[
-                ['quantity', 'Liều theo đơn'],
-                ['time', 'Giờ nhắc'],
-                ['expiry', 'Hạn dùng'],
-              ]}
-            />
-            <p className="medicine-instruction">{val(e, 'instruction')}</p>
-            {expired && (
-              <p className="warning-note" role="status">
-                Ngày hết hạn đã qua: {val(e, 'expiry')}
-              </p>
-            )}
-            {hasDoseHistory && (
-              <p className="muted small">
-                Thuốc đã có nhật ký sử dụng; giữ hồ sơ để không làm mất liên kết lịch sử.
-              </p>
-            )}
-            <div className="inline-actions">
-              <button className="button secondary" onClick={() => setEditing(e)}>
-                <Pencil size={15} />
-                Chỉnh sửa
-              </button>
-              <button
-                className="icon-button danger"
-                aria-label="Xóa thuốc"
-                disabled={hasDoseHistory}
-                title={hasDoseHistory ? 'Không thể xóa thuốc đã có nhật ký sử dụng.' : undefined}
-                onClick={() => {
-                  if (window.confirm('Xóa thuốc khỏi tủ thuốc?'))
-                    void removeEntry(e).catch((err) => setError(String(err)));
-                }}
-              >
-                <Trash2 size={17} />
-              </button>
-            </div>
+                <span className="quick-icon teal">
+                  <Pill size={25} />
+                </span>
+                <span className="soft-tag">{val(e, 'stock', '0')} còn lại</span>
+              </div>
+              <h2>{val(e, 'name')}</h2>
+              <p>{val(e, 'patientName')}</p>
+              <EntryFacts
+                entry={e}
+                fields={[
+                  ['quantity', 'Liều theo đơn'],
+                  ['time', 'Giờ nhắc'],
+                  ['expiry', 'Hạn dùng'],
+                ]}
+              />
+              <p className="medicine-instruction">{val(e, 'instruction')}</p>
+              {expired && (
+                <p className="warning-note" role="status">
+                  Ngày hết hạn đã qua: {val(e, 'expiry')}
+                </p>
+              )}
+              {hasDoseHistory && (
+                <p className="muted small">
+                  Thuốc đã có nhật ký sử dụng; giữ hồ sơ để không làm mất liên kết lịch sử.
+                </p>
+              )}
+              <div className="inline-actions">
+                <button className="button secondary" onClick={() => setEditing(e)}>
+                  <Pencil size={15} />
+                  Chỉnh sửa
+                </button>
+                <button
+                  className="icon-button danger"
+                  aria-label={'Xóa thuốc ' + val(e, 'name')}
+                  disabled={hasDoseHistory}
+                  title={hasDoseHistory ? 'Không thể xóa thuốc đã có nhật ký sử dụng.' : undefined}
+                  onClick={() => {
+                    if (window.confirm('Xóa thuốc khỏi tủ thuốc?'))
+                      void removeEntry(e).catch((err) => setError(String(err)));
+                  }}
+                >
+                  <Trash2 size={17} />
+                </button>
+              </div>
             </article>
           );
         })}
