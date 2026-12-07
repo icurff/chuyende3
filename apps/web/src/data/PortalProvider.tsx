@@ -420,10 +420,10 @@ export function PortalProvider({ children }: { children: ReactNode }) {
         !String(data.name ?? '').trim() ||
         !String(data.patientName ?? '').trim() ||
         !String(data.quantity ?? '').trim() ||
-        !/^\\d{2}:\\d{2}$/.test(String(data.time ?? '')) ||
+        !/^\d{2}:\d{2}$/.test(String(data.time ?? '')) ||
         !String(data.instruction ?? '').trim() ||
         (String(data.expiry ?? '') !== '' &&
-          !/^\\d{4}-\\d{2}-\\d{2}$/.test(String(data.expiry))) ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(String(data.expiry))) ||
         !Number.isInteger(stock) ||
         stock < 0
       )
