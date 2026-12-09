@@ -76,3 +76,8 @@ QA/agent đã sửa 11 lỗi trong đợt kiểm tra toàn bộ; trạng thái *
 [Báo cáo lần 2](../implementation/evidence/2026-12-09/audit-round-02/index.html) ghi nhận 4 nhóm lỗi mới ROUND02-01..04: tham số bác sĩ sai bị thay bằng bác sĩ khác; tham số người thân sai chuyển sang tự đặt; RPC family nhận thiếu ngày sinh; SQL dose nhận ngày thiếu/không đúng ISO. Ba ca đầu được tái hiện trên browser/hosted, hai probe dose chạy PostgreSQL cô lập. Các lỗi này **chưa sửa/chưa nhận**, không được tính Done từ kết quả CI xanh.
 
 11 lỗi trước vẫn qua hồi quy; 42 E2E và 285 lượt trang/quyền đều đạt. Lượt mở rộng có 55 kịch bản hosted: 51 đạt, 3 lỗi, 1 luồng email chưa trọn vẹn. Nhóm cần xử lý các điều kiện biên trên và bổ sung kiểm tra tương ứng trước nghiệm thu đầy đủ.
+
+
+## Kết quả xử lý ROUND02-01..04
+
+QA/agent đã sửa bốn nhóm lỗi URL/ngày bắt buộc, thêm migration 008 và hồi quy. Trạng thái **Chờ review**, không tự tính task gốc của developer là Done. [Bằng chứng sau sửa](../implementation/evidence/2026-12-09/round-02-fix-verification/index.html): 51/51 E2E, 115/115 SQL/RLS, 40/40 unit, 22/22 cloud thật, 285/285 lượt trang/quyền; 57 kịch bản hosted đạt, email còn chưa trọn luồng. Migration đã áp dụng lên hosted; preflight không thấy ngày sai và không sửa ngày lịch sử.

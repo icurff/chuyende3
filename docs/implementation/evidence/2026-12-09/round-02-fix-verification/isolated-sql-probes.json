@@ -1,0 +1,17 @@
+{
+  "environment": "PGlite isolated; all eight migrations",
+  "probes": [
+    {
+      "id": "DOSE-MISSING-DATE",
+      "status": "pass",
+      "accepted": false,
+      "message": "A valid dose date in YYYY-MM-DD is required and cannot be in the future"
+    },
+    {
+      "id": "DOSE-NONCANONICAL-DATE",
+      "status": "pass",
+      "accepted": false,
+      "message": "A valid dose date in YYYY-MM-DD is required and cannot be in the future"
+    }
+  ]
+}
