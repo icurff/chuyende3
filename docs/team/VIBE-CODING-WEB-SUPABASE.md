@@ -51,31 +51,80 @@ Chạy build và test phù hợp với thay đổi. Với luồng chung, thử h
 
 Estimate và lịch Sprint do nhóm thống nhất sau khi nhận việc. Nếu bị chặn, ghi nguyên nhân, ai cần hỗ trợ và việc độc lập có thể làm tiếp. Không tạo thay đổi code chỉ để tăng số commit.
 
-## Việc bắt đầu tiếp theo
+## Kết quả kiểm tra app và phân công sửa lỗi
 
-Phân công chi tiết nằm ở cuối file của từng thành viên. Đây là các bước sửa lỗi/hoàn tất task gốc, không tự tăng số task Done.
+Đã chạy tương tác trên web local nối Supabase thật, nguồn ứng dụng fa72a63, bằng bốn tài khoản QA patient A/reception/doctor/admin. Kết quả đầy đủ và mã QA nằm trong [results.json](../implementation/evidence/2026-12-09/runtime-audit/results.json). Chỉ dùng dữ liệu hư cấu. Đây là một lượt audit có mục tiêu, không phải tuyên bố đã kiểm hết ứng dụng hoặc UAT.
 
-| Người | Bắt đầu ngay | Tiếp theo | Điều kiện bàn giao |
+### Sáu lỗi đã tái hiện
+
+| Mã | Ưu tiên | Actual đã quan sát | Người sửa |
 |---|---|---|---|
-| TV1 — thuan09523 | FE1-F01: cập nhật và tự test PR #5/#6; FE1-F02: hoàn thiện PR #12/#15 | PR #8/#11 sau BE-F01; PR #14 sau BE-F02; FE1-F03 visual/Auth và PR #16 | Từng PR nhỏ hết conflict, có test thực thi và bằng chứng theo AC |
-| TV2 — il2dottore | FE2-F01: luồng chuyên môn trên hosted; FE2-F03: typography, badge, focus/UI chung | FE2-F02: stale, hai phiên, upload/lưu lỗi cùng TV3 | Ảnh/log role thật, dữ liệu đúng lượt và ca bị từ chối; sửa lỗi tái hiện được |
-| TV3 — icurff | BE-F01: Issue #7/#10; BE-F03: probe bucket private và kiểm tra kết nối | BE-F02: Issue #13; BE-F04: ghép luồng và race/redirect/deploy smoke | Migration mới, SQL test + RPC hosted; contract/runbook và bằng chứng allowed/denied |
-| Bạn — QA/sửa lỗi | Review từng bản bàn giao, tái hiện bug và xác nhận AC | Retest bản sửa và quyết định merge | Không nhận toàn bộ task Done chỉ từ số test hoặc có PR |
+| RUN-01 | P1 | Tài khoản đã có self profile vẫn chọn Bản thân và lưu thêm: số self tăng 1 → 2 | TV1 UI + TV3 RPC |
+| RUN-02 | P2 | Lịch đã tiếp đón còn nút Hủy; mở form/gửi mới bị server từ chối | TV1 |
+| RUN-03 | P1 | Xóa thuốc đã có dose thành công; dose còn, nhật ký hiển thị 1/0 lượt hôm nay | TV1 UI + TV3 RPC |
+| RUN-04 | P2 | Chọn ngày trước đó nhưng overview vẫn ghi lượt hôm nay | TV1 |
+| RUN-05 | P1 | RPC create nhận lịch 08:00 ngày hiện tại dù thời điểm kiểm tra đã sau 09:00 | TV3 |
+| RUN-06 | P2 | Khi chủ động ngắt lưu lab và dọn tệp, tệp mồ côi còn nhưng UI không báo lỗi cleanup riêng | TV2 |
 
-### Phụ thuộc và quyền sửa file
+#### RUN-01 — Hồ sơ Bản thân
 
-- Ba người bắt đầu song song trên phạm vi riêng. TV1 không cần chờ backend để sửa UI/test fixture; chỉ chờ để nghiệm thu ràng buộc server.
-- TV3 xử lý BE-F01 → BE-F02 tuần tự vì cùng thay portal_save_entry. Không sửa migration đã áp dụng; kiểm tra dữ liệu cũ trước constraint mới.
-- TV2 giữ Shell, RequestDetail, ui/style/token chung. TV1 thống nhất phần Shell của PR #16 với TV2 trước khi cùng sửa.
-- TV3 giữ PortalProvider, Supabase/RPC/policy và contract. Nếu TV1/TV2 cần thay adapter chung, ghi yêu cầu payload/error trước.
-- Không lấy các PR đang Draft làm dependency ngầm. Mỗi PR cập nhật main, ghi dependency và giải quyết conflict tracker mà không làm mất nhiệm vụ của người khác.
-- Tài khoản/mật khẩu QA và env giữ ở local/kênh riêng, không dán vào GitHub. Nếu thử check-in, tạo lịch QA đúng ngày thử; lịch seed cũ không tự đổi ngày.
+1. Đăng nhập patient A đã có self profile, mở /gia-dinh → Thêm thành viên.
+2. Chọn Quan hệ = Bản thân; điền tên QA và ngày sinh rồi Lưu.
+3. Actual: lưu thành công; kiểm tra hosted trả hai self cùng owner. Expected: self thứ hai bị chặn ở UI và RPC; sửa self hiện có vẫn được.
+4. [Ảnh](../implementation/evidence/2026-12-09/runtime-audit/RUN-01-duplicate-self.png). Self QA vừa thêm đã được xóa sau khi chụp bằng chứng; không sửa self gốc.
 
-### Điểm kiểm tra hiện tại
+#### RUN-02 — Hủy sau tiếp đón
 
-- Main fa72a63: build pass, 31 unit test và 49 SQL/RLS test cục bộ pass.
-- Smoke web local với Supabase thật: lịch (3 đang theo dõi, 1 đã có hồ sơ), gia đình (2 hồ sơ patient A), phiếu, kết quả/signed URL và hội thoại hiển thị; không có pageerror trong lượt thử.
-- Kết quả read-only hosted gần nhất: 17 kiểm tra Auth/role/visibility pass. Ca Realtime riêng đã nhận một sự kiện preference; chưa thay kiểm thử hai trình duyệt hoặc toàn bộ Realtime.
-- CI Web checks và Vercel deployment của main đã success; cần tiếp tục smoke URL deploy và Auth/email, không còn ghi chặn là chưa có deployment.
-- probe:cloud vẫn exit 1 do phân loại bucket private như missing; BE-F03 xử lý. Production build có cảnh báo chunk lớn; ưu tiên đúng dữ liệu/quyền trước tối ưu.
-- Các issue #7/#10/#13 vẫn mở. Test hiện có pass không có nghĩa đã kiểm tra được các quy tắc còn thiếu.
+1. Tạo lịch QA đúng ngày; lễ tân xác nhận và tiếp đón thành công.
+2. Patient vào /lich-hen: lịch đó vẫn có nút Hủy, mở được modal và gửi lý do.
+3. Actual: server trả Cannot cancel a past, checked-in, or completed appointment. Backend bảo vệ đúng; lỗi là UI cho một hành động đã hết hợp lệ và thông điệp chưa Việt hóa.
+4. Expected: ẩn/khóa thao tác và hướng dẫn rõ; không nới backend. [Ảnh](../implementation/evidence/2026-12-09/runtime-audit/RUN-02-cancel-after-checkin.png).
+
+#### RUN-03 — Xóa thuốc có lịch sử
+
+1. Tạo thuốc QA không phải thuốc thật và một dose đã ghi nhận hôm nay.
+2. Mở /tu-thuoc, Xóa thuốc và xác nhận. Actual: medicine bị xóa, dose còn trong hosted.
+3. Mở /nhat-ky-thuoc: danh sách trống nhưng overview ghi 1/0 lượt hôm nay. Expected: chính sách giữ lịch sử nhất quán ở UI/RPC, không để dose mất liên kết.
+4. [Ảnh](../implementation/evidence/2026-12-09/runtime-audit/RUN-03-orphan-dose.png). Sau khi lấy bằng chứng đã khôi phục đúng thuốc QA cùng ID để dose không còn mồ côi do audit; log cleanup nằm trong JSON.
+
+#### RUN-04 — Nhãn ngày theo dõi
+
+1. Vào /nhat-ky-thuoc và chọn ngày 2026-12-08, khác ngày chạy audit.
+2. Actual: vẫn ghi lượt hôm nay. Expected: nhãn theo ngày đang chọn, chỉ ghi hôm nay khi đúng ngày hiện tại.
+3. [Ảnh](../implementation/evidence/2026-12-09/runtime-audit/RUN-04-log-date-label.png).
+
+#### RUN-05 — Slot đã qua ở server
+
+1. Đăng nhập QA patient, gọi trực tiếp portal_command create với ngày 2026-12-09, requestedTime=08:00 sau 09:00 theo Asia/Ho_Chi_Minh.
+2. Actual: server trả mã pending, không từ chối. Expected: server từ chối thời điểm không còn hợp lệ; không dựa vào client.
+3. Mã và thời gian chạy trong JSON. Lịch QA đã hủy sau khi kiểm tra, giữ audit history.
+4. Ca facility inactive/missing trong Issue #7 chưa được chủ động thử ở lượt này, không gộp thành phát hiện runtime mới.
+
+#### RUN-06 — Không báo lỗi dọn tệp
+
+1. Doctor mở lượt được phân công, Thêm kết quả xét nghiệm, chọn PDF QA.
+2. Để upload thật thành công rồi chủ động ngắt request lưu entry lab và DELETE Storage bằng browser routing; không giả lập kết quả thành công.
+3. Actual: UI chỉ báo mất kết nối/chưa lưu; không thể hiện cleanup cũng thất bại. Doctor API vẫn đọc được tệp mồ côi. Lỗi nằm ở việc bỏ qua result.error/catch cleanup, không phải Storage luôn hỏng.
+4. Expected: phân biệt lỗi lưu và lỗi dọn, giữ path/trạng thái phục hồi, có cách kiểm tra/thử lại, không báo đã dọn khi chưa xác nhận.
+5. [Ảnh](../implementation/evidence/2026-12-09/runtime-audit/RUN-06-silent-orphan-cleanup-failure.png). Đã bỏ chặn mạng và xóa đúng tệp QA bằng doctor API sau bằng chứng.
+
+### Những luồng đã qua trong chính lượt audit
+
+- Bốn vai trò mở khu vực tương ứng; patient bị chặn màn tài khoản admin.
+- Lịch QA confirmed tiếp đón qua UI; số queue do server cấp.
+- Doctor chưa được tạo phiếu khi chưa gọi khám; sau lễ tân gọi vào khám, doctor lưu phiếu và patient đọc được.
+- 375px: lịch patient, hàng chờ reception và tài khoản admin không tràn ngang.
+- Các ca pass này không thay cho toàn bộ regression, tranh chấp hai kết nối, email thật hoặc UAT.
+
+### Phân công dựa trên kết quả
+
+| Người | Bắt đầu sửa | Phụ thuộc/đầu ra |
+|---|---|---|
+| TV1 — thuan09523 | FE1-F01 RUN-01 (PR #11); FE1-F02 RUN-02 (PR #9); FE1-F03 RUN-03/04 (PR #14) | Cập nhật PR có sẵn, không tạo bản sao. UI làm ngay; RUN-01/03 chỉ nghiệm thu cuối sau BE-F01 |
+| TV2 — il2dottore | FE2-F01 RUN-06: staffApi/Clinical xử lý lỗi dọn tệp và khôi phục | PR nhỏ + fault-injection regression; giữ phân biệt lỗi lưu/cleanup và không public bucket |
+| TV3 — icurff | BE-F01 RUN-01/03: self và lịch sử thuốc; BE-F02 RUN-05: giờ hợp lệ | Migration mới, test SQL và RPC hosted; thông báo contract cho TV1; không sửa 001–005 |
+| Bạn — QA/sửa lỗi | Retest sáu ca trên bản sửa và ca thành công liên quan | Có actual sau sửa, kiểm tra dữ liệu/tệp; chỉ xác nhận những ca đã chạy |
+
+TV1/TV2/TV3 có thể bắt đầu song song. TV3 làm tuần tự các thay đổi cùng function/migration; TV1 không tự sửa RPC/provider, TV2 giữ staffApi/Clinical. Các task patient khác vẫn có PR Draft nhưng không phải lỗi mới được suy đoán từ lượt audit này.
+
+Chi tiết nhận việc: cuối [TV1](member-01-patient-web.md), [TV2](member-02-clinical-web.md), [TV3](member-03-supabase.md). Các mục F là công việc con của 38 task gốc, không tự cộng tiến độ Done.

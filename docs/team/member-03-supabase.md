@@ -158,46 +158,27 @@ Báo chặn khi thiếu contract, quyền môi trường hoặc dữ liệu cầ
 
 [Phân công chung](VIBE-CODING-WEB-SUPABASE.md) · [Product Backlog](../product-requirements/PRODUCT-BACKLOG.md).
 
-## Đợt sửa lỗi và bàn giao tiếp theo — TV3
+## Sửa lỗi đã tái hiện trên app — TV3
 
-Owner GitHub: **icurff**, phần backend đã bàn giao qua nhánh hai/PR #3. Phân công này không tự tính mã nền, seed QA và kiểm tra do người phụ trách QA thực hiện thành task cá nhân đã Done.
+Owner: **icurff**. Căn cứ: runtime UI và gọi RPC trên Supabase thật bằng các tài khoản QA. Không chỉ dựa vào kết quả PGlite; các ca thiếu ràng buộc vẫn xảy ra dù test hiện có pass.
 
-### BE-F01 — Ràng buộc booking và hồ sơ bản thân (P1)
+### BE-F01 — RUN-01/RUN-03: bảo vệ self profile và lịch sử thuốc (P1)
 
-- Xử lý Issue #7: portal_available phải xác minh cơ sở tồn tại/đang hoạt động và từ chối slot hôm nay đã qua theo Asia/Ho_Chi_Minh; bảo vệ cả gọi RPC trực tiếp.
-- Xử lý Issue #10: tối đa một family relation=Bản thân cho mỗi owner, gồm tạo và sửa; chống hai request đồng thời. Giữ định danh bằng ID, không gộp theo tên.
-- File: migration mới trong supabase/migrations; test-database.mjs và SUPABASE-CONTRACT.md. Không sửa lại migration 001–005 đã áp dụng.
-- Trước constraint/index mới phải kiểm tra dữ liệu QA hiện có; nếu có trùng thì báo danh sách ID và phương án xử lý, không tự xóa hoặc gộp hồ sơ.
-- Đầu ra: PR có migration, ca SQL/PGlite allowed/denied, hướng dẫn áp dụng có kiểm tra ledger và ca RPC hosted.
-- Đạt khi: inactive/missing facility, slot đã qua và self thứ hai đều bị chặn; sửa self hiện tại vẫn được; user khác có self riêng; dữ liệu hiện có còn hợp lệ.
-- Mở khóa nghiệm thu PR #8 và #11 của TV1 sau khi backend được áp dụng và kiểm chứng.
+- RUN-01: patient có một family relation=Bản thân vẫn lưu được self thứ hai qua UI; backend chấp nhận và SELECT trả 2 bản ghi cùng owner.
+- RUN-03: thuốc đã có dose bị xóa qua UI/RPC portal_delete_entry; medicine mất, dose còn, UI hiển thị 1/0. Thuốc QA đã được khôi phục cùng ID sau khi chụp bằng chứng để không để lại dữ liệu mồ côi do audit.
+- Xử lý Issue #10 và phần chính sách xóa/lịch sử của Issue #13. Kiểm tra tạo/sửa/chuyển relation, cạnh tranh hai phiên, owner và xóa khi có dose.
+- File: migration mới, portal_save_entry/portal_delete_entry, test-database.mjs và contract. Không sửa lại migration 001–005 hoặc xóa/gộp dữ liệu cũ tự động.
+- Index portal_one_dose_per_day đã có: kiểm tra trước, không tạo index trùng. Các validation khác trong Issue #13 vẫn cần kiểm tra bằng ca riêng; chưa coi là đã tái hiện trong audit này.
+- Đầu ra: PR có migration, allowed/denied SQL tests, ca RPC trực tiếp và hai kết nối hosted; hướng dẫn kiểm tra dữ liệu hiện có trước áp dụng.
+- Đạt khi: RPC không tạo self thứ hai, user khác vẫn có self riêng; medicine có lịch sử không bị xóa theo chính sách đã thống nhất; thao tác chéo owner bị chặn. TV1 FE1-F01/F03 phối hợp UI, không dùng UI làm bảo vệ duy nhất.
 
-### BE-F02 — Tính nhất quán thuốc và nhật ký (P1)
+### BE-F02 — RUN-05: server chấp nhận slot đã qua (P1)
 
-- Xử lý Issue #13: validate tên/người sử dụng/liều/giờ, tồn kho nguyên không âm, hạn dùng; kiểm tra owner và ngày của dose.
-- Chặn đổi medicineId/date của dose đã lưu; chính sách xóa medicine có lịch sử phải khớp UI.
-- Unique index portal_one_dose_per_day đã có trong migration 001: kiểm tra coverage và cạnh tranh, không tạo index trùng lặp.
-- File: migration mới, test-database.mjs, contract; PortalProvider/local adapter chỉ TV3 sửa sau khi thống nhất với TV1.
-- Đầu ra: PR riêng, ca giá trị không hợp lệ, lặp/ngày/owner, immutable và xóa; kiểm tra trực tiếp RPC sau khi áp dụng.
-- Đạt khi: hai request không tạo hai dose cùng khóa, không chuyển lịch sử sang thuốc khác; chính sách local/cloud nhất quán.
-- Phụ thuộc: cùng file portal_save_entry với BE-F01; TV3 thực hiện tuần tự và đặt migration theo thứ tự, tránh ghi đè định nghĩa function.
+- Đã gọi portal_command create với ngày 2026-12-09, slot 08:00 tại thời điểm chạy sau 09:00 theo Asia/Ho_Chi_Minh; server trả mã lịch pending. Lịch QA đó đã hủy sau khi lấy bằng chứng.
+- Xử lý phần giờ trong Issue #7: ngày hôm nay phải từ chối slot đã qua/bằng thời điểm hiện tại ở timezone nghiệp vụ. Giữ đúng ràng buộc ngày làm, blocked time, confirmed conflict.
+- Ràng buộc cơ sở inactive/missing trong cùng Issue #7 cần bổ sung ca kiểm chứng riêng; audit này chưa chủ động thay trạng thái cơ sở dùng chung để thử.
+- File: migration mới thay portal_available, SQL test với thời gian kiểm soát và RPC hosted. Chạy sau BE-F01 nếu có thay cùng function/contract; không sửa migration cũ.
+- Đạt khi: request quá giờ bị server từ chối ngay cả gọi trực tiếp; slot tương lai hợp lệ vẫn nhận; không nhân đôi khi retry; không làm hỏng lịch sử đã lưu.
+- Đầu ra: PR riêng và actual/expected cho past/today/future; không đóng Issue #7 chỉ từ việc client đã disable slot.
 
-### BE-F03 — Chẩn đoán Storage và trạng thái kết nối (P2)
-
-- Đã tái hiện: probe:cloud nhận HTTP 400 ở endpoint bucket bằng khóa public và ghi missing/exit 1, trong khi UI QA vẫn tạo được signed URL của tệp riêng tư.
-- Phân biệt endpoint không đủ quyền/không công bố bucket với bằng chứng bucket thực sự thiếu. Không đổi mọi 400 thành ready/unknown; cần ca missing xác định và ca quyền bị che.
-- File: scripts/probe-cloud.mjs, cloud-check-utils.mjs, test-cloud-checks.mjs và runbook. Không public bucket hoặc cấp quyền rộng để làm probe xanh.
-- Realtime: kiểm tra phiên đã xác thực, PostgreSQL subscription đã sẵn sàng, reconnect và đổi user; SUBSCRIBED đơn lẻ không chứng minh đã nhận thay đổi. Đã có một ca preference nhận sự kiện, chưa thay cho ca hai trình duyệt.
-- Đầu ra: regression test probe, kết quả doctor upload/patient đọc/khác owner bị chặn, ca Realtime hai phiên và ghi chú phạm vi.
-- Đạt khi: chẩn đoán không báo false missing/false ready và không làm lộ dữ liệu; lỗi cloud không fallback fixture.
-
-### BE-F04 — Kiểm thử tích hợp và hướng dẫn chạy chung (P1, sau các ràng buộc liên quan)
-
-- Ghép TV1/TV2 thử Auth, role, đặt/đổi/chốt/hủy, QR/check-in/phiếu/tệp/chat trên hosted; kiểm tra contention/idempotency/stale bằng hai kết nối.
-- Vercel và Web checks của main đã success; tiếp tục smoke URL deploy, deep link, login/logout, account switch và email redirect; không coi deployment success là toàn bộ UAT.
-- Làm rõ cách tạo thêm tài khoản QA riêng cho hai nhân viên cùng vai trò khi thử race; giữ khóa quản trị và mật khẩu trong kênh riêng, không ghi vào repo/ảnh/log.
-- Đầu ra: cập nhật BE-14, contract/runbook và ma trận AC có actual; phân biệt log SQL cục bộ, fixture browser và hosted.
-- Đạt khi: các issue #7/#10/#13 được đóng bằng bằng chứng sau khi thay đổi đã lên môi trường kiểm thử; không đóng chỉ vì merge mã.
-- File Supabase do TV3 giữ. Bundle production đang có cảnh báo chunk lớn; chỉ tối ưu sau khi đo và xử lý lỗi tính đúng đắn, không tăng ngưỡng cảnh báo để che vấn đề.
-
-Bắt đầu ngay: BE-F01; tiếp theo BE-F02. BE-F03 có thể làm trước khi áp dụng migration; BE-F04 ghép từng luồng đã sẵn sàng, không dồn toàn bộ QA tới cuối.
+Bắt đầu: BE-F01 trước, BE-F02 tiếp theo; báo migration/contract cho TV1 và QA. Probe bucket private vẫn là phát hiện ở đợt trước, không tính vào 6 lỗi runtime mới. Ca race/validation khác chỉ đánh dấu đã sửa sau khi có bằng chứng thực thi.

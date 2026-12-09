@@ -138,36 +138,31 @@ Báo chặn khi thiếu contract, quyền môi trường hoặc dữ liệu cầ
 
 [Phân công chung](VIBE-CODING-WEB-SUPABASE.md) · [Product Backlog](../product-requirements/PRODUCT-BACKLOG.md).
 
-## Đợt sửa lỗi và bàn giao tiếp theo — TV1
+## Sửa lỗi đã tái hiện trên app — TV1
 
-Owner: **thuan09523**. Các mục dưới đây hoàn thiện task FE1 đang có; không tính là tính năng mới hoặc tự cộng vào số task đã hoàn tất. Mã trên main đã qua smoke test hosted, nhưng mã trong 10 PR Draft chưa được kiểm chứng bởi kết quả đó.
+Owner: **thuan09523**. Căn cứ: [biên bản chạy app](VIBE-CODING-WEB-SUPABASE.md#kết-quả-kiểm-tra-app-và-phân-công-sửa-lỗi), không chỉ checklist rà mã. Không mở PR trùng với bản sửa đã có trong các PR Draft; cập nhật nhánh từ main và bổ sung ca lỗi thực tế.
 
-### FE1-F01 — Đưa các PR patient về trạng thái có thể review (P1)
+### FE1-F01 — RUN-01: tạo trùng hồ sơ Bản thân (P1, phối hợp TV3)
 
-- Bắt đầu: cập nhật từng nhánh từ main mới nhất; giữ phần cập nhật tracker của các thành viên khác khi xử lý conflict. Không gộp cả 10 PR vào một PR lớn.
-- Làm trước: PR #5 Auth và #6 danh mục. PR #12 tệp kết quả và #15 chat có thể làm tiếp độc lập với migration mới.
-- PR #8 booking chờ BE-F01; PR #11 gia đình chờ BE-F01; PR #14 thuốc chờ BE-F02 để nghiệm thu server. Trong lúc chờ vẫn sửa UI và chạy fixture.
-- PR #9 lịch/QR cần thử khóa hủy sau tiếp đón bằng tài khoản thật. PR #16 tích hợp/điều hướng làm sau các luồng liên quan. PR #4 kết luận visual QA sau khi có ảnh.
-- File: các màn patient hiện có; không tự sửa RPC, PortalProvider hoặc file chung của TV2.
-- Đầu ra: danh sách từng PR, main đã tích hợp, lỗi đã sửa, log build/test phù hợp và ảnh theo luồng. Chỉ chuyển Ready sau khi có kết quả thực thi.
-- Đạt khi: các PR không còn conflict, không mất sửa lỗi từ main/PR #17, các ca mới của từng PR thực sự chạy; các phụ thuộc backend còn mở được ghi rõ.
+- Đã thử trên /gia-dinh với patient A đã có một self profile: bấm Thêm thành viên, chọn Bản thân, điền tên/ngày sinh và lưu. UI và backend thực sự lưu self thứ hai (1 → 2).
+- Làm trong PR #11: giới hạn lựa chọn Bản thân khi tạo, giữ được lựa chọn khi sửa self hiện tại; phản ánh lỗi server khi hai phiên cùng tạo.
+- File: HealthPages.tsx và E2E family. Không tự sửa migration/PortalProvider; BE-F01 chặn ở server.
+- Đầu ra: PR cập nhật có ca tạo/sửa/self thứ hai và hai phiên; ảnh/log actual.
+- Đạt khi: không tạo được self thứ hai qua UI; self hiện có vẫn sửa được. Chỉ chốt toàn lỗi khi RPC cũng từ chối; ẩn lựa chọn không đủ bảo vệ dữ liệu.
 
-### FE1-F02 — Ca lỗi bất đồng bộ của tệp và hội thoại (P2)
+### FE1-F02 — RUN-02: còn nút Hủy sau tiếp đón (P2)
 
-- Tiếp tục trong PR #12 và #15, không mở lại bản sao của cùng tính năng.
-- Tệp: bấm A rồi B nhanh; response A đến muộn không ghi đè B; lỗi/hết hạn signed URL có trạng thái tải, lỗi và thử lại.
-- Chat: đổi hội thoại khi đang gửi không làm mất hoặc chuyển sai nội dung; gửi lặp, lỗi mạng, tải lại và đổi tài khoản không lẫn dữ liệu.
-- Dùng patient A + doctor để thử gửi/nhận; patient B phải không đọc được hội thoại không liên quan. Chỉ dùng thông điệp có nhãn QA.
-- File: HealthPages.tsx, CommunicationPages.tsx và E2E của đúng luồng. Nếu cần đổi adapter/provider, gửi yêu cầu cụ thể cho TV3.
-- Đầu ra: bước tái hiện, sửa lỗi nếu có, ca kiểm thử và bằng chứng hai tài khoản.
-- Đạt khi: kết quả đúng người, đúng tệp và đúng hội thoại ngay cả khi response đến khác thứ tự; không giả lập câu trả lời bác sĩ.
+- Đã thử trên lịch QA đúng ngày: lễ tân tiếp đón thành công, patient mở Lịch hẹn vẫn bấm Hủy lịch được; submit mới nhận Cannot cancel a past, checked-in, or completed appointment.
+- Làm trong PR #9: đồng bộ điều kiện list/detail với check-in/record/ngày/trạng thái; ẩn hoặc khóa hành động và giải thích phù hợp. Nếu cần dịch lỗi, dùng thông điệp tiếng Việt.
+- File: AppointmentPages.tsx; RequestDetail phối hợp TV2.
+- Đạt khi: sau tiếp đón hành động không còn dùng được, reload vẫn đúng; lịch hợp lệ trước tiếp đón vẫn hủy được và có lý do. Không nới quy tắc backend để làm UI hết lỗi.
 
-### FE1-F03 — Hoàn tất visual/accessibility và Auth (P2)
+### FE1-F03 — RUN-03/RUN-04: xóa thuốc có lịch sử và nhãn ngày (P1/P2)
 
-- Kiểm tra 375/768/1440px: lịch hẹn, booking, gia đình, hồ sơ, kết quả và tin nhắn; lưu ảnh/log và các trạng thái trống/lỗi/loading.
-- Thử bàn phím, focus, zoom 200%, nhãn input; ghi riêng việc screen reader chưa thực hiện nếu chưa có bằng chứng.
-- Phối hợp TV3 thử đăng ký/xác nhận email/reset trên môi trường đã cấu hình. Đăng nhập QA đã pass không thay cho email thực nhận.
-- TV2 giữ Shell, RequestDetail và style/token chung. Phần sửa Shell trong PR #16 phải bàn giao hoặc thống nhất với TV2 trước khi cùng sửa.
-- Đầu ra: cập nhật PR #4/#5/#16 và bàn giao FE1-12; không đánh dấu toàn bộ patient Done khi còn PR Draft hoặc AC thiếu bằng chứng.
+- Đã thử: tạo một thuốc QA và một dose hôm nay; UI cho xóa thuốc, backend xóa thành công nhưng giữ dose. Nhật ký hiển thị 1/0 lượt hôm nay trong khi danh sách trống.
+- Đã thử chọn ngày trước đó: overview vẫn ghi lượt hôm nay, không phản ánh ngày đang chọn.
+- Làm trong PR #14: chặn xóa thuốc có dose history theo chính sách giữ lịch sử, tính tử số theo danh sách thuốc/ngày đúng và sửa nhãn ngày; xử lý lỗi khi server chặn xóa. BE-F01 bảo vệ RPC.
+- File: HealthPages.tsx; local adapter/contract do TV3 điều phối.
+- Đạt khi: không tạo dose mồ côi bằng UI; không có tỷ lệ 1/0 sai nghĩa; ngày cũ không ghi hôm nay; reload và lỗi server giữ dữ liệu đúng.
 
-Bắt đầu ngay: FE1-F01 với PR #5/#6 và FE1-F02. Bàn giao từng PR nhỏ; bạn phụ trách QA sẽ review, sửa lỗi và quyết định merge.
+Bắt đầu: cập nhật PR #11/#9/#14 từ main, sửa các ca trên rồi gửi QA. Những PR patient khác vẫn mở; không coi đợt này là nghiệm thu cả 12 task.
