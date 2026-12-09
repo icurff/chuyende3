@@ -1,0 +1,922 @@
+[
+  {
+    "story": "US-W01",
+    "title": "US-W01 — Đăng ký, đăng nhập và khôi phục",
+    "hostedCases": [
+      "AUTH-INVALID-PASSWORD",
+      "AUTH-DEEP-LINK",
+      "AUTH-RECOVERY-REAL-EMAIL",
+      "AUTH-REGISTER-WHITESPACE",
+      "AUTH-SIGNOUT-CACHE",
+      "AUTH-LANDING-patientA",
+      "AUTH-LANDING-patientB",
+      "AUTH-LANDING-reception",
+      "AUTH-LANDING-doctor",
+      "AUTH-LANDING-admin"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W01-AC1",
+        "requirement": "Khi đăng ký hợp lệ, tài khoản được tạo qua Auth với role patient; không nhận quyền cao hơn từ metadata.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W01-AC2",
+        "requirement": "Khi đăng nhập thành công, mở đúng khu vực theo role; đăng xuất/đổi user không còn dữ liệu người trước.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W01-AC3",
+        "requirement": "Khi khôi phục mật khẩu hoặc thiếu cấu hình, hiển thị đúng kết quả; chưa gửi email thì không báo đã gửi.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [
+      "QA-FULL-08",
+      "QA-FULL-09"
+    ],
+    "resolvedIssues": [
+      "QA-FULL-08",
+      "QA-FULL-09"
+    ]
+  },
+  {
+    "story": "US-W02",
+    "title": "US-W02 — Tìm bác sĩ, cơ sở và dịch vụ",
+    "hostedCases": [
+      "CATALOG-SEARCH-EMPTY",
+      "CATALOG-UNKNOWN-DETAIL"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W02-AC1",
+        "requirement": "Khi tìm/lọc danh mục đang nhận, kết quả khớp và giữ điều kiện chọn.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W02-AC2",
+        "requirement": "Khi không có kết quả hoặc mã lạ, hiển thị trống/không tìm thấy, không thay bằng đối tượng khác.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W02-AC3",
+        "requirement": "Khi chọn bác sĩ/dịch vụ/cơ sở, chuyển đúng thông tin vào bước xem hoặc đặt lịch.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [
+      "QA-FULL-08"
+    ],
+    "resolvedIssues": [
+      "QA-FULL-08"
+    ]
+  },
+  {
+    "story": "US-W03",
+    "title": "US-W03 — Xem và lưu bác sĩ",
+    "hostedCases": [
+      "FAVORITE-DOUBLE-CLICK",
+      "CATALOG-INACTIVE-FACILITY-DOCTOR"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W03-AC1",
+        "requirement": "Chi tiết hiển thị đúng bác sĩ, cơ sở, chuyên khoa và phí tham khảo.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W03-AC2",
+        "requirement": "Lưu/bỏ lưu được giữ theo tài khoản sau reload; không ghi nhầm tùy chọn của người khác.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W03-AC3",
+        "requirement": "Bác sĩ tạm dừng không xuất hiện như lựa chọn nhận lịch mới.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [
+      "QA-FULL-03",
+      "QA-FULL-05"
+    ],
+    "resolvedIssues": [
+      "QA-FULL-03",
+      "QA-FULL-05"
+    ]
+  },
+  {
+    "story": "US-W04",
+    "title": "US-W04 — Chọn ngày và giờ",
+    "hostedCases": [
+      "CATALOG-INACTIVE-FACILITY-DOCTOR",
+      "BOOKING-STATE-MACHINE-HOSTED",
+      "CONFIRM-CONCURRENT-SLOT-HOSTED"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W04-AC1",
+        "requirement": "Chỉ chọn/gửi slot thuộc lịch đang nhận; ngày/giờ bị chặn không được gửi thành công.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W04-AC2",
+        "requirement": "Đổi bác sĩ/ngày xóa giờ đã chọn và giữ thông tin liên hệ/người khám.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W04-AC3",
+        "requirement": "Khi chỗ thay đổi trước lúc gửi/chốt, kiểm tra lại dữ liệu hiện hành và báo lỗi đúng.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W05",
+    "title": "US-W05 — Gửi yêu cầu cho đúng người",
+    "hostedCases": [
+      "BOOKING-STATE-MACHINE-HOSTED"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W05-AC1",
+        "requirement": "Form kiểm tra trường bắt buộc sau trim; tự đặt và đặt hộ giữ đúng thông tin.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W05-AC2",
+        "requirement": "Khi chọn hồ sơ gia đình, gửi patientProfileId đúng chủ tài khoản; server chặn hồ sơ người khác.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W05-AC3",
+        "requirement": "Lưu thành công trả một mã pending; retry cùng lượt không nhân đôi và chưa giữ chỗ.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W06",
+    "title": "US-W06 — Theo dõi trạng thái và lịch sử",
+    "hostedCases": [
+      "REQUEST-CROSS-OWNER",
+      "BOOKING-STATE-MACHINE-HOSTED"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W06-AC1",
+        "requirement": "Mở mã của mình hiển thị trạng thái hiện hành sau reload hoặc nhận thay đổi được phép.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W06-AC2",
+        "requirement": "Accepted/declined không được hiển thị như confirmed; chỉ confirmed có giờ chốt.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W06-AC3",
+        "requirement": "Lịch sử giữ các vòng và sự kiện của đúng yêu cầu; mã lạ/không có quyền không mở dữ liệu khác.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W07",
+    "title": "US-W07 — Xử lý danh sách yêu cầu",
+    "hostedCases": [],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W07-AC1",
+        "requirement": "Tìm theo mã/người khám/liên hệ sau trim, không phân biệt hoa/thường trong phạm vi đã nêu.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W07-AC2",
+        "requirement": "Count tính sau keyword trước status; các nhóm và cancelled theo BR-W19.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W07-AC3",
+        "requirement": "Phân biệt danh sách trống với không khớp bộ lọc; mở đúng requestId từ desktop và mobile.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W08",
+    "title": "US-W08 — Xác nhận đúng giờ",
+    "hostedCases": [
+      "BOOKING-STATE-MACHINE-HOSTED",
+      "CONFIRM-CONCURRENT-SLOT-HOSTED"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W08-AC1",
+        "requirement": "Pending/declined lấy giờ gốc; accepted lấy giờ đề nghị đã đồng ý của vòng hiện hành.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W08-AC2",
+        "requirement": "Chỉ confirmed khi transaction thành công; hai lượt chốt cùng slot chỉ có một thành công.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W08-AC3",
+        "requirement": "Nếu hết chỗ/stale/lỗi, không tăng sự kiện thành công hoặc tự chốt giờ khác.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W09",
+    "title": "US-W09 — Thỏa thuận đổi giờ",
+    "hostedCases": [
+      "BOOKING-STATE-MACHINE-HOSTED"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W09-AC1",
+        "requirement": "Đề nghị hợp lệ có lý do/proposalId mới và không ghi đè vòng đang chờ.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W09-AC2",
+        "requirement": "Chủ yêu cầu phản hồi đúng revision/proposalId; đồng ý vẫn chờ lễ tân, từ chối giữ requestedTime.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W09-AC3",
+        "requirement": "Accepted hết chỗ cho phép đề nghị vòng mới theo quy tắc; phản hồi cũ không áp dụng cho vòng mới.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W10",
+    "title": "US-W10 — Hủy lịch có lý do",
+    "hostedCases": [
+      "BOOKING-STATE-MACHINE-HOSTED"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W10-AC1",
+        "requirement": "Hủy được phép cần lý do, ghi lịch sử và chuyển cancelled.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W10-AC2",
+        "requirement": "Hủy confirmed hợp lệ giải phóng slot nhưng giữ sự kiện giờ từng chốt.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W10-AC3",
+        "requirement": "Chặn hủy khi đã qua ngày/tiếp đón/khám; không hiển thị phiếu QR như còn hiệu lực.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W11",
+    "title": "US-W11 — Sử dụng phiếu QR",
+    "hostedCases": [
+      "BOOKING-STATE-MACHINE-HOSTED"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W11-AC1",
+        "requirement": "Chỉ lịch confirmed tạo phiếu từ mã yêu cầu; QR không chứa nội dung sức khỏe.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W11-AC2",
+        "requirement": "Tải được ảnh QR của đúng yêu cầu và xem ngày/giờ đã xác nhận.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W11-AC3",
+        "requirement": "Khi sai mã, chưa confirmed hoặc đã hủy, không tạo phiếu hợp lệ thay thế.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W12",
+    "title": "US-W12 — Tiếp đón và gọi khám",
+    "hostedCases": [],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W12-AC1",
+        "requirement": "Chỉ tiếp đón confirmed đúng ngày; server kiểm tra mã và cấp số thay vì tin số client.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W12-AC2",
+        "requirement": "Một yêu cầu không được tiếp đón hai lần, kể cả thao tác lặp hoặc hai bên ghi.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W12-AC3",
+        "requirement": "Gọi khám chuyển đúng waiting → examining; hiển thị trạng thái hiện hành và lỗi khi không được phép.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W13",
+    "title": "US-W13 — Xem lịch và người bệnh được phân công",
+    "hostedCases": [
+      "CLINICAL-RECEPTION-READ"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W13-AC1",
+        "requirement": "Danh sách/ngày/bác sĩ chỉ chứa lịch tài khoản được phân công.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W13-AC2",
+        "requirement": "Chi tiết gắn requestId; người trùng tên không bị gộp nhầm.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W13-AC3",
+        "requirement": "Bác sĩ không phân công không đọc/ghi được lượt khác qua UI hoặc truy cập trực tiếp RPC/API.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W14",
+    "title": "US-W14 — Lưu phiếu khám và đơn thuốc",
+    "hostedCases": [
+      "CLINICAL-RECEPTION-READ",
+      "CLINICAL-PATIENT-WRITE"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W14-AC1",
+        "requirement": "Lưu chỉ khi đúng phân công/quyền và đã bắt đầu khám; trường bắt buộc hợp lệ.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W14-AC2",
+        "requirement": "Dữ liệu chủ/người khám lấy từ yêu cầu, không cho đổi liên kết phiếu đã lưu sang lượt khác.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W14-AC3",
+        "requirement": "Lưu phiếu và hoàn tất hàng chờ nhất quán; người bệnh đọc của mình nhưng không sửa nội dung chuyên môn.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W15",
+    "title": "US-W15 — Tải và đọc tệp kết quả",
+    "hostedCases": [
+      "CLINICAL-RECEPTION-READ",
+      "STORAGE-PRIVATE-POSITIVE-NEGATIVE",
+      "STORAGE-MIME-LIMIT",
+      "STORAGE-PATIENT-UPLOAD",
+      "LAB-VIEWER-RESPONSE-RACE"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W15-AC1",
+        "requirement": "Upload đúng quyền, định dạng và giới hạn kích thước; lỗi lưu không để UI báo có kết quả thành công.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W15-AC2",
+        "requirement": "Tệp ở bucket private, mở bằng quyền/URL có hạn; người không liên quan và lễ tân không đọc tệp lâm sàng.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W15-AC3",
+        "requirement": "Kết quả gắn đúng requestId; không có tệp thì hiển thị đúng trạng thái, không tạo URL giả.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [
+      "QA-FULL-01"
+    ],
+    "resolvedIssues": [
+      "QA-FULL-01"
+    ]
+  },
+  {
+    "story": "US-W16",
+    "title": "US-W16 — Quản lý hồ sơ gia đình",
+    "hostedCases": [
+      "FAMILY-CRUD-CAS",
+      "FAMILY-DUPLICATE-SELF",
+      "FAMILY-FUTURE-DATE"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W16-AC1",
+        "requirement": "Thêm/sửa/xóa trong quyền chủ tài khoản; kiểm tra trường cần thiết và xác nhận trước xóa.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W16-AC2",
+        "requirement": "Đặt hộ điền đúng thành viên, giữ liên hệ riêng và liên kết bằng ID.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W16-AC3",
+        "requirement": "Chi tiết chỉ liên kết phiếu theo patientProfileId; người trùng tên không bị gộp.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W17",
+    "title": "US-W17 — Quản lý tủ thuốc",
+    "hostedCases": [
+      "MEDICINE-VALID-CRUD",
+      "MEDICINE-SERVER-VALIDATION"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W17-AC1",
+        "requirement": "Thêm/sửa/xóa thông tin thuốc thuộc tài khoản; trường số lượng/giờ/hạn cần hợp lệ.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W17-AC2",
+        "requirement": "Reload giữ dữ liệu; quyền tài khoản khác không đọc hoặc sửa được.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W17-AC3",
+        "requirement": "Nội dung ghi rõ theo đơn; hệ thống không tự tạo đơn hoặc chỉ định điều trị.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [
+      "QA-FULL-06"
+    ],
+    "resolvedIssues": [
+      "QA-FULL-06"
+    ]
+  },
+  {
+    "story": "US-W18",
+    "title": "US-W18 — Ghi nhật ký dùng thuốc",
+    "hostedCases": [
+      "DOSE-FUTURE-DATE",
+      "DOSE-ORPHAN-GUARD"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W18-AC1",
+        "requirement": "Ghi/bỏ ghi nhận gắn đúng thuốc và ngày; không nhân đôi một thuốc/ngày.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W18-AC2",
+        "requirement": "Reload/tài khoản khác giữ đúng phạm vi dữ liệu; xung đột không ghi đè âm thầm.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W18-AC3",
+        "requirement": "Số đếm từ các bản ghi thực có, không biểu diễn như thước đo tuân thủ/hiệu quả lâm sàng đã xác thực.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W19",
+    "title": "US-W19 — Trao đổi riêng hai chiều",
+    "hostedCases": [
+      "MESSAGE-PRIVACY",
+      "MESSAGE-REALTIME-RECEIVE",
+      "MESSAGE-SWITCH-DRAFT-RACE"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W19-AC1",
+        "requirement": "Chỉ hai bên đọc hội thoại; server xác định người gửi và người nhận hợp lệ.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W19-AC2",
+        "requirement": "Tin đầu tiên từ người được phép xuất hiện cho người nhận; không mất hội thoại chỉ vì chưa có lịch.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W19-AC3",
+        "requirement": "Gửi thành công lưu đúng một tin, không tự sinh phản hồi; cập nhật cloud được kiểm chứng riêng với hai tài khoản.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [
+      "QA-FULL-04"
+    ],
+    "resolvedIssues": [
+      "QA-FULL-04"
+    ]
+  },
+  {
+    "story": "US-W20",
+    "title": "US-W20 — Đọc thông báo trong ứng dụng",
+    "hostedCases": [
+      "NOTIFICATION-READ-INDICATOR"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W20-AC1",
+        "requirement": "Thông báo dựa vào sự kiện yêu cầu trong quyền; mở đúng khu vực/tác vụ theo vai trò.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W20-AC2",
+        "requirement": "Đánh dấu đã đọc lưu đúng tùy chọn tài khoản.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W20-AC3",
+        "requirement": "Không coi trạng thái trong app là bằng chứng email/push đã gửi.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [
+      "QA-FULL-11"
+    ],
+    "resolvedIssues": [
+      "QA-FULL-11"
+    ]
+  },
+  {
+    "story": "US-W21",
+    "title": "US-W21 — Quản lý hồ sơ và tùy chọn cá nhân",
+    "hostedCases": [
+      "PROFILE-OWNERSHIP",
+      "PROFILE-FUTURE-BIRTHDATE",
+      "STAFF-ACCOUNT-LINKS",
+      "SETTINGS-PERSISTENCE"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W21-AC1",
+        "requirement": "Sửa thông tin cho tài khoản hiện hành và lưu lại được; không tự sửa role bằng form/metadata.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W21-AC2",
+        "requirement": "Tùy chọn và thông tin không lẫn sau đăng xuất/đổi tài khoản.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W21-AC3",
+        "requirement": "Thiếu cấu hình hoặc lưu lỗi hiển thị rõ; không tạo quyền thật bằng công cụ xem vai trò cục bộ.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [
+      "QA-FULL-02",
+      "QA-FULL-07",
+      "QA-FULL-10"
+    ],
+    "resolvedIssues": [
+      "QA-FULL-02",
+      "QA-FULL-07",
+      "QA-FULL-10"
+    ]
+  },
+  {
+    "story": "US-W22",
+    "title": "US-W22 — Quản lý danh mục",
+    "hostedCases": [
+      "ADMIN-CATALOG-CRUD-CAS",
+      "CATALOG-INACTIVE-FACILITY-DOCTOR"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W22-AC1",
+        "requirement": "Thêm/sửa/tạm dừng bác sĩ/cơ sở/dịch vụ theo quyền và validation cần thiết.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W22-AC2",
+        "requirement": "Ngày làm việc/giờ chặn được áp dụng vào nhận lịch; liên kết doctor dùng tài khoản doctor hợp lệ.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W22-AC3",
+        "requirement": "Thay đổi có revision; người sửa từ bản cũ bị chặn; tạm dừng giữ liên kết lịch sử.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [
+      "QA-FULL-05"
+    ],
+    "resolvedIssues": [
+      "QA-FULL-05"
+    ]
+  },
+  {
+    "story": "US-W23",
+    "title": "US-W23 — Quản lý tài khoản và vai trò",
+    "hostedCases": [
+      "ADMIN-PATIENT-ESCALATION",
+      "ADMIN-LAST-ADMIN-GUARD",
+      "ADMIN-GRANT-REVOKE-HOSTED"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W23-AC1",
+        "requirement": "Tài khoản mới mặc định patient; chỉ quản trị cấp quyền qua RPC tin cậy.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W23-AC2",
+        "requirement": "Không hạ quyền admin cuối cùng; quyền cũ/stale phải được xem lại.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W23-AC3",
+        "requirement": "Người thường không xem danh sách quản trị hoặc tự cấp quyền qua gọi trực tiếp.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W24",
+    "title": "US-W24 — Gửi và duyệt đánh giá",
+    "hostedCases": [
+      "REVIEWS-NOT-UNVERIFIED-TESTIMONIALS"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W24-AC1",
+        "requirement": "Người bệnh gửi khi có lượt khám phù hợp; không tự đặt approved.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W24-AC2",
+        "requirement": "Quản trị duyệt/ẩn; thay đổi hiển thị theo quyền và trạng thái công bố.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W24-AC3",
+        "requirement": "Không dùng đánh giá mẫu hoặc nội bộ như lời chứng thực của khách hàng thật.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W25",
+    "title": "US-W25 — Xem báo cáo vận hành",
+    "hostedCases": [
+      "ANALYTICS-HOSTED-TOTALS"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W25-AC1",
+        "requirement": "Số đếm/biểu đồ lấy từ tập dữ liệu trong quyền và định nghĩa trạng thái đã ghi.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W25-AC2",
+        "requirement": "Dữ liệu trống hiển thị đúng, không thêm số liệu minh họa như hoạt động thật.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W25-AC3",
+        "requirement": "Phí tham khảo không được cộng thành doanh thu khi chưa có giao dịch được xác thực.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W26",
+    "title": "US-W26 — Dùng chung, quyền và xung đột",
+    "hostedCases": [
+      "REQUEST-CROSS-OWNER",
+      "CLINICAL-RECEPTION-READ",
+      "AUTH-SIGNOUT-CACHE",
+      "BOOKING-STATE-MACHINE-HOSTED",
+      "CONFIRM-CONCURRENT-SLOT-HOSTED"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W26-AC1",
+        "requirement": "Hai tài khoản nhận thay đổi được phép qua hosted Realtime và đọc lại theo RLS; không chỉ thử đổi vai trò local.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W26-AC2",
+        "requirement": "Transaction/unique index/revision/idempotency chặn nhân đôi hoặc ghi đè; dữ liệu chưa rõ kết quả cần đọc lại.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W26-AC3",
+        "requirement": "Đổi user/reconnect không lộ dữ liệu cũ; cloud lỗi không tự thay bằng fixture.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  },
+  {
+    "story": "US-W27",
+    "title": "US-W27 — Sử dụng các trạng thái và kích thước",
+    "hostedCases": [
+      "STAFF-ACCOUNT-LINKS"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W27-AC1",
+        "requirement": "Màn chính không tràn ngang toàn trang ở 375/768/1440, action quan trọng vẫn dùng được.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W27-AC2",
+        "requirement": "Có loading/empty/no-result/error/permission/conflict và hướng xử lý; không báo thành công giả.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W27-AC3",
+        "requirement": "Form có label/focus, modal đóng/mở bằng bàn phím phù hợp; ghi rõ phần accessibility chưa kiểm tra đầy đủ.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [
+      "QA-FULL-10"
+    ],
+    "resolvedIssues": [
+      "QA-FULL-10"
+    ]
+  },
+  {
+    "story": "US-W28",
+    "title": "US-W28 — Xem chi phí và hướng dẫn hỗ trợ",
+    "hostedCases": [
+      "PAYMENT-NOT-FAKE-PAID"
+    ],
+    "acceptance": "partial-evidence-not-full-UAT",
+    "conditions": [
+      {
+        "id": "US-W28-AC1",
+        "requirement": "Lưu thanh toán tại cơ sở ở unpaid cho đúng yêu cầu; không tự đặt PAID.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W28-AC2",
+        "requirement": "Hướng dẫn/FAQ dẫn đúng màn, ghi rõ chưa có AI y tế hoặc dịch vụ thanh toán online.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      },
+      {
+        "id": "US-W28-AC3",
+        "requirement": "Khi dịch vụ ngoài chưa cấu hình, không giả gửi email, gọi AI, quét camera hoặc thu tiền thành công.",
+        "status": "not-fully-signed-off",
+        "reason": "See hosted cases, local automated suites and open issues; no blanket acceptance inferred from route rendering."
+      }
+    ],
+    "historicalIssues": [],
+    "resolvedIssues": []
+  }
+]

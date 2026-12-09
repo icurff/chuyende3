@@ -64,3 +64,8 @@ Phân công này dựa trên sáu lỗi đã chạy và tái hiện, thay cho da
 Mỗi việc có bước tái hiện, expected/actual, đầu ra và điều kiện nhận ở file của thành viên. Không ghi Done từ việc có PR, chưa thay đổi mã tính năng trong đợt audit. Các dữ liệu thử đều là QA; self thêm đã dọn, thuốc bị xóa đã khôi phục cùng ID, tệp mồ côi đã dọn và lịch thử giờ quá khứ đã hủy.
 
 PR #19 hiện chứa bản sửa của QA/agent cho sáu lỗi, không chỉ phân công. Các mục F chuyển Chờ review theo bằng chứng hosted 8/8; chưa tính task gốc của developer là Done. Xem mục Kết quả sau sửa trong biên bản.
+
+
+## Kiểm tra toàn bộ sau đợt sửa tiếp theo
+
+QA/agent đã sửa 11 lỗi trong đợt kiểm tra toàn bộ; trạng thái **Chờ review**, không tự tính task gốc của TV1/TV2/TV3 là Done. Bản sửa có migration 007 và kiểm tra hồi quy. [Báo cáo sau sửa](../implementation/evidence/2026-12-09/full-audit-fix-verification/index.html) ghi 42/42 E2E, 84/84 SQL/RLS, 285/285 lượt trang/quyền và 44 kịch bản hosted đạt; luồng email còn chờ xác nhận thư đến. Nhóm review các mục theo ID QA-FULL-01..11 và đối chiếu 84 AC trước nghiệm thu.
