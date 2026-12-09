@@ -17,6 +17,11 @@ import { ErrorMessage, Forward, PageTitle, StepTitle } from '../components/ui';
 import { today, nextDays, val } from '../portal/types';
 const dates = [today(), ...nextDays(4)];
 export function Booking() {
+  const [params] = useSearchParams();
+  // A new URL context must not reuse a previous doctor/member selection.
+  return <BookingForm key={params.toString()} />;
+}
+function BookingForm() {
   const { db, run, catalog, entries, profile } = usePortal(),
     navigate = useNavigate();
   const [params] = useSearchParams();
@@ -45,13 +50,36 @@ export function Booking() {
   const submissionId = useRef(crypto.randomUUID()),
     operationId = useRef(crypto.randomUUID()),
     signature = useRef('');
-  const doctor = doctors.find((d) => d.id === doctorId) ?? doctors[0];
+  const doctor = doctors.find((d) => d.id === doctorId);
   if (!db) return null;
+  if (params.has('doctor') && !doctors.some((d) => d.id === params.get('doctor')))
+    return (
+      <section className="card empty" role="alert">
+        <h1>Không tìm thấy bác sĩ nhận lịch</h1>
+        <p>Bác sĩ trong đường dẫn không tồn tại hoặc đã tạm dừng nhận lịch. Vui lòng chọn lại.</p>
+        <Link className="button" to="/bac-si">
+          Chọn lại bác sĩ
+        </Link>
+      </section>
+    );
+  if (params.has('member') && (!member || member.ownerId !== profile?.id))
+    return (
+      <section className="card empty" role="alert">
+        <h1>Không tìm thấy hồ sơ người thân</h1>
+        <p>Hồ sơ trong đường dẫn không tồn tại hoặc không thuộc tài khoản của bạn.</p>
+        <Link className="button" to="/gia-dinh">
+          Chọn lại hồ sơ gia đình
+        </Link>
+      </section>
+    );
   if (!doctor)
     return (
       <section className="card empty">
         <h1>Chưa có bác sĩ mở lịch</h1>
-        <p>Danh mục bác sĩ sẽ được hiển thị khi cơ sở cập nhật.</p>
+        <p>Bác sĩ đã chọn không còn nhận lịch. Vui lòng xem danh sách hiện tại.</p>
+        <Link className="button" to="/bac-si">
+          Chọn lại bác sĩ
+        </Link>
       </section>
     );
   async function submit(e: FormEvent<HTMLFormElement>) {

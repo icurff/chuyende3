@@ -22,3 +22,14 @@ export function validateMedicine(data: Record<string, unknown>) {
     throw Error('Số lượng còn phải là số nguyên không âm.');
   if (data.expiry && !validDate(String(data.expiry))) throw Error('Hạn sử dụng không hợp lệ.');
 }
+
+export function validateFamily(data: Record<string, unknown>) {
+  if (typeof data.birthDate !== 'string' || !data.birthDate)
+    throw Error('Vui lòng nhập ngày sinh của thành viên.');
+  validateBirthDate(data.birthDate);
+}
+export function validateDose(data: Record<string, unknown>) {
+  if (typeof data.date !== 'string' || !validDate(data.date) || data.date > today())
+    throw Error('Ngày ghi nhận thuốc không hợp lệ hoặc ở tương lai.');
+  if (typeof data.taken !== 'boolean') throw Error('Trạng thái dùng thuốc không hợp lệ.');
+}

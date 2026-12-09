@@ -17,7 +17,12 @@ import {
   type Request,
 } from '../domain/model';
 import { clinicAvailable } from '../portal/availability';
-import { validateBirthDate, validateMedicine } from '../portal/patientValidation';
+import {
+  validateBirthDate,
+  validateMedicine,
+  validateFamily,
+  validateDose,
+} from '../portal/patientValidation';
 import { seed } from '../domain/seed';
 import { supabase, configurationError } from '../lib/supabase';
 import { defaultCatalog, initialEntries } from '../portal/catalog';
@@ -367,6 +372,8 @@ export function PortalProvider({ children }: { children: ReactNode }) {
   ) => {
     if (!profile) throw Error('Vui lòng đăng nhập.');
     if (kind === 'medicine') validateMedicine(data);
+    if (kind === 'family') validateFamily(data);
+    if (kind === 'dose') validateDose(data);
     const entity: Entry = {
       id: existing?.id ?? crypto.randomUUID(),
       kind,

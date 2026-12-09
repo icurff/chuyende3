@@ -618,3 +618,83 @@ test('audit regression: inactive facilities and invalid patient data', async ({ 
   await expect(d.getByRole('alert')).toContainText('Vui lòng nhập tên thuốc.');
   await expect(d).toBeVisible();
 });
+
+test('boundary regression: invalid doctor/member URLs require explicit recovery', async ({
+  page,
+}) => {
+  for (const [query, heading, path] of [
+    ['doctor=qa-does-not-exist', 'Không tìm thấy bác sĩ nhận lịch', '/bac-si'],
+    ['doctor=', 'Không tìm thấy bác sĩ nhận lịch', '/bac-si'],
+    ['member=qa-does-not-exist', 'Không tìm thấy hồ sơ người thân', '/gia-dinh'],
+    ['member=', 'Không tìm thấy hồ sơ người thân', '/gia-dinh'],
+  ]) {
+    await page.goto('/dat-lich?' + query);
+    await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+    await expect(page.locator('.booking-layout')).toHaveCount(0);
+    await page.locator('main a.button').click();
+    await expect(page).toHaveURL(new RegExp(path + '$'));
+  }
+  await page.goto('/tong-quan');
+  await page.evaluate(() => {
+    const key = 'antam.portal.local.v2',
+      s = JSON.parse(localStorage.getItem(key)!);
+    s.catalog.find((c: { id: string }) => c.id === 'bs-lan').data.active = false;
+    localStorage.setItem(key, JSON.stringify(s));
+  });
+  await page.goto('/dat-lich?doctor=bs-lan');
+  await expect(
+    page.getByRole('heading', { name: 'Không tìm thấy bác sĩ nhận lịch', exact: true }),
+  ).toBeVisible();
+});
+test('boundary regression: valid linked doctor/member stay aligned after browser URL navigation', async ({
+  page,
+}) => {
+  await page.goto('/gia-dinh');
+  const member = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('antam.portal.local.v2')!).entries.find(
+      (e: { kind: string; data: { relation: string } }) =>
+        e.kind === 'family' && e.data.relation !== 'Bản thân',
+    ),
+  );
+  expect(member).toBeTruthy();
+  await page.goto('/dat-lich?doctor=bs-lan&member=' + member.id);
+  await expect(page.locator('.selected-doctor strong')).toContainText('Nguyễn Ngọc Lan');
+  await expect(page.locator('[name=patientName]')).toHaveValue(member.data.name);
+  await expect(page.locator('.patient-choice input').nth(1)).toBeChecked();
+  await page.evaluate((id) => {
+    history.pushState(
+      { ...history.state, idx: (history.state?.idx ?? 0) + 1 },
+      '',
+      '/dat-lich?doctor=bs-ha&member=' + id,
+    );
+    dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
+  }, member.id);
+  await expect(page.locator('.selected-doctor strong')).toContainText('Lê Thanh Hà');
+  await expect(page.locator('[name=patientName]')).toHaveValue(member.data.name);
+  await page.goBack();
+  await expect(page.locator('.selected-doctor strong')).toContainText('Nguyễn Ngọc Lan');
+});
+test('boundary regression: local dose writes reject missing and future dates', async ({ page }) => {
+  await page.goto('/nhat-ky-thuoc');
+  const before = await page.evaluate(
+    () =>
+      JSON.parse(localStorage.getItem('antam.portal.local.v2')!).entries.filter(
+        (e: { kind: string }) => e.kind === 'dose',
+      ).length,
+  );
+  const dateInput = page.getByLabel('Ngày theo dõi');
+  const selectedDate = await dateInput.inputValue();
+  await dateInput.fill('');
+  // The date picker already preserves its last valid value when cleared.
+  await expect(dateInput).toHaveValue(selectedDate);
+  await dateInput.fill('2030-01-01');
+  await page.locator('.medication-row button').first().click();
+  await expect(page.getByRole('alert')).toContainText('Ngày ghi nhận thuốc không hợp lệ');
+  const after = await page.evaluate(
+    () =>
+      JSON.parse(localStorage.getItem('antam.portal.local.v2')!).entries.filter(
+        (e: { kind: string }) => e.kind === 'dose',
+      ).length,
+  );
+  expect(after).toBe(before);
+});

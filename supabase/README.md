@@ -21,7 +21,8 @@ Project mới: chạy từng file bên dưới bằng SQL Editor; mỗi file có
 5. `migrations/202612040005_admin_users.sql`
 6. migrations/202612090006_runtime_integrity.sql
 7. migrations/202612090007_full_audit_fixes.sql
-8. Chạy seed.sql để tạo danh mục khởi tạo.
+8. migrations/202612090008_required_patient_dates.sql
+9. Chạy seed.sql để tạo danh mục khởi tạo.
 
 Đây là migration khởi tạo cho project mới. Với database đã có schema `portal_*`, đối chiếu trạng thái trước khi chạy; không chạy lại toàn bộ để sửa lỗi một phần. Nếu dùng Supabase CLI, quản lý migration ledger theo workflow của nhóm.
 
@@ -236,3 +237,16 @@ Khi lưu lab mất phản hồi, UI đối soát entry theo filePath: đã có l
 - Public probe trả unknown khi API che giấu bucket private bằng 400/404. Cần kiểm tra thật bằng verify:cloud --write; lỗi 500 vẫn khiến kiểm tra thất bại.
 
 [Báo cáo sau sửa](../docs/implementation/evidence/2026-12-09/full-audit-fix-verification/index.html). Không chạy lại migration đã có trong ledger.
+
+
+## Migration 008: ngày bắt buộc và liên kết đặt lịch
+
+202612090008_required_patient_dates.sql đã được áp dụng lên hosted và ghi ledger trong cùng transaction. Kiểm tra trước khi áp dụng không có family/dose sai ngày. Migration không sửa ngày sinh hoặc ngày lịch sử của bất kỳ bản ghi cũ nào.
+
+- Family.birthDate và dose.date bắt buộc là chuỗi YYYY-MM-DD biểu diễn ngày thật, từ 0001-01-01 đến ngày hiện tại tại Việt Nam.
+- Kiểm tra áp dụng cho insert/update; ngày thiếu, null, trống, không đúng ISO, không tồn tại hoặc tương lai bị từ chối. Unique dose theo owner/medicine/date và bảo vệ lịch sử của migration 006 được giữ.
+- Nếu dữ liệu cũ không đạt, transaction dừng và rollback cả schema/ledger; cần đối chiếu nguồn dữ liệu, không tự đoán ngày hoặc xóa lịch sử.
+- Ngày sinh trong profile tài khoản vẫn có thể trống theo hợp đồng 007; ngày sinh trong hồ sơ thành viên family là bắt buộc theo form.
+- URL đặt lịch có doctor/member sai, trống, không còn hoạt động hoặc ngoài quyền sở hữu hiển thị lỗi rõ và yêu cầu chọn lại. Không tự đổi bác sĩ hoặc chuyển hồ sơ sai thành đặt cho chính mình.
+
+[Báo cáo kiểm chứng sau sửa lần 2](../docs/implementation/evidence/2026-12-09/round-02-fix-verification/index.html).

@@ -200,3 +200,12 @@ Publication `supabase_realtime` gồm: `portal_profiles`, `portal_catalog`, `por
 - Favorite trùng trước migration được lưu vết payload trong supersededFavorite.originalData; dòng chính chọn theo revision/created_at/ID giảm dần. Client bỏ qua favorite lưu vết vì không còn key favoriteDoctorId ở cấp ngoài.
 - Trigger medicine kiểm tra tên, patientName, quantity, instruction không rỗng; giờ 24h, ngày ISO hoặc trống và stock nguyên không âm ở cả insert/update. Không tự tạo dữ liệu y khoa để sửa các dòng cũ.
 - Danh sách, chi tiết, tổng quan và form đặt lịch dùng cùng điều kiện doctor active + facility active. Guard slot trong database vẫn là nơi quyết định khi xác nhận/gửi.
+
+
+## Ràng buộc sau migration 008
+
+Family.birthDate và dose.date là ngày bắt buộc, chuỗi ISO YYYY-MM-DD, tồn tại và không ở tương lai theo Asia/Ho_Chi_Minh. Guard chạy ở insert/update, gồm payload thiếu key hoặc sai kiểu; dose vẫn duy nhất theo owner/medicine/date, không đổi liên kết lịch sử.
+
+Migration có preflight: dữ liệu lịch sử sai làm dừng transaction, không tự điền/sửa/xóa ngày. Helper kiểm tra ngày là hàm nội bộ; không mở thêm quyền API cho client. Profile.metadata.birthDate khác với family.birthDate và vẫn cho phép chuỗi trống theo hợp đồng trước.
+
+Booking kiểm tra doctor/member từ URL theo dữ liệu đã tải và quyền sở hữu. Tham số có mặt nhưng không hợp lệ không được hiểu thành bỏ chọn hoặc tự đặt; người dùng phải chọn lại qua liên kết phục hồi.

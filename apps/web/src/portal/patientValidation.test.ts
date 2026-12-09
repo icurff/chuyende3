@@ -1,5 +1,10 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { validateBirthDate, validateMedicine } from './patientValidation';
+import {
+  validateBirthDate,
+  validateMedicine,
+  validateFamily,
+  validateDose,
+} from './patientValidation';
 afterEach(() => vi.useRealTimers());
 describe('patient data boundaries', () => {
   it('rejects future and impossible birthdays but allows blank and leap days', () => {
@@ -29,5 +34,23 @@ describe('patient data boundaries', () => {
       { stock: -1 },
     ])
       expect(() => validateMedicine({ ...good, ...change })).toThrow();
+  });
+});
+
+describe('required family and medication history dates', () => {
+  it('requires canonical, nonfuture family birth dates', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-04T02:00:00Z'));
+    for (const birthDate of [undefined, null, '', ' ', '2026-12-4', '2026-02-30', '2030-01-01', 42])
+      expect(() => validateFamily({ birthDate })).toThrow();
+    expect(() => validateFamily({ birthDate: '2000-02-29' })).not.toThrow();
+  });
+  it('requires a canonical date and boolean status for every dose', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-04T02:00:00Z'));
+    for (const date of [undefined, null, '', '2026-12-4', '2026-02-30', '2026-12-05'])
+      expect(() => validateDose({ date, taken: true })).toThrow();
+    expect(() => validateDose({ date: '2026-12-04', taken: 'true' })).toThrow();
+    expect(() => validateDose({ date: '2026-12-04', taken: false })).not.toThrow();
   });
 });
