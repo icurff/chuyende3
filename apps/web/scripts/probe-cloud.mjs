@@ -84,7 +84,9 @@ console.log(
       storageState,
       authReady: results[0].status === 200,
       note: schemaReady
-        ? 'Schema đã hiện; chạy seed:cloud rồi verify:cloud.'
+        ? storageState === 'unknown'
+          ? 'Schema đã hiện; public key không xác định được cấu hình bucket private. Chạy verify:cloud --write bằng tài khoản QA để kiểm tra upload/signed URL.'
+          : 'Schema đã hiện; kiểm tra dữ liệu bằng verify:cloud.'
         : 'Chưa thấy portal_catalog: migration chưa áp dụng hoặc chưa expose.',
     },
     null,

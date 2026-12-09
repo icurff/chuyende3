@@ -132,9 +132,13 @@ export function EditModal({
   onClose,
   onSave,
   children,
+  canClose = true,
+  saveDisabled = false,
 }: {
   title: string;
   fields: Field[];
+  canClose?: boolean;
+  saveDisabled?: boolean;
   initial?: Record<string, unknown>;
   onClose: () => void;
   onSave: (data: Record<string, unknown>) => Promise<unknown>;
@@ -147,9 +151,12 @@ export function EditModal({
   useEffect(() => {
     dialog.current?.showModal();
   }, []);
+  useEffect(() => {
+    if (!saveDisabled) setError('');
+  }, [saveDisabled]);
   async function submit(e: FormEvent) {
     e.preventDefault();
-    if (busy) return;
+    if (busy || saveDisabled) return;
     setBusy(true);
     setError('');
     try {
@@ -170,7 +177,7 @@ export function EditModal({
       ref={dialog}
       className="edit-modal"
       onCancel={(e) => {
-        if (busy) e.preventDefault();
+        if (busy || !canClose) e.preventDefault();
         else onClose();
       }}
     >
@@ -178,7 +185,7 @@ export function EditModal({
         <h2>{title}</h2>
         <button
           type="button"
-          disabled={busy}
+          disabled={busy || !canClose}
           className="icon-button"
           aria-label="Đóng"
           onClick={onClose}
@@ -238,10 +245,15 @@ export function EditModal({
         {children}
         <Notice error>{error}</Notice>
         <div className="inline-actions">
-          <button type="button" className="button secondary" disabled={busy} onClick={onClose}>
+          <button
+            type="button"
+            className="button secondary"
+            disabled={busy || !canClose}
+            onClick={onClose}
+          >
             Hủy
           </button>
-          <button className="button" disabled={busy}>
+          <button className="button" disabled={busy || saveDisabled}>
             {busy ? 'Đang lưu…' : 'Lưu thay đổi'}
           </button>
         </div>

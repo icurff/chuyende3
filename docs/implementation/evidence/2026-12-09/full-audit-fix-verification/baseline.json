@@ -1,0 +1,159 @@
+{
+  "commit": "6d9684ca6b4896df1788efc74f4a2070cbd5cd0b",
+  "format": "passed",
+  "build": "passed",
+  "buildWarning": "Main JS chunk ~674 kB; optimization warning, not build failure",
+  "unit": {
+    "passed": 38,
+    "failed": 0
+  },
+  "database": {
+    "passed": 84,
+    "failed": 0,
+    "environment": "Local PGlite; fixed isolated clock, not hosted"
+  },
+  "cloudScriptTests": {
+    "passed": 14,
+    "failed": 0,
+    "environment": "Unit/stub tests"
+  },
+  "e2e": {
+    "stats": {
+      "startTime": "2026-12-09T05:42:53.800Z",
+      "duration": 228641.897,
+      "expected": 42,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "environment": "Local fixture backend, three viewports; complete final run with 2 workers"
+  },
+  "hostedCloud": {
+    "project": "https://dqtmyvhmziiqctrqgtmg.supabase.co",
+    "mode": "write",
+    "checkedAt": "2026-12-09T05:37:12.191Z",
+    "passed": 22,
+    "failed": 0,
+    "results": [
+      {
+        "name": "anon đọc được catalog đã seed",
+        "ok": true,
+        "detail": "5 dòng"
+      },
+      {
+        "name": "anon không đọc được yêu cầu đặt lịch",
+        "ok": true,
+        "detail": "bị chặn (permission denied for table portal_requests)"
+      },
+      {
+        "name": "đăng nhập patientA",
+        "ok": true,
+        "detail": "qa.patient.a@example.com"
+      },
+      {
+        "name": "đăng nhập patientB",
+        "ok": true,
+        "detail": "qa.patient.b@example.com"
+      },
+      {
+        "name": "đăng nhập reception",
+        "ok": true,
+        "detail": "qa.reception@example.com"
+      },
+      {
+        "name": "đăng nhập doctor",
+        "ok": true,
+        "detail": "qa.doctor@example.com"
+      },
+      {
+        "name": "đăng nhập admin",
+        "ok": true,
+        "detail": "qa.admin@example.com"
+      },
+      {
+        "name": "patient chỉ đọc profile của mình",
+        "ok": true,
+        "detail": "1 profile"
+      },
+      {
+        "name": "role lấy từ database đúng seed",
+        "ok": true,
+        "detail": "patient/reception/doctor/admin"
+      },
+      {
+        "name": "bác sĩ bs-lan đã liên kết đúng tài khoản",
+        "ok": true,
+        "detail": "bs-lan → doctor"
+      },
+      {
+        "name": "patient thường không gọi được portal_admin_users",
+        "ok": true,
+        "detail": "bị chặn"
+      },
+      {
+        "name": "patient A tạo yêu cầu đặt lịch",
+        "ok": true,
+        "detail": "YC-153AA7E3BCF3 · 2026-12-10 08:00"
+      },
+      {
+        "name": "patient B không đọc được yêu cầu của patient A",
+        "ok": true,
+        "detail": "không thấy"
+      },
+      {
+        "name": "lễ tân đọc được yêu cầu",
+        "ok": true,
+        "detail": "thấy"
+      },
+      {
+        "name": "bác sĩ được phân công đọc được yêu cầu",
+        "ok": true,
+        "detail": "thấy"
+      },
+      {
+        "name": "patient B không hủy được yêu cầu của patient A",
+        "ok": true,
+        "detail": "bị chặn (Request not found or not authorized)"
+      },
+      {
+        "name": "lễ tân không đọc được phiếu khám/kết quả",
+        "ok": true,
+        "detail": "0 dòng"
+      },
+      {
+        "name": "patient B không đọc được tin nhắn của người khác",
+        "ok": true,
+        "detail": "0 dòng"
+      },
+      {
+        "name": "patient không upload được tệp y tế",
+        "ok": true,
+        "detail": "bị chặn (new row violates row-level security policy)"
+      },
+      {
+        "name": "lễ tân không upload được tệp y tế",
+        "ok": true,
+        "detail": "bị chặn (new row violates row-level security policy)"
+      },
+      {
+        "name": "doctor upload tệp y tế, tạo signed URL và dọn tệp",
+        "ok": true,
+        "detail": "signed URL OK, patient B bị chặn, đã dọn tệp"
+      },
+      {
+        "name": "cleanup QA appointment",
+        "ok": true,
+        "detail": "YC-153AA7E3BCF3 cancelled; retained in audit history"
+      }
+    ]
+  },
+  "publicProbe": {
+    "project": "https://dqtmyvhmziiqctrqgtmg.supabase.co",
+    "schemaReady": true,
+    "bucketReady": null,
+    "storageState": "unknown",
+    "authReady": true,
+    "note": "Schema đã hiện; public key không xác định được cấu hình bucket private. Chạy verify:cloud --write bằng tài khoản QA để kiểm tra upload/signed URL."
+  },
+  "migration": "202612090007_full_audit_fixes applied to hosted project and ledger in one transaction"
+}

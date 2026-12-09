@@ -417,7 +417,11 @@ try {
         const { data: leaked, error: deniedError } = await session.patientB.client.storage
           .from('medical-documents')
           .createSignedUrl(path, 60);
-        if (deniedError && !permissionDenied(deniedError)) throw deniedError;
+        const hiddenObject =
+          deniedError &&
+          /object not found/i.test(deniedError.message ?? '') &&
+          ['400', '404'].includes(String(deniedError.statusCode ?? deniedError.status));
+        if (deniedError && !permissionDenied(deniedError) && !hiddenObject) throw deniedError;
         if (!deniedError && !leaked?.signedUrl)
           throw new Error('No permission result from signed URL check');
         if (leaked?.signedUrl)

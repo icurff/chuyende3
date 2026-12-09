@@ -13,7 +13,7 @@ import {
 import { usePortal } from '../data/PortalProvider';
 import { Badge } from '../components/ui';
 import { RequestDetail } from '../components/RequestDetail';
-import { formatDate } from '../domain/model';
+import { formatDate, type Request } from '../domain/model';
 import { EditModal, Heading, NoData, Notice, SearchInput } from './ui';
 import { money, num, today, val } from './types';
 export function Appointments() {
@@ -31,7 +31,11 @@ export function Appointments() {
           : r.status !== 'cancelled' && !completedIds.includes(r.id)) &&
       [r.id, r.patientName].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
   );
-  const cancelRecord = db?.requests.find((r) => r.id === cancelId);
+  const canCancel = (r: Request) =>
+    r.status !== 'cancelled' &&
+    r.date >= today() &&
+    !entries.some((e) => ['record', 'checkin'].includes(e.kind) && val(e, 'requestId') === r.id);
+  const cancelRecord = db?.requests.find((r) => r.id === cancelId && canCancel(r));
   return (
     <>
       <Heading
@@ -95,14 +99,12 @@ export function Appointments() {
                       Phiếu hẹn QR
                     </Link>
                   )}
-                  {r.status !== 'cancelled' &&
-                    !completedIds.includes(r.id) &&
-                    r.date >= today() && (
-                      <button className="text-button danger" onClick={() => setCancelId(r.id)}>
-                        <XCircle size={14} />
-                        Hủy lịch
-                      </button>
-                    )}
+                  {canCancel(r) && (
+                    <button className="text-button danger" onClick={() => setCancelId(r.id)}>
+                      <XCircle size={14} />
+                      Hủy lịch
+                    </button>
+                  )}
                 </div>
               </div>
             </article>

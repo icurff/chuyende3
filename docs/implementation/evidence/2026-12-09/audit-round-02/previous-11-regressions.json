@@ -1,0 +1,46 @@
+[
+  {
+    "caseId": "LAB-VIEWER-RESPONSE-RACE",
+    "status": "pass"
+  },
+  {
+    "caseId": "SETTINGS-PERSISTENCE",
+    "status": "pass"
+  },
+  {
+    "caseId": "FAVORITE-DOUBLE-CLICK",
+    "status": "pass"
+  },
+  {
+    "caseId": "MESSAGE-SWITCH-DRAFT-RACE",
+    "status": "pass"
+  },
+  {
+    "caseId": "CATALOG-INACTIVE-FACILITY-DOCTOR",
+    "status": "pass"
+  },
+  {
+    "caseId": "MEDICINE-SERVER-VALIDATION",
+    "status": "pass"
+  },
+  {
+    "caseId": "PROFILE-FUTURE-BIRTHDATE",
+    "status": "pass"
+  },
+  {
+    "caseId": "AUTH-DEEP-LINK",
+    "status": "pass"
+  },
+  {
+    "caseId": "AUTH-REGISTER-WHITESPACE",
+    "status": "pass"
+  },
+  {
+    "caseId": "STAFF-ACCOUNT-LINKS",
+    "status": "pass"
+  },
+  {
+    "caseId": "NOTIFICATION-READ-INDICATOR",
+    "status": "pass"
+  }
+]

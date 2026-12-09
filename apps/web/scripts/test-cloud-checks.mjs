@@ -64,6 +64,10 @@ test('unexpected storage permission leaks fail and attempt file cleanup', () => 
   assert.equal(r.status, 1);
   assert.ok(r.calls.some((c) => c.actor === 'patientA' && c.method === 'DELETE'));
 });
+test('private object concealment is accepted only after an authorized signed URL succeeds', () => {
+  const r = run('verify-cloud.mjs', 'hidden-private-object', ['--write']);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
 test('file cleanup errors cannot be reported as successful', () => {
   const r = run('verify-cloud.mjs', 'cleanup-fail', ['--write']);
   assert.equal(r.status, 1);
@@ -80,10 +84,16 @@ test('probe marks unauthorized storage access unknown, not ready', () => {
   assert.equal(r.report.bucketReady, null);
   assert.equal(r.report.storageState, 'unknown');
 });
-test('probe fails when bucket is known missing', () => {
+test('public probe cannot distinguish a concealed private bucket from a missing bucket', () => {
   const r = run('probe-cloud.mjs', 'bucket404');
+  assert.equal(r.status, 0);
+  assert.equal(r.report.bucketReady, null);
+  assert.equal(r.report.storageState, 'unknown');
+});
+test('probe still fails for a Storage server outage', () => {
+  const r = run('probe-cloud.mjs', 'bucket500');
   assert.equal(r.status, 1);
-  assert.equal(r.report.bucketReady, false);
+  assert.equal(r.report.storageState, 'error');
 });
 test('probe reports a successful bucket lookup ready', () => {
   const r = run('probe-cloud.mjs');

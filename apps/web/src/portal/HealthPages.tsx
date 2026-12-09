@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowRight,
@@ -114,7 +114,15 @@ export function Family() {
       {editing !== undefined && (
         <EditModal
           title={editing ? 'Chỉnh sửa hồ sơ' : 'Thêm thành viên gia đình'}
-          fields={familyFields}
+          fields={familyFields.map((field) =>
+            field.name === 'relation' &&
+            entries.some(
+              (e) =>
+                e.kind === 'family' && e.id !== editing?.id && val(e, 'relation') === 'Bản thân',
+            )
+              ? { ...field, options: field.options?.filter((option) => option !== 'Bản thân') }
+              : field,
+          )}
           initial={editing?.data}
           onClose={() => setEditing(undefined)}
           onSave={(data) => saveEntry('family', data, editing ?? undefined)}
@@ -345,22 +353,34 @@ export function Labs() {
   const { entries } = usePortal(),
     [selected, setSelected] = useState<Entry | null>(null),
     [url, setUrl] = useState(''),
-    [error, setError] = useState('');
+    [error, setError] = useState(''),
+    [opening, setOpening] = useState(false),
+    openVersion = useRef(0);
   const list = entries.filter((e) => e.kind === 'lab');
   async function open(e: Entry) {
+    const version = ++openVersion.current;
     setSelected(e);
     setUrl('');
     setError('');
+    setOpening(false);
     if (val(e, 'fileData')) {
       setUrl(val(e, 'fileData'));
       return;
     }
     if (val(e, 'filePath') && supabase) {
-      const result = await supabase.storage
-        .from('medical-documents')
-        .createSignedUrl(val(e, 'filePath'), 60);
-      if (result.error) setError(result.error.message);
-      else setUrl(result.data.signedUrl);
+      setOpening(true);
+      try {
+        const result = await supabase.storage
+          .from('medical-documents')
+          .createSignedUrl(val(e, 'filePath'), 60);
+        if (version !== openVersion.current) return;
+        if (result.error) setError(result.error.message);
+        else setUrl(result.data.signedUrl);
+      } catch (err) {
+        if (version === openVersion.current) setError(String(err));
+      } finally {
+        if (version === openVersion.current) setOpening(false);
+      }
     }
   }
   return (
@@ -397,12 +417,22 @@ export function Labs() {
         <div className="card file-viewer">
           <div className="section-title">
             <h2>{val(selected, 'title')}</h2>
-            <button className="button secondary" onClick={() => setSelected(null)}>
+            <button
+              className="button secondary"
+              onClick={() => {
+                openVersion.current++;
+                setSelected(null);
+                setUrl('');
+                setOpening(false);
+              }}
+            >
               Đóng kết quả
             </button>
           </div>
           <Notice error>{error}</Notice>
-          {url ? (
+          {opening ? (
+            <p role="status">Đang mở tệp kết quả…</p>
+          ) : url ? (
             <a className="button" href={url} target="_blank" rel="noreferrer">
               Mở tệp kết quả <Download size={16} />
             </a>
@@ -476,6 +506,12 @@ export function Medicines() {
               <button
                 className="icon-button danger"
                 aria-label="Xóa thuốc"
+                disabled={entries.some((d) => d.kind === 'dose' && val(d, 'medicineId') === e.id)}
+                title={
+                  entries.some((d) => d.kind === 'dose' && val(d, 'medicineId') === e.id)
+                    ? 'Không thể xóa thuốc đã có lịch sử sử dụng.'
+                    : 'Xóa thuốc'
+                }
                 onClick={() => {
                   if (window.confirm('Xóa thuốc khỏi tủ thuốc?'))
                     void removeEntry(e).catch((err) => setError(String(err)));
@@ -510,7 +546,11 @@ export function MedicationLog() {
     [error, setError] = useState('');
   const meds = entries.filter((e) => e.kind === 'medicine'),
     taken = entries.filter(
-      (e) => e.kind === 'dose' && val(e, 'date') === date && e.data.taken === true,
+      (e) =>
+        e.kind === 'dose' &&
+        val(e, 'date') === date &&
+        e.data.taken === true &&
+        meds.some((m) => m.id === val(e, 'medicineId')),
     );
   return (
     <>
@@ -528,12 +568,21 @@ export function MedicationLog() {
         <div>
           <span className="eyebrow">ĐÃ GHI NHẬN</span>
           <h2>
-            {taken.length}/{meds.length} lượt hôm nay
+            {taken.length}/{meds.length}{' '}
+            {date === today()
+              ? 'lượt hôm nay'
+              : 'lượt ngày ' +
+                new Intl.DateTimeFormat('vi-VN').format(new Date(date + 'T12:00:00'))}
           </h2>
         </div>
         <label>
           Ngày theo dõi
-          <input type="date" value={date} max={today()} onChange={(e) => setDate(e.target.value)} />
+          <input
+            type="date"
+            value={date}
+            max={today()}
+            onChange={(e) => e.target.value && setDate(e.target.value)}
+          />
         </label>
       </div>
       <Notice error>{error}</Notice>

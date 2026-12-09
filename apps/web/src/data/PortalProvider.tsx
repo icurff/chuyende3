@@ -17,6 +17,12 @@ import {
   type Request,
 } from '../domain/model';
 import { clinicAvailable } from '../portal/availability';
+import {
+  validateBirthDate,
+  validateMedicine,
+  validateFamily,
+  validateDose,
+} from '../portal/patientValidation';
 import { seed } from '../domain/seed';
 import { supabase, configurationError } from '../lib/supabase';
 import { defaultCatalog, initialEntries } from '../portal/catalog';
@@ -365,6 +371,9 @@ export function PortalProvider({ children }: { children: ReactNode }) {
     options?: { ownerId?: string; peerId?: string },
   ) => {
     if (!profile) throw Error('Vui lòng đăng nhập.');
+    if (kind === 'medicine') validateMedicine(data);
+    if (kind === 'family') validateFamily(data);
+    if (kind === 'dose') validateDose(data);
     const entity: Entry = {
       id: existing?.id ?? crypto.randomUUID(),
       kind,
@@ -390,6 +399,30 @@ export function PortalProvider({ children }: { children: ReactNode }) {
       throw Error('Chỉ bác sĩ được cập nhật hồ sơ chuyên môn.');
     if (kind === 'checkin' && !['reception', 'admin', 'doctor'].includes(state.profile.role))
       throw Error('Không có quyền tiếp nhận.');
+    if (
+      kind === 'family' &&
+      data.relation === 'Bản thân' &&
+      state.entries.some(
+        (e) =>
+          e.kind === 'family' &&
+          e.ownerId === entity.ownerId &&
+          e.id !== entity.id &&
+          e.data.relation === 'Bản thân',
+      )
+    )
+      throw Error('Mỗi tài khoản chỉ có một hồ sơ Bản thân.');
+    if (
+      kind === 'preference' &&
+      data.favoriteDoctorId &&
+      state.entries.some(
+        (e) =>
+          e.kind === 'preference' &&
+          e.id !== entity.id &&
+          e.ownerId === entity.ownerId &&
+          val(e, 'favoriteDoctorId') === String(data.favoriteDoctorId),
+      )
+    )
+      throw Error('Bác sĩ đã được lưu. Tải lại trước khi thay đổi.');
     if (kind === 'record' || kind === 'lab') {
       const request = state.db.requests.find((r) => r.id === String(data.requestId));
       if (
@@ -450,6 +483,11 @@ export function PortalProvider({ children }: { children: ReactNode }) {
       throw Error('Không được xóa dữ liệu này.');
     const current = state.entries.find((e) => e.id === entry.id);
     if (current?.revision !== entry.revision) throw Error('Dữ liệu đã thay đổi.');
+    if (
+      entry.kind === 'medicine' &&
+      state.entries.some((e) => e.kind === 'dose' && val(e, 'medicineId') === entry.id)
+    )
+      throw Error('Không thể xóa thuốc đã có lịch sử sử dụng.');
     persist({ ...state, entries: state.entries.filter((e) => e.id !== entry.id) });
   };
   const saveCatalog = async (item: CatalogItem) => {
@@ -475,6 +513,9 @@ export function PortalProvider({ children }: { children: ReactNode }) {
     data: Partial<Pick<Profile, 'displayName' | 'phone' | 'metadata'>>,
   ) => {
     if (!profile) throw Error('Vui lòng đăng nhập.');
+    if (data.displayName !== undefined && !data.displayName.trim())
+      throw Error('Vui lòng nhập họ và tên.');
+    if (data.metadata && 'birthDate' in data.metadata) validateBirthDate(data.metadata.birthDate);
     if (supabase) {
       const { error: err } = await supabase.rpc('portal_update_profile', { profile_data: data });
       if (err) throw Error(err.message);
@@ -482,7 +523,14 @@ export function PortalProvider({ children }: { children: ReactNode }) {
       return;
     }
     const state = readLocal();
-    persist({ ...state, profile: { ...state.profile, ...data } });
+    persist({
+      ...state,
+      profile: {
+        ...state.profile,
+        ...data,
+        metadata: { ...state.profile.metadata, ...data.metadata },
+      },
+    });
   };
   const switchRole = (role: Role) => {
     if (supabase) return;

@@ -1,0 +1,391 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Healthcare Portal — Kiểm tra độc lập lần 2</title><style>body{margin:0;background:#f4f7fb;color:#18334d;font:16px/1.6 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:32px 20px}h1{font-size:30px}section,article,details{background:#fff;padding:20px;margin:18px 0;border:1px solid #dce5ee;border-radius:12px}article{border-left:5px solid #b97718}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px;border-bottom:1px solid #dce5ee;vertical-align:top}a{color:#086caa}code{font-size:12px;overflow-wrap:anywhere}.scroll{overflow:auto}.pass{color:#08766b}.fail{color:#a51e32}.partial{color:#8b6412}summary{cursor:pointer;font-weight:600}p,li{overflow-wrap:anywhere}small{color:#536779}</style><main><section><strong>4 lỗi của lượt này đã có bản sửa.</strong> <a href="../round-02-fix-verification/index.html">Xem kết quả sau sửa và các bộ test mới</a>. Bên dưới là bằng chứng trước sửa.</section>
+<h1>Kiểm tra độc lập lần 2 — Healthcare Portal</h1><section><strong>Còn 4 nhóm lỗi biên mới cần xử lý.</strong><p>11 lỗi đã sửa trước đó đều qua hồi quy. Bộ test cũ vẫn xanh, nhưng lượt mở rộng phát hiện 3 ca không đạt trên browser/hosted và 2 probe SQL không đạt trong database cô lập, được gộp thành 4 nhóm lỗi.</p><p>Không thay đổi mã ứng dụng hoặc migration trong lượt này. Commit kiểm tra: <code>d62e52704a4060f35ec1554c95f69fea37187b8d</code>.</p><p><a href="findings.json">4 phát hiện</a> · <a href="results.json">55 kịch bản và 285 lượt trang</a> · <a href="baseline.json">Baseline</a> · <a href="isolated-sql-probes.json">SQL cô lập</a> · <a href="previous-11-regressions.json">11 hồi quy trước</a></p></section><h2>Kết quả tổng hợp</h2><div class="scroll"><table><tr><th>Lớp kiểm tra</th><th>Kết quả</th><th>Giới hạn</th></tr>
+<tr><td>Format / build</td><td>Đạt</td><td>Build còn cảnh báo dung lượng JS ~674 kB</td></tr>
+<tr><td>Unit / script cloud</td><td>38/38 và 14/14 đạt</td><td>Unit/stub, không phải hosted</td></tr>
+<tr><td>SQL/RLS bộ hiện có</td><td>84/84 đạt</td><td>Chưa bao phủ hai probe ngày mới</td></tr>
+<tr><td>SQL mở rộng</td><td>2 ca không đạt</td><td>Chạy PGlite cô lập; cùng một nhóm lỗi kiểm tra ngày dose</td></tr>
+<tr><td>E2E</td><td>42/42 đạt</td><td>Fixture cục bộ, ba kích thước</td></tr>
+<tr><td>Cloud thật</td><td>22/22 đạt</td><td>Auth/RPC/RLS/Storage, có positive controls và dọn dữ liệu thử</td></tr>
+<tr><td>Trang/quyền hosted</td><td>285/285 đạt; 0 lỗi JavaScript</td><td>53 mẫu đường dẫn ở 1440/768/375 px</td></tr>
+<tr><td>55 kịch bản hosted</td><td>51 đạt; 3 không đạt; 1 chưa trọn luồng</td><td>10 ca mở rộng thêm vào 45 ca cũ; email chưa xác nhận thư đến</td></tr>
+<tr><td>11 lỗi trước</td><td>11/11 hồi quy đạt</td><td>Không tái hiện lại 11 lỗi đã sửa trong phạm vi đã thử</td></tr>
+</table></div><h2>4 nhóm lỗi mới</h2>
+<article><h3>ROUND02-01 · P2 · URL có mã bác sĩ không tồn tại vẫn hiển thị một bác sĩ khác</h3><p><b>Môi trường:</b> Browser/hosted Supabase</p>
+<p><b>Tái hiện:</b> Đăng nhập QA A, mở /dat-lich?doctor=qa-does-not-exist.</p>
+<p><b>Mong đợi:</b> Báo mã bác sĩ không hợp lệ hoặc yêu cầu chọn lại; không tự hiển thị bác sĩ khác.</p>
+<p><b>Ảnh hưởng và giới hạn:</b> Thông tin tóm tắt không khớp doctorId trong URL/form. Chưa ghi nhận đặt lịch nhầm; bài thử chỉ mở trang, không gửi yêu cầu.</p>
+<p><b>Hướng xử lý đề xuất:</b> Kiểm tra tham số doctor khi dữ liệu đã tải; xử lý rõ bác sĩ không tồn tại/tạm dừng, đồng bộ giá trị được hiển thị và giá trị gửi.</p>
+<p><b>Vị trí code:</b> apps/web/src/pages/Booking.tsx:49</p>
+<p><code>DEEP-BOOKING-UNKNOWN-DOCTOR</code></p>
+<a href="DEEP-BOOKING-UNKNOWN-DOCTOR.png">DEEP-BOOKING-UNKNOWN-DOCTOR.png</a><br>
+</article>
+<article><h3>ROUND02-02 · P2 · URL có mã người thân không tồn tại tự chuyển sang đặt cho chính mình</h3><p><b>Môi trường:</b> Browser/hosted Supabase</p>
+<p><b>Tái hiện:</b> Đăng nhập QA A, mở /dat-lich?member=&lt;UUID không tồn tại&gt;.</p>
+<p><b>Mong đợi:</b> Báo hồ sơ không còn tồn tại/không thuộc quyền truy cập và yêu cầu chọn lại.</p>
+<p><b>Ảnh hưởng và giới hạn:</b> Đường dẫn cũ hoặc hồ sơ đã xóa bị đổi đối tượng khám một cách âm thầm. Bài thử không gửi lịch mới.</p>
+<p><b>Hướng xử lý đề xuất:</b> Phân biệt không truyền member với truyền một member không hợp lệ; giữ thông báo lỗi cho đến khi chọn hồ sơ hợp lệ.</p>
+<p><b>Vị trí code:</b> apps/web/src/pages/Booking.tsx:23</p>
+<p><code>DEEP-BOOKING-UNKNOWN-FAMILY</code></p>
+<a href="DEEP-BOOKING-UNKNOWN-FAMILY.png">DEEP-BOOKING-UNKNOWN-FAMILY.png</a><br>
+</article>
+<article><h3>ROUND02-03 · P2 · RPC cho lưu hồ sơ gia đình thiếu ngày sinh bắt buộc trên form</h3><p><b>Môi trường:</b> Hosted Supabase RPC</p>
+<p><b>Tái hiện:</b> Gọi portal_save_entry bằng QA A, kind=family, data có name/relation nhưng không có birthDate.</p>
+<p><b>Mong đợi:</b> Nếu ngày sinh là bắt buộc theo form, server phải từ chối payload thiếu; nếu cho phép chưa biết ngày sinh, phải thống nhất UI và hợp đồng.</p>
+<p><b>Ảnh hưởng và giới hạn:</b> Validation UI và API không nhất quán; dữ liệu hồ sơ có thể thiếu trường mà giao diện yêu cầu. Hồ sơ QA thiếu ngày đã được đăng ký dọn sau thử.</p>
+<p><b>Hướng xử lý đề xuất:</b> Chốt quy tắc trường bắt buộc và áp dụng cùng điều kiện cho frontend/RPC; kiểm tra cả key thiếu, null, chuỗi trống và ngày sai.</p>
+<p><b>Vị trí code:</b> supabase/migrations/202612040003_entities.sql:45</p>
+<p><code>DEEP-FAMILY-REQUIRED-BIRTHDATE</code></p>
+</article>
+<article><h3>ROUND02-04 · P2 · SQL nhật ký thuốc nhận ngày bị thiếu hoặc không đúng dạng ISO</h3><p><b>Môi trường:</b> Isolated PGlite; not a hosted API mutation</p>
+<p><b>Tái hiện:</b> Trong PGlite cô lập với đủ bảy migrations, tạo medicine QA hợp lệ rồi lưu dose thiếu date hoặc date=2026-12-4.</p>
+<p><b>Mong đợi:</b> Ngày bắt buộc, đúng YYYY-MM-DD, tồn tại và không ở tương lai; mỗi thuốc/ngày có một bản ghi chuẩn.</p>
+<p><b>Ảnh hưởng và giới hạn:</b> Ngày thiếu tạo index key NULL; ngày không chuẩn không khớp bộ lọc ngày của UI và có thể phá ý nghĩa duy nhất theo ngày. Hai probe chỉ chạy trong database cô lập, không ghi dose lỗi vào hosted.</p>
+<p><b>Hướng xử lý đề xuất:</b> Bổ sung ràng buộc ngày bắt buộc/chuẩn ISO ở server và kiểm tra dữ liệu cũ trước migration; không tự sửa ngày của lịch sử thật.</p>
+<p><b>Vị trí code:</b> supabase/migrations/202612040003_entities.sql:51; supabase/migrations/202612040001_portal_core.sql:68</p>
+<p><code>DOSE-MISSING-DATE, DOSE-NONCANONICAL-DATE</code></p>
+<a href="isolated-sql-probes.json">isolated-sql-probes.json</a><br>
+<a href="isolated-dose-reproduction.sql">isolated-dose-reproduction.sql</a><br>
+</article>
+<h2>Những kiểm tra sâu đã đạt</h2><ul><li>Hai client không tạo được favorite trùng cho cùng owner/bác sĩ.</li><li>Sửa bản nháp trong cùng hội thoại khi lần gửi trước chưa trả kết quả không làm mất nội dung mới.</li><li>Đóng viewer khi signed URL đang chờ không bị phản hồi cũ mở lại.</li><li>Signed URL tải được trước hạn, sau hạn bị từ chối trên URL mới chống cache; tệp QA đã dọn và kiểm tra metadata.</li><li>Chuỗi HTML trong tin nhắn hiển thị như văn bản, không tạo phần tử ảnh hoặc chạy JavaScript trong bài thử.</li><li>Đăng nhập lại QA B không nhận dữ liệu record/lab của QA A; vẫn đọc được dữ liệu riêng làm positive control.</li></ul><h2>Dữ liệu và dọn dẹp</h2><p>Tất cả 14 thao tác dọn dẹp ghi nhận đều thành công. Hồ sơ gia đình thiếu ngày sinh đã xóa; các bản ghi/nhóm danh mục tạm được xóa hoặc tạm dừng, role và tùy chọn được phục hồi. Yêu cầu QA đã hủy còn trong lịch sử; tin nhắn QA không cho xóa và đánh giá QA giữ ẩn vẫn còn. Hai dose sai ngày chỉ tồn tại trong database cô lập đã đóng; không ghi lên hosted.</p><h2>Giới hạn</h2><ul><li>Email recovery không được gửi lặp trong lượt này. Lượt trước API nhận HTTP 200; chưa có xác nhận thư đến hoặc hoàn tất đổi mật khẩu.</li><li>Không có người dùng thật, nghiên cứu nhu cầu hoặc UAT trong đợt kiểm thử phần mềm này.</li><li>Không suy ra khả năng chịu tải, hỗ trợ mọi browser hay khả năng tiếp cận đầy đủ từ các kết quả trên.</li><li>Ba ca hosted không đạt không bị bỏ qua vì các bộ test hiện có vẫn xanh.</li></ul><details><summary>55 kịch bản chức năng</summary><div class="scroll"><table><tr><th>Mã</th><th>Vai trò</th><th>Kết quả</th><th>Quan sát</th></tr>
+<tr><td><code>AUTH-LANDING-patientA</code></td><td>patientA</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>AUTH-LANDING-patientB</code></td><td>patientB</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>AUTH-LANDING-reception</code></td><td>reception</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>AUTH-LANDING-doctor</code></td><td>doctor</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>AUTH-LANDING-admin</code></td><td>admin</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>AUTH-INVALID-PASSWORD</code></td><td>anon</td><td class="pass">pass</td><td>UI rejects invalid credentials</td></tr>
+<tr><td><code>AUTH-DEEP-LINK</code></td><td>anon</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>PROFILE-OWNERSHIP</code></td><td>patientA</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>PROFILE-FUTURE-BIRTHDATE</code></td><td>patientA</td><td class="pass">pass</td><td>Invalid birth date</td></tr>
+<tr><td><code>STAFF-ACCOUNT-LINKS</code></td><td>reception</td><td class="pass">pass</td><td>No unusable patient links for staff</td></tr>
+<tr><td><code>CATALOG-SEARCH-EMPTY</code></td><td>patientA</td><td class="pass">pass</td><td>Search has no false results</td></tr>
+<tr><td><code>CATALOG-UNKNOWN-DETAIL</code></td><td>anon</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>FAMILY-CRUD-CAS</code></td><td>patientA</td><td class="pass">pass</td><td>Create, edit, persistence, stale-write and cross-owner guards</td></tr>
+<tr><td><code>FAMILY-DUPLICATE-SELF</code></td><td>patientA</td><td class="pass">pass</td><td>A matching entry already exists; reload the latest data.</td></tr>
+<tr><td><code>FAMILY-FUTURE-DATE</code></td><td>patientA</td><td class="pass">pass</td><td>Invalid birth date</td></tr>
+<tr><td><code>MEDICINE-VALID-CRUD</code></td><td>patientA</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>MEDICINE-SERVER-VALIDATION</code></td><td>patientA</td><td class="pass">pass</td><td>Hosted RPC rejects malformed time/expiry, missing required fields and fractional whole-unit stock</td></tr>
+<tr><td><code>DOSE-FUTURE-DATE</code></td><td>patientA</td><td class="pass">pass</td><td>Invalid dose date or status</td></tr>
+<tr><td><code>DOSE-ORPHAN-GUARD</code></td><td>patientA</td><td class="pass">pass</td><td>Medicine not found</td></tr>
+<tr><td><code>REQUEST-CROSS-OWNER</code></td><td>patientB</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>CLINICAL-RECEPTION-READ</code></td><td>reception</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>CLINICAL-PATIENT-WRITE</code></td><td>patientA</td><td class="pass">pass</td><td>Assigned doctor authorization required</td></tr>
+<tr><td><code>MESSAGE-PRIVACY</code></td><td>patientB</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>MESSAGE-REALTIME-RECEIVE</code></td><td>patientA</td><td class="pass">pass</td><td>Doctor API write appeared in patient browser without reload</td></tr>
+<tr><td><code>MESSAGE-SWITCH-DRAFT-RACE</code></td><td>doctor</td><td class="pass">pass</td><td>Draft preserved across delayed send</td></tr>
+<tr><td><code>STORAGE-PRIVATE-POSITIVE-NEGATIVE</code></td><td>doctor</td><td class="pass">pass</td><td>Real upload, authorized signed URL/download, cross-owner denial</td></tr>
+<tr><td><code>STORAGE-MIME-LIMIT</code></td><td>doctor</td><td class="pass">pass</td><td>HTML and PDF over 2 MiB rejected by hosted Storage</td></tr>
+<tr><td><code>STORAGE-PATIENT-UPLOAD</code></td><td>patientA</td><td class="pass">pass</td><td>new row violates row-level security policy</td></tr>
+<tr><td><code>ADMIN-PATIENT-ESCALATION</code></td><td>patientA</td><td class="pass">pass</td><td>Administrator authorization required</td></tr>
+<tr><td><code>ADMIN-LAST-ADMIN-GUARD</code></td><td>admin</td><td class="pass">pass</td><td>Cannot demote the last administrator</td></tr>
+<tr><td><code>ADMIN-CATALOG-CRUD-CAS</code></td><td>admin</td><td class="pass">pass</td><td>Admin create/edit/persistence; patient write and stale revision denied</td></tr>
+<tr><td><code>PAYMENT-NOT-FAKE-PAID</code></td><td>patientA</td><td class="pass">pass</td><td>Server forces at-clinic/unpaid, no fake online payment</td></tr>
+<tr><td><code>REVIEWS-NOT-UNVERIFIED-TESTIMONIALS</code></td><td>patientA</td><td class="pass">pass</td><td>Unverified review stays hidden; admin moderation RPC succeeds</td></tr>
+<tr><td><code>FAVORITE-DOUBLE-CLICK</code></td><td>patientA</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>NOTIFICATION-READ-INDICATOR</code></td><td>patientA</td><td class="pass">pass</td><td>Xem results.json</td></tr>
+<tr><td><code>BOOKING-STATE-MACHINE-HOSTED</code></td><td>patientA</td><td class="pass">pass</td><td>Hosted create/idempotent retry/propose/accept/stale denial/staff confirm/QR/cancel/invalidation</td></tr>
+<tr><td><code>AUTH-RECOVERY-REAL-EMAIL</code></td><td>anon</td><td class="partial">partial</td><td>Previous authorized recovery call was HTTP 200; inbox delivery and link completion remain unverified. No repeat email was sent in round 02.</td></tr>
+<tr><td><code>LAB-VIEWER-RESPONSE-RACE</code></td><td>patientA</td><td class="pass">pass</td><td>Attachment stays associated with selected result</td></tr>
+<tr><td><code>CATALOG-INACTIVE-FACILITY-DOCTOR</code></td><td>admin</td><td class="pass">pass</td><td>Inactive facility doctor hidden</td></tr>
+<tr><td><code>AUTH-REGISTER-WHITESPACE</code></td><td>anon</td><td class="pass">pass</td><td>Whitespace blocked before signup</td></tr>
+<tr><td><code>AUTH-SIGNOUT-CACHE</code></td><td>patientB</td><td class="pass">pass</td><td>Logout removes protected UI access and returns to login</td></tr>
+<tr><td><code>ANALYTICS-HOSTED-TOTALS</code></td><td>admin</td><td class="pass">pass</td><td>Totals match live DB; empty range stays zero; UI does not report consultation fees as revenue</td></tr>
+<tr><td><code>SETTINGS-PERSISTENCE</code></td><td>patientA</td><td class="pass">pass</td><td>Notification preference persists after reload</td></tr>
+<tr><td><code>CONFIRM-CONCURRENT-SLOT-HOSTED</code></td><td>reception</td><td class="pass">pass</td><td>Two pending requests for same slot: exactly one confirms; other rejects; unassigned doctor cannot read</td></tr>
+<tr><td><code>ADMIN-GRANT-REVOKE-HOSTED</code></td><td>admin</td><td class="pass">pass</td><td>Admin grants QA B role and revokes it in finally</td></tr>
+<tr><td><code>DEEP-BOOKING-UNKNOWN-DOCTOR</code></td><td>patientA</td><td class="fail">fail</td><td>Unknown doctor URL silently displays a different doctor in booking summary</td></tr>
+<tr><td><code>DEEP-BOOKING-UNKNOWN-FAMILY</code></td><td>patientA</td><td class="fail">fail</td><td>Unknown family member URL silently falls back to booking for self</td></tr>
+<tr><td><code>DEEP-FAMILY-REQUIRED-BIRTHDATE</code></td><td>patientA</td><td class="fail">fail</td><td>Hosted RPC saved a family profile without birthDate, although the form requires it</td></tr>
+<tr><td><code>DEEP-PROFILE-NULL-AND-MERGE</code></td><td>patientA</td><td class="pass">pass</td><td>Hosted profile RPC rejects null/wrong-type fields and impossible dates</td></tr>
+<tr><td><code>DEEP-FAVORITE-CROSS-CLIENT-UNIQUE</code></td><td>patientA</td><td class="pass">pass</td><td>Two competing new entity IDs for existing owner/doctor are both rejected</td></tr>
+<tr><td><code>DEEP-MESSAGE-DRAFT-EDIT-DURING-SEND</code></td><td>doctor</td><td class="pass">pass</td><td>Same-conversation edits during send survive delayed completion</td></tr>
+<tr><td><code>DEEP-LAB-CLOSE-DURING-SIGNED-URL</code></td><td>patientA</td><td class="pass">pass</td><td>Late attachment response cannot reopen a closed viewer</td></tr>
+<tr><td><code>DEEP-SIGNED-URL-EXPIRY</code></td><td>doctor</td><td class="pass">pass</td><td>Authorized private URL downloads before expiry and rejects after expiry on a fresh URL</td></tr>
+<tr><td><code>DEEP-MESSAGE-HTML-ESCAPED</code></td><td>patientA</td><td class="pass">pass</td><td>Stored message HTML is displayed as text and cannot execute in recipient browser</td></tr>
+<tr><td><code>DEEP-B-LOGIN-AFTER-PRIVATE-MUTATIONS</code></td><td>patientB</td><td class="pass">pass</td><td>Browser login B receives own data and no A clinical records; own family positive control succeeds</td></tr>
+</table></div></details><details><summary>285 lượt trang/quyền</summary><div class="scroll"><table><tr><th>Vai trò</th><th>Route</th><th>Rộng</th><th>Kết quả</th></tr>
+<tr><td>anon</td><td>/dang-nhap</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dang-ky</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/quen-mat-khau</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dat-lai-mat-khau</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tai-khoan</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tong-quan</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/cai-dat</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/bac-si</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tin-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/bac-si/bs-lan</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/co-so-y-te</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/thong-bao</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/co-so-y-te/an-tam-center</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/dat-lich</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dich-vu</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tra-cuu</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/ho-tro</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tro-ly</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/yeu-cau/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/qa-route-not-found</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dang-nhap</td><td>768</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dang-ky</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/lich-hen</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/quen-mat-khau</td><td>768</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dat-lai-mat-khau</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/lich-hen/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tong-quan</td><td>768</td><td>pass</td></tr>
+<tr><td>anon</td><td>/bac-si</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/phieu-hen/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/bac-si/bs-lan</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/thanh-toan/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/co-so-y-te</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ho-so-y-te</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/co-so-y-te/an-tam-center</td><td>768</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dich-vu</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/ho-tro</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tro-ly</td><td>768</td><td>pass</td></tr>
+<tr><td>anon</td><td>/qa-route-not-found</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ket-qua</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dang-nhap</td><td>375</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dang-ky</td><td>375</td><td>pass</td></tr>
+<tr><td>anon</td><td>/quen-mat-khau</td><td>375</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dat-lai-mat-khau</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/gia-dinh</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tong-quan</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/bac-si</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tu-thuoc</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/bac-si/bs-lan</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/nhat-ky-thuoc</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/co-so-y-te</td><td>375</td><td>pass</td></tr>
+<tr><td>anon</td><td>/co-so-y-te/an-tam-center</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dich-vu</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tai-khoan</td><td>768</td><td>pass</td></tr>
+<tr><td>anon</td><td>/ho-tro</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/cai-dat</td><td>768</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tro-ly</td><td>375</td><td>pass</td></tr>
+<tr><td>anon</td><td>/qa-route-not-found</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tin-nhan</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/thong-bao</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/dat-lich</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tra-cuu</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/yeu-cau/YC-1872CE19B3C5</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/lich-hen</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/lich-hen/YC-1872CE19B3C5</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/phieu-hen/YC-1872CE19B3C5</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/thanh-toan/YC-1872CE19B3C5</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ho-so-y-te</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ket-qua</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/gia-dinh</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tu-thuoc</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/nhat-ky-thuoc</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/</td><td>768</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tai-khoan</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/cai-dat</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tin-nhan</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/thong-bao</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/dat-lich</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tra-cuu</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/yeu-cau/YC-1872CE19B3C5</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/lich-hen</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/lich-hen/YC-1872CE19B3C5</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/phieu-hen/YC-1872CE19B3C5</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/thanh-toan/YC-1872CE19B3C5</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ho-so-y-te</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ket-qua</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/gia-dinh</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tu-thuoc</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/nhat-ky-thuoc</td><td>375</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tai-khoan</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tai-khoan</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/cai-dat</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/cai-dat</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tin-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tin-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/thong-bao</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/thong-bao</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/lich-kham</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-hen</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/benh-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-kham</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/ho-so</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/tiep-don</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/benh-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tai-khoan</td><td>768</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/cai-dat</td><td>768</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tiep-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tin-nhan</td><td>768</td><td>pass</td></tr>
+<tr><td>reception</td><td>/</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/thong-bao</td><td>768</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tai-khoan</td><td>768</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon</td><td>768</td><td>pass</td></tr>
+<tr><td>reception</td><td>/cai-dat</td><td>768</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/lich-kham</td><td>768</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tin-nhan</td><td>768</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/benh-nhan</td><td>768</td><td>pass</td></tr>
+<tr><td>reception</td><td>/thong-bao</td><td>768</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>768</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly</td><td>768</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-hen</td><td>768</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/ho-so</td><td>768</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>768</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/</td><td>768</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-kham</td><td>768</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tai-khoan</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/tiep-don</td><td>768</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/cai-dat</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/benh-nhan</td><td>768</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tin-nhan</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>768</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/thong-bao</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tiep-nhan</td><td>768</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>768</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/</td><td>768</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/lich-kham</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tai-khoan</td><td>375</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/benh-nhan</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/cai-dat</td><td>375</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tin-nhan</td><td>375</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/ho-so</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/thong-bao</td><td>375</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-hen</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-kham</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/tiep-don</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/benh-nhan</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tiep-nhan</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>375</td><td>pass</td></tr>
+<tr><td>reception</td><td>/</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tai-khoan</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/cai-dat</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tin-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/thong-bao</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-hen</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-kham</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/tiep-don</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/benh-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tiep-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/bac-si</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/dich-vu</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/co-so</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/danh-gia</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/thong-ke</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/tai-khoan</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/lich-kham</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/benh-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/ho-so</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/</td><td>1440</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tai-khoan</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/cai-dat</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tin-nhan</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/thong-bao</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-hen</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-kham</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/tiep-don</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/benh-nhan</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tiep-nhan</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/bac-si</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/dich-vu</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/co-so</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/danh-gia</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/thong-ke</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/tai-khoan</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/lich-kham</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/benh-nhan</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/ho-so</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/</td><td>768</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tai-khoan</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/cai-dat</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tin-nhan</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/thong-bao</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-hen</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-kham</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/tiep-don</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/benh-nhan</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tiep-nhan</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/bac-si</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/dich-vu</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/co-so</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/danh-gia</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/thong-ke</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/tai-khoan</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/lich-kham</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/benh-nhan</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/ho-so</td><td>375</td><td>pass</td></tr>
+<tr><td>admin</td><td>/</td><td>375</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tai-khoan</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/cai-dat</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tin-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>anon</td><td>/thong-bao</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/dat-lich</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tra-cuu</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/yeu-cau/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/lich-hen</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/lich-hen/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/phieu-hen/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/thanh-toan/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/ho-so-y-te</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/ket-qua</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/gia-dinh</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tu-thuoc</td><td>1440</td><td>pass</td></tr>
+<tr><td>reception</td><td>/nhat-ky-thuoc</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly/lich-hen</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly/lich-kham</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly/tiep-don</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly/benh-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tiep-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/quan-ly/bac-si</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/quan-ly/dich-vu</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/quan-ly/co-so</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/quan-ly/danh-gia</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/quan-ly/thong-ke</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/quan-ly/tai-khoan</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/chuyen-mon</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/chuyen-mon/lich-kham</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/chuyen-mon/benh-nhan</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>1440</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/chuyen-mon/ho-so</td><td>1440</td><td>pass</td></tr>
+</table></div></details><p>Đề nghị xử lý 4 nhóm lỗi và bổ sung hồi quy cho các payload/URL này trước khi nghiệm thu toàn bộ. Lượt này chỉ kiểm thử và ghi nhận; chưa sửa 4 lỗi mới.</p><p><small>2026-12-09T06:06:25.307Z → 2026-12-09T06:15:46.705Z (UTC bằng chứng).</small></p></main></html>

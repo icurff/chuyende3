@@ -12,7 +12,7 @@ import {
   isMockBackend,
   LAB_FILE_MAX,
   openLabWindow,
-  removeLabFile,
+  reconcileLabUpload,
   uploadLabFile,
   validateLabFile,
   type UploadStage,
@@ -52,7 +52,7 @@ const stageText: Record<UploadStage, string> = {
 
 /** FE2-07/08 — Phiếu khám, đơn thuốc và tệp kết quả cho đúng lượt được phân công. */
 export function ClinicalRecords() {
-  const { db, catalog, entries, profile, saveEntry } = usePortal(),
+  const { db, catalog, entries, profile, saveEntry, reload } = usePortal(),
     [params, setParams] = useSearchParams(),
     [message, setMessage] = useState(''),
     [fileError, setFileError] = useState(''),
@@ -60,7 +60,9 @@ export function ClinicalRecords() {
     [labForm, setLabForm] = useState(false),
     [file, setFile] = useState<File | null>(null),
     [stage, setStage] = useState<UploadStage>('idle'),
-    [progress, setProgress] = useState(0);
+    [progress, setProgress] = useState(0),
+    [pendingUpload, setPendingUpload] = useState<string | null>(null),
+    [recovering, setRecovering] = useState(false);
   const requestId = params.get('request') ?? '';
   const isAdmin = profile?.role === 'admin';
   const mine = assignedDoctorIds(catalog, profile?.id);
@@ -113,6 +115,7 @@ export function ClinicalRecords() {
   }
   async function saveLab(data: Record<string, unknown>) {
     if (!r || !profile) return;
+    if (pendingUpload) throw Error('Hãy kiểm tra lại tệp đã tải trước khi lưu lần nữa.');
     const invalid = validateLabFile(file);
     if (invalid) throw Error(invalid);
     let uploaded = { filePath: '', fileData: '' };
@@ -142,10 +145,47 @@ export function ClinicalRecords() {
     } catch (err) {
       if (uploaded.filePath) {
         setStage('cleaning');
-        await removeLabFile(uploaded.filePath).catch(() => undefined);
+        try {
+          const outcome = await reconcileLabUpload(uploaded.filePath);
+          if (outcome === 'linked') {
+            await reload();
+            setStage('done');
+            setMessage('Đã kiểm tra: kết quả và tệp đã được lưu.');
+            return;
+          }
+        } catch {
+          setPendingUpload(uploaded.filePath);
+          setStage('error');
+          throw Error(
+            explainError(err) +
+              ' Chưa xác nhận được việc lưu hoặc dọn tệp đã tải. Hãy bấm Kiểm tra lại tệp; không tải thêm bản sao.',
+          );
+        }
       }
       setStage('error');
       throw Error(explainError(err));
+    }
+  }
+  async function recoverUpload() {
+    if (!pendingUpload || recovering) return;
+    setRecovering(true);
+    setFileError('');
+    try {
+      const outcome = await reconcileLabUpload(pendingUpload);
+      setPendingUpload(null);
+      if (outcome === 'linked') {
+        await reload();
+        setStage('done');
+        setLabForm(false);
+        setMessage('Đã kiểm tra: kết quả và tệp đã được lưu.');
+      } else {
+        setStage('idle');
+        setMessage('Đã dọn tệp chưa lưu. Bạn có thể lưu lại kết quả.');
+      }
+    } catch (err) {
+      setFileError('Chưa xử lý được tệp đã tải. ' + explainError(err));
+    } finally {
+      setRecovering(false);
     }
   }
   async function open(e: Entry) {
@@ -314,20 +354,42 @@ export function ClinicalRecords() {
         <EditModal
           title="Thêm kết quả xét nghiệm"
           fields={labFields}
-          onClose={() => setLabForm(false)}
+          onClose={() => {
+            if (!pendingUpload) setLabForm(false);
+          }}
           onSave={saveLab}
+          canClose={!pendingUpload}
+          saveDisabled={!!pendingUpload}
         >
           <label className="field-space">
             Tệp kết quả (PDF/PNG/JPG, tối đa {LAB_FILE_MAX / 1024 / 1024}MB, không bắt buộc)
             <input
               type="file"
               accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
+              disabled={!!pendingUpload}
               onChange={(e) => {
                 setFile(e.target.files?.[0] ?? null);
                 setStage('idle');
               }}
             />
           </label>
+          {pendingUpload && (
+            <div role="alert">
+              <p>
+                Tệp vừa tải chưa được xác nhận lưu hoặc dọn. Hãy kiểm tra lại trước khi đóng hoặc
+                tải tệp khác.
+              </p>
+              <button
+                type="button"
+                className="button secondary"
+                disabled={recovering}
+                onClick={() => void recoverUpload()}
+              >
+                {recovering ? 'Đang kiểm tra tệp…' : 'Kiểm tra lại tệp'}
+              </button>
+              <Notice error>{fileError}</Notice>
+            </div>
+          )}
           {file && validateLabFile(file) && <Notice error>{validateLabFile(file)}</Notice>}
           {stage !== 'idle' && (
             <div className="upload-progress" role="status" aria-live="polite">

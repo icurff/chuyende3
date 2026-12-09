@@ -137,3 +137,32 @@ Task/Story/AC → file và thay đổi → cách chạy/tài khoản QA → expe
 Báo chặn khi thiếu contract, quyền môi trường hoặc dữ liệu cần thiết. Không tự đổi enum/RPC/schema dùng chung; gửi thay đổi cùng phần ảnh hưởng cho các thành viên liên quan.
 
 [Phân công chung](VIBE-CODING-WEB-SUPABASE.md) · [Product Backlog](../product-requirements/PRODUCT-BACKLOG.md).
+
+## Sửa lỗi đã tái hiện trên app — TV1
+
+Owner: **thuan09523**. Bản sửa sáu lỗi hiện đã có trong PR #19 và được QA/agent kiểm chứng hosted 8/8; các mục dưới chuyển sang review/retest và giải quyết conflict với PR đang có, không làm lại bản sửa trùng lặp. Căn cứ: [biên bản chạy app](VIBE-CODING-WEB-SUPABASE.md#kết-quả-kiểm-tra-app-và-phân-công-sửa-lỗi), không chỉ checklist rà mã. Không mở PR trùng với bản sửa đã có trong các PR Draft; cập nhật nhánh từ main và bổ sung ca lỗi thực tế.
+
+### FE1-F01 — RUN-01: tạo trùng hồ sơ Bản thân (P1, phối hợp TV3)
+
+- Đã thử trên /gia-dinh với patient A đã có một self profile: bấm Thêm thành viên, chọn Bản thân, điền tên/ngày sinh và lưu. UI và backend thực sự lưu self thứ hai (1 → 2).
+- Làm trong PR #11: giới hạn lựa chọn Bản thân khi tạo, giữ được lựa chọn khi sửa self hiện tại; phản ánh lỗi server khi hai phiên cùng tạo.
+- File: HealthPages.tsx và E2E family. Không tự sửa migration/PortalProvider; BE-F01 chặn ở server.
+- Đầu ra: PR cập nhật có ca tạo/sửa/self thứ hai và hai phiên; ảnh/log actual.
+- Đạt khi: không tạo được self thứ hai qua UI; self hiện có vẫn sửa được. Chỉ chốt toàn lỗi khi RPC cũng từ chối; ẩn lựa chọn không đủ bảo vệ dữ liệu.
+
+### FE1-F02 — RUN-02: còn nút Hủy sau tiếp đón (P2)
+
+- Đã thử trên lịch QA đúng ngày: lễ tân tiếp đón thành công, patient mở Lịch hẹn vẫn bấm Hủy lịch được; submit mới nhận Cannot cancel a past, checked-in, or completed appointment.
+- Làm trong PR #9: đồng bộ điều kiện list/detail với check-in/record/ngày/trạng thái; ẩn hoặc khóa hành động và giải thích phù hợp. Nếu cần dịch lỗi, dùng thông điệp tiếng Việt.
+- File: AppointmentPages.tsx; RequestDetail phối hợp TV2.
+- Đạt khi: sau tiếp đón hành động không còn dùng được, reload vẫn đúng; lịch hợp lệ trước tiếp đón vẫn hủy được và có lý do. Không nới quy tắc backend để làm UI hết lỗi.
+
+### FE1-F03 — RUN-03/RUN-04: xóa thuốc có lịch sử và nhãn ngày (P1/P2)
+
+- Đã thử: tạo một thuốc QA và một dose hôm nay; UI cho xóa thuốc, backend xóa thành công nhưng giữ dose. Nhật ký hiển thị 1/0 lượt hôm nay trong khi danh sách trống.
+- Đã thử chọn ngày trước đó: overview vẫn ghi lượt hôm nay, không phản ánh ngày đang chọn.
+- Làm trong PR #14: chặn xóa thuốc có dose history theo chính sách giữ lịch sử, tính tử số theo danh sách thuốc/ngày đúng và sửa nhãn ngày; xử lý lỗi khi server chặn xóa. BE-F01 bảo vệ RPC.
+- File: HealthPages.tsx; local adapter/contract do TV3 điều phối.
+- Đạt khi: không tạo dose mồ côi bằng UI; không có tỷ lệ 1/0 sai nghĩa; ngày cũ không ghi hôm nay; reload và lỗi server giữ dữ liệu đúng.
+
+Bắt đầu: cập nhật PR #11/#9/#14 từ main, sửa các ca trên rồi gửi QA. Những PR patient khác vẫn mở; không coi đợt này là nghiệm thu cả 12 task.

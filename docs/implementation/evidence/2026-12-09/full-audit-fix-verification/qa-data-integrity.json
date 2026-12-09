@@ -1,0 +1,7 @@
+{
+  "repairedSyntheticLegacyMedicines": 2,
+  "scope": "Exact QA patient A account and two QA-named records only",
+  "method": "Preserved IDs, owner, dose history and existing fields; filled missing QA-only fields with explicit synthetic placeholders. This is fixture repair, not a medical prescription.",
+  "archivedFavoritePayloads": 1,
+  "duplicateFavoritesAfterMigration": 0
+}

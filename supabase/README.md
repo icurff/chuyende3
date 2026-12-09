@@ -1,6 +1,6 @@
 # Kết nối Supabase cho Healthcare Portal
 
-Repository đã có client, migration, seed và kiểm tra SQL cục bộ. Chưa có cấu hình Supabase hosted được nhóm kiểm chứng trong thông tin hiện có.
+Repository đã có client, migration, seed và kiểm tra SQL cục bộ. Project nhóm đã có cấu hình hosted và các ca QA được kiểm chứng; chưa nghiệm thu toàn bộ AC/UAT.
 
 Kiến trúc hiện hành: **React/Vite → Supabase Auth + Data API/RPC + PostgreSQL/RLS + Realtime + Storage riêng tư**. Supabase đã có PostgreSQL, không cần dựng một database rời cho luồng hiện tại. Node/Express hoặc Edge Functions có thể bổ sung cho dịch vụ ngoài cần giữ khóa server như thanh toán/AI; các dịch vụ đó chưa được cấu hình.
 
@@ -19,7 +19,10 @@ Project mới: chạy từng file bên dưới bằng SQL Editor; mỗi file có
 3. `migrations/202612040003_entities.sql`
 4. `migrations/202612040004_storage_realtime.sql`
 5. `migrations/202612040005_admin_users.sql`
-6. Chạy `seed.sql` để tạo danh mục khởi tạo.
+6. migrations/202612090006_runtime_integrity.sql
+7. migrations/202612090007_full_audit_fixes.sql
+8. migrations/202612090008_required_patient_dates.sql
+9. Chạy seed.sql để tạo danh mục khởi tạo.
 
 Đây là migration khởi tạo cho project mới. Với database đã có schema `portal_*`, đối chiếu trạng thái trước khi chạy; không chạy lại toàn bộ để sửa lỗi một phần. Nếu dùng Supabase CLI, quản lý migration ledger theo workflow của nhóm.
 
@@ -211,3 +214,39 @@ Nguồn kỹ thuật: [Auth](https://supabase.com/docs/guides/auth), [RLS](https
 - `probe:cloud` báo `bucketReady: null`, `storageState: unknown` khi không đủ quyền đọc metadata bucket. Kết quả này chưa xác nhận Storage sẵn sàng.
 
 Kết quả stub/local không thay cho Auth, Realtime, Storage và RLS trên project hosted.
+
+## Migration sửa lỗi runtime và phục hồi tệp
+
+`migrations/202612090006_runtime_integrity.sql` bổ sung index một self profile/owner, trigger bảo vệ lịch sử thuốc/dose và kiểm tra slot theo giờ Asia/Ho_Chi_Minh/cơ sở hoạt động. Migration kiểm tra self trùng trước khi tạo index; nếu thất bại, phải đối chiếu ID và nghiệp vụ, không tự xóa/gộp hồ sơ.
+
+Project nhóm đã áp dụng 006 qua SQL Editor và ghi ledger cùng transaction. Trước khi chạy ở môi trường khác, kiểm tra `supabase migration list --remote` và schema; không chạy lại DDL đã áp dụng. Nếu migration ledger chưa có nhưng schema đã thay đổi, xác minh từng đối tượng trước khi dùng repair.
+
+Khi lưu lab mất phản hồi, UI đối soát entry theo filePath: đã có lab thì giữ tệp và tải lại dữ liệu; chưa có thì thử dọn. Lỗi đối soát/dọn giữ trạng thái cần phục hồi và nút Kiểm tra lại tệp, không báo đã dọn thành công. Storage vẫn private.
+
+[Biên bản sửa và kiểm chứng hosted](../docs/team/VIBE-CODING-WEB-SUPABASE.md#kết-quả-sau-sửa). Tệp test, mật khẩu và khóa quản trị không đưa vào repository.
+
+
+## Migration 007: kiểm tra toàn bộ giao diện và dữ liệu
+
+202612090007_full_audit_fixes.sql đã được áp dụng lên project nhóm và ghi ledger trong cùng transaction. Migration bổ sung cập nhật profile từng phần, kiểm tra ngày sinh và dữ liệu thuốc ở server, unique index cho owner/favoriteDoctorId.
+
+- Preference bác sĩ trùng được xử lý xác định theo revision giảm dần, created_at giảm dần rồi ID giảm dần. Một dòng giữ vai trò chính; các dòng còn lại giữ payload trong supersededFavorite.originalData, kèm canonicalId. Không xóa bản ghi hay mất nội dung trước đó.
+- Profile chỉ sửa trường được truyền; metadata merge theo key, không tự thay role. Ngày sinh trống được phép; ngày sai hoặc tương lai bị từ chối.
+- Medicine bắt buộc tên, người sử dụng, liều ghi theo đơn, hướng dẫn và giờ 24h hợp lệ; hạn dùng trống hoặc ngày ISO hợp lệ. Stock dùng số nguyên không âm theo input hiện có, không quy đổi hoặc đề xuất liều.
+- Validation áp dụng cho lần ghi mới/sửa tiếp theo; không tự điền thông tin thuốc còn thiếu của dữ liệu cũ.
+- Public probe trả unknown khi API che giấu bucket private bằng 400/404. Cần kiểm tra thật bằng verify:cloud --write; lỗi 500 vẫn khiến kiểm tra thất bại.
+
+[Báo cáo sau sửa](../docs/implementation/evidence/2026-12-09/full-audit-fix-verification/index.html). Không chạy lại migration đã có trong ledger.
+
+
+## Migration 008: ngày bắt buộc và liên kết đặt lịch
+
+202612090008_required_patient_dates.sql đã được áp dụng lên hosted và ghi ledger trong cùng transaction. Kiểm tra trước khi áp dụng không có family/dose sai ngày. Migration không sửa ngày sinh hoặc ngày lịch sử của bất kỳ bản ghi cũ nào.
+
+- Family.birthDate và dose.date bắt buộc là chuỗi YYYY-MM-DD biểu diễn ngày thật, từ 0001-01-01 đến ngày hiện tại tại Việt Nam.
+- Kiểm tra áp dụng cho insert/update; ngày thiếu, null, trống, không đúng ISO, không tồn tại hoặc tương lai bị từ chối. Unique dose theo owner/medicine/date và bảo vệ lịch sử của migration 006 được giữ.
+- Nếu dữ liệu cũ không đạt, transaction dừng và rollback cả schema/ledger; cần đối chiếu nguồn dữ liệu, không tự đoán ngày hoặc xóa lịch sử.
+- Ngày sinh trong profile tài khoản vẫn có thể trống theo hợp đồng 007; ngày sinh trong hồ sơ thành viên family là bắt buộc theo form.
+- URL đặt lịch có doctor/member sai, trống, không còn hoạt động hoặc ngoài quyền sở hữu hiển thị lỗi rõ và yêu cầu chọn lại. Không tự đổi bác sĩ hoặc chuyển hồ sơ sai thành đặt cho chính mình.
+
+[Báo cáo kiểm chứng sau sửa lần 2](../docs/implementation/evidence/2026-12-09/round-02-fix-verification/index.html).

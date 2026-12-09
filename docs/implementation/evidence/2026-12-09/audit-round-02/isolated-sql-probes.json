@@ -1,0 +1,19 @@
+{
+  "environment": "Isolated PGlite using the seven committed migrations; no hosted invalid dose was created",
+  "probes": [
+    {
+      "id": "DOSE-MISSING-DATE",
+      "status": "fail",
+      "accepted": true,
+      "entryId": "613f4744-b7c3-47a9-8dbc-124217362b94",
+      "reason": "Dose accepted with absent or non-ISO date; only in isolated PGlite, not hosted."
+    },
+    {
+      "id": "DOSE-NONCANONICAL-DATE",
+      "status": "fail",
+      "accepted": true,
+      "entryId": "fa9d60c4-797b-4a2b-9f3b-22cff706b88e",
+      "reason": "Dose accepted with absent or non-ISO date; only in isolated PGlite, not hosted."
+    }
+  ]
+}
