@@ -17,6 +17,7 @@ import {
   type Request,
 } from '../domain/model';
 import { clinicAvailable } from '../portal/availability';
+import { validateBirthDate, validateMedicine } from '../portal/patientValidation';
 import { seed } from '../domain/seed';
 import { supabase, configurationError } from '../lib/supabase';
 import { defaultCatalog, initialEntries } from '../portal/catalog';
@@ -365,6 +366,7 @@ export function PortalProvider({ children }: { children: ReactNode }) {
     options?: { ownerId?: string; peerId?: string },
   ) => {
     if (!profile) throw Error('Vui lòng đăng nhập.');
+    if (kind === 'medicine') validateMedicine(data);
     const entity: Entry = {
       id: existing?.id ?? crypto.randomUUID(),
       kind,
@@ -402,6 +404,18 @@ export function PortalProvider({ children }: { children: ReactNode }) {
       )
     )
       throw Error('Mỗi tài khoản chỉ có một hồ sơ Bản thân.');
+    if (
+      kind === 'preference' &&
+      data.favoriteDoctorId &&
+      state.entries.some(
+        (e) =>
+          e.kind === 'preference' &&
+          e.id !== entity.id &&
+          e.ownerId === entity.ownerId &&
+          val(e, 'favoriteDoctorId') === String(data.favoriteDoctorId),
+      )
+    )
+      throw Error('Bác sĩ đã được lưu. Tải lại trước khi thay đổi.');
     if (kind === 'record' || kind === 'lab') {
       const request = state.db.requests.find((r) => r.id === String(data.requestId));
       if (
@@ -492,6 +506,9 @@ export function PortalProvider({ children }: { children: ReactNode }) {
     data: Partial<Pick<Profile, 'displayName' | 'phone' | 'metadata'>>,
   ) => {
     if (!profile) throw Error('Vui lòng đăng nhập.');
+    if (data.displayName !== undefined && !data.displayName.trim())
+      throw Error('Vui lòng nhập họ và tên.');
+    if (data.metadata && 'birthDate' in data.metadata) validateBirthDate(data.metadata.birthDate);
     if (supabase) {
       const { error: err } = await supabase.rpc('portal_update_profile', { profile_data: data });
       if (err) throw Error(err.message);
@@ -499,7 +516,14 @@ export function PortalProvider({ children }: { children: ReactNode }) {
       return;
     }
     const state = readLocal();
-    persist({ ...state, profile: { ...state.profile, ...data } });
+    persist({
+      ...state,
+      profile: {
+        ...state.profile,
+        ...data,
+        metadata: { ...state.profile.metadata, ...data.metadata },
+      },
+    });
   };
   const switchRole = (role: Role) => {
     if (supabase) return;

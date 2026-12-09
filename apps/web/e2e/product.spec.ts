@@ -559,3 +559,62 @@ test('self profile selection and medicine history are protected', async ({ page 
   await expect(page.locator('.log-overview')).toContainText('l\u01b0\u1ee3t ng\u00e0y 3/12/2026');
   await expect(page.locator('.log-overview')).not.toContainText('lượt hôm nay');
 });
+
+test('audit regression: saved doctors, read markers and staff account links', async ({ page }) => {
+  await page.goto('/bac-si');
+  const card = page.locator('.physician-card').first();
+  await card.locator('.favorite-button').click();
+  await expect(card.locator('.favorite-button')).toHaveAttribute('aria-label', 'Bỏ lưu bác sĩ');
+  const doctorName = await card.locator('h3').innerText();
+  await page.reload();
+  await expect(
+    page.locator('.physician-card').filter({ hasText: doctorName }).locator('.favorite-button'),
+  ).toHaveAttribute('aria-label', 'Bỏ lưu bác sĩ');
+  const favorites = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('antam.portal.local.v2')!).entries.filter(
+      (e: { kind: string; data: Record<string, unknown> }) =>
+        e.kind === 'preference' && e.data.favoriteDoctorId,
+    ),
+  );
+  expect(
+    new Set(favorites.map((e: { data: { favoriteDoctorId: string } }) => e.data.favoriteDoctorId))
+      .size,
+  ).toBe(favorites.length);
+  await page.goto('/thong-bao');
+  await page.getByRole('button', { name: 'Đánh dấu đã đọc', exact: true }).click();
+  await expect(page.locator('.notification-bell i')).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('.notification-bell i')).toHaveCount(0);
+  await role(page, 'reception');
+  await page.goto('/tai-khoan');
+  await expect(
+    page.locator('.account-card a[href="/gia-dinh"],.account-card a[href="/ho-so-y-te"]'),
+  ).toHaveCount(0);
+});
+test('audit regression: inactive facilities and invalid patient data', async ({ page }) => {
+  await page.goto('/tong-quan');
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('antam.portal.local.v2')!);
+    s.catalog.find((c: { id: string }) => c.id === 'an-tam-center').data.active = false;
+    localStorage.setItem('antam.portal.local.v2', JSON.stringify(s));
+  });
+  await page.goto('/bac-si');
+  await expect(page.locator('.physician-card').filter({ hasText: 'Nguyễn Ngọc Lan' })).toHaveCount(
+    0,
+  );
+  await page.goto('/dat-lich');
+  await expect(page.locator('.doctor-card').filter({ hasText: 'Nguyễn Ngọc Lan' })).toHaveCount(0);
+  await page.goto('/tai-khoan');
+  await expect(page.locator('input[type=date]')).toHaveAttribute('max', '2026-12-04');
+  await page.goto('/tu-thuoc');
+  await page.getByRole('button', { name: 'Thêm thuốc', exact: true }).click();
+  const d = page.getByRole('dialog');
+  await d.getByLabel('Tên thuốc').fill('   ');
+  await d.getByLabel('Người sử dụng').fill('QA');
+  await d.getByLabel('Liều theo đơn đã được kê').fill('Synthetic only');
+  await d.getByLabel('Giờ nhắc').fill('08:00');
+  await d.getByLabel('Hướng dẫn theo đơn').fill('Synthetic only');
+  await d.getByRole('button', { name: 'Lưu thay đổi' }).click();
+  await expect(d.getByRole('alert')).toContainText('Vui lòng nhập tên thuốc.');
+  await expect(d).toBeVisible();
+});

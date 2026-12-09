@@ -10,7 +10,7 @@ import {
   ShieldCheck,
   Stethoscope,
 } from 'lucide-react';
-import { clinicAvailable } from '../portal/availability';
+import { clinicAvailable, doctorAcceptsBookings } from '../portal/availability';
 import { usePortal } from '../data/PortalProvider';
 import { formatDate, slots } from '../domain/model';
 import { ErrorMessage, Forward, PageTitle, StepTitle } from '../components/ui';
@@ -22,7 +22,7 @@ export function Booking() {
   const [params] = useSearchParams();
   const member = entries.find((e) => e.kind === 'family' && e.id === params.get('member'));
   const doctors = catalog
-    .filter((c) => c.kind === 'doctor' && c.data.active !== false)
+    .filter((c) => doctorAcceptsBookings(catalog, c))
     .map((c) => ({
       id: c.id,
       name: val(c, 'name'),

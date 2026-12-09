@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowRight,
@@ -353,22 +353,34 @@ export function Labs() {
   const { entries } = usePortal(),
     [selected, setSelected] = useState<Entry | null>(null),
     [url, setUrl] = useState(''),
-    [error, setError] = useState('');
+    [error, setError] = useState(''),
+    [opening, setOpening] = useState(false),
+    openVersion = useRef(0);
   const list = entries.filter((e) => e.kind === 'lab');
   async function open(e: Entry) {
+    const version = ++openVersion.current;
     setSelected(e);
     setUrl('');
     setError('');
+    setOpening(false);
     if (val(e, 'fileData')) {
       setUrl(val(e, 'fileData'));
       return;
     }
     if (val(e, 'filePath') && supabase) {
-      const result = await supabase.storage
-        .from('medical-documents')
-        .createSignedUrl(val(e, 'filePath'), 60);
-      if (result.error) setError(result.error.message);
-      else setUrl(result.data.signedUrl);
+      setOpening(true);
+      try {
+        const result = await supabase.storage
+          .from('medical-documents')
+          .createSignedUrl(val(e, 'filePath'), 60);
+        if (version !== openVersion.current) return;
+        if (result.error) setError(result.error.message);
+        else setUrl(result.data.signedUrl);
+      } catch (err) {
+        if (version === openVersion.current) setError(String(err));
+      } finally {
+        if (version === openVersion.current) setOpening(false);
+      }
     }
   }
   return (
@@ -405,12 +417,22 @@ export function Labs() {
         <div className="card file-viewer">
           <div className="section-title">
             <h2>{val(selected, 'title')}</h2>
-            <button className="button secondary" onClick={() => setSelected(null)}>
+            <button
+              className="button secondary"
+              onClick={() => {
+                openVersion.current++;
+                setSelected(null);
+                setUrl('');
+                setOpening(false);
+              }}
+            >
               Đóng kết quả
             </button>
           </div>
           <Notice error>{error}</Notice>
-          {url ? (
+          {opening ? (
+            <p role="status">Đang mở tệp kết quả…</p>
+          ) : url ? (
             <a className="button" href={url} target="_blank" rel="noreferrer">
               Mở tệp kết quả <Download size={16} />
             </a>

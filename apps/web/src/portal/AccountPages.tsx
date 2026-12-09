@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { usePortal } from '../data/PortalProvider';
 import { Heading, Notice } from './ui';
-import { roleLabels, type Role } from './types';
+import { roleLabels, today, type Role } from './types';
 export function Account() {
   const { profile, updateProfile, signOut, isCloud } = usePortal(),
     navigate = useNavigate(),
@@ -42,14 +42,18 @@ export function Account() {
           <p>{profile?.email || 'Tài khoản phát triển cục bộ'}</p>
           <span className="soft-tag">{roleLabels[profile?.role ?? 'patient']}</span>
           <hr />
-          <Link to="/gia-dinh">
-            <Users size={17} />
-            Hồ sơ gia đình
-          </Link>
-          <Link to="/ho-so-y-te">
-            <FileHeart size={17} />
-            Hồ sơ sức khỏe
-          </Link>
+          {profile?.role === 'patient' && (
+            <>
+              <Link to="/gia-dinh">
+                <Users size={17} />
+                Hồ sơ gia đình
+              </Link>
+              <Link to="/ho-so-y-te">
+                <FileHeart size={17} />
+                Hồ sơ sức khỏe
+              </Link>
+            </>
+          )}
           <Link to="/quen-mat-khau">
             <KeyRound size={17} />
             Đổi/khôi phục mật khẩu
@@ -74,6 +78,7 @@ export function Account() {
             setError('');
             try {
               if (!name.trim()) throw Error('Vui lòng nhập họ và tên.');
+              if (birth && birth > today()) throw Error('Ngày sinh không được ở tương lai.');
               await updateProfile({
                 displayName: name.trim(),
                 phone: phone.trim(),
@@ -113,7 +118,12 @@ export function Account() {
             </label>
             <label>
               Ngày sinh
-              <input type="date" value={birth} onChange={(e) => setBirth(e.target.value)} />
+              <input
+                type="date"
+                max={today()}
+                value={birth}
+                onChange={(e) => setBirth(e.target.value)}
+              />
             </label>
             <label>
               Giới tính

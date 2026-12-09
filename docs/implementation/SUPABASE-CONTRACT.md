@@ -191,3 +191,12 @@ Publication `supabase_realtime` gồm: `portal_profiles`, `portal_catalog`, `por
 - Không xóa medicine có dose; dose không đổi medicineId/date/owner; khóa parent chống race tạo dose/xóa thuốc.
 - portal_available chặn giờ hôm nay đã qua theo Asia/Ho_Chi_Minh và cơ sở inactive/missing. Lịch sử lịch cũ được giữ.
 - Storage SDK cleanup error phải được xử lý; mất phản hồi lưu cần đối soát lab trước khi dọn tệp, không public bucket.
+
+
+## Ràng buộc sau migration 007
+
+- portal_update_profile(profile_data) nhận cập nhật từng phần: key vắng mặt giữ giá trị cũ; metadata merge theo key, không nhận null/array thay object. displayName được truyền phải không rỗng sau trim. Ngày sinh phải là ngày ISO hợp lệ không ở tương lai, hoặc chuỗi trống.
+- Preference có favoriteDoctorId phải trỏ bác sĩ tồn tại, saved là boolean; duy nhất theo owner + doctor. Revision conflict hoặc unique conflict yêu cầu tải lại, không tạo preference thứ hai để lách xung đột.
+- Favorite trùng trước migration được lưu vết payload trong supersededFavorite.originalData; dòng chính chọn theo revision/created_at/ID giảm dần. Client bỏ qua favorite lưu vết vì không còn key favoriteDoctorId ở cấp ngoài.
+- Trigger medicine kiểm tra tên, patientName, quantity, instruction không rỗng; giờ 24h, ngày ISO hoặc trống và stock nguyên không âm ở cả insert/update. Không tự tạo dữ liệu y khoa để sửa các dòng cũ.
+- Danh sách, chi tiết, tổng quan và form đặt lịch dùng cùng điều kiện doctor active + facility active. Guard slot trong database vẫn là nơi quyết định khi xác nhận/gửi.

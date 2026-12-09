@@ -50,6 +50,14 @@ try {
   );
   const folder = new URL('../../../supabase/migrations/', import.meta.url);
   for (const name of (await readdir(folder)).filter((n) => n.endsWith('.sql')).sort()) {
+    if (name.includes('0007_')) {
+      await query(
+        'insert into auth.users(id,raw_user_meta_data) values(\'10000000-0000-0000-0000-000000000008\',\'{"display_name":"QA duplicate favorite owner"}\')',
+      );
+      await query(
+        'insert into public.portal_entries(kind,owner_id,data) values(\'preference\',\'10000000-0000-0000-0000-000000000008\',\'{"favoriteDoctorId":"bs-lan","saved":true}\'),(\'preference\',\'10000000-0000-0000-0000-000000000008\',\'{"favoriteDoctorId":"bs-lan","saved":false}\')',
+      );
+    }
     await db.exec(testClock(await readFile(new URL(name, folder), 'utf8')));
     console.log('APPLIED ' + name);
   }
@@ -438,7 +446,14 @@ try {
     'different owner can have own self',
   );
   await as(ids.a);
-  const medicine = await entity('medicine', { name: 'QA item', instruction: 'QA only', stock: 1 });
+  const medicine = await entity('medicine', {
+    name: 'QA item',
+    patientName: 'QA patient',
+    quantity: 'Synthetic only',
+    time: '08:00',
+    instruction: 'QA only',
+    stock: 1,
+  });
   const dose = await entity('dose', { medicineId: medicine.id, date, taken: true });
   await fail(
     () => query('select public.portal_delete_entry($1,$2)', [medicine.id, medicine.revision]),
@@ -451,6 +466,9 @@ try {
   );
   const secondMedicine = await entity('medicine', {
     name: 'QA item 2',
+    patientName: 'QA patient',
+    quantity: 'Synthetic only',
+    time: '08:00',
     instruction: 'QA only',
     stock: 1,
   });
@@ -516,6 +534,93 @@ try {
   await db.exec('reset role');
   await query(
     "update public.portal_catalog set data=jsonb_set(data,'{active}','true') where id='an-tam-center'",
+  );
+
+  await as(ids.a);
+  const profileBefore = (await query('select * from public.portal_profiles where id=$1', [ids.a]))
+    .rows[0];
+  await rpc('portal_update_profile', {
+    metadata: { notifications: false, address: 'QA preserved' },
+  });
+  const partial = (await query('select * from public.portal_profiles where id=$1', [ids.a]))
+    .rows[0];
+  ok(
+    partial.display_name === profileBefore.display_name &&
+      partial.phone === profileBefore.phone &&
+      partial.metadata.notifications === false,
+    'metadata-only profile update preserves name and phone',
+  );
+  await rpc('portal_update_profile', { metadata: { notifications: true } });
+  ok(
+    (await query('select metadata from public.portal_profiles where id=$1', [ids.a])).rows[0]
+      .metadata.address === 'QA preserved',
+    'partial metadata merge preserves other keys',
+  );
+  for (const birthDate of ['2030-01-01', '2026-02-30', 'not-a-date', null]) {
+    await fail(
+      () => rpc('portal_update_profile', { metadata: { birthDate } }),
+      'invalid or future birth date rejected: ' + birthDate,
+    );
+  }
+  for (const displayName of ['', '   ', null])
+    await fail(
+      () => rpc('portal_update_profile', { displayName }),
+      'blank/null display name rejected',
+    );
+  await rpc('portal_update_profile', { metadata: { birthDate: '2000-02-29' } });
+  ok(
+    (await query('select metadata from public.portal_profiles where id=$1', [ids.a])).rows[0]
+      .metadata.birthDate === '2000-02-29',
+    'valid leap-day profile birthday accepted',
+  );
+  const validMedicine = {
+    name: 'QA validation item',
+    patientName: 'QA patient',
+    quantity: 'Synthetic only',
+    time: '08:00',
+    instruction: 'QA software test',
+    stock: 2,
+    expiry: '2027-01-01',
+  };
+  for (const patch of [
+    { patientName: '' },
+    { quantity: ' ' },
+    { time: '99:99' },
+    { expiry: '2026-02-30' },
+    { expiry: 'not-a-date' },
+    { stock: 0.5 },
+    { stock: -1 },
+  ])
+    await fail(
+      () => entity('medicine', { ...validMedicine, ...patch }),
+      'invalid medicine rejected: ' + JSON.stringify(patch),
+    );
+  const favorite = await entity('preference', { favoriteDoctorId: 'bs-lan', saved: true });
+  await fail(
+    () => entity('preference', { favoriteDoctorId: 'bs-lan', saved: true }),
+    'duplicate favorite denied across different entity IDs',
+  );
+  const unstarred = await entity(
+    'preference',
+    { favoriteDoctorId: 'bs-lan', saved: false },
+    favorite,
+  );
+  ok(unstarred.data.saved === false, 'existing favorite can be unsaved with revision');
+  await fail(
+    () => entity('preference', { favoriteDoctorId: 'missing-doctor', saved: true }),
+    'favorite of unknown doctor rejected',
+  );
+  await db.exec('reset role');
+  const archived = (
+    await query(
+      "select data from public.portal_entries where owner_id='10000000-0000-0000-0000-000000000008'",
+    )
+  ).rows;
+  ok(
+    archived.length === 2 &&
+      archived.filter((e) => e.data.favoriteDoctorId).length === 1 &&
+      archived.filter((e) => e.data.supersededFavorite?.originalData).length === 1,
+    'migration preserves duplicate original payloads and retains one canonical favorite',
   );
 
   console.log(

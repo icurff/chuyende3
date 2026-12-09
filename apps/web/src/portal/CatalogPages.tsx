@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
@@ -12,21 +12,30 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { usePortal } from '../data/PortalProvider';
+import { doctorAcceptsBookings } from './availability';
 import { DoctorAvatar, Heading, NoData, Notice, SearchInput, Section } from './ui';
 import { money, num, val, type CatalogItem } from './types';
 export function DoctorCard({ doctor }: { doctor: CatalogItem }) {
   const { entries, saveEntry } = usePortal(),
-    [error, setError] = useState('');
+    [error, setError] = useState(''),
+    [busy, setBusy] = useState(false),
+    saving = useRef(false);
   const saved = entries.find(
       (e) => e.kind === 'preference' && val(e, 'favoriteDoctorId') === doctor.id,
     ),
     favorite = saved?.data.saved === true;
   async function toggle() {
+    if (saving.current) return;
+    saving.current = true;
+    setBusy(true);
     setError('');
     try {
       await saveEntry('preference', { favoriteDoctorId: doctor.id, saved: !favorite }, saved);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Không thể lưu bác sĩ.');
+    } finally {
+      saving.current = false;
+      setBusy(false);
     }
   }
   return (
@@ -35,6 +44,8 @@ export function DoctorCard({ doctor }: { doctor: CatalogItem }) {
         <DoctorAvatar doctor={doctor} />
         <button
           className={'favorite-button ' + (favorite ? 'saved' : '')}
+          disabled={busy}
+          aria-busy={busy}
           onClick={() => void toggle()}
           aria-label={favorite ? 'Bỏ lưu bác sĩ' : 'Lưu bác sĩ'}
         >
@@ -83,7 +94,7 @@ export function Doctors() {
     setQuery(params.get('q') ?? '');
     setSpecialty(params.get('specialty') ?? 'Tất cả');
   }, [params]);
-  const all = catalog.filter((c) => c.kind === 'doctor' && c.data.active !== false);
+  const all = catalog.filter((c) => doctorAcceptsBookings(catalog, c));
   const specialties = ['Tất cả', ...new Set(all.map((d) => val(d, 'specialty')))];
   const filtered = all.filter(
     (d) =>
@@ -148,7 +159,7 @@ export function DoctorDetail() {
     [review, setReview] = useState(''),
     [rating, setRating] = useState('5'),
     [notice, setNotice] = useState('');
-  const doctor = catalog.find((c) => c.kind === 'doctor' && c.id === id && c.data.active !== false);
+  const doctor = catalog.find((c) => c.id === id && doctorAcceptsBookings(catalog, c));
   if (!doctor)
     return (
       <NoData
@@ -377,9 +388,7 @@ export function FacilityDetail() {
       <Section title="Bác sĩ tại cơ sở">
         <div className="physician-grid">
           {catalog
-            .filter(
-              (c) => c.kind === 'doctor' && val(c, 'facilityId') === id && c.data.active !== false,
-            )
+            .filter((c) => doctorAcceptsBookings(catalog, c) && val(c, 'facilityId') === id)
             .map((d) => (
               <DoctorCard doctor={d} key={d.id} />
             ))}

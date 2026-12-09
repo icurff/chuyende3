@@ -19,7 +19,9 @@ Project mới: chạy từng file bên dưới bằng SQL Editor; mỗi file có
 3. `migrations/202612040003_entities.sql`
 4. `migrations/202612040004_storage_realtime.sql`
 5. `migrations/202612040005_admin_users.sql`
-6. Chạy `seed.sql` để tạo danh mục khởi tạo.
+6. migrations/202612090006_runtime_integrity.sql
+7. migrations/202612090007_full_audit_fixes.sql
+8. Chạy seed.sql để tạo danh mục khởi tạo.
 
 Đây là migration khởi tạo cho project mới. Với database đã có schema `portal_*`, đối chiếu trạng thái trước khi chạy; không chạy lại toàn bộ để sửa lỗi một phần. Nếu dùng Supabase CLI, quản lý migration ledger theo workflow của nhóm.
 
@@ -221,3 +223,16 @@ Project nhóm đã áp dụng 006 qua SQL Editor và ghi ledger cùng transactio
 Khi lưu lab mất phản hồi, UI đối soát entry theo filePath: đã có lab thì giữ tệp và tải lại dữ liệu; chưa có thì thử dọn. Lỗi đối soát/dọn giữ trạng thái cần phục hồi và nút Kiểm tra lại tệp, không báo đã dọn thành công. Storage vẫn private.
 
 [Biên bản sửa và kiểm chứng hosted](../docs/team/VIBE-CODING-WEB-SUPABASE.md#kết-quả-sau-sửa). Tệp test, mật khẩu và khóa quản trị không đưa vào repository.
+
+
+## Migration 007: kiểm tra toàn bộ giao diện và dữ liệu
+
+202612090007_full_audit_fixes.sql đã được áp dụng lên project nhóm và ghi ledger trong cùng transaction. Migration bổ sung cập nhật profile từng phần, kiểm tra ngày sinh và dữ liệu thuốc ở server, unique index cho owner/favoriteDoctorId.
+
+- Preference bác sĩ trùng được xử lý xác định theo revision giảm dần, created_at giảm dần rồi ID giảm dần. Một dòng giữ vai trò chính; các dòng còn lại giữ payload trong supersededFavorite.originalData, kèm canonicalId. Không xóa bản ghi hay mất nội dung trước đó.
+- Profile chỉ sửa trường được truyền; metadata merge theo key, không tự thay role. Ngày sinh trống được phép; ngày sai hoặc tương lai bị từ chối.
+- Medicine bắt buộc tên, người sử dụng, liều ghi theo đơn, hướng dẫn và giờ 24h hợp lệ; hạn dùng trống hoặc ngày ISO hợp lệ. Stock dùng số nguyên không âm theo input hiện có, không quy đổi hoặc đề xuất liều.
+- Validation áp dụng cho lần ghi mới/sửa tiếp theo; không tự điền thông tin thuốc còn thiếu của dữ liệu cũ.
+- Public probe trả unknown khi API che giấu bucket private bằng 400/404. Cần kiểm tra thật bằng verify:cloud --write; lỗi 500 vẫn khiến kiểm tra thất bại.
+
+[Báo cáo sau sửa](../docs/implementation/evidence/2026-12-09/full-audit-fix-verification/index.html). Không chạy lại migration đã có trong ledger.
