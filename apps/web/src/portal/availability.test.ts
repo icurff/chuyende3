@@ -102,3 +102,26 @@ describe('catalog and calendar availability', () => {
     expect(created.request.status).toBe('pending');
   });
 });
+
+describe('same-day and facility booking boundaries', () => {
+  it('uses Vietnam time and requires an active facility', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-04T02:00:00Z'));
+    expect(clinicAvailable(empty, defaultCatalog, 'bs-lan', '2026-12-04', '08:00')).toBe(false);
+    expect(clinicAvailable(empty, defaultCatalog, 'bs-lan', '2026-12-04', '09:00')).toBe(false);
+    expect(clinicAvailable(empty, defaultCatalog, 'bs-lan', '2026-12-04', '09:30')).toBe(true);
+    const closed = defaultCatalog.map((c) =>
+      c.id === 'an-tam-center' ? { ...c, data: { ...c.data, active: false } } : c,
+    );
+    expect(clinicAvailable(empty, closed, 'bs-lan', '2026-12-05', '08:00')).toBe(false);
+    expect(
+      clinicAvailable(
+        empty,
+        defaultCatalog.filter((c) => c.id !== 'an-tam-center'),
+        'bs-lan',
+        '2026-12-05',
+        '08:00',
+      ),
+    ).toBe(false);
+  });
+});

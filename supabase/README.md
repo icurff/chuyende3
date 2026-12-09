@@ -1,6 +1,6 @@
 # Kết nối Supabase cho Healthcare Portal
 
-Repository đã có client, migration, seed và kiểm tra SQL cục bộ. Chưa có cấu hình Supabase hosted được nhóm kiểm chứng trong thông tin hiện có.
+Repository đã có client, migration, seed và kiểm tra SQL cục bộ. Project nhóm đã có cấu hình hosted và các ca QA được kiểm chứng; chưa nghiệm thu toàn bộ AC/UAT.
 
 Kiến trúc hiện hành: **React/Vite → Supabase Auth + Data API/RPC + PostgreSQL/RLS + Realtime + Storage riêng tư**. Supabase đã có PostgreSQL, không cần dựng một database rời cho luồng hiện tại. Node/Express hoặc Edge Functions có thể bổ sung cho dịch vụ ngoài cần giữ khóa server như thanh toán/AI; các dịch vụ đó chưa được cấu hình.
 
@@ -211,3 +211,13 @@ Nguồn kỹ thuật: [Auth](https://supabase.com/docs/guides/auth), [RLS](https
 - `probe:cloud` báo `bucketReady: null`, `storageState: unknown` khi không đủ quyền đọc metadata bucket. Kết quả này chưa xác nhận Storage sẵn sàng.
 
 Kết quả stub/local không thay cho Auth, Realtime, Storage và RLS trên project hosted.
+
+## Migration sửa lỗi runtime và phục hồi tệp
+
+`migrations/202612090006_runtime_integrity.sql` bổ sung index một self profile/owner, trigger bảo vệ lịch sử thuốc/dose và kiểm tra slot theo giờ Asia/Ho_Chi_Minh/cơ sở hoạt động. Migration kiểm tra self trùng trước khi tạo index; nếu thất bại, phải đối chiếu ID và nghiệp vụ, không tự xóa/gộp hồ sơ.
+
+Project nhóm đã áp dụng 006 qua SQL Editor và ghi ledger cùng transaction. Trước khi chạy ở môi trường khác, kiểm tra `supabase migration list --remote` và schema; không chạy lại DDL đã áp dụng. Nếu migration ledger chưa có nhưng schema đã thay đổi, xác minh từng đối tượng trước khi dùng repair.
+
+Khi lưu lab mất phản hồi, UI đối soát entry theo filePath: đã có lab thì giữ tệp và tải lại dữ liệu; chưa có thì thử dọn. Lỗi đối soát/dọn giữ trạng thái cần phục hồi và nút Kiểm tra lại tệp, không báo đã dọn thành công. Storage vẫn private.
+
+[Biên bản sửa và kiểm chứng hosted](../docs/team/VIBE-CODING-WEB-SUPABASE.md#kết-quả-sau-sửa). Tệp test, mật khẩu và khóa quản trị không đưa vào repository.

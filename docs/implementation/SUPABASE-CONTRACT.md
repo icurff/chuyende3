@@ -183,3 +183,11 @@ Publication `supabase_realtime` gồm: `portal_profiles`, `portal_catalog`, `por
 2. Cập nhật file này + test `apps/web/scripts/test-database.mjs` (hoặc test mới).
 3. PR gắn nhãn `contract`; tag TV1/TV2; ghi rõ field/enum/RPC bị ảnh hưởng.
 4. Chỉ merge khi hai FE xác nhận hoặc có người đại diện.
+
+
+## Ràng buộc sau migration 006
+
+- Một family Bản thân/owner bằng unique index, gồm thao tác tạo/sửa cạnh tranh.
+- Không xóa medicine có dose; dose không đổi medicineId/date/owner; khóa parent chống race tạo dose/xóa thuốc.
+- portal_available chặn giờ hôm nay đã qua theo Asia/Ho_Chi_Minh và cơ sở inactive/missing. Lịch sử lịch cũ được giữ.
+- Storage SDK cleanup error phải được xử lý; mất phản hồi lưu cần đối soát lab trước khi dọn tệp, không public bucket.

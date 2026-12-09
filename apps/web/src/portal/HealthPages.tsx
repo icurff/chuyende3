@@ -114,7 +114,15 @@ export function Family() {
       {editing !== undefined && (
         <EditModal
           title={editing ? 'Chỉnh sửa hồ sơ' : 'Thêm thành viên gia đình'}
-          fields={familyFields}
+          fields={familyFields.map((field) =>
+            field.name === 'relation' &&
+            entries.some(
+              (e) =>
+                e.kind === 'family' && e.id !== editing?.id && val(e, 'relation') === 'Bản thân',
+            )
+              ? { ...field, options: field.options?.filter((option) => option !== 'Bản thân') }
+              : field,
+          )}
           initial={editing?.data}
           onClose={() => setEditing(undefined)}
           onSave={(data) => saveEntry('family', data, editing ?? undefined)}
@@ -476,6 +484,12 @@ export function Medicines() {
               <button
                 className="icon-button danger"
                 aria-label="Xóa thuốc"
+                disabled={entries.some((d) => d.kind === 'dose' && val(d, 'medicineId') === e.id)}
+                title={
+                  entries.some((d) => d.kind === 'dose' && val(d, 'medicineId') === e.id)
+                    ? 'Không thể xóa thuốc đã có lịch sử sử dụng.'
+                    : 'Xóa thuốc'
+                }
                 onClick={() => {
                   if (window.confirm('Xóa thuốc khỏi tủ thuốc?'))
                     void removeEntry(e).catch((err) => setError(String(err)));
@@ -510,7 +524,11 @@ export function MedicationLog() {
     [error, setError] = useState('');
   const meds = entries.filter((e) => e.kind === 'medicine'),
     taken = entries.filter(
-      (e) => e.kind === 'dose' && val(e, 'date') === date && e.data.taken === true,
+      (e) =>
+        e.kind === 'dose' &&
+        val(e, 'date') === date &&
+        e.data.taken === true &&
+        meds.some((m) => m.id === val(e, 'medicineId')),
     );
   return (
     <>
@@ -528,12 +546,21 @@ export function MedicationLog() {
         <div>
           <span className="eyebrow">ĐÃ GHI NHẬN</span>
           <h2>
-            {taken.length}/{meds.length} lượt hôm nay
+            {taken.length}/{meds.length}{' '}
+            {date === today()
+              ? 'lượt hôm nay'
+              : 'lượt ngày ' +
+                new Intl.DateTimeFormat('vi-VN').format(new Date(date + 'T12:00:00'))}
           </h2>
         </div>
         <label>
           Ngày theo dõi
-          <input type="date" value={date} max={today()} onChange={(e) => setDate(e.target.value)} />
+          <input
+            type="date"
+            value={date}
+            max={today()}
+            onChange={(e) => e.target.value && setDate(e.target.value)}
+          />
         </label>
       </div>
       <Notice error>{error}</Notice>

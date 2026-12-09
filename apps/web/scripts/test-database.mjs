@@ -9,7 +9,10 @@ const ok = (condition, label) => {
   checks++;
   console.log('PASS ' + label);
 };
-const query = (sql, params = []) => db.query(sql, params);
+// Deterministic clock only for this isolated PGlite harness, including SQL function bodies.
+// Production migrations retain their real now() calls.
+const testClock = (sql) => sql.replace(/\bnow\(\)/g, "('2026-12-04T02:00:00Z'::timestamptz)");
+const query = (sql, params = []) => db.query(testClock(sql), params);
 const fail = async (fn, label) => {
   await assert.rejects(fn);
   checks++;
@@ -47,7 +50,7 @@ try {
   );
   const folder = new URL('../../../supabase/migrations/', import.meta.url);
   for (const name of (await readdir(folder)).filter((n) => n.endsWith('.sql')).sort()) {
-    await db.exec(await readFile(new URL(name, folder), 'utf8'));
+    await db.exec(testClock(await readFile(new URL(name, folder), 'utf8')));
     console.log('APPLIED ' + name);
   }
   await db.exec(await readFile(new URL('../../../supabase/seed.sql', import.meta.url), 'utf8'));
@@ -400,6 +403,121 @@ try {
     ),
     'first-time sender appears in clinician contacts',
   );
+
+  await as(ids.a);
+  const self = await entity('family', {
+    name: 'QA self',
+    relation: 'Bản thân',
+    birthDate: '2000-01-01',
+  });
+  ok(!!self.id, 'first self profile allowed');
+  await fail(
+    () => entity('family', { name: 'QA duplicate', relation: 'Bản thân', birthDate: '2000-01-01' }),
+    'duplicate self denied',
+  );
+  const revisedSelf = await entity('family', { ...self.data, name: 'QA self edited' }, self);
+  ok(revisedSelf.revision === 2, 'editing own self profile allowed');
+  const relative = await entity('family', {
+    name: 'QA relative',
+    relation: 'Con',
+    birthDate: '2010-01-01',
+  });
+  await fail(
+    () => entity('family', { ...relative.data, relation: 'Bản thân' }, relative),
+    'converting another family member to duplicate self denied',
+  );
+  await as(messenger);
+  ok(
+    !!(
+      await entity('family', {
+        name: 'QA independent self',
+        relation: 'Bản thân',
+        birthDate: '2000-01-01',
+      })
+    ).id,
+    'different owner can have own self',
+  );
+  await as(ids.a);
+  const medicine = await entity('medicine', { name: 'QA item', instruction: 'QA only', stock: 1 });
+  const dose = await entity('dose', { medicineId: medicine.id, date, taken: true });
+  await fail(
+    () => query('select public.portal_delete_entry($1,$2)', [medicine.id, medicine.revision]),
+    'cannot delete medicine with dose history',
+  );
+  ok(
+    (await query('select id from public.portal_entries where id=$1', [medicine.id])).rows.length ===
+      1,
+    'blocked deletion preserves medicine',
+  );
+  const secondMedicine = await entity('medicine', {
+    name: 'QA item 2',
+    instruction: 'QA only',
+    stock: 1,
+  });
+  await fail(
+    () => entity('dose', { ...dose.data, medicineId: secondMedicine.id }, dose),
+    'cannot reassign dose to another medicine',
+  );
+  await fail(
+    () => entity('dose', { ...dose.data, date: '2026-12-03' }, dose),
+    'cannot change dose history date',
+  );
+  await query('select public.portal_delete_entry($1,$2)', [
+    secondMedicine.id,
+    secondMedicine.revision,
+  ]);
+  ok(
+    (await query('select id from public.portal_entries where id=$1', [secondMedicine.id])).rows
+      .length === 0,
+    'unused medicine can be deleted',
+  );
+  await fail(
+    () =>
+      cmd({
+        type: 'create',
+        submissionId: randomUUID(),
+        input: { ...input, requestedTime: '08:00' },
+      }),
+    'past slot rejected at server',
+  );
+  await fail(
+    () =>
+      cmd({
+        type: 'create',
+        submissionId: randomUUID(),
+        input: { ...input, requestedTime: '09:00' },
+      }),
+    'current slot rejected at server',
+  );
+  ok(
+    !!(
+      await cmd({
+        type: 'create',
+        submissionId: randomUUID(),
+        input: { ...input, date: '2026-12-05', requestedTime: '08:00' },
+      })
+    ).id,
+    'future-day slot allowed',
+  );
+  await db.exec('reset role');
+  await query(
+    "update public.portal_catalog set data=jsonb_set(data,'{active}','false') where id='an-tam-center'",
+  );
+  await as(ids.a);
+  await fail(
+    () =>
+      cmd({
+        type: 'create',
+        submissionId: randomUUID(),
+        input: { ...input, requestedTime: '14:00' },
+      }),
+    'inactive facility rejected at server',
+  );
+  await db.exec('reset role');
+  await query(
+    "update public.portal_catalog set data=jsonb_set(data,'{active}','true') where id='an-tam-center'",
+  );
+
   console.log(
     JSON.stringify({
       passed: checks,

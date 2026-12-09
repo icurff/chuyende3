@@ -54,11 +54,13 @@ Phân công này dựa trên sáu lỗi đã chạy và tái hiện, thay cho da
 
 | Mã việc | Owner | Ưu tiên | Lỗi có bằng chứng | File/PR | Trạng thái |
 |---|---|---|---|---|---|
-| FE1-F01 | thuan09523 | P1 | RUN-01: tạo trùng self | HealthPages, PR #11; phối hợp BE-F01 | Chưa nhận |
-| FE1-F02 | thuan09523 | P2 | RUN-02: còn nút hủy sau tiếp đón | AppointmentPages, PR #9; RequestDetail phối hợp TV2 | Chưa nhận |
-| FE1-F03 | thuan09523 | P1/P2 | RUN-03/04: xóa thuốc mất liên kết và nhãn ngày | HealthPages, PR #14; server theo BE-F01 | Chưa nhận |
-| FE2-F01 | il2dottore | P2 | RUN-06: bỏ qua lỗi cleanup upload | staffApi.ts, staff/Clinical.tsx và regression fault injection | Chưa nhận |
-| BE-F01 | icurff | P1 | RUN-01/03: ràng buộc self và xóa thuốc có dose | Migration mới + test/contract; Issue #10/#13 | Chưa nhận |
-| BE-F02 | icurff | P1 | RUN-05: nhận slot đã qua qua RPC | portal_available bằng migration mới; Issue #7 | Chưa nhận |
+| FE1-F01 | thuan09523 | P1 | RUN-01: tạo trùng self | HealthPages, PR #11; phối hợp BE-F01 | Chờ review |
+| FE1-F02 | thuan09523 | P2 | RUN-02: còn nút hủy sau tiếp đón | AppointmentPages, PR #9; RequestDetail phối hợp TV2 | Chờ review |
+| FE1-F03 | thuan09523 | P1/P2 | RUN-03/04: xóa thuốc mất liên kết và nhãn ngày | HealthPages, PR #14; server theo BE-F01 | Chờ review |
+| FE2-F01 | il2dottore | P2 | RUN-06: bỏ qua lỗi cleanup upload | staffApi.ts, staff/Clinical.tsx và regression fault injection | Chờ review |
+| BE-F01 | icurff | P1 | RUN-01/03: ràng buộc self và xóa thuốc có dose | Migration mới + test/contract; Issue #10/#13 | Chờ review |
+| BE-F02 | icurff | P1 | RUN-05: nhận slot đã qua qua RPC | portal_available bằng migration mới; Issue #7 | Chờ review |
 
 Mỗi việc có bước tái hiện, expected/actual, đầu ra và điều kiện nhận ở file của thành viên. Không ghi Done từ việc có PR, chưa thay đổi mã tính năng trong đợt audit. Các dữ liệu thử đều là QA; self thêm đã dọn, thuốc bị xóa đã khôi phục cùng ID, tệp mồ côi đã dọn và lịch thử giờ quá khứ đã hủy.
+
+PR #19 hiện chứa bản sửa của QA/agent cho sáu lỗi, không chỉ phân công. Các mục F chuyển Chờ review theo bằng chứng hosted 8/8; chưa tính task gốc của developer là Done. Xem mục Kết quả sau sửa trong biên bản.

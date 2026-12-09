@@ -160,7 +160,7 @@ Báo chặn khi thiếu contract, quyền môi trường hoặc dữ liệu cầ
 
 ## Sửa lỗi đã tái hiện trên app — TV3
 
-Owner: **icurff**. Căn cứ: runtime UI và gọi RPC trên Supabase thật bằng các tài khoản QA. Không chỉ dựa vào kết quả PGlite; các ca thiếu ràng buộc vẫn xảy ra dù test hiện có pass.
+Owner: **icurff**. Migration 006 trong PR #19 đã được QA/agent áp dụng và kiểm chứng hosted; các việc dưới chuyển sang review/retest/contract, không chạy lại migration đã có trong ledger hoặc làm trùng bản sửa. Căn cứ: runtime UI và gọi RPC trên Supabase thật bằng các tài khoản QA. Không chỉ dựa vào kết quả PGlite; các ca thiếu ràng buộc vẫn xảy ra dù test hiện có pass.
 
 ### BE-F01 — RUN-01/RUN-03: bảo vệ self profile và lịch sử thuốc (P1)
 

@@ -17,10 +17,12 @@ export default defineConfig({
     { name: 'mobile', use: { viewport: { width: 375, height: 900 } } },
   ],
   webServer: {
-    command: 'node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5174 --strictPort',
+    command:
+      'node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5174 --strictPort --bypass-lock',
     url: 'http://127.0.0.1:5174',
     // E2E luôn chạy ở chế độ fixture, kể cả khi .env.local đang trỏ Supabase hosted.
     // Cổng riêng 5174 để không dùng nhầm dev server đang mở ở 5173.
+    // Vite command lock must allow this separate test instance beside the interactive app.
     env: {
       VITE_SUPABASE_URL: '',
       VITE_SUPABASE_PUBLISHABLE_KEY: '',

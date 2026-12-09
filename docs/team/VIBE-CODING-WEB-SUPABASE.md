@@ -128,3 +128,22 @@ Estimate và lịch Sprint do nhóm thống nhất sau khi nhận việc. Nếu 
 TV1/TV2/TV3 có thể bắt đầu song song. TV3 làm tuần tự các thay đổi cùng function/migration; TV1 không tự sửa RPC/provider, TV2 giữ staffApi/Clinical. Các task patient khác vẫn có PR Draft nhưng không phải lỗi mới được suy đoán từ lượt audit này.
 
 Chi tiết nhận việc: cuối [TV1](member-01-patient-web.md), [TV2](member-02-clinical-web.md), [TV3](member-03-supabase.md). Các mục F là công việc con của 38 task gốc, không tự cộng tiến độ Done.
+
+### Kết quả sau sửa
+
+Các bản sửa trong PR #19 đã được người phụ trách QA/agent thực hiện theo yêu cầu, không ghi thành đóng góp đã hoàn thành của ba developer. Các nhiệm vụ bên trên giữ làm bản tái hiện và tiêu chí review.
+
+- RUN-01: UI không cho tạo thêm Bản thân; index duy nhất bảo vệ cả RPC và các request đồng thời.
+- RUN-02: danh sách lịch và modal hủy khóa theo check-in/record/ngày; backend vẫn giữ chặn hủy.
+- RUN-03: UI/local adapter/server không xóa thuốc có dose; trigger khóa parent medicine để tránh race; dose không đổi medicineId/ngày. Overview chỉ đếm dose của thuốc hiện có.
+- RUN-04: nhãn theo ngày đã chọn, không ghi hôm nay khi xem ngày khác.
+- RUN-05: client/server dùng giờ Việt Nam, chặn slot đã qua/bằng giờ hiện tại và cơ sở không hoạt động/không tồn tại.
+- RUN-06: kiểm tra lỗi SDK khi dọn tệp; đối soát lab trước cleanup; giữ trạng thái chưa rõ, khóa lưu/đóng và có nút kiểm tra lại. Nếu lab đã commit thì giữ tệp, không tạo bản sao.
+
+Migration `202612090006_runtime_integrity.sql` đã áp dụng trên project nhóm sau preflight không có owner trùng self; index, trigger và ledger được xác nhận qua SQL Editor. Không sửa migration 001–005, không xóa/gộp dữ liệu cũ.
+
+Bằng chứng sau sửa: [results.json](../implementation/evidence/2026-12-09/runtime-fix-verification/results.json), gồm sáu ca RUN và hai ca bổ sung lost-save-response/dose-delete-race, **8/8 pass trên hosted**. Kiểm tra xóa tệp đối chiếu metadata Storage; không dùng riêng phản hồi tải tệp có thể còn cache để kết luận object còn tồn tại.
+
+Kiểm tra cục bộ: build pass, 36 unit test, 63 SQL/RLS test PGlite, 12 test script cloud pass. E2E: 33 ca hiện có pass ở lượt đầy đủ; ba ca mới đã pass khi chạy lại sau khi sửa kỳ vọng định dạng ngày 03/12 thành 3/12. Tổng 36 ca có kết quả pass, chưa thay thế toàn bộ UAT. Đồng hồ cố định chỉ được dùng trong harness SQL cục bộ, không đưa vào migration production.
+
+Các dữ liệu/phiếu/tệp có nhãn QA của ca thành công được giữ để review. Đợt này không kết luận mọi PR patient Draft hoặc toàn bộ học phần đã nghiệm thu.

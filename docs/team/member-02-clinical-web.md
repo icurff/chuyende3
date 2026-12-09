@@ -140,7 +140,7 @@ Báo chặn khi thiếu contract, quyền môi trường hoặc dữ liệu cầ
 
 ## Sửa lỗi đã tái hiện trên app — TV2
 
-Owner: **il2dottore**. Luồng QR/check-in → gọi khám → lưu phiếu → patient đọc đã pass trên hosted trong lượt audit. Không giao sửa lại luồng đó khi chưa có lỗi; việc cần sửa cụ thể là RUN-06.
+Owner: **il2dottore**. RUN-06 đã được QA/agent sửa trong PR #19 và kiểm chứng phục hồi/retry/mất phản hồi trên hosted; phần việc hiện là review/retest, không tạo bản sửa trùng. Luồng QR/check-in → gọi khám → lưu phiếu → patient đọc đã pass trên hosted trong lượt audit. Không giao sửa lại luồng đó khi chưa có lỗi; việc cần sửa cụ thể là RUN-06.
 
 ### FE2-F01 — RUN-06: lỗi dọn tệp bị bỏ qua (P2)
 

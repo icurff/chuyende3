@@ -390,6 +390,18 @@ export function PortalProvider({ children }: { children: ReactNode }) {
       throw Error('Chỉ bác sĩ được cập nhật hồ sơ chuyên môn.');
     if (kind === 'checkin' && !['reception', 'admin', 'doctor'].includes(state.profile.role))
       throw Error('Không có quyền tiếp nhận.');
+    if (
+      kind === 'family' &&
+      data.relation === 'Bản thân' &&
+      state.entries.some(
+        (e) =>
+          e.kind === 'family' &&
+          e.ownerId === entity.ownerId &&
+          e.id !== entity.id &&
+          e.data.relation === 'Bản thân',
+      )
+    )
+      throw Error('Mỗi tài khoản chỉ có một hồ sơ Bản thân.');
     if (kind === 'record' || kind === 'lab') {
       const request = state.db.requests.find((r) => r.id === String(data.requestId));
       if (
@@ -450,6 +462,11 @@ export function PortalProvider({ children }: { children: ReactNode }) {
       throw Error('Không được xóa dữ liệu này.');
     const current = state.entries.find((e) => e.id === entry.id);
     if (current?.revision !== entry.revision) throw Error('Dữ liệu đã thay đổi.');
+    if (
+      entry.kind === 'medicine' &&
+      state.entries.some((e) => e.kind === 'dose' && val(e, 'medicineId') === entry.id)
+    )
+      throw Error('Không thể xóa thuốc đã có lịch sử sử dụng.');
     persist({ ...state, entries: state.entries.filter((e) => e.id !== entry.id) });
   };
   const saveCatalog = async (item: CatalogItem) => {

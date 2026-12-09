@@ -9,6 +9,15 @@ export function clinicAvailable(
 ) {
   const doctor = catalog.find((c) => c.kind === 'doctor' && c.id === doctorId);
   if (!doctor || doctor.data.active === false || date < today()) return false;
+  const facility = catalog.find((c) => c.kind === 'facility' && c.id === val(doctor, 'facilityId'));
+  if (!facility || facility.data.active === false) return false;
+  const clock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(new Date());
+  if (date === today() && time <= clock) return false;
   const days = val(doctor, 'workingDays', '1,2,3,4,5,6') || '1,2,3,4,5,6';
   const day = new Date(date + 'T12:00:00Z').getUTCDay().toString();
   if (
