@@ -1,0 +1,74 @@
+[
+  {
+    "ids": [
+      "DEEP-BOOKING-UNKNOWN-DOCTOR"
+    ],
+    "title": "URL có mã bác sĩ không tồn tại vẫn hiển thị một bác sĩ khác",
+    "priority": "P2",
+    "source": "apps/web/src/pages/Booking.tsx:49",
+    "steps": "Đăng nhập QA A, mở /dat-lich?doctor=qa-does-not-exist.",
+    "expected": "Báo mã bác sĩ không hợp lệ hoặc yêu cầu chọn lại; không tự hiển thị bác sĩ khác.",
+    "risk": "Thông tin tóm tắt không khớp doctorId trong URL/form. Chưa ghi nhận đặt lịch nhầm; bài thử chỉ mở trang, không gửi yêu cầu.",
+    "proposal": "Kiểm tra tham số doctor khi dữ liệu đã tải; xử lý rõ bác sĩ không tồn tại/tạm dừng, đồng bộ giá trị được hiển thị và giá trị gửi.",
+    "id": "ROUND02-01",
+    "status": "confirmed-open",
+    "environment": "Browser/hosted Supabase",
+    "evidence": [
+      "DEEP-BOOKING-UNKNOWN-DOCTOR.png"
+    ]
+  },
+  {
+    "ids": [
+      "DEEP-BOOKING-UNKNOWN-FAMILY"
+    ],
+    "title": "URL có mã người thân không tồn tại tự chuyển sang đặt cho chính mình",
+    "priority": "P2",
+    "source": "apps/web/src/pages/Booking.tsx:23",
+    "steps": "Đăng nhập QA A, mở /dat-lich?member=<UUID không tồn tại>.",
+    "expected": "Báo hồ sơ không còn tồn tại/không thuộc quyền truy cập và yêu cầu chọn lại.",
+    "risk": "Đường dẫn cũ hoặc hồ sơ đã xóa bị đổi đối tượng khám một cách âm thầm. Bài thử không gửi lịch mới.",
+    "proposal": "Phân biệt không truyền member với truyền một member không hợp lệ; giữ thông báo lỗi cho đến khi chọn hồ sơ hợp lệ.",
+    "id": "ROUND02-02",
+    "status": "confirmed-open",
+    "environment": "Browser/hosted Supabase",
+    "evidence": [
+      "DEEP-BOOKING-UNKNOWN-FAMILY.png"
+    ]
+  },
+  {
+    "ids": [
+      "DEEP-FAMILY-REQUIRED-BIRTHDATE"
+    ],
+    "title": "RPC cho lưu hồ sơ gia đình thiếu ngày sinh bắt buộc trên form",
+    "priority": "P2",
+    "source": "supabase/migrations/202612040003_entities.sql:45",
+    "steps": "Gọi portal_save_entry bằng QA A, kind=family, data có name/relation nhưng không có birthDate.",
+    "expected": "Nếu ngày sinh là bắt buộc theo form, server phải từ chối payload thiếu; nếu cho phép chưa biết ngày sinh, phải thống nhất UI và hợp đồng.",
+    "risk": "Validation UI và API không nhất quán; dữ liệu hồ sơ có thể thiếu trường mà giao diện yêu cầu. Hồ sơ QA thiếu ngày đã được đăng ký dọn sau thử.",
+    "proposal": "Chốt quy tắc trường bắt buộc và áp dụng cùng điều kiện cho frontend/RPC; kiểm tra cả key thiếu, null, chuỗi trống và ngày sai.",
+    "id": "ROUND02-03",
+    "status": "confirmed-open",
+    "environment": "Hosted Supabase RPC",
+    "evidence": []
+  },
+  {
+    "ids": [
+      "DOSE-MISSING-DATE",
+      "DOSE-NONCANONICAL-DATE"
+    ],
+    "title": "SQL nhật ký thuốc nhận ngày bị thiếu hoặc không đúng dạng ISO",
+    "priority": "P2",
+    "source": "supabase/migrations/202612040003_entities.sql:51; supabase/migrations/202612040001_portal_core.sql:68",
+    "steps": "Trong PGlite cô lập với đủ bảy migrations, tạo medicine QA hợp lệ rồi lưu dose thiếu date hoặc date=2026-12-4.",
+    "expected": "Ngày bắt buộc, đúng YYYY-MM-DD, tồn tại và không ở tương lai; mỗi thuốc/ngày có một bản ghi chuẩn.",
+    "risk": "Ngày thiếu tạo index key NULL; ngày không chuẩn không khớp bộ lọc ngày của UI và có thể phá ý nghĩa duy nhất theo ngày. Hai probe chỉ chạy trong database cô lập, không ghi dose lỗi vào hosted.",
+    "proposal": "Bổ sung ràng buộc ngày bắt buộc/chuẩn ISO ở server và kiểm tra dữ liệu cũ trước migration; không tự sửa ngày của lịch sử thật.",
+    "id": "ROUND02-04",
+    "status": "confirmed-open",
+    "environment": "Isolated PGlite; not a hosted API mutation",
+    "evidence": [
+      "isolated-sql-probes.json",
+      "isolated-dose-reproduction.sql"
+    ]
+  }
+]

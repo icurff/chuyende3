@@ -69,3 +69,10 @@ PR #19 hiện chứa bản sửa của QA/agent cho sáu lỗi, không chỉ ph�
 ## Kiểm tra toàn bộ sau đợt sửa tiếp theo
 
 QA/agent đã sửa 11 lỗi trong đợt kiểm tra toàn bộ; trạng thái **Chờ review**, không tự tính task gốc của TV1/TV2/TV3 là Done. Bản sửa có migration 007 và kiểm tra hồi quy. [Báo cáo sau sửa](../implementation/evidence/2026-12-09/full-audit-fix-verification/index.html) ghi 42/42 E2E, 84/84 SQL/RLS, 285/285 lượt trang/quyền và 44 kịch bản hosted đạt; luồng email còn chờ xác nhận thư đến. Nhóm review các mục theo ID QA-FULL-01..11 và đối chiếu 84 AC trước nghiệm thu.
+
+
+## Kiểm tra độc lập mở rộng
+
+[Báo cáo lần 2](../implementation/evidence/2026-12-09/audit-round-02/index.html) ghi nhận 4 nhóm lỗi mới ROUND02-01..04: tham số bác sĩ sai bị thay bằng bác sĩ khác; tham số người thân sai chuyển sang tự đặt; RPC family nhận thiếu ngày sinh; SQL dose nhận ngày thiếu/không đúng ISO. Ba ca đầu được tái hiện trên browser/hosted, hai probe dose chạy PostgreSQL cô lập. Các lỗi này **chưa sửa/chưa nhận**, không được tính Done từ kết quả CI xanh.
+
+11 lỗi trước vẫn qua hồi quy; 42 E2E và 285 lượt trang/quyền đều đạt. Lượt mở rộng có 55 kịch bản hosted: 51 đạt, 3 lỗi, 1 luồng email chưa trọn vẹn. Nhóm cần xử lý các điều kiện biên trên và bổ sung kiểm tra tương ứng trước nghiệm thu đầy đủ.
