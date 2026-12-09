@@ -137,3 +137,35 @@ Task/Story/AC → file và thay đổi → cách chạy/tài khoản QA → expe
 Báo chặn khi thiếu contract, quyền môi trường hoặc dữ liệu cần thiết. Không tự đổi enum/RPC/schema dùng chung; gửi thay đổi cùng phần ảnh hưởng cho các thành viên liên quan.
 
 [Phân công chung](VIBE-CODING-WEB-SUPABASE.md) · [Product Backlog](../product-requirements/PRODUCT-BACKLOG.md).
+
+## Đợt sửa lỗi và bàn giao tiếp theo — TV2
+
+Owner: **il2dottore**. FE2-02 đến FE2-12 đã có mã trong PR #2; trọng tâm hiện tại là kiểm chứng hosted và sửa lỗi được tái hiện. FE2-01 nghiên cứu người thật vẫn chưa có bằng chứng.
+
+### FE2-F01 — Ghép luồng chuyên môn trên Supabase thật (P1)
+
+- Dùng patient A, reception và doctor ở các phiên trình duyệt tách biệt: tạo yêu cầu → đề nghị đổi → phản hồi → lễ tân xác nhận → QR → tiếp đón → gọi khám → lưu phiếu/tệp → patient đọc.
+- Tạo lịch QA đúng ngày thử nếu cần tiếp đón. Lịch mẫu được seed trước đó không tự đổi ngày; không sửa trực tiếp ngày của lịch cũ để vượt quy tắc.
+- Kiểm tra doctor chưa liên kết/không được phân công, mã QR lạ/hủy/sai ngày, trùng check-in; lễ tân không thấy nội dung phiếu hoặc tệp lâm sàng.
+- File: portal/staff/*, StaffPages, staffApi và các ca E2E liên quan. RPC/role/policy do TV3 xử lý; không đổi contract một phía.
+- Đầu ra: bảng bước/expected/actual theo mã QA, ảnh/log đã loại bí mật, PR sửa lỗi nếu có.
+- Đạt khi: toàn bộ luồng chạy bằng role thật; lỗi lưu không báo thành công, không dùng mock/local thay kết quả cloud.
+
+### FE2-F02 — Hai phiên làm việc và thao tác lỗi (P1)
+
+- Hai lễ tân mở cùng một yêu cầu: modal giữ revision lúc mở; nếu phiên khác thay đổi thì phải tải lại, không chốt dữ liệu cũ.
+- Phối hợp BE-F04 cho hai yêu cầu cùng slot, hai admin cùng sửa catalog và sửa role đã thay đổi. Không tự coi PGlite là kiểm thử đa kết nối.
+- Thử bấm lặp, mất mạng, popup bị chặn, upload/lưu lab thất bại; không để tệp mồ côi hoặc hiển thị thành công giả.
+- File do TV2 giữ: RequestDetail, staffApi, portal/staff/*, AdminUsers. Provider/migration do TV3 giữ.
+- Đầu ra: ca hai phiên, PR sửa nếu phát hiện lỗi và log trạng thái trước/sau.
+- Đạt khi: stale/conflict/denied có thông báo phù hợp; dữ liệu lịch sử và lượt của người khác không bị ghi đè. Ca đã đúng thì bổ sung bằng chứng, không tạo sửa mã cho đủ task.
+
+### FE2-F03 — Rà UI chung và ghép thay đổi patient (P2)
+
+- Rà chữ/badge nhỏ, độ tương phản, focus/dialog, menu mobile và lỗi tràn ở 375/768/1440px. Thống nhất typography/token với TV1 trước khi đổi hàng loạt.
+- Giữ owner Shell.tsx, RequestDetail.tsx, ui/style/token chung; chốt người sửa Shell của PR #16 với TV1 để không có hai nhánh cùng thay cùng đoạn.
+- Kiểm tra vai trò thực: menu/route đúng patient/reception/doctor/admin; guard UI không thay RLS.
+- Đầu ra: ảnh trước/sau, danh sách component ảnh hưởng, PR nhỏ và cập nhật member-02-handoff.md.
+- Đạt khi: desktop/mobile dùng được, bàn phím/focus rõ, không làm hỏng màn patient; phần chưa kiểm tra screen reader/zoom phải ghi rõ.
+
+Bắt đầu ngay: FE2-F01 và rà FE2-F03. FE2-F02 phối hợp TV3 khi có migration/ca cạnh tranh; không cần chờ TV1 merge toàn bộ PR mới thử luồng đang có trên main.

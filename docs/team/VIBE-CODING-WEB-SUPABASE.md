@@ -4,7 +4,7 @@
 
 Healthcare Portal là sản phẩm web cuối kỳ cho bốn vai trò. Frontend dùng React/TypeScript/Vite; backend dùng Supabase Auth/PostgreSQL/RLS/RPC/Storage/Realtime. Research, Design, PRD và mã nguồn phải cùng tham chiếu [lộ trình](../PROJECT-ROADMAP.md), [PRD](../product-requirements/PRD.md) và [Design System](../design-prototype/DESIGN.md).
 
-Bản nền đã có các màn và test cục bộ. Chưa có project Supabase được cấu hình/kiểm chứng hosted. Công việc được giao là nhận trách nhiệm phần tương ứng, review/hoàn thiện/tích hợp và bàn giao bằng chứng, không chỉ chạy lại rồi coi mọi AC đã hoàn tất.
+Bản nền đã có các màn và test cục bộ. Project Supabase, danh mục và tài khoản QA đã được cấu hình; một số luồng đã được kiểm chứng trên hosted, nhưng chưa nghiệm thu toàn bộ AC. Công việc được giao là nhận trách nhiệm phần tương ứng, review/hoàn thiện/tích hợp và bàn giao bằng chứng, không chỉ chạy lại rồi coi mọi AC đã hoàn tất.
 
 ## Phân chia
 
@@ -50,3 +50,32 @@ Chặng không quy định số ngày/tuần. Task backend quyền, lỗi và re
 Chạy build và test phù hợp với thay đổi. Với luồng chung, thử hai tài khoản/trình duyệt trên hosted; với quyền, thử cả gọi trực tiếp; với lỗi, kiểm tra dữ liệu và sự kiện sau thất bại. Không biến số test thành số người nghiên cứu hoặc báo toàn bộ PRD Done.
 
 Estimate và lịch Sprint do nhóm thống nhất sau khi nhận việc. Nếu bị chặn, ghi nguyên nhân, ai cần hỗ trợ và việc độc lập có thể làm tiếp. Không tạo thay đổi code chỉ để tăng số commit.
+
+## Việc bắt đầu tiếp theo
+
+Phân công chi tiết nằm ở cuối file của từng thành viên. Đây là các bước sửa lỗi/hoàn tất task gốc, không tự tăng số task Done.
+
+| Người | Bắt đầu ngay | Tiếp theo | Điều kiện bàn giao |
+|---|---|---|---|
+| TV1 — thuan09523 | FE1-F01: cập nhật và tự test PR #5/#6; FE1-F02: hoàn thiện PR #12/#15 | PR #8/#11 sau BE-F01; PR #14 sau BE-F02; FE1-F03 visual/Auth và PR #16 | Từng PR nhỏ hết conflict, có test thực thi và bằng chứng theo AC |
+| TV2 — il2dottore | FE2-F01: luồng chuyên môn trên hosted; FE2-F03: typography, badge, focus/UI chung | FE2-F02: stale, hai phiên, upload/lưu lỗi cùng TV3 | Ảnh/log role thật, dữ liệu đúng lượt và ca bị từ chối; sửa lỗi tái hiện được |
+| TV3 — icurff | BE-F01: Issue #7/#10; BE-F03: probe bucket private và kiểm tra kết nối | BE-F02: Issue #13; BE-F04: ghép luồng và race/redirect/deploy smoke | Migration mới, SQL test + RPC hosted; contract/runbook và bằng chứng allowed/denied |
+| Bạn — QA/sửa lỗi | Review từng bản bàn giao, tái hiện bug và xác nhận AC | Retest bản sửa và quyết định merge | Không nhận toàn bộ task Done chỉ từ số test hoặc có PR |
+
+### Phụ thuộc và quyền sửa file
+
+- Ba người bắt đầu song song trên phạm vi riêng. TV1 không cần chờ backend để sửa UI/test fixture; chỉ chờ để nghiệm thu ràng buộc server.
+- TV3 xử lý BE-F01 → BE-F02 tuần tự vì cùng thay portal_save_entry. Không sửa migration đã áp dụng; kiểm tra dữ liệu cũ trước constraint mới.
+- TV2 giữ Shell, RequestDetail, ui/style/token chung. TV1 thống nhất phần Shell của PR #16 với TV2 trước khi cùng sửa.
+- TV3 giữ PortalProvider, Supabase/RPC/policy và contract. Nếu TV1/TV2 cần thay adapter chung, ghi yêu cầu payload/error trước.
+- Không lấy các PR đang Draft làm dependency ngầm. Mỗi PR cập nhật main, ghi dependency và giải quyết conflict tracker mà không làm mất nhiệm vụ của người khác.
+- Tài khoản/mật khẩu QA và env giữ ở local/kênh riêng, không dán vào GitHub. Nếu thử check-in, tạo lịch QA đúng ngày thử; lịch seed cũ không tự đổi ngày.
+
+### Điểm kiểm tra hiện tại
+
+- Main fa72a63: build pass, 31 unit test và 49 SQL/RLS test cục bộ pass.
+- Smoke web local với Supabase thật: lịch (3 đang theo dõi, 1 đã có hồ sơ), gia đình (2 hồ sơ patient A), phiếu, kết quả/signed URL và hội thoại hiển thị; không có pageerror trong lượt thử.
+- Kết quả read-only hosted gần nhất: 17 kiểm tra Auth/role/visibility pass. Ca Realtime riêng đã nhận một sự kiện preference; chưa thay kiểm thử hai trình duyệt hoặc toàn bộ Realtime.
+- CI Web checks và Vercel deployment của main đã success; cần tiếp tục smoke URL deploy và Auth/email, không còn ghi chặn là chưa có deployment.
+- probe:cloud vẫn exit 1 do phân loại bucket private như missing; BE-F03 xử lý. Production build có cảnh báo chunk lớn; ưu tiên đúng dữ liệu/quyền trước tối ưu.
+- Các issue #7/#10/#13 vẫn mở. Test hiện có pass không có nghĩa đã kiểm tra được các quy tắc còn thiếu.

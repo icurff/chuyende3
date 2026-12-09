@@ -137,3 +137,37 @@ Task/Story/AC → file và thay đổi → cách chạy/tài khoản QA → expe
 Báo chặn khi thiếu contract, quyền môi trường hoặc dữ liệu cần thiết. Không tự đổi enum/RPC/schema dùng chung; gửi thay đổi cùng phần ảnh hưởng cho các thành viên liên quan.
 
 [Phân công chung](VIBE-CODING-WEB-SUPABASE.md) · [Product Backlog](../product-requirements/PRODUCT-BACKLOG.md).
+
+## Đợt sửa lỗi và bàn giao tiếp theo — TV1
+
+Owner: **thuan09523**. Các mục dưới đây hoàn thiện task FE1 đang có; không tính là tính năng mới hoặc tự cộng vào số task đã hoàn tất. Mã trên main đã qua smoke test hosted, nhưng mã trong 10 PR Draft chưa được kiểm chứng bởi kết quả đó.
+
+### FE1-F01 — Đưa các PR patient về trạng thái có thể review (P1)
+
+- Bắt đầu: cập nhật từng nhánh từ main mới nhất; giữ phần cập nhật tracker của các thành viên khác khi xử lý conflict. Không gộp cả 10 PR vào một PR lớn.
+- Làm trước: PR #5 Auth và #6 danh mục. PR #12 tệp kết quả và #15 chat có thể làm tiếp độc lập với migration mới.
+- PR #8 booking chờ BE-F01; PR #11 gia đình chờ BE-F01; PR #14 thuốc chờ BE-F02 để nghiệm thu server. Trong lúc chờ vẫn sửa UI và chạy fixture.
+- PR #9 lịch/QR cần thử khóa hủy sau tiếp đón bằng tài khoản thật. PR #16 tích hợp/điều hướng làm sau các luồng liên quan. PR #4 kết luận visual QA sau khi có ảnh.
+- File: các màn patient hiện có; không tự sửa RPC, PortalProvider hoặc file chung của TV2.
+- Đầu ra: danh sách từng PR, main đã tích hợp, lỗi đã sửa, log build/test phù hợp và ảnh theo luồng. Chỉ chuyển Ready sau khi có kết quả thực thi.
+- Đạt khi: các PR không còn conflict, không mất sửa lỗi từ main/PR #17, các ca mới của từng PR thực sự chạy; các phụ thuộc backend còn mở được ghi rõ.
+
+### FE1-F02 — Ca lỗi bất đồng bộ của tệp và hội thoại (P2)
+
+- Tiếp tục trong PR #12 và #15, không mở lại bản sao của cùng tính năng.
+- Tệp: bấm A rồi B nhanh; response A đến muộn không ghi đè B; lỗi/hết hạn signed URL có trạng thái tải, lỗi và thử lại.
+- Chat: đổi hội thoại khi đang gửi không làm mất hoặc chuyển sai nội dung; gửi lặp, lỗi mạng, tải lại và đổi tài khoản không lẫn dữ liệu.
+- Dùng patient A + doctor để thử gửi/nhận; patient B phải không đọc được hội thoại không liên quan. Chỉ dùng thông điệp có nhãn QA.
+- File: HealthPages.tsx, CommunicationPages.tsx và E2E của đúng luồng. Nếu cần đổi adapter/provider, gửi yêu cầu cụ thể cho TV3.
+- Đầu ra: bước tái hiện, sửa lỗi nếu có, ca kiểm thử và bằng chứng hai tài khoản.
+- Đạt khi: kết quả đúng người, đúng tệp và đúng hội thoại ngay cả khi response đến khác thứ tự; không giả lập câu trả lời bác sĩ.
+
+### FE1-F03 — Hoàn tất visual/accessibility và Auth (P2)
+
+- Kiểm tra 375/768/1440px: lịch hẹn, booking, gia đình, hồ sơ, kết quả và tin nhắn; lưu ảnh/log và các trạng thái trống/lỗi/loading.
+- Thử bàn phím, focus, zoom 200%, nhãn input; ghi riêng việc screen reader chưa thực hiện nếu chưa có bằng chứng.
+- Phối hợp TV3 thử đăng ký/xác nhận email/reset trên môi trường đã cấu hình. Đăng nhập QA đã pass không thay cho email thực nhận.
+- TV2 giữ Shell, RequestDetail và style/token chung. Phần sửa Shell trong PR #16 phải bàn giao hoặc thống nhất với TV2 trước khi cùng sửa.
+- Đầu ra: cập nhật PR #4/#5/#16 và bàn giao FE1-12; không đánh dấu toàn bộ patient Done khi còn PR Draft hoặc AC thiếu bằng chứng.
+
+Bắt đầu ngay: FE1-F01 với PR #5/#6 và FE1-F02. Bàn giao từng PR nhỏ; bạn phụ trách QA sẽ review, sửa lỗi và quyết định merge.
