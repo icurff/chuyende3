@@ -135,7 +135,7 @@ def main():
         created = False
     else:
         project = api.mutate("createProjectV2", "CreateProjectV2Input",
-                    {"ownerId": viewer["id"], "repositoryId": data["repository"]["id"], "title": TITLE},
+                    {"ownerId": viewer["id"], "title": TITLE},
                     "projectV2{id url}")["projectV2"]
         # Save id immediately so a failed later step never creates a duplicate.
         index["project"] = {"id": project["id"], "url": project["url"],
@@ -215,13 +215,13 @@ def main():
         contents.add(content_id)
         added += 1
     final = load_project(api, project_id)
-    index["project"] = {"id": project_id, "url": final["url"], "owner": viewer["login"],
+    index["project"] = {**index.get("project", {}), "id": project_id, "url": final["url"], "owner": viewer["login"],
                         "status": "CONFIGURED", "private": True,
-                        "sharing": "Owner must grant team project access",
-                        "items_added_this_run": added, "group_by_status_ui_check": "REQUIRED"}
+                        "sharing": index.get("project", {}).get("sharing", "Owner must grant team project access"),
+                        "items_added_this_run": added, "group_by_status_ui_check": index.get("project", {}).get("group_by_status_ui_check", "REQUIRED")}
     INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"url": final["url"], "added": added, "configured": True,
-                      "next": "Verify board grouping and grant team Write access in Project Settings."}))
+                      "next": "Review existing team access and confirm actual Sprint dates/owners before starting work."}))
 
 if __name__ == "__main__":
     try:

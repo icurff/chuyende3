@@ -8,9 +8,23 @@
     "proposal": true
   },
   "project": {
-    "status": "BLOCKED_AUTH_SCOPE",
-    "required_scope": "project",
-    "url": null
+    "id": "PVT_kwHOCe3n6c4Bvpn7",
+    "url": "https://github.com/users/nguyenthaison2408/projects/2",
+    "owner": "nguyenthaison2408",
+    "status": "CONFIGURED",
+    "private": true,
+    "sharing": "Write granted to the three confirmed repository collaborators",
+    "items_added_this_run": 0,
+    "group_by_status_ui_check": "VERIFIED_API_STATUS",
+    "team_access": {
+      "owner": "nguyenthaison2408",
+      "write": [
+        "icurff",
+        "thuan09523",
+        "il2dottore"
+      ]
+    },
+    "verification": "docs/agile/github-project-verification.json"
   },
   "items": [
     {

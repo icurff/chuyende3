@@ -1,5 +1,7 @@
 # Bộ kết quả mô phỏng — KHÔNG PHẢI DỮ LIỆU THỰC TẾ
+
 Toàn bộ người, lời thoại, phản hồi và kết quả trong thư mục này do AI dựng để nhóm tập phân tích. Không có cuộc phỏng vấn, phiên UAT hay cuộc họp nào diễn ra từ việc tạo các file này.
+
 - [Phỏng vấn giả định](SIMULATED-INTERVIEWS.md).
 - [Phân tích giả định từ dữ liệu mô phỏng](SIMULATED-FINDINGS.md).
 - [12 kết quả tác vụ giả định](SIMULATED-UAT.csv), [phân tích UAT mô phỏng](SIMULATED-UAT-SUMMARY.md).

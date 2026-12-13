@@ -14,4 +14,4 @@ Scrum là cách nhóm xác định mục tiêu, tự quản lý công việc, ki
 
 ## Vận hành trên GitHub
 
-[Dùng GitHub Projects](GITHUB-PROJECT.md) và [12 issue Scrum](https://github.com/icurff/chuyende3/issues?q=is%3Aissue+label%3Ascrum). Project đang chờ quyền project; xem trạng thái trong [index](github-scrum-index.json). [Bộ mô phỏng](../simulation/README.md) không thay bằng chứng công việc thật.
+[Dùng GitHub Projects](GITHUB-PROJECT.md) và [12 issue Scrum](https://github.com/icurff/chuyende3/issues?q=is%3Aissue+label%3Ascrum). [Project Scrum đã hoạt động](https://github.com/users/nguyenthaison2408/projects/2/views/2), có quyền cho đúng bốn tài khoản; xem [index](github-scrum-index.json) và [verification](github-project-verification.json). [Bộ mô phỏng](../simulation/README.md) không thay bằng chứng công việc thật.

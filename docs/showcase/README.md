@@ -7,3 +7,5 @@ Tài liệu và slide đã chuẩn bị để nhóm review/rehearsal; chưa ph�
 - [Đối chiếu 36 đầu ra](../course/SYLLABUS-CHECKLIST.md).
 
 Slide tạo từ [presentation.json](presentation.json) bằng [script](../../tools/build_handover_deck.py); xem [cách dựng](../../tools/README-docs.md). Thay tên thật, người nói và ảnh phiên bản demo sau khi nhóm xác nhận. Không tự đổi phần pending thành đã hoàn thành.
+
+Khi báo cáo Agile/Scrum, mở [GitHub Project thật](https://github.com/users/nguyenthaison2408/projects/2/views/2). [Bộ mô phỏng](../simulation/README.md) chỉ minh họa cách phân tích, không là kết quả người dùng hoặc biên bản thật.

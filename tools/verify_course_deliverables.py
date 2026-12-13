@@ -48,6 +48,10 @@ def check():
     github = json.loads((ROOT / "docs/agile/github-scrum-index.json").read_text(encoding="utf-8"))
     expect(len(github["items"]) == 12, "GitHub issue index should have 12 tasks")
     expect(len({x["issue_number"] for x in github["items"]}) == 12, "Duplicate issue mapping")
+    expect(github["project"]["status"] == "CONFIGURED", "GitHub Project setup incomplete")
+    verification = json.loads((ROOT / "docs/agile/github-project-verification.json").read_text(encoding="utf-8"))
+    expect(verification["item_count"] == 16 and verification["team_access"]["collaborator_mutation_count"] == 3,
+           "Unexpected project item/access snapshot")
     slides = json.loads((ROOT / "docs/showcase/presentation.json").read_text(encoding="utf-8"))["slides"]
     deck = ROOT / "docs/showcase/Healthcare-Portal-Final.pptx"
     with zipfile.ZipFile(deck) as archive:

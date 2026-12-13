@@ -1,4 +1,5 @@
 # PHÂN TÍCH MÔ PHỎNG — không phải xác nhận giả định
+
 Nguồn duy nhất: [lời thoại hư cấu](SIMULATED-INTERVIEWS.md).
 
 | Giả định | Tín hiệu giả định thuận | Phản chứng giả định | Quyết định luyện tập |

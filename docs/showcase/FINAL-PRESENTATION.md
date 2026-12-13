@@ -32,7 +32,7 @@ Không dùng một JSON toàn cơ sở cho mọi người ghi chung. File y tế
 
 ## 8. Agile và phân công nhóm
 
-Kế hoạch hỗ trợ năm thành viên còn lại là đề xuất, không tự gán việc đã nhận. Meeting log chưa có cuộc họp được xác minh; không dựng velocity hay biên bản quá khứ.
+Mở GitHub Project https://github.com/users/nguyenthaison2408/projects/2/views/2. Chủ nguyenthaison2408, ba tài khoản icurff/thuan09523/il2dottore có Write. Bảng gồm 16 mục, chưa tự gán người hoặc Done. Nhóm cần chốt PO/SM, Sprint Goal/ngày/capacity; bảng không thay cho các sự kiện Scrum thật. Quy mô nhóm học phần trước đó và bốn tài khoản vận hành bảng là hai thông tin khác nhau.
 
 ## 9. AI Skills Kit bốn vai trò
 

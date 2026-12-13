@@ -148,20 +148,20 @@
       "subtitle": "07 · TEAM WORK",
       "points": [
         [
-          "Ba dev hiện hành",
-          "TV1 patient FE; TV2 chuyên môn/admin/UI; TV3 Supabase/tích hợp."
+          "Phân công hiện hành",
+          "TV1 patient FE; TV2 chuyên môn/admin/UI; TV3 Supabase; người phụ trách QA/sửa lỗi."
         ],
         [
-          "QA và hỗ trợ",
-          "Người phụ trách QA/sửa lỗi; các bạn còn lại nhận research/UAT/hồ sơ/demo."
+          "GitHub Projects",
+          "Bảng Scrum riêng, 12 task + 3 issue BE + PR #19; đúng bốn tài khoản có quyền."
         ],
         [
-          "Hồ sơ Scrum",
-          "Charter, Sprint Goal/backlog, DoD, mẫu ceremony, decision log."
+          "Cách vận hành",
+          "Issue có AC/phụ thuộc/evidence; Sprint Goal, PO/SM và capacity cần nhóm xác nhận."
         ]
       ],
-      "aside": "Cần nhóm xác nhận\nPO / Scrum Master\nNgười nhận việc thật\nLịch và bằng chứng họp",
-      "notes": "Kế hoạch hỗ trợ năm thành viên còn lại là đề xuất, không tự gán việc đã nhận. Meeting log chưa có cuộc họp được xác minh; không dựng velocity hay biên bản quá khứ."
+      "aside": "Bảng đã tạo thật\n15 Backlog\n1 In review\nChưa tự gán Done\nhoặc lịch họp giả",
+      "notes": "Mở GitHub Project https://github.com/users/nguyenthaison2408/projects/2/views/2. Chủ nguyenthaison2408, ba tài khoản icurff/thuan09523/il2dottore có Write. Bảng gồm 16 mục, chưa tự gán người hoặc Done. Nhóm cần chốt PO/SM, Sprint Goal/ngày/capacity; bảng không thay cho các sự kiện Scrum thật. Quy mô nhóm học phần trước đó và bốn tài khoản vận hành bảng là hai thông tin khác nhau."
     },
     {
       "title": "AI Skills Kit bốn vai trò",
