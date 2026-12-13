@@ -2,7 +2,7 @@
 
 Tài liệu này là đầu ra của **BE-01**. Mọi thay đổi enum, field, RPC, quyền hoặc lỗi phải cập nhật file này và có PR được TV1/TV2 xem trước khi merge.
 
-Trạng thái: **đề xuất từ mã hiện có**, chưa phải xác nhận hosted. Bằng chứng cloud nằm ở `docs/implementation/evidence/`.
+Trạng thái: hợp đồng đối chiếu mã hiện có; migrations 001–008 có bằng chứng hosted trong [CURRENT-STATE](../course/CURRENT-STATE.md). Không đồng nghĩa mọi AC đã nghiệm thu. Bằng chứng cloud nằm ở `docs/implementation/evidence/`.
 
 ## 1. Bảng và khóa
 

@@ -1,0 +1,108 @@
+"""Check course deliverables, provenance statuses, links and generated slide artifacts."""
+import csv
+import json
+import re
+import sys
+import zipfile
+from collections import Counter
+from pathlib import Path
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+def csv_rows(path):
+    with (ROOT / path).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+def check():
+    errors = []
+    def expect(ok, message):
+        if not ok:
+            errors.append(message)
+    syllabus = csv_rows("docs/course/SYLLABUS-CHECKLIST.csv")
+    expect(len(syllabus) == 36, "Expected 36 syllabus deliverables")
+    expect(dict(Counter(x["week"] for x in syllabus)) ==
+           {"1": 6, "2": 8, "3": 5, "4": 5, "5": 6, "6": 6}, "Unexpected weekly counts")
+    for item in syllabus:
+        expect((ROOT / item["artifact"]).exists(), "Missing syllabus artifact: " + item["artifact"])
+    ac = csv_rows("docs/product-requirements/AC-SIGNOFF.csv")
+    story_text = (ROOT / "docs/product-requirements/USER-STORIES.md").read_text(encoding="utf-8")
+    ids = re.findall(r"\*\*(US-W[0-9]{2}-AC[0-9]+):", story_text)
+    expect(len(ac) == 84 and {x["ac_id"] for x in ac} == set(ids), "AC register differs from story source")
+    expect(all(x["status"] == "NOT_SIGNED_OFF" and not x["reviewer"] for x in ac),
+           "An AC was signed without a verified reviewer")
+    scenarios = csv_rows("docs/uat/SCENARIOS.csv")
+    expect(len(scenarios) == 12 and all(x["status"] == "NOT_RUN" for x in scenarios), "UAT scenarios/status mismatch")
+    expect(not csv_rows("docs/uat/RESULTS.csv"), "Unexpected UAT participant/results")
+    expect(not csv_rows("docs/agile/MEETING-LOG.csv"), "Unexpected historical meeting records")
+    expect(len(csv_rows("docs/showcase/MEMBER-CONTRIBUTIONS.csv")) == 9, "Expected nine contribution slots")
+    manifest = json.loads((ROOT / "docs/ai-skills/manifest.json").read_text(encoding="utf-8"))
+    expect({x["role"] for x in manifest} == {"PO", "BA", "Developer", "QA"}, "Skill roles differ")
+    for item in manifest:
+        expect((ROOT / item["path"]).exists(), "Manifest path missing: " + item["path"])
+    skill_paths = sorted((ROOT / ".agents/skills").glob("healthcare-*/SKILL.md"))
+    expect(len(skill_paths) == 4, "Expected four project skills")
+    slides = json.loads((ROOT / "docs/showcase/presentation.json").read_text(encoding="utf-8"))["slides"]
+    deck = ROOT / "docs/showcase/Healthcare-Portal-Final.pptx"
+    with zipfile.ZipFile(deck) as archive:
+        page_names = [x for x in archive.namelist() if re.fullmatch(r"ppt/slides/slide[0-9]+.xml", x)]
+        notes = [x for x in archive.namelist() if re.fullmatch(r"ppt/notesSlides/notesSlide[0-9]+.xml", x)]
+        expect(len(page_names) == len(slides) == 16, "PowerPoint slide count differs")
+        expect(len(notes) == 16, "Missing speaker notes")
+    pdf = (ROOT / "docs/showcase/Healthcare-Portal-Final.pdf").read_bytes()
+    expect(len(re.findall(rb"/Type\s*/Page\b", pdf)) == 16, "PDF page count differs")
+    directories = ["docs/course", "docs/agile", "docs/ai-skills", "docs/uat",
+                   "docs/release", "docs/showcase", "tools"]
+    candidates = {path.relative_to(ROOT).as_posix()
+                  for folder in directories for path in (ROOT / folder).rglob("*") if path.is_file()}
+    candidates.update(path.relative_to(ROOT).as_posix() for path in skill_paths)
+    candidates.update(["README.md", "docs/PROJECT-MAP.md", "docs/PROJECT-ROADMAP.md",
+        "docs/implementation/README.md", "docs/implementation/SUPABASE-CONTRACT.md",
+        "docs/implementation/VERCEL-DEPLOY.md", "docs/product-requirements/PRD.md",
+        "docs/product-requirements/PRODUCT-BACKLOG.md", "docs/product-requirements/README.md",
+        "docs/product-requirements/TRACEABILITY.md", "docs/product-requirements/AC-SIGNOFF.csv",
+        "docs/research-discovery/findings/problem-statement.md",
+        "docs/research-discovery/findings/opportunity-backlog.md",
+        "docs/research-discovery/findings/business-goals-outcomes.md",
+        "docs/research-discovery/findings/opportunity-canvas.md",
+        "docs/research-discovery/findings/root-cause-hypotheses.md",
+        "docs/research-discovery/validation/fieldwork-pack.md",
+        "docs/research-discovery/prioritized-assumptions.md",
+        "docs/team/TASK-TRACKER.md", "docs/team/patient-handoff-fe1-12.md",
+        "docs/team/member-02-handoff.md"])
+    candidates = sorted(candidates)
+    checked = []
+    for relative in candidates:
+        if not relative.startswith(("docs/", "tools/", ".agents/skills/healthcare-")) and relative != "README.md":
+            continue
+        path = ROOT / relative
+        if path.suffix not in (".md", ".csv", ".json", ".py", ".mjs", ".txt", ".html"):
+            continue
+        raw = path.read_bytes()
+        expect(not raw.startswith(b"\xef\xbb\xbf"), "UTF-8 BOM: " + relative)
+        try:
+            content = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            errors.append("Invalid UTF-8: " + relative)
+            continue
+        expect("\ufffd" not in content, "Replacement character: " + relative)
+        if path.suffix == ".md":
+            for target in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", content):
+                target = target.strip("<>").split("#", 1)[0]
+                if not target or re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", target):
+                    continue
+                expect((path.parent / unquote(target)).exists(),
+                       "Broken relative link: " + relative + " -> " + target)
+        checked.append(relative)
+    result = {"kind": "document-artifact-validation", "notApplicationTestRun": True,
+              "syllabusRows": len(syllabus), "acceptanceCriteria": len(ac), "uatScenarios": len(scenarios),
+              "skills": len(skill_paths), "slides": len(slides), "pdfPages": 16,
+              "checkedTextFiles": len(checked), "errors": errors}
+    print(json.dumps(result, ensure_ascii=True, indent=2))
+    return result
+
+if __name__ == "__main__":
+    result = check()
+    if "--write-report" in sys.argv:
+        target = ROOT / "docs/course/document-validation.json"
+        target.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    raise SystemExit(bool(result["errors"]))

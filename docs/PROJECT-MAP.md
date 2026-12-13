@@ -22,3 +22,7 @@ apps/web chứa mã sản phẩm. supabase chứa schema/quyền/RPC/seed và h�
 Các đường dẫn cũ PRD-WEB-v0.3, DESIGN-WEB-v2 và VIBE-CODING-3-DEVELOPERS được giữ như chỉ dẫn tới tài liệu thống nhất. Skill vẫn ở .agents/skills; file cá nhân/bản ghi thô không công khai để ngoài Git.
 
 Không tạo hoặc di chuyển Healthcare Portal vào thư mục vku-survey. Mã đang dùng nằm trong repository này.
+
+## Hồ sơ bổ sung
+
+[36 đầu ra học phần](course/README.md) · [Agile/Scrum](agile/README.md) · [Skills Kit](ai-skills/README.md) · [UAT](uat/README.md) · [Release](release/README.md) · [Slide và showcase](showcase/README.md) · [Hiện trạng](course/CURRENT-STATE.md).

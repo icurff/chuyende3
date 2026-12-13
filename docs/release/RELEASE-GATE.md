@@ -1,0 +1,15 @@
+# Gate release — đề xuất để nhóm xác nhận
+1. Xác định SHA/URL/migration; PR được review, CI đúng SHA đạt; phân biệt main/preview.
+2. Đối chiếu và ký 84 AC bằng test case/evidence cụ thể; không ký hàng loạt theo tổng số test.
+3. Không còn lỗi mở về nhầm người, lộ dữ liệu, quyền, chốt trùng hoặc thành công giả trong phạm vi release; có defect/retest.
+4. Smoke môi trường mục tiêu hoàn tất. Recovery có evidence thư/link/đổi mật khẩu hoặc quyết định xử lý phạm vi minh bạch, không giấu lỗi.
+5. UAT phù hợp vai trò, phản chứng được review; usage/release notes khớp bản bàn giao.
+6. Dữ liệu QA/secrets được quản lý, người vận hành biết giới hạn/phục hồi.
+
+Đây là gate đề xuất, chưa được nhóm ký; bằng chứng kỹ thuật không chứng minh nhu cầu hay phù hợp vận hành y tế.
+## Đánh giá
+Có bằng chứng kỹ thuật cho 7b6c949; UAT NOT_RUN, 84 AC chưa ký, email partial, PR #19 chưa merge trong snapshot. Chưa chạy lại smoke URL release trong đợt tài liệu. **Chưa đủ cơ sở xác nhận release toàn bộ.**
+Có thể chuẩn bị trình bày học phần bằng dữ liệu giả và nêu giới hạn; không đổi nhãn thành chấp nhận dùng thực tế.
+## Mẫu quyết định
+SHA/URL: …; evidence: …; AC/gap/defect: …; quyết định/lý do: …; người có quyền: …; follow-up: ….
+Không tự điền tên/ngày ký thay nhóm.

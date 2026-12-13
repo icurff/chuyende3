@@ -1,0 +1,34 @@
+[
+  {
+    "role": "PO",
+    "name": "healthcare-po-discovery",
+    "path": ".agents/skills/healthcare-po-discovery/SKILL.md",
+    "origin": "Project-specific skill authored with agent assistance; team review pending",
+    "version": "1.0",
+    "validation": "See VALIDATION.md; author self-check, not independent user evaluation"
+  },
+  {
+    "role": "BA",
+    "name": "healthcare-ba-requirements",
+    "path": ".agents/skills/healthcare-ba-requirements/SKILL.md",
+    "origin": "Project-specific skill authored with agent assistance; team review pending",
+    "version": "1.0",
+    "validation": "See VALIDATION.md; author self-check, not independent user evaluation"
+  },
+  {
+    "role": "Developer",
+    "name": "healthcare-dev-change",
+    "path": ".agents/skills/healthcare-dev-change/SKILL.md",
+    "origin": "Project-specific skill authored with agent assistance; team review pending",
+    "version": "1.0",
+    "validation": "See VALIDATION.md; author self-check, not independent user evaluation"
+  },
+  {
+    "role": "QA",
+    "name": "healthcare-qa-evidence",
+    "path": ".agents/skills/healthcare-qa-evidence/SKILL.md",
+    "origin": "Project-specific skill authored with agent assistance; team review pending",
+    "version": "1.0",
+    "validation": "See VALIDATION.md; author self-check, not independent user evaluation"
+  }
+]

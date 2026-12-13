@@ -1,6 +1,6 @@
 # Triển khai Vercel cho Healthcare Portal
 
-Tài liệu này là phần chuẩn bị cho BE-12. Chưa có URL deploy nào được xác nhận; chỉ ghi Done sau khi smoke test trên URL thật.
+Tài liệu này là phần chuẩn bị cho BE-12. Preview check đã có success trong snapshot; URL/SHA production và smoke release vẫn cần xác nhận, xem sổ deployment ở cuối file.
 
 ## 1. Cấu hình project
 
@@ -51,3 +51,7 @@ Trong Supabase Auth → URL Configuration:
 - Chưa có UAT người dùng thật.
 - Preview deployment dùng chung project Supabase; dữ liệu QA có thể lẫn với production. Cân nhắc project riêng hoặc dọn dữ liệu trước khi trình bày.
 - Vercel chỉ host frontend; migration/Auth/Storage/Realtime vẫn nằm ở Supabase.
+
+## Hiện trạng bằng chứng triển khai
+
+[Snapshot](../course/verified-evidence.json) ghi Vercel preview check success cho PR #19. Điều này chưa xác nhận production chứa bản sửa hoặc đã smoke đúng URL. Ghi URL/SHA và kết quả tại [Deployment Register](../release/DEPLOYMENT-REGISTER.md); dùng [smoke checklist](../release/SMOKE-CHECKLIST.md) trước bàn giao.

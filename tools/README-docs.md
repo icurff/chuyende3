@@ -1,0 +1,12 @@
+# Dựng và kiểm tra hồ sơ
+Chạy từ root repo, Python 3.10+; cài dependencies vào môi trường riêng, không thêm vào frontend:
+~~~powershell
+python -m venv local-only/docs-venv
+.\local-only\docs-venv\Scripts\python.exe -m pip install -r tools/requirements-docs.txt
+.\local-only\docs-venv\Scripts\python.exe tools/build_handover_deck.py
+node tools/print_handover_deck.mjs
+python tools/verify_course_deliverables.py
+~~~
+Script ưu tiên dependencies local-only/document-tools nếu đã có; cả hai môi trường đều bị Git ignore.
+Nội dung nguồn là docs/showcase/presentation.json. PowerPoint có text chỉnh sửa và speaker notes; HTML/PDF cùng nội dung. PDF cần npm run setup và Chrome/Chromium có sẵn cho Playwright.
+Kiểm tra tài liệu không chạy lại E2E/hosted ứng dụng. Sửa nội dung phải giữ trạng thái nghiên cứu/UAT và nguồn số liệu; không đánh dấu hoàn thành hoạt động thực tế chỉ vì script pass.

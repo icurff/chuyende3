@@ -1,0 +1,13 @@
+id,cong_viec,nguoi_nhan,vai_tro_de_xuat,phu_thuoc,trang_thai,estimate_da_xac_nhan,ngay_thuc_te,dieu_kien_dong,bang_chung
+SPR-01,Review OP-01..03 và Business Goals,,PO / nhóm xác nhận,G01,Đề xuất - chưa cam kết,,,Decision có ý kiến và căn cứ,
+SPR-02,"Xác nhận Team Charter, PO/SM và người nhận việc",,Cả nhóm,G03,Đề xuất - chưa cam kết,,,Charter được nhóm duyệt,
+SPR-03,Tiếp cận và phỏng vấn người phù hợp,,Research / chưa chỉ định,G02,Đề xuất - chưa cam kết,,,"Nguồn thật, ghi giới hạn và phản chứng",
+SPR-04,Chọn môi trường/commit và chuẩn bị dữ liệu UAT,,QA + TV3,G05/G08,Đề xuất - chưa cam kết,,,Environment record và ca sẵn sàng,
+SPR-05,Thực hiện UAT theo bốn vai trò phù hợp,,QA + người tham gia thật,G05,Đề xuất - chưa cam kết,,,Session/result có mã và quyết định,
+SPR-06,Kiểm chứng email tài khoản thử,,QA + TV3,G06,Đề xuất - chưa cam kết,,,Thư/link/đổi mật khẩu thực tế hoặc blocker,
+SPR-07,Review PR #19 và đối chiếu đủ AC,,Owner story + QA,G07/G09,Đề xuất - chưa cam kết,,,"Review, AC evidence và quyết định còn mở",
+SPR-08,"Release candidate, smoke URL bàn giao",,Người quản lý repo + QA,G07/G08,Đề xuất - chưa cam kết,,,"URL/commit, smoke actual và release note",
+SPR-09,Đánh giá outcome từ dữ liệu thu được,,PO + Research,G02/G05,Đề xuất - chưa cam kết,,,Value assessment có nguồn,
+SPR-10,Mỗi thành viên xác nhận đóng góp,,9 thành viên,G10,Đề xuất - chưa cam kết,,,Evidence riêng; không ghi công agent cho người khác,
+SPR-11,Thử dùng bốn Skills Kit và review đầu ra,,PO/BA/Dev/QA được phân công,Kit hiện có,Đề xuất - chưa cam kết,,,Usage log và sửa kit nếu cần,
+SPR-12,Rehearsal và retrospective thật,,Cả nhóm,G04/G11,Đề xuất - chưa cam kết,,,"Ghi nhận, action có owner và mốc được đồng ý",

@@ -1,0 +1,13 @@
+# Hồ sơ quản lý Agile/Scrum
+
+Bộ này giúp quản lý phần việc còn lại và lưu quyết định có thật. Đợt bổ sung không tạo lại các cuộc họp/sprint quá khứ.
+
+- [Team Charter và vai trò](TEAM-CHARTER.md).
+- [Kế hoạch Sprint hoàn thiện đề xuất](SPRINT-PLAN.md).
+- [Sprint Backlog đề xuất](SPRINT-BACKLOG.csv).
+- [Cách tổ chức và mẫu biên bản](CEREMONIES.md), [sổ phiên trống](MEETING-LOG.csv).
+- [Decision Log](DECISIONS.md) — phân biệt căn cứ đã có với quyết định chờ nhóm.
+- [Definition of Ready/Done](DEFINITION-OF-DONE.md).
+- [Task Tracker triển khai hiện có](../team/TASK-TRACKER.md).
+
+Scrum là cách nhóm xác định mục tiêu, tự quản lý công việc, kiểm tra increment và thích nghi. Không coi chỉ có bảng chia việc/commit là đã tổ chức đầy đủ Scrum. Vai trò và cam kết cần được người thật xác nhận; không có estimate hoặc velocity giả.

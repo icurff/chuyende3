@@ -81,3 +81,7 @@ QA/agent đã sửa 11 lỗi trong đợt kiểm tra toàn bộ; trạng thái *
 ## Kết quả xử lý ROUND02-01..04
 
 QA/agent đã sửa bốn nhóm lỗi URL/ngày bắt buộc, thêm migration 008 và hồi quy. Trạng thái **Chờ review**, không tự tính task gốc của developer là Done. [Bằng chứng sau sửa](../implementation/evidence/2026-12-09/round-02-fix-verification/index.html): 51/51 E2E, 115/115 SQL/RLS, 40/40 unit, 22/22 cloud thật, 285/285 lượt trang/quyền; 57 kịch bản hosted đạt, email còn chưa trọn luồng. Migration đã áp dụng lên hosted; preflight không thấy ngày sai và không sửa ngày lịch sử.
+
+## Chặng hoàn tất hồ sơ học phần
+
+Các task cũ giữ trạng thái/nguồn ban đầu, không tự đổi Done theo commit của agent. Nhận việc tiếp theo tại [Sprint Backlog](../agile/SPRINT-BACKLOG.csv), ghi người nhận thật; ưu tiên [Open Actions](../course/OPEN-ACTIONS.md). Nhóm 9 người, ba dev + QA; năm bạn còn lại có thể nhận research/UAT/hồ sơ/demo theo đề xuất trong Team Charter, không mặc định đã nhận.

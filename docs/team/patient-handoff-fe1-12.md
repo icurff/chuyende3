@@ -1,5 +1,7 @@
 # FE1-12 — Hướng dẫn, giới hạn sản phẩm và bàn giao patient
 
+> Hồ sơ bàn giao tại thời điểm gốc. Hiện trạng cloud/test xem [CURRENT-STATE](../course/CURRENT-STATE.md); không tự suy toàn bộ task thành Done hoặc gán commit agent cho thành viên.
+
 ## 1. Cập nhật nội dung trợ giúp
 
 FAQ được bổ sung các câu trả lời về:

@@ -4,7 +4,7 @@
 
 ## Trạng thái chung
 
-Có mã frontend/nền Supabase và kết quả local. Chưa có project hosted được xác minh; chưa gán tên người nhận, estimate hoặc lịch Sprint. Cột Done phải do nhóm/QA ghi theo AC và bằng chứng, không suy từ tài liệu này.
+Có mã và bằng chứng local/hosted tại [CURRENT-STATE](../course/CURRENT-STATE.md). [Sprint bổ sung](../agile/SPRINT-PLAN.md) là đề xuất, chưa phải lịch/estimate nhóm đã nhận. Cột Done phải do nhóm/QA ghi theo AC và bằng chứng, không suy từ tài liệu này.
 
 | Epic | Story | Ưu tiên | Owner chính / phối hợp | Phụ thuộc và đầu ra |
 |---|---|---|---|---|

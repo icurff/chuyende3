@@ -1,0 +1,12 @@
+{
+  "kind": "document-artifact-validation",
+  "notApplicationTestRun": true,
+  "syllabusRows": 36,
+  "acceptanceCriteria": 84,
+  "uatScenarios": 12,
+  "skills": 4,
+  "slides": 16,
+  "pdfPages": 16,
+  "checkedTextFiles": 76,
+  "errors": []
+}
