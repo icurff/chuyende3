@@ -108,7 +108,11 @@ def check():
     candidates.update(path.relative_to(ROOT).as_posix() for path in skill_paths)
     candidates.update([".github/pull_request_template.md", "README.md", "docs/PROJECT-MAP.md", "docs/PROJECT-ROADMAP.md",
         "docs/implementation/README.md", "docs/implementation/SUPABASE-CONTRACT.md",
-        "docs/implementation/VERCEL-DEPLOY.md", "docs/product-requirements/PRD.md",
+        "docs/implementation/VERCEL-DEPLOY.md",
+        "docs/implementation/PR19-FINAL-REVIEW.md",
+        "docs/implementation/evidence/2026-12-13/pr19-final-review/summary.json",
+        "docs/implementation/evidence/2026-12-13/pr19-final-review/hosted-readonly.json",
+        "docs/product-requirements/PRD.md",
         "docs/product-requirements/PRODUCT-BACKLOG.md", "docs/product-requirements/README.md",
         "docs/product-requirements/TRACEABILITY.md", "docs/product-requirements/AC-SIGNOFF.csv",
         "docs/research-discovery/findings/problem-statement.md",

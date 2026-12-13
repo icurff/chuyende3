@@ -1,45 +1,31 @@
 # Hiện trạng và nguồn kiểm chứng
 
-## Phiên bản
+## Phiên bản và merge
+Mã ứng dụng được review mới nhất: **48fcb437fa5d60996dadf1ba6bc43dbfd0569536**.
+Nhánh: docs/team-follow-up-3160836; [PR #19](https://github.com/icurff/chuyende3/pull/19) là nguồn trạng thái merge trực tiếp.
+Main trước lượt merge này: fa72a63b3f87742edddd82a165a770b9aa65e1d1. [Snapshot cũ](verified-evidence.json) giữ làm lịch sử, không là giám sát realtime.
+Frontend React/TypeScript/Vite; backend Supabase Auth, PostgreSQL/RLS, RPC, Storage private và Realtime. Migrations 001–008: SQL local đã chạy lại; bằng chứng ledger hosted trước đó được giữ, không có migration mới trong review cuối.
 
-| Đối tượng | Trạng thái có nguồn |
-|---|---|
-| Mã được kiểm thử gần nhất | 7b6c9493b5ac6c7b8c1ba7c74610cc2922d34d43 |
-| Hồ sơ trước đợt bổ sung này | a9ebd509fe7f67bc25e32d021d10daf418d90ae3 |
-| Nhánh làm việc | docs/team-follow-up-3160836 |
-| PR | [#19](https://github.com/icurff/chuyende3/pull/19) đang mở, chưa merge tại lần đối chiếu |
-| Main | fa72a63b3f87742edddd82a165a770b9aa65e1d1 |
-| Frontend | React / TypeScript / Vite |
-| Backend | Supabase Auth, PostgreSQL/RLS, RPC, Storage private, Realtime |
-| Migration đã kiểm chứng | 001–008; 008 có preflight và giữ ngày lịch sử |
-| Preview / CI | Web checks và Vercel báo success ở snapshot nguồn |
-| Production | Chưa xác nhận đã chứa bản sửa PR #19; không đồng nhất preview với main |
+## Kiểm chứng mới nhất
+Nguồn: [review cuối PR #19](../implementation/PR19-FINAL-REVIEW.md), [summary](../implementation/evidence/2026-12-13/pr19-final-review/summary.json), [hosted read-only](../implementation/evidence/2026-12-13/pr19-final-review/hosted-readonly.json).
 
-[Snapshot GitHub](verified-evidence.json) là ảnh chụp trạng thái, không phải giám sát trực tiếp. Không tự merge/deploy chỉ vì có hồ sơ này.
-
-## Kiểm thử có bằng chứng
-
-Nguồn chính: [baseline](../implementation/evidence/2026-12-09/round-02-fix-verification/baseline.json) và [báo cáo đầy đủ](../implementation/evidence/2026-12-09/round-02-fix-verification/index.html).
-
-| Lớp | Kết quả đã ghi | Môi trường / giới hạn |
+| Lớp | Kết quả | Phạm vi |
 |---|---|---|
-| Unit | 40 đạt | Vitest cục bộ |
-| SQL/RLS | 115 đạt | PGlite; không phải 115 thao tác hosted |
-| Cloud script | 14 đạt | Unit/stub của script |
-| E2E | 51 đạt, không skipped/flaky | Chromium; fixture cục bộ ở ba kích thước |
-| Cloud thật | 22 đạt | Auth/RPC/RLS/Storage với tài khoản QA |
-| Route / quyền | 285 đạt, 0 lỗi JavaScript | 53 mẫu đường dẫn, ba kích thước |
-| Kịch bản hosted | 57 đạt, 1 chưa trọn luồng | Email recovery chưa xác nhận thư đến/hoàn tất đổi mật khẩu |
+| Format / build | Đạt | TypeScript/Vite; cảnh báo chunk ~676 kB |
+| Unit | 47 đạt | Local |
+| SQL/RLS | 115 đạt | PGlite local |
+| Cloud script | 17 đạt | Unit/stub |
+| E2E | 54 đạt, không skipped/flaky | Chromium fixture, ba kích thước |
+| Hosted QA | 17 đạt | Read-only Auth/role/quyền và dữ liệu QA đã có |
+| Storage | Positive download + cross-owner denial đạt | Tệp QA đã có, không tạo/xóa mới |
+| Realtime | SUBSCRIBED | Không kiểm chứng lại event delivery bằng mutation |
 
-Kết quả trên có thời điểm trong file nguồn; chưa chạy lại toàn bộ test ứng dụng trong đợt bổ sung tài liệu này.
+Auth/API gặp HTTP 526 tạm thời ở lần đầu, sau đó truy cập lại được. Các kiểm tra hosted sau hồi phục đạt trong phạm vi trên. Query family/medicine/dose của hai QA owner trả 0 dòng thực tế; không suy thành toàn database rỗng hoặc kiểm chứng constraint qua tập rỗng.
 
-## Giới hạn đang mở
+## Bằng chứng lịch sử
+[Báo cáo 09/12](../implementation/evidence/2026-12-09/round-02-fix-verification/index.html) tại mã 7b6c949 ghi 22 cloud write checks đạt, 285 lượt trang/quyền trên 53 mẫu route, 57 ca chức năng đạt và 1 email partial. Không đổi các kết quả này thành lượt thực thi mới.
 
-- Chưa có bằng chứng phỏng vấn/quan sát người thật hoặc UAT được nhóm xác minh.
-- Chưa nghiệm thu riêng đủ 84 AC, chưa đo outcome thực tế.
-- Email recovery API nhận yêu cầu chưa chứng minh thư đến hay đổi mật khẩu hoàn tất.
-- Chưa khẳng định tải, screen reader, Safari/Firefox hoặc máy quét vật lý.
-- Thanh toán online, AI y tế, push/email nhắc lịch, camera QR và chữ ký số chưa được tích hợp.
-- Tên, phí và hồ sơ QA là dữ liệu giả; không dùng làm bằng chứng khách hàng thật.
-
-Phân biệt phạm vi nghiên cứu, triển khai, test và release bằng [sổ nguồn](../showcase/EVIDENCE-REGISTER.md).
+## Giới hạn còn mở
+Chưa có nghiên cứu/UAT người thật hoặc ký đủ 84 AC. Recovery email trọn luồng, production URL/SHA/smoke và tải/screen reader/Safari/Firefox chưa được xác nhận trong review này.
+Thanh toán online, AI y tế, push/email nhắc lịch, camera QR và chữ ký số chưa tích hợp. QA data và bộ SIM không là bằng chứng khách hàng thật.
+Merge mã nguồn không tự đóng các mục nghiệm thu sản phẩm. [Release gate](../release/RELEASE-GATE.md) · [Việc nhóm còn thực hiện](OPEN-ACTIONS.md).

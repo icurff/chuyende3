@@ -11,6 +11,6 @@ Sản phẩm web bốn vai trò cho bài cuối kỳ, dùng React/Vite và Supab
 
 Frontend và Supabase đã có bằng chứng local/hosted tại [CURRENT-STATE](../course/CURRENT-STATE.md), migrations 001–008. Recovery email còn partial; chưa có UAT hoặc xác nhận production chứa PR #19. Dữ liệu phát triển không tự tải lên cloud.
 
-[Báo cáo gần nhất](evidence/2026-12-09/round-02-fix-verification/index.html) · [Bộ release](../release/README.md).
+[Review cuối PR #19](PR19-FINAL-REVIEW.md) · [Bộ release](../release/README.md).
 
 Các tài liệu concept/HTML và nguồn thiết kế ban đầu dùng để tra cứu. Hành vi sản phẩm được quy định bởi PRD/rules và kiểm tra trên phiên bản thực bàn giao.

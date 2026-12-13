@@ -34,3 +34,8 @@ Mạng/ghi lỗi: đọc thông báo, giữ nội dung cần thiết và đọc 
 Báo bug kèm role, route, bước, expected/actual, SHA/URL và ảnh đã che dữ liệu; không gửi password/token.
 ## Giới hạn
 Thanh toán tại cơ sở mới ghi unpaid; chưa có cổng online, AI y tế, push/email nhắc lịch, camera QR, video/eKYC/BHYT hoặc PDF ký số. Chưa xác nhận phù hợp vận hành lâm sàng thực tế.
+
+
+## Khi kết quả tải tệp chưa rõ
+Nếu mất phản hồi sau tải tệp, dùng **Kiểm tra lại tệp**. Có thể **Đóng và giữ tệp**; mở lại khu vực hồ sơ trong cùng tab để tiếp tục đối chiếu. Tham chiếu khôi phục tách theo tài khoản và còn qua reload của tab, không phải cam kết lưu sau khi đóng tab/trình duyệt.
+Chưa xác nhận được lưu thì không tải thêm bản sao. Nếu kiểm tra vẫn chưa thấy kết quả, ghi mã yêu cầu và nhờ quản trị đối chiếu tệp/giao dịch; hệ thống giữ tệp thay vì xóa khi chưa rõ giao dịch đã hoàn tất hay chưa.

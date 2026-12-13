@@ -10,7 +10,7 @@ Danh sách chính xác: [github-scrum-index.json](github-scrum-index.json). CSV 
 Mở [Healthcare Portal — Scrum](https://github.com/users/nguyenthaison2408/projects/2/views/2).
 Project private thuộc nguyenthaison2408, tổng hợp issue/PR từ icurff/chuyende3. GitHub không cho liên kết repo khác chủ ngay trong bước tạo nên dùng link trực tiếp tới bảng; các issue/PR thực vẫn được thêm vào Project.
 Đã cấp Write cho icurff, thuan09523 và il2dottore; chủ nguyenthaison2408 quản lý Project. Đúng **4 tài khoản** theo xác nhận mới nhất, không thêm năm tài khoản khác. Quy mô học phần trước đó không bị viết lại thành nhóm bốn người.
-[Bằng chứng đọc lại](github-project-verification.json): 38 item: 15 Backlog, 1 In review và 22 Done. Done gồm [17 gói việc có bằng chứng và 5 PR đã merge](COMPLETED-WORK.md). View Scrum board nhóm theo Status, Product backlog dạng Table. Các issue nhập bổ sung chỉ đóng theo phạm vi đầu ra đã có; các issue nghiên cứu/UAT/release còn mở được giữ nguyên.
+[Snapshot trước merge PR #19](github-project-verification.json): 38 item: 15 Backlog, 1 In review và 22 Done. Done gồm [17 gói việc có bằng chứng và 5 PR đã merge](COMPLETED-WORK.md). View Scrum board nhóm theo Status, Product backlog dạng Table. Các issue nhập bổ sung chỉ đóng theo phạm vi đầu ra đã có; các issue nghiên cứu/UAT/release còn mở được giữ nguyên.
 
 ## Chạy lại cấu hình
 

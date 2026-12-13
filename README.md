@@ -53,7 +53,7 @@ npm run test:db
 npm run test:e2e
 ```
 
-Unit test dùng Vitest; SQL/RLS dùng PostgreSQL cục bộ PGlite với ngữ cảnh Auth/Storage kiểm thử; browser test dùng Playwright/Chrome ở 1440/768/375px. Xem [báo cáo gần nhất](docs/implementation/evidence/2026-12-09/round-02-fix-verification/index.html). Local và hosted được ghi riêng; recovery email trọn luồng còn chưa xác nhận. Kết quả lịch sử không thay UAT hoặc nghiệm thu từng AC.
+Unit test dùng Vitest; SQL/RLS dùng PostgreSQL cục bộ PGlite với ngữ cảnh Auth/Storage kiểm thử; browser test dùng Playwright/Chrome ở 1440/768/375px. Xem [review cuối PR #19](docs/implementation/PR19-FINAL-REVIEW.md). Local và hosted được ghi riêng; recovery email trọn luồng còn chưa xác nhận. Kết quả lịch sử không thay UAT hoặc nghiệm thu từng AC.
 
 ## Cấu trúc repository
 
