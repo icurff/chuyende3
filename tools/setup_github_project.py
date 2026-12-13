@@ -20,7 +20,7 @@ STATUS = ["Backlog", "Ready", "In progress", "In review", "Blocked", "Done"]
 FIELDS = {
     "Priority": ["P0", "P1", "P2"],
     "Workstream": ["Product", "Research", "Team", "QA", "Backend", "Release", "Skills"],
-    "Sprint": ["Backlog", "Sprint hoan thien (de xuat)"],
+    "Sprint": ["Backlog", "Sprint hoàn thiện (đề xuất)"],
 }
 FIELDS_QUERY = """fields(first:100){nodes{
  ... on ProjectV2FieldCommon{id name}

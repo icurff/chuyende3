@@ -4,6 +4,7 @@
 
 | Cần làm | Đường dẫn |
 |---|---|
+| Theo dõi Scrum, backlog và tiến độ thật | [GitHub Project](https://github.com/users/nguyenthaison2408/projects/2/views/2), [quy trình vận hành](agile/GITHUB-PROJECT.md) |
 | Theo toàn bộ trình tự của môn học | [Project Roadmap](PROJECT-ROADMAP.md) |
 | Chạy sản phẩm React | [apps/web](../apps/web/README.md) |
 | Tìm hiểu vấn đề/người dùng/giả định | [Research & Discovery](research-discovery/README.md) |

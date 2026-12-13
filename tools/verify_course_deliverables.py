@@ -66,7 +66,7 @@ def check():
     candidates = {path.relative_to(ROOT).as_posix()
                   for folder in directories for path in (ROOT / folder).rglob("*") if path.is_file()}
     candidates.update(path.relative_to(ROOT).as_posix() for path in skill_paths)
-    candidates.update(["README.md", "docs/PROJECT-MAP.md", "docs/PROJECT-ROADMAP.md",
+    candidates.update([".github/pull_request_template.md", "README.md", "docs/PROJECT-MAP.md", "docs/PROJECT-ROADMAP.md",
         "docs/implementation/README.md", "docs/implementation/SUPABASE-CONTRACT.md",
         "docs/implementation/VERCEL-DEPLOY.md", "docs/product-requirements/PRD.md",
         "docs/product-requirements/PRODUCT-BACKLOG.md", "docs/product-requirements/README.md",
@@ -83,7 +83,7 @@ def check():
     candidates = sorted(candidates)
     checked = []
     for relative in candidates:
-        if not relative.startswith(("docs/", "tools/", ".github/ISSUE_TEMPLATE/", ".agents/skills/healthcare-")) and relative != "README.md":
+        if not relative.startswith(("docs/", "tools/", ".github/ISSUE_TEMPLATE/", ".github/pull_request_template.md", ".agents/skills/healthcare-")) and relative != "README.md":
             continue
         path = ROOT / relative
         if path.suffix not in (".md", ".csv", ".json", ".py", ".mjs", ".txt", ".html"):
