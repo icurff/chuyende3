@@ -11,3 +11,7 @@ Bộ này giúp quản lý phần việc còn lại và lưu quyết định có
 - [Task Tracker triển khai hiện có](../team/TASK-TRACKER.md).
 
 Scrum là cách nhóm xác định mục tiêu, tự quản lý công việc, kiểm tra increment và thích nghi. Không coi chỉ có bảng chia việc/commit là đã tổ chức đầy đủ Scrum. Vai trò và cam kết cần được người thật xác nhận; không có estimate hoặc velocity giả.
+
+## Vận hành trên GitHub
+
+[Dùng GitHub Projects](GITHUB-PROJECT.md) và [12 issue Scrum](https://github.com/icurff/chuyende3/issues?q=is%3Aissue+label%3Ascrum). Project đang chờ quyền project; xem trạng thái trong [index](github-scrum-index.json). [Bộ mô phỏng](../simulation/README.md) không thay bằng chứng công việc thật.

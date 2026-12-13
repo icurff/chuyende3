@@ -41,6 +41,13 @@ def check():
         expect((ROOT / item["path"]).exists(), "Manifest path missing: " + item["path"])
     skill_paths = sorted((ROOT / ".agents/skills").glob("healthcare-*/SKILL.md"))
     expect(len(skill_paths) == 4, "Expected four project skills")
+    simulations = csv_rows("docs/simulation/SIMULATED-UAT.csv")
+    expect(len(simulations) == 12 and all(
+        x["source_type"] == "AI_SIMULATION" and x["simulated_status"].startswith("SIMULATED_")
+        and x["actual_execution"] == "NOT_RUN" for x in simulations), "Simulation provenance mismatch")
+    github = json.loads((ROOT / "docs/agile/github-scrum-index.json").read_text(encoding="utf-8"))
+    expect(len(github["items"]) == 12, "GitHub issue index should have 12 tasks")
+    expect(len({x["issue_number"] for x in github["items"]}) == 12, "Duplicate issue mapping")
     slides = json.loads((ROOT / "docs/showcase/presentation.json").read_text(encoding="utf-8"))["slides"]
     deck = ROOT / "docs/showcase/Healthcare-Portal-Final.pptx"
     with zipfile.ZipFile(deck) as archive:
@@ -51,7 +58,7 @@ def check():
     pdf = (ROOT / "docs/showcase/Healthcare-Portal-Final.pdf").read_bytes()
     expect(len(re.findall(rb"/Type\s*/Page\b", pdf)) == 16, "PDF page count differs")
     directories = ["docs/course", "docs/agile", "docs/ai-skills", "docs/uat",
-                   "docs/release", "docs/showcase", "tools"]
+                   "docs/release", "docs/showcase", "docs/simulation", ".github/ISSUE_TEMPLATE", "tools"]
     candidates = {path.relative_to(ROOT).as_posix()
                   for folder in directories for path in (ROOT / folder).rglob("*") if path.is_file()}
     candidates.update(path.relative_to(ROOT).as_posix() for path in skill_paths)
@@ -72,7 +79,7 @@ def check():
     candidates = sorted(candidates)
     checked = []
     for relative in candidates:
-        if not relative.startswith(("docs/", "tools/", ".agents/skills/healthcare-")) and relative != "README.md":
+        if not relative.startswith(("docs/", "tools/", ".github/ISSUE_TEMPLATE/", ".agents/skills/healthcare-")) and relative != "README.md":
             continue
         path = ROOT / relative
         if path.suffix not in (".md", ".csv", ".json", ".py", ".mjs", ".txt", ".html"):

@@ -1,0 +1,143 @@
+{
+  "repository": "icurff/chuyende3",
+  "authenticated_user": "nguyenthaison2408",
+  "milestone": {
+    "number": 1,
+    "title": "Sprint hoàn thiện — đề xuất",
+    "url": "https://github.com/icurff/chuyende3/milestone/1",
+    "proposal": true
+  },
+  "project": {
+    "status": "BLOCKED_AUTH_SCOPE",
+    "required_scope": "project",
+    "url": null
+  },
+  "items": [
+    {
+      "task_id": "SPR-01",
+      "issue_number": 20,
+      "url": "https://github.com/icurff/chuyende3/issues/20",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KUdg",
+      "title": "[SPR-01] Review OP-01..03 và Business Goals",
+      "proposed_role": "PO / nhóm xác nhận",
+      "status_at_creation": "Backlog",
+      "assigned": false
+    },
+    {
+      "task_id": "SPR-02",
+      "issue_number": 21,
+      "url": "https://github.com/icurff/chuyende3/issues/21",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KVAg",
+      "title": "[SPR-02] Xác nhận Team Charter, PO/SM và người nhận việc",
+      "proposed_role": "Cả nhóm",
+      "status_at_creation": "Backlog",
+      "assigned": false
+    },
+    {
+      "task_id": "SPR-03",
+      "issue_number": 22,
+      "url": "https://github.com/icurff/chuyende3/issues/22",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KVmw",
+      "title": "[SPR-03] Tiếp cận và phỏng vấn người phù hợp",
+      "proposed_role": "Research / chưa chỉ định",
+      "status_at_creation": "Backlog",
+      "assigned": false
+    },
+    {
+      "task_id": "SPR-04",
+      "issue_number": 23,
+      "url": "https://github.com/icurff/chuyende3/issues/23",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KWTg",
+      "title": "[SPR-04] Chọn môi trường/commit và chuẩn bị dữ liệu UAT",
+      "proposed_role": "QA + TV3",
+      "status_at_creation": "Backlog",
+      "assigned": false
+    },
+    {
+      "task_id": "SPR-05",
+      "issue_number": 24,
+      "url": "https://github.com/icurff/chuyende3/issues/24",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KWzw",
+      "title": "[SPR-05] Thực hiện UAT theo bốn vai trò phù hợp",
+      "proposed_role": "QA + người tham gia thật",
+      "status_at_creation": "Backlog",
+      "assigned": false
+    },
+    {
+      "task_id": "SPR-06",
+      "issue_number": 25,
+      "url": "https://github.com/icurff/chuyende3/issues/25",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KXTA",
+      "title": "[SPR-06] Kiểm chứng email tài khoản thử",
+      "proposed_role": "QA + TV3",
+      "status_at_creation": "Backlog",
+      "assigned": false
+    },
+    {
+      "task_id": "SPR-07",
+      "issue_number": 26,
+      "url": "https://github.com/icurff/chuyende3/issues/26",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KX4A",
+      "title": "[SPR-07] Review PR #19 và đối chiếu đủ AC",
+      "proposed_role": "Owner story + QA",
+      "status_at_creation": "Backlog",
+      "assigned": false
+    },
+    {
+      "task_id": "SPR-08",
+      "issue_number": 27,
+      "url": "https://github.com/icurff/chuyende3/issues/27",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KYoQ",
+      "title": "[SPR-08] Release candidate, smoke URL bàn giao",
+      "proposed_role": "Người quản lý repo + QA",
+      "status_at_creation": "Backlog",
+      "assigned": false
+    },
+    {
+      "task_id": "SPR-09",
+      "issue_number": 28,
+      "url": "https://github.com/icurff/chuyende3/issues/28",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KZNw",
+      "title": "[SPR-09] Đánh giá outcome từ dữ liệu thu được",
+      "proposed_role": "PO + Research",
+      "status_at_creation": "Backlog",
+      "assigned": false
+    },
+    {
+      "task_id": "SPR-10",
+      "issue_number": 29,
+      "url": "https://github.com/icurff/chuyende3/issues/29",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KZ1Q",
+      "title": "[SPR-10] Mỗi thành viên xác nhận đóng góp",
+      "proposed_role": "9 thành viên",
+      "status_at_creation": "Backlog",
+      "assigned": false
+    },
+    {
+      "task_id": "SPR-11",
+      "issue_number": 30,
+      "url": "https://github.com/icurff/chuyende3/issues/30",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KaXQ",
+      "title": "[SPR-11] Thử dùng bốn Skills Kit và review đầu ra",
+      "proposed_role": "PO/BA/Dev/QA được phân công",
+      "status_at_creation": "Backlog",
+      "assigned": false
+    },
+    {
+      "task_id": "SPR-12",
+      "issue_number": 31,
+      "url": "https://github.com/icurff/chuyende3/issues/31",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9Ka8Q",
+      "title": "[SPR-12] Rehearsal và retrospective thật",
+      "proposed_role": "Cả nhóm",
+      "status_at_creation": "Backlog",
+      "assigned": false
+    }
+  ],
+  "existing_open_issues_to_reconcile": [
+    7,
+    10,
+    13
+  ],
+  "review_pr": 19
+}

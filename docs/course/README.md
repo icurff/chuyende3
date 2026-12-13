@@ -25,3 +25,7 @@ Không lấy số test làm số người dùng, không dùng persona giả đ�
 ## Kiểm tra bộ hồ sơ
 
 [Báo cáo validation](document-validation.json): kiểm tra số đầu ra/AC/kịch bản, cấu trúc slide/PDF, liên kết và UTF-8. [Cách dựng/kiểm tra](../../tools/README-docs.md). Đây là kiểm tra artifact, không phải chạy lại test ứng dụng hoặc nghiệm thu của người dùng.
+
+## Tài liệu luyện tập mô phỏng
+
+[Bộ dữ liệu AI mô phỏng](../simulation/README.md) chỉ để tập phân tích, không thay bằng chứng nghiên cứu/UAT hoặc biên bản Scrum thật.
