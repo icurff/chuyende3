@@ -4,9 +4,15 @@ Project web cho bài cuối kỳ môn **Quản lý dự án với Agile/Scrum**.
 
 Sản phẩm web phát triển theo hướng chức năng của [MediCare Plus](https://github.com/nguyenthaison2408/medicare-plus). Nhóm học phần có 9 người; kế hoạch triển khai hiện tại gồm **3 thành viên phát triển + người phụ trách QA/sửa lỗi**.
 
+## Hồ sơ học phần
+
+[Bộ bàn giao theo 36 đầu ra](docs/course/README.md) · [Skills Kit bốn vai trò](docs/ai-skills/README.md) · [Slide và báo cáo](docs/showcase/README.md) · [Release và hướng dẫn sử dụng](docs/release/README.md).
+
 ## Xem và chạy sản phẩm
 
 - [Lộ trình các bước của project](docs/PROJECT-ROADMAP.md).
+- [Bảng Scrum trên GitHub Projects](https://github.com/users/nguyenthaison2408/projects/2/views/2), có quyền cho bốn tài khoản.
+- [Phân công 15 Backlog cho ba thành viên](docs/agile/ASSIGNMENTS.md).
 - [Bảng nhận việc chi tiết cho ba thành viên](docs/team/TASK-TRACKER.md).
 - [Gallery giao diện web mới](docs/implementation/PRODUCT-GALLERY.md).
 - [Danh sách màn hình và thao tác](docs/implementation/FRONTEND-SCREEN-MAP.md).
@@ -23,7 +29,7 @@ npm run dev
 
 Mở URL Vite in trong terminal, mặc định http://127.0.0.1:5173. Giữ terminal chạy khi xem ứng dụng.
 
-Chưa có cấu hình Supabase hosted được nhóm kiểm chứng trong thông tin hiện có. Khi chưa có cấu hình, giao diện dùng dữ liệu phát triển cục bộ và hiển thị trạng thái này. Chuyển vai trò tại **Cài đặt → Xem giao diện theo vai trò** để thử các khu vực. Đây không phải đăng nhập hoặc phân quyền thật.
+Supabase hosted đã có bằng chứng Auth/RPC/RLS/Storage và các luồng QA tại [hiện trạng](docs/course/CURRENT-STATE.md). Khi chưa có cấu hình, giao diện dùng dữ liệu phát triển cục bộ và hiển thị trạng thái này. Chuyển vai trò tại **Cài đặt → Xem giao diện theo vai trò** để thử các khu vực. Đây không phải đăng nhập hoặc phân quyền thật.
 
 Sau khi cấu hình Supabase, tài khoản đăng nhập qua Auth, quyền kiểm tra tại database và thay đổi cập nhật qua Realtime. Dữ liệu cục bộ không tự tải lên cloud. Chi tiết tại [supabase/README.md](supabase/README.md).
 
@@ -47,7 +53,7 @@ npm run test:db
 npm run test:e2e
 ```
 
-Unit test dùng Vitest; SQL/RLS dùng PostgreSQL cục bộ PGlite với ngữ cảnh Auth/Storage kiểm thử; browser test dùng Playwright/Chrome ở 1440/768/375px. Xem [báo cáo kiểm tra web](docs/implementation/WEB-REVIEW-2026-12-04.md). Kiểm tra cục bộ chưa xác nhận Realtime, gửi email Auth hoặc quyền trên project Supabase hosted.
+Unit test dùng Vitest; SQL/RLS dùng PostgreSQL cục bộ PGlite với ngữ cảnh Auth/Storage kiểm thử; browser test dùng Playwright/Chrome ở 1440/768/375px. Xem [review cuối PR #19](docs/implementation/PR19-FINAL-REVIEW.md). Local và hosted được ghi riêng; recovery email trọn luồng còn chưa xác nhận. Kết quả lịch sử không thay UAT hoặc nghiệm thu từng AC.
 
 ## Cấu trúc repository
 

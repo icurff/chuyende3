@@ -64,6 +64,10 @@ test('unexpected storage permission leaks fail and attempt file cleanup', () => 
   assert.equal(r.status, 1);
   assert.ok(r.calls.some((c) => c.actor === 'patientA' && c.method === 'DELETE'));
 });
+test('private object concealment is accepted only after an authorized signed URL succeeds', () => {
+  const r = run('verify-cloud.mjs', 'hidden-private-object', ['--write']);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
 test('file cleanup errors cannot be reported as successful', () => {
   const r = run('verify-cloud.mjs', 'cleanup-fail', ['--write']);
   assert.equal(r.status, 1);
@@ -80,10 +84,16 @@ test('probe marks unauthorized storage access unknown, not ready', () => {
   assert.equal(r.report.bucketReady, null);
   assert.equal(r.report.storageState, 'unknown');
 });
-test('probe fails when bucket is known missing', () => {
+test('public probe cannot distinguish a concealed private bucket from a missing bucket', () => {
   const r = run('probe-cloud.mjs', 'bucket404');
+  assert.equal(r.status, 0);
+  assert.equal(r.report.bucketReady, null);
+  assert.equal(r.report.storageState, 'unknown');
+});
+test('probe still fails for a Storage server outage', () => {
+  const r = run('probe-cloud.mjs', 'bucket500');
   assert.equal(r.status, 1);
-  assert.equal(r.report.bucketReady, false);
+  assert.equal(r.report.storageState, 'error');
 });
 test('probe reports a successful bucket lookup ready', () => {
   const r = run('probe-cloud.mjs');
@@ -103,4 +113,30 @@ test('seed detects a zero-row optimistic update conflict', () => {
   const r = run('seed-cloud.mjs', 'cas-conflict', ['--yes']);
   assert.equal(r.status, 1);
   assert.match(r.stderr, /revision conflict/i);
+});
+
+test('probe treats HTTP 526 as unavailable, not missing schema', () => {
+  const r = run('probe-cloud.mjs', 'gateway526');
+  assert.equal(r.status, 1);
+  assert.equal(r.report.schemaReady, null);
+  assert.equal(r.report.authReady, null);
+  assert.equal(r.report.availability, 'unavailable');
+  assert.doesNotMatch(r.report.note, /migration chưa áp dụng/);
+});
+
+test('verify stops before QA logins if the Auth gateway is unavailable', () => {
+  const r = run('verify-cloud.mjs', 'gateway526');
+  assert.equal(r.status, 1);
+  assert.equal(r.report.availability, 'unavailable');
+  assert.ok(!r.calls.some((c) => c.path === '/auth/v1/token'));
+  assert.doesNotMatch(JSON.stringify(r.report), /<html>/i);
+});
+
+test('probe distinguishes a missing table from a network failure', () => {
+  const missing = run('probe-cloud.mjs', 'catalog404');
+  assert.equal(missing.report.schemaReady, false);
+  const offline = run('probe-cloud.mjs', 'network-outage');
+  assert.equal(offline.status, 1);
+  assert.equal(offline.report.schemaReady, null);
+  assert.equal(offline.report.availability, 'unavailable');
 });

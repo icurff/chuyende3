@@ -18,9 +18,10 @@ export function Messages() {
   const { profile, catalog, entries, saveEntry, isCloud, contacts } = usePortal(),
     [selected, setSelected] = useState(''),
     [query, setQuery] = useState(''),
-    [body, setBody] = useState(''),
-    [error, setError] = useState(''),
-    [busy, setBusy] = useState(false),
+    [drafts, setDrafts] = useState<Record<string, string>>({}),
+    [errors, setErrors] = useState<Record<string, string>>({}),
+    [sendingTo, setSendingTo] = useState<string | null>(null),
+    sendLock = useRef(false),
     end = useRef<HTMLDivElement>(null);
   const localContacts: Profile[] =
     profile?.role === 'doctor'
@@ -47,6 +48,9 @@ export function Messages() {
   const peers = (isCloud ? contacts : localContacts).filter((c) => c.id !== profile?.id);
   const peer = peers.find((p) => p.id === selected) ?? peers[0],
     list = peers.filter((p) => p.displayName.toLowerCase().includes(query.trim().toLowerCase()));
+  const body = peer ? (drafts[peer.id] ?? '') : '',
+    error = peer ? (errors[peer.id] ?? '') : '',
+    busy = sendingTo === peer?.id;
   const messages = entries
     .filter(
       (e) =>
@@ -60,21 +64,28 @@ export function Messages() {
     end.current?.scrollIntoView({ block: 'nearest' });
   }, [messages.length, peer?.id]);
   async function send() {
-    if (!body.trim() || !peer || busy) return;
-    setBusy(true);
-    setError('');
+    if (!body.trim() || !peer || sendLock.current) return;
+    const recipient = peer.id,
+      submitted = body;
+    sendLock.current = true;
+    setSendingTo(recipient);
+    setErrors((all) => ({ ...all, [recipient]: '' }));
     try {
       await saveEntry(
         'message',
-        { body: body.trim(), senderName: profile?.displayName, peerName: peer.displayName },
+        { body: submitted.trim(), senderName: profile?.displayName, peerName: peer.displayName },
         undefined,
-        { peerId: peer.id },
+        { peerId: recipient },
       );
-      setBody('');
+      setDrafts((all) => (all[recipient] === submitted ? { ...all, [recipient]: '' } : all));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Không gửi được tin nhắn.');
+      setErrors((all) => ({
+        ...all,
+        [recipient]: err instanceof Error ? err.message : 'Không gửi được tin nhắn.',
+      }));
     } finally {
-      setBusy(false);
+      sendLock.current = false;
+      setSendingTo(null);
     }
   }
   return (
@@ -97,8 +108,7 @@ export function Messages() {
               key={p.id}
               onClick={() => {
                 setSelected(p.id);
-                setBody('');
-                setError('');
+                setErrors((all) => ({ ...all, [p.id]: '' }));
               }}
             >
               <span className="user-avatar">
@@ -170,7 +180,7 @@ export function Messages() {
               >
                 <input
                   value={body}
-                  onChange={(e) => setBody(e.target.value)}
+                  onChange={(e) => setDrafts((all) => ({ ...all, [peer.id]: e.target.value }))}
                   maxLength={4000}
                   placeholder="Nhập nội dung tin nhắn…"
                   aria-label="Nội dung tin nhắn"
@@ -178,7 +188,8 @@ export function Messages() {
                 />
                 <button
                   className="button"
-                  disabled={busy || !body.trim()}
+                  disabled={sendingTo !== null || !body.trim()}
+                  aria-busy={busy}
                   aria-label="Gửi tin nhắn"
                 >
                   <Send size={18} />
@@ -215,7 +226,10 @@ export function Notifications() {
             onClick={() => {
               void saveEntry(
                 'preference',
-                { key: 'notificationsReadAt', at: new Date().toISOString() },
+                {
+                  key: 'notificationsReadAt',
+                  at: [new Date().toISOString(), ...events.map((e) => e.at)].sort().at(-1)!,
+                },
                 read,
               ).catch((err) => setError(String(err)));
             }}

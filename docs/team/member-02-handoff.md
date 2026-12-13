@@ -1,5 +1,7 @@
 # Bàn giao TV2: Frontend chuyên môn, quản trị và UI chung
 
+> Hồ sơ bàn giao tại thời điểm gốc. Hiện trạng cloud/test xem [CURRENT-STATE](../course/CURRENT-STATE.md); không tự suy toàn bộ task thành Done hoặc gán commit agent cho thành viên.
+
 Nhánh `member-02-clinical-web`. Phần giả lập backend xem tại [MOCK_ENDPOINTS.md](../../MOCK_ENDPOINTS.md).
 Mọi kết quả dưới đây chạy ở **chế độ cục bộ** (chưa có Supabase hosted). Chưa AC nào được ghi Done trên cloud.
 

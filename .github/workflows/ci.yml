@@ -33,5 +33,7 @@ jobs:
         run: npm test
       - name: Test database rules
         run: npm run test:db
+      - name: Test cloud verification scripts
+        run: npm run test:cloud-scripts
       - name: Build
         run: npm run build

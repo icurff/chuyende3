@@ -17,6 +17,7 @@ import { usePortal } from '../data/PortalProvider';
 import { formatDate } from '../domain/model';
 import { Heading, NoData, Section } from './ui';
 import { DoctorCard } from './CatalogPages';
+import { doctorAcceptsBookings } from './availability';
 import { Badge } from '../components/ui';
 import { today, val } from './types';
 export function Home() {
@@ -160,7 +161,7 @@ export function Home() {
           {[
             ...new Set(
               catalog
-                .filter((c) => c.kind === 'doctor' && c.data.active !== false)
+                .filter((c) => doctorAcceptsBookings(catalog, c))
                 .map((c) => val(c, 'specialty')),
             ),
           ].map((s, i) => (
@@ -182,7 +183,7 @@ export function Home() {
       <Section title="Bác sĩ đồng hành" to="/bac-si">
         <div className="physician-grid">
           {catalog
-            .filter((c) => c.kind === 'doctor' && c.data.active !== false)
+            .filter((c) => doctorAcceptsBookings(catalog, c))
             .slice(0, 3)
             .map((d) => (
               <DoctorCard doctor={d} key={d.id} />

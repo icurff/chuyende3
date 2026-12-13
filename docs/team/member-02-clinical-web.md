@@ -137,3 +137,20 @@ Task/Story/AC → file và thay đổi → cách chạy/tài khoản QA → expe
 Báo chặn khi thiếu contract, quyền môi trường hoặc dữ liệu cần thiết. Không tự đổi enum/RPC/schema dùng chung; gửi thay đổi cùng phần ảnh hưởng cho các thành viên liên quan.
 
 [Phân công chung](VIBE-CODING-WEB-SUPABASE.md) · [Product Backlog](../product-requirements/PRODUCT-BACKLOG.md).
+
+## Sửa lỗi đã tái hiện trên app — TV2
+
+Owner: **il2dottore**. RUN-06 đã được QA/agent sửa trong PR #19 và kiểm chứng phục hồi/retry/mất phản hồi trên hosted; phần việc hiện là review/retest, không tạo bản sửa trùng. Luồng QR/check-in → gọi khám → lưu phiếu → patient đọc đã pass trên hosted trong lượt audit. Không giao sửa lại luồng đó khi chưa có lỗi; việc cần sửa cụ thể là RUN-06.
+
+### FE2-F01 — RUN-06: lỗi dọn tệp bị bỏ qua (P2)
+
+- Bước tái hiện: đăng nhập doctor; mở lượt đã được phân công; Thêm kết quả xét nghiệm; chọn tệp QA; upload thành công. Sau đó chủ động ngắt request lưu lab và request DELETE dọn tệp trong browser test.
+- Actual: UI chỉ báo mất kết nối/chưa lưu; không báo dọn tệp cũng thất bại. Tệp còn tồn tại trong Storage dù không có entry lab. Trong audit, đã kiểm tra đọc được tệp mồ côi rồi dọn bằng doctor API.
+- Đây là ca lỗi mạng được giả lập có chủ đích, không phải kết luận Storage luôn lỗi.
+- File: staffApi.ts removeLabFile đang không kiểm tra result.error; Clinical.tsx saveLab còn bỏ qua lỗi cleanup bằng catch. Giữ file path trong state cho tới khi biết kết quả, phân biệt lỗi lưu với lỗi dọn và cung cấp cách thử lại/đối soát phù hợp.
+- Không tạo một cảnh báo chung che cả hai lỗi; không báo xóa thành công trước khi Storage xác nhận. Không log secret, token hay signed URL vào ảnh/issue.
+- Regression: upload lỗi trước khi có path; upload thành công/lưu lab lỗi/dọn thành công; upload thành công/lưu lỗi/dọn lỗi; retry hoặc đóng/mở lại không tạo lab/attachment trùng. Phân biệt lỗi xác định với mất kết nối chưa rõ server đã commit trước khi quyết định xóa tệp.
+- Đầu ra: PR nhỏ gồm adapter/UI và ca fault injection; bảng expected/actual, bằng chứng Storage và dọn đúng tệp QA sau test.
+- Đạt khi: lỗi Storage SDK trả trong result.error được xử lý; cleanup failure không bị nuốt; người dùng có trạng thái/đường khôi phục; ca thành công không bị ảnh hưởng.
+
+Sau khi sửa: phối hợp QA chạy lại đúng ca RUN-06 và luồng lưu/mở tệp thành công. Không đổi bucket thành public hoặc sửa policy quyền rộng để làm test qua. Chỉ sửa UI chung khác khi có bước tái hiện riêng, không thêm tính năng mới theo suy đoán.

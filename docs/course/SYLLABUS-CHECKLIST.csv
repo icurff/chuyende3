@@ -1,0 +1,37 @@
+id,week,deliverable,artifact,status_and_remaining
+W1-01,1,Opportunity Backlog,docs/research-discovery/findings/opportunity-backlog.md,Có đề xuất ba vấn đề; nhóm review
+W1-02,1,Problem Statement,docs/research-discovery/findings/problem-statement.md,Có giả thuyết; cần người thật đối chiếu
+W1-03,1,Target User / Persona,docs/research-discovery/findings/user-personas.md,Có proto-personas; chưa xác thực
+W1-04,1,Evidence of problem validation,docs/research-discovery/validation/fieldwork-pack.md,Chờ nghiên cứu người thật; chỉ có kế hoạch
+W1-05,1,Business Goal & Expected Outcome,docs/research-discovery/findings/business-goals-outcomes.md,Có mục tiêu đề xuất; chưa đo outcome
+W1-06,1,Initial Product Opportunity Canvas,docs/research-discovery/findings/opportunity-canvas.md,Có canvas giả thuyết; cần review
+W2-01,2,Product Vision,docs/research-discovery/findings/product-vision-v2.md,Có hồ sơ; giá trị chưa xác thực
+W2-02,2,Value Proposition,docs/research-discovery/findings/product-vision-v2.md,Có trong Vision; chưa xác thực nhu cầu
+W2-03,2,PRD,docs/product-requirements/PRD.md,Có hồ sơ; nhóm review phạm vi/gate
+W2-04,2,User Journey Map,docs/research-discovery/findings/customer-journey-map.md,Có journey dự kiến; cần walkthrough thực
+W2-05,2,Product Backlog,docs/product-requirements/PRODUCT-BACKLOG.md,Có backlog; người nhận/estimate/Sprint cần xác nhận
+W2-06,2,User Stories and Acceptance Criteria,docs/product-requirements/USER-STORIES.md,28 stories/84 AC; sổ sign-off chưa ký
+W2-07,2,UI/UX Prototype,docs/design-prototype/README.md,Có artifact/bằng chứng; không thay UAT
+W2-08,2,Solution Architecture and Database Design,docs/implementation/ARCHITECTURE-WEB-SUPABASE.md,Có kiến trúc/contract/migrations; đối chiếu release
+W3-01,3,Development environment,docs/../apps/web/README.md,Có hướng dẫn/build evidence; máy thành viên tự kiểm tra
+W3-02,3,Repository and project structure,docs/PROJECT-MAP.md,Có repository/bản đồ; phân biệt nhánh/main
+W3-03,3,Database and API foundation,docs/implementation/SUPABASE-CONTRACT.md,Có local/hosted 001–008; không suy mọi AC đạt
+W3-04,3,Initial working application,docs/implementation/PRODUCT-GALLERY.md,Có app/report; không mặc định production
+W3-05,3,Pull Requests and code review records,docs/course/verified-evidence.json,Có PR/checks snapshot; PR #19 chưa merge
+W4-01,4,Core MVP features,docs/product-requirements/AC-SIGNOFF.csv,Có mã/test; chờ ký 84 AC
+W4-02,4,Integrated frontend and backend,docs/implementation/evidence/2026-12-09/round-02-fix-verification/baseline.json,Có hosted evidence; giới hạn theo commit/case
+W4-03,4,Test Cases and Test Data,docs/product-requirements/TEST-DATA.md,Có fixture/test cases; dữ liệu QA không là research
+W4-04,4,Unit and Integration Test Results,docs/implementation/evidence/2026-12-09/round-02-fix-verification/baseline.json,Có kết quả nguồn; local/hosted ghi riêng
+W4-05,4,Updated technical documentation,docs/implementation/README.md,Đã đồng bộ trạng thái; thay code cần sửa docs cùng PR
+W5-01,5,Test Execution Report,docs/implementation/evidence/2026-12-09/round-02-fix-verification/index.html,Có báo cáo; không là lần test mới/UAT
+W5-02,5,Defect Log,docs/release/DEFECT-LOG.csv,Có tổng hợp nguồn trước/sau; email partial
+W5-03,5,UAT Results,docs/uat/UAT-RESULTS.md,NOT_RUN; không tạo participant/kết quả
+W5-04,5,Deployed MVP,docs/release/DEPLOYMENT-REGISTER.md,Có preview check; production URL/SHA/smoke chờ xác nhận
+W5-05,5,Release Notes,docs/release/RELEASE-NOTES.md,Có Unreleased; chưa tạo tag/phát hành
+W5-06,5,Product Usage Guide,docs/release/USER-GUIDE.md,Có hướng dẫn bốn role; nhóm walkthrough đúng build
+W6-01,6,Final Working Product,docs/course/CURRENT-STATE.md,Có sản phẩm kỹ thuật; chờ gate AC/UAT/release
+W6-02,6,Complete SDLC Artifact Repository,docs/course/README.md,Đủ vị trí 36 đầu ra; có file không là hoàn tất hoạt động
+W6-03,6,AI Skills Kit,docs/ai-skills/README.md,Có bốn kit/ví dụ; nhóm cần tự thực hành/review
+W6-04,6,Product Value Assessment,docs/showcase/PRODUCT-VALUE-ASSESSMENT.md,Có đánh giá giới hạn; chưa đo outcome thực
+W6-05,6,Final Presentation,docs/showcase/README.md,Chuẩn bị slide/PDF/script; chưa báo cáo thực
+W6-06,6,Team Retrospective,docs/showcase/TEAM-RETROSPECTIVE.md,Có kế hoạch; chưa có phiên họp thật

@@ -9,6 +9,8 @@ Sản phẩm web bốn vai trò cho bài cuối kỳ, dùng React/Vite và Supab
 - [Phân công](../team/VIBE-CODING-WEB-SUPABASE.md), [38 task](../team/TASK-TRACKER.md).
 - [Báo cáo kiểm tra](WEB-REVIEW-2026-12-04.md).
 
-Frontend và nền Supabase đã có mã/bằng chứng local. Chưa có hosted project được nhóm cấu hình/kiểm chứng trong thông tin hiện có; cần chạy hai tài khoản/thiết bị để xác nhận Auth/RLS/Realtime/Storage thật. Dữ liệu phát triển không tự tải lên cloud.
+Frontend và Supabase đã có bằng chứng local/hosted tại [CURRENT-STATE](../course/CURRENT-STATE.md), migrations 001–008. Recovery email còn partial; chưa có UAT hoặc xác nhận production chứa PR #19. Dữ liệu phát triển không tự tải lên cloud.
+
+[Review cuối PR #19](PR19-FINAL-REVIEW.md) · [Bộ release](../release/README.md).
 
 Các tài liệu concept/HTML và nguồn thiết kế ban đầu dùng để tra cứu. Hành vi sản phẩm được quy định bởi PRD/rules và kiểm tra trên phiên bản thực bàn giao.

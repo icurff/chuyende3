@@ -157,3 +157,28 @@ Task/Story/AC → file và thay đổi → cách chạy/tài khoản QA → expe
 Báo chặn khi thiếu contract, quyền môi trường hoặc dữ liệu cần thiết. Không tự đổi enum/RPC/schema dùng chung; gửi thay đổi cùng phần ảnh hưởng cho các thành viên liên quan.
 
 [Phân công chung](VIBE-CODING-WEB-SUPABASE.md) · [Product Backlog](../product-requirements/PRODUCT-BACKLOG.md).
+
+## Sửa lỗi đã tái hiện trên app — TV3
+
+Owner: **icurff**. Migration 006 trong PR #19 đã được QA/agent áp dụng và kiểm chứng hosted; các việc dưới chuyển sang review/retest/contract, không chạy lại migration đã có trong ledger hoặc làm trùng bản sửa. Căn cứ: runtime UI và gọi RPC trên Supabase thật bằng các tài khoản QA. Không chỉ dựa vào kết quả PGlite; các ca thiếu ràng buộc vẫn xảy ra dù test hiện có pass.
+
+### BE-F01 — RUN-01/RUN-03: bảo vệ self profile và lịch sử thuốc (P1)
+
+- RUN-01: patient có một family relation=Bản thân vẫn lưu được self thứ hai qua UI; backend chấp nhận và SELECT trả 2 bản ghi cùng owner.
+- RUN-03: thuốc đã có dose bị xóa qua UI/RPC portal_delete_entry; medicine mất, dose còn, UI hiển thị 1/0. Thuốc QA đã được khôi phục cùng ID sau khi chụp bằng chứng để không để lại dữ liệu mồ côi do audit.
+- Xử lý Issue #10 và phần chính sách xóa/lịch sử của Issue #13. Kiểm tra tạo/sửa/chuyển relation, cạnh tranh hai phiên, owner và xóa khi có dose.
+- File: migration mới, portal_save_entry/portal_delete_entry, test-database.mjs và contract. Không sửa lại migration 001–005 hoặc xóa/gộp dữ liệu cũ tự động.
+- Index portal_one_dose_per_day đã có: kiểm tra trước, không tạo index trùng. Các validation khác trong Issue #13 vẫn cần kiểm tra bằng ca riêng; chưa coi là đã tái hiện trong audit này.
+- Đầu ra: PR có migration, allowed/denied SQL tests, ca RPC trực tiếp và hai kết nối hosted; hướng dẫn kiểm tra dữ liệu hiện có trước áp dụng.
+- Đạt khi: RPC không tạo self thứ hai, user khác vẫn có self riêng; medicine có lịch sử không bị xóa theo chính sách đã thống nhất; thao tác chéo owner bị chặn. TV1 FE1-F01/F03 phối hợp UI, không dùng UI làm bảo vệ duy nhất.
+
+### BE-F02 — RUN-05: server chấp nhận slot đã qua (P1)
+
+- Đã gọi portal_command create với ngày 2026-12-09, slot 08:00 tại thời điểm chạy sau 09:00 theo Asia/Ho_Chi_Minh; server trả mã lịch pending. Lịch QA đó đã hủy sau khi lấy bằng chứng.
+- Xử lý phần giờ trong Issue #7: ngày hôm nay phải từ chối slot đã qua/bằng thời điểm hiện tại ở timezone nghiệp vụ. Giữ đúng ràng buộc ngày làm, blocked time, confirmed conflict.
+- Ràng buộc cơ sở inactive/missing trong cùng Issue #7 cần bổ sung ca kiểm chứng riêng; audit này chưa chủ động thay trạng thái cơ sở dùng chung để thử.
+- File: migration mới thay portal_available, SQL test với thời gian kiểm soát và RPC hosted. Chạy sau BE-F01 nếu có thay cùng function/contract; không sửa migration cũ.
+- Đạt khi: request quá giờ bị server từ chối ngay cả gọi trực tiếp; slot tương lai hợp lệ vẫn nhận; không nhân đôi khi retry; không làm hỏng lịch sử đã lưu.
+- Đầu ra: PR riêng và actual/expected cho past/today/future; không đóng Issue #7 chỉ từ việc client đã disable slot.
+
+Bắt đầu: BE-F01 trước, BE-F02 tiếp theo; báo migration/contract cho TV1 và QA. Probe bucket private vẫn là phát hiện ở đợt trước, không tính vào 6 lỗi runtime mới. Ca race/validation khác chỉ đánh dấu đã sửa sau khi có bằng chứng thực thi.
