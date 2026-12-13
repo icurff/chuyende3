@@ -50,8 +50,19 @@ def check():
     expect(len({x["issue_number"] for x in github["items"]}) == 12, "Duplicate issue mapping")
     expect(github["project"]["status"] == "CONFIGURED", "GitHub Project setup incomplete")
     verification = json.loads((ROOT / "docs/agile/github-project-verification.json").read_text(encoding="utf-8"))
-    expect(verification["item_count"] == 16 and verification["team_access"]["collaborator_mutation_count"] == 3,
+    expected_items = 16 + len(github.get("completed_items", [])) + len(github.get("merged_pull_requests", []))
+    expect(verification["item_count"] == expected_items and verification["team_access"]["collaborator_mutation_count"] == 3,
            "Unexpected project item/access snapshot")
+    completed = json.loads((ROOT / "docs/agile/completed-work.json").read_text(encoding="utf-8"))["items"]
+    expect(len(completed) == len(github.get("completed_items", [])), "Completed record/index mismatch")
+    for item in completed:
+        expect(item["status"] == "Done" and item["sprint"] is None and item["assignee"] is None,
+               "Backfilled work unexpectedly assigned historical Sprint/owner")
+        expect(bool(item["evidence_paths"]), "Completed work lacks evidence")
+        for source in item["evidence_paths"]:
+            expect((ROOT / source).is_file(), "Completed evidence missing: " + source)
+    expect(all(x["state"] == "MERGED" and x["mergedAt"] for x in github.get("merged_pull_requests", [])),
+           "A non-merged PR was classified as a merged reference")
     slides = json.loads((ROOT / "docs/showcase/presentation.json").read_text(encoding="utf-8"))["slides"]
     deck = ROOT / "docs/showcase/Healthcare-Portal-Final.pptx"
     with zipfile.ZipFile(deck) as archive:

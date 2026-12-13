@@ -110,7 +110,8 @@ def main():
     if not args.apply:
         print(json.dumps({"mode": "PLAN_ONLY", "title": TITLE, "private": True,
               "status": STATUS, "fields": FIELDS, "extra_fields": ["Estimate", "Target date"],
-              "issues": [x["issue_number"] for x in index["items"]] + [7, 10, 13],
+              "issues": [x["issue_number"] for x in index["items"]] + [7, 10, 13] + [x["issue_number"] for x in index.get("completed_items", [])],
+              "merged_pull_requests": [x["number"] for x in index.get("merged_pull_requests", [])],
               "pull_request": 19, "required_scope": "project"}, indent=2))
         return
     api = GitHub(credential())
@@ -120,17 +121,19 @@ def main():
                     repository(owner:"icurff",name:"chuyende3"){id} }""")
     viewer = data["viewer"]
     projects = viewer["projectsV2"]
-    if projects["pageInfo"]["hasNextPage"]:
-        raise RuntimeError("More than 100 projects; choose a project explicitly to avoid duplicates.")
     saved_id = index.get("project", {}).get("id")
-    matches = [x for x in projects["nodes"] if x["id"] == saved_id
-               or MARKER in (x.get("readme") or "")
-               or x["title"] in (TITLE, "Healthcare Portal — Scrum")]
+    if projects["pageInfo"]["hasNextPage"] and not saved_id:
+        raise RuntimeError("More than 100 projects; choose a project explicitly to avoid duplicates.")
+    # A collaborator may edit this project without owning it. A saved id must
+    # be loaded directly; lack of access must never create a second project.
+    matches = ([{"id": saved_id}] if saved_id else
+               [x for x in projects["nodes"] if MARKER in (x.get("readme") or "")
+                or x["title"] in (TITLE, "Healthcare Portal — Scrum")])
     if len(matches) > 1:
         raise RuntimeError("Multiple matching projects; resolve duplicates before applying.")
     if matches:
         project = load_project(api, matches[0]["id"])
-        if MARKER not in (project.get("readme") or "") and not saved_id:
+        if not project or MARKER not in (project.get("readme") or ""):
             raise RuntimeError("Matching project exists without our marker; link it manually, do not duplicate.")
         created = False
     else:
@@ -166,6 +169,7 @@ def main():
         if name not in {x["name"] for x in opts}:
             opts.append(option(name, {"Done": "GREEN", "Blocked": "RED",
                                      "In review": "PURPLE", "In progress": "YELLOW"}.get(name, "GRAY")))
+    opts.sort(key=lambda value: STATUS.index(value["name"]) if value["name"] in STATUS else len(STATUS))
     api.mutate("updateProjectV2Field", "UpdateProjectV2FieldInput",
                {"fieldId": status["id"], "singleSelectOptions": opts}, "projectV2Field{... on ProjectV2FieldCommon{id}}")
     for name, names in FIELDS.items():
@@ -203,6 +207,11 @@ def main():
         desired.append((issue["node_id"], "Backlog", "Backend", "P0"))
     pr = api.request("https://api.github.com/repos/icurff/chuyende3/pulls/19")
     desired.append((pr["node_id"], "In review", "QA", "P0"))
+    for entry in index.get("completed_items", []):
+        desired.append((entry["node_id"], "Done", entry["workstream"], None))
+    for entry in index.get("merged_pull_requests", []):
+        stream = "Backend" if entry["number"] == 3 else "QA" if entry["number"] == 18 else "Product"
+        desired.append((entry["id"], "Done", stream, None))
     added = 0
     for content_id, state, stream, priority in desired:
         if content_id in contents:
@@ -210,12 +219,13 @@ def main():
         item = api.mutate("addProjectV2ItemById", "AddProjectV2ItemByIdInput",
                          {"projectId": project_id, "contentId": content_id}, "item{id}")["item"]
         for field, value in [("Status", state), ("Priority", priority),
-                             ("Workstream", stream), ("Sprint", "Backlog")]:
-            set_select(api, project_id, item["id"], fields[field], value)
+                             ("Workstream", stream), ("Sprint", None if state == "Done" else "Backlog")]:
+            if value is not None:
+                set_select(api, project_id, item["id"], fields[field], value)
         contents.add(content_id)
         added += 1
     final = load_project(api, project_id)
-    index["project"] = {**index.get("project", {}), "id": project_id, "url": final["url"], "owner": viewer["login"],
+    index["project"] = {**index.get("project", {}), "id": project_id, "url": final["url"], "owner": index.get("project", {}).get("owner", viewer["login"]),
                         "status": "CONFIGURED", "private": True,
                         "sharing": index.get("project", {}).get("sharing", "Owner must grant team project access"),
                         "items_added_this_run": added, "group_by_status_ui_check": index.get("project", {}).get("group_by_status_ui_check", "REQUIRED")}

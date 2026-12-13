@@ -1,5 +1,7 @@
 # Healthcare Portal — Bảng nhận việc
 
+> Trạng thái hiện hành xem [GitHub Project](https://github.com/users/nguyenthaison2408/projects/2/views/2) và [các việc đã hoàn thành](../agile/COMPLETED-WORK.md). Các bảng/đợt audit dưới đây lưu nguồn phân công và bàn giao; không tự coi toàn bộ task gốc của developer đã nghiệm thu. Bản sửa ROUND02-01..04 đã có [report sau sửa](../implementation/evidence/2026-12-09/round-02-fix-verification/index.html), PR #19 vẫn chờ review.
+
 Mỗi task được mô tả trong file của thành viên. Điền tên thật, PR và bằng chứng khi nhận/làm việc; không tự coi mã nền là task đã hoàn tất.
 
 **Trạng thái:** Chưa nhận → Đã nhận → Đang làm → Chờ review → Chờ QA → Hoàn tất. Nếu bị chặn, ghi lý do và phụ thuộc.

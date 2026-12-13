@@ -153,15 +153,15 @@
         ],
         [
           "GitHub Projects",
-          "Bảng Scrum riêng, 12 task + 3 issue BE + PR #19; đúng bốn tài khoản có quyền."
+          "38 mục: 22 Done, 15 Backlog, 1 In review; bốn tài khoản có quyền làm việc."
         ],
         [
           "Cách vận hành",
           "Issue có AC/phụ thuộc/evidence; Sprint Goal, PO/SM và capacity cần nhóm xác nhận."
         ]
       ],
-      "aside": "Bảng đã tạo thật\n15 Backlog\n1 In review\nChưa tự gán Done\nhoặc lịch họp giả",
-      "notes": "Mở GitHub Project https://github.com/users/nguyenthaison2408/projects/2/views/2. Chủ nguyenthaison2408, ba tài khoản icurff/thuan09523/il2dottore có Write. Bảng gồm 16 mục, chưa tự gán người hoặc Done. Nhóm cần chốt PO/SM, Sprint Goal/ngày/capacity; bảng không thay cho các sự kiện Scrum thật. Quy mô nhóm học phần trước đó và bốn tài khoản vận hành bảng là hai thông tin khác nhau."
+      "aside": "Done có bằng chứng\n17 gói đầu ra\n5 PR đã merge\nCòn việc chờ review\nvà người dùng thật",
+      "notes": "Mở GitHub Project https://github.com/users/nguyenthaison2408/projects/2/views/2. Chủ nguyenthaison2408, icurff/thuan09523/il2dottore có Write. Có 38 mục: 22 Done gồm 17 gói đầu ra có bằng chứng và 5 PR đã merge; còn 15 Backlog, PR #19 In review. Đầu ra chuẩn bị UAT đã tạo không có nghĩa UAT người thật đã diễn ra. Không cộng PR tham chiếu với gói việc trùng nguồn thành công sức độc lập. Nhóm cần chốt PO/SM, Sprint Goal/ngày/capacity; không gán task nhập bổ sung vào Sprint quá khứ."
     },
     {
       "title": "AI Skills Kit bốn vai trò",
