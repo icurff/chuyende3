@@ -17,6 +17,7 @@ import {
   type Request,
 } from '../domain/model';
 import { clinicAvailable } from '../portal/availability';
+import { entrySaveError } from '../portal/entryErrors';
 import {
   validateBirthDate,
   validateMedicine,
@@ -385,7 +386,7 @@ export function PortalProvider({ children }: { children: ReactNode }) {
     };
     if (supabase) {
       const { data: result, error: err } = await supabase.rpc('portal_save_entry', { entity });
-      if (err) throw Error(err.message);
+      if (err) throw entrySaveError(err);
       const saved = entrySchema.parse(result);
       setEntries((prev) => [saved, ...prev.filter((e) => e.id !== saved.id)]);
       void reload();

@@ -51,17 +51,21 @@ try {
 }
 
 async function probe(path, init = {}) {
-  const response = await fetch(url + path, {
-    ...init,
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      ...(init.body ? { 'Content-Type': 'application/json' } : {}),
-      ...init.headers,
-    },
-  });
-  const text = await response.text();
-  return { path, status: response.status, body: text.slice(0, 300) };
+  try {
+    const response = await fetch(url + path, {
+      ...init,
+      headers: {
+        apikey: key,
+        Authorization: 'Bearer ' + key,
+        ...(init.body ? { 'Content-Type': 'application/json' } : {}),
+        ...init.headers,
+      },
+    });
+    const text = await response.text();
+    return { path, status: response.status, body: text.slice(0, 300) };
+  } catch {
+    return { path, status: 0, body: 'Network request failed' };
+  }
 }
 
 const results = [];
@@ -72,9 +76,32 @@ results.push(await probe('/storage/v1/bucket/medical-documents'));
 
 for (const result of results) console.log(`${result.status}  ${result.path}`);
 
-const schemaReady = results[1].status === 200;
+const coreUnavailable = results.slice(0, 2).some((r) => r.status === 0 || r.status >= 500);
+const schemaMissing = results[1].status === 404 && /PGRST205|42P01/.test(results[1].body);
+const schemaReady = results[1].status === 200 ? true : schemaMissing ? false : null;
+const authReady =
+  results[0].status === 200
+    ? true
+    : results[0].status === 0 || results[0].status >= 500
+      ? null
+      : false;
 const storageState = bucketState(results[3]);
 const bucketReady = storageState === 'ready' ? true : storageState === 'missing' ? false : null;
+const note = coreUnavailable
+  ? 'Auth/Data API chưa truy cập được (HTTP ' +
+    results
+      .slice(0, 2)
+      .map((r) => r.status || 'network')
+      .join('/') +
+    '). Chưa xác định schema; kiểm tra trạng thái project, mạng hoặc SSL trước khi thay đổi dữ liệu.'
+  : schemaReady
+    ? storageState === 'unknown'
+      ? 'Schema đã hiện; public key không xác định được bucket private. Cần kiểm chứng Storage riêng bằng tài khoản QA.'
+      : 'Schema đã hiện; kiểm tra dữ liệu bằng verify:cloud.'
+    : schemaMissing
+      ? 'Không tìm thấy portal_catalog trong schema cache; đối chiếu migration và schema trước khi thay đổi.'
+      : 'Chưa xác định được schema từ phản hồi hiện tại; kiểm tra quyền/cấu hình, không suy ra dữ liệu rỗng.';
+
 console.log(
   JSON.stringify(
     {
@@ -82,17 +109,16 @@ console.log(
       schemaReady,
       bucketReady,
       storageState,
-      authReady: results[0].status === 200,
-      note: schemaReady
-        ? storageState === 'unknown'
-          ? 'Schema đã hiện; public key không xác định được cấu hình bucket private. Chạy verify:cloud --write bằng tài khoản QA để kiểm tra upload/signed URL.'
-          : 'Schema đã hiện; kiểm tra dữ liệu bằng verify:cloud.'
-        : 'Chưa thấy portal_catalog: migration chưa áp dụng hoặc chưa expose.',
+      authReady,
+      availability: coreUnavailable ? 'unavailable' : 'reachable',
+      note,
     },
     null,
     2,
   ),
 );
 process.exit(
-  schemaReady && results[0].status === 200 && !['missing', 'error'].includes(storageState) ? 0 : 1,
+  schemaReady === true && authReady === true && !['missing', 'error'].includes(storageState)
+    ? 0
+    : 1,
 );

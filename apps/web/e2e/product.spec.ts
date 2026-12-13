@@ -698,3 +698,58 @@ test('boundary regression: local dose writes reject missing and future dates', a
   );
   expect(after).toBe(before);
 });
+
+test('pending lab recovery survives reload and safe closing without crossing accounts', async ({
+  page,
+}) => {
+  await page.goto('/tong-quan');
+  const requestId = await page.evaluate(() => {
+    const key = 'antam.portal.local.v2';
+    const state = JSON.parse(localStorage.getItem(key)!);
+    const request = state.db.requests.find((r: { status: string }) => r.status === 'confirmed');
+    state.profile = { ...state.profile, id: 'doctor-lan', role: 'doctor' };
+    state.entries = state.entries.filter(
+      (e: { kind: string; data: { requestId?: string } }) =>
+        !(e.kind === 'checkin' && e.data.requestId === request.id),
+    );
+    state.entries.push({
+      id: crypto.randomUUID(),
+      kind: 'checkin',
+      ownerId: 'local-patient',
+      peerId: null,
+      revision: 1,
+      createdAt: new Date().toISOString(),
+      data: { requestId: request.id, status: 'examining', queueNumber: 1 },
+    });
+    localStorage.setItem(key, JSON.stringify(state));
+    sessionStorage.setItem(
+      'antam.pendingLabUpload.v1:doctor-lan',
+      JSON.stringify({
+        ownerId: 'doctor-lan',
+        filePath: 'doctor-lan/qa-pending.pdf',
+        requestId: request.id,
+      }),
+    );
+    return request.id as string;
+  });
+  await page.goto('/chuyen-mon/ho-so?request=' + requestId);
+  await expect(page.getByRole('heading', { name: 'Tệp kết quả đang chờ kiểm tra' })).toBeVisible();
+  await page.getByRole('button', { name: 'Thêm kết quả xét nghiệm' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('button', { name: 'Lưu thay đổi' })).toBeDisabled();
+  await dialog.getByRole('button', { name: 'Đóng và giữ tệp' }).click();
+  await expect(dialog).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Tệp kết quả đang chờ kiểm tra' })).toBeVisible();
+  await page.evaluate(() => {
+    const key = 'antam.portal.local.v2';
+    const state = JSON.parse(localStorage.getItem(key)!);
+    state.profile.id = 'another-qa-doctor';
+    localStorage.setItem(key, JSON.stringify(state));
+  });
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Tệp kết quả đang chờ kiểm tra' })).toHaveCount(0);
+  expect(
+    await page.evaluate(() => sessionStorage.getItem('antam.pendingLabUpload.v1:doctor-lan')),
+  ).not.toBeNull();
+});

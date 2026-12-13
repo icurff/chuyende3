@@ -110,6 +110,7 @@ async function signIn(email) {
   return { client, id: data.user.id };
 }
 
+let availability = 'reachable';
 const results = [];
 function record(name, ok, detail) {
   results.push({ name, ok, detail });
@@ -130,6 +131,25 @@ let createdRequestId = null;
 let requestRevision = 1;
 
 try {
+  // A gateway outage is not a missing schema or an invalid QA password.
+  // Fail before dependent logins/SQL instead of printing an HTML error page.
+  let settings;
+  try {
+    settings = await fetch(url.replace(/\/$/, '') + '/auth/v1/settings', {
+      headers: { apikey: publicKey, Authorization: 'Bearer ' + publicKey },
+    });
+  } catch {
+    availability = 'unavailable';
+    throw new Error('Không kết nối được Auth API; kiểm tra project/mạng trước khi thử lại.');
+  }
+  if (!settings.ok) {
+    availability = settings.status >= 500 ? 'unavailable' : 'reachable';
+    throw new Error(
+      'Auth API trả HTTP ' +
+        settings.status +
+        '; chưa kiểm chứng được hosted data. Không suy ra tài khoản QA hoặc migration bị thiếu.',
+    );
+  }
   await check('anon đọc được catalog đã seed', async () => {
     const { data, error } = await anon.from('portal_catalog').select('id,kind').limit(5);
     if (error) throw new Error(error.message);
@@ -470,6 +490,7 @@ console.log(
     {
       project: url,
       mode: write ? 'write' : 'read-only',
+      availability,
       checkedAt: new Date().toISOString(),
       passed: results.length - failed.length,
       failed: failed.length,

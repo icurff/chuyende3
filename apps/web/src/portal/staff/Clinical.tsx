@@ -1,7 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { FileText, Plus, Save } from 'lucide-react';
 import { usePortal } from '../../data/PortalProvider';
+import { wasEntryWriteRejected } from '../entryErrors';
+import {
+  readPendingLabUpload,
+  storePendingLabUpload,
+  type PendingLabUpload,
+} from '../pendingLabUpload';
 import { Badge, QueueBadge } from '../../components/ui';
 import { formatDate } from '../../domain/model';
 import { EditModal, Heading, NoData, Notice, type Field } from '../ui';
@@ -61,7 +67,9 @@ export function ClinicalRecords() {
     [file, setFile] = useState<File | null>(null),
     [stage, setStage] = useState<UploadStage>('idle'),
     [progress, setProgress] = useState(0),
-    [pendingUpload, setPendingUpload] = useState<string | null>(null),
+    [pendingState, setPendingState] = useState<PendingLabUpload | null>(() =>
+      readPendingLabUpload(profile?.id),
+    ),
     [recovering, setRecovering] = useState(false);
   const requestId = params.get('request') ?? '';
   const isAdmin = profile?.role === 'admin';
@@ -76,6 +84,19 @@ export function ClinicalRecords() {
     ? entries.find((e) => e.kind === 'checkin' && val(e, 'requestId') === r.id)
     : undefined;
   const canWrite = !!checkin && ['examining', 'completed'].includes(val(checkin, 'status'));
+  const pendingUpload = pendingState?.ownerId === profile?.id ? pendingState : null;
+  useEffect(() => {
+    setPendingState(readPendingLabUpload(profile?.id));
+  }, [profile?.id]);
+  function rememberPending(item: PendingLabUpload | null) {
+    setPendingState(item);
+    const ownerId = item?.ownerId ?? profile?.id;
+    if (ownerId && !storePendingLabUpload(ownerId, item))
+      setFileError(
+        'Không lưu được tham chiếu khôi phục trong phiên này. Hãy kiểm tra tệp trước khi tải lại trang.',
+      );
+  }
+
   const select = (id: string) => {
     setMessage('');
     setFileError('');
@@ -145,20 +166,26 @@ export function ClinicalRecords() {
     } catch (err) {
       if (uploaded.filePath) {
         setStage('cleaning');
+        let outcome: 'linked' | 'removed' | 'pending' = 'pending';
         try {
-          const outcome = await reconcileLabUpload(uploaded.filePath);
-          if (outcome === 'linked') {
-            await reload();
-            setStage('done');
-            setMessage('Đã kiểm tra: kết quả và tệp đã được lưu.');
-            return;
-          }
+          outcome = await reconcileLabUpload(uploaded.filePath, {
+            rejected: wasEntryWriteRejected(err),
+          });
         } catch {
-          setPendingUpload(uploaded.filePath);
+          // Keep the file if lookup or cleanup cannot establish an outcome.
+        }
+        if (outcome === 'linked') {
+          await reload();
+          setStage('done');
+          setMessage('Đã kiểm tra: kết quả và tệp đã được lưu.');
+          return;
+        }
+        if (outcome === 'pending') {
+          rememberPending({ ownerId: profile.id, filePath: uploaded.filePath, requestId: r.id });
           setStage('error');
           throw Error(
             explainError(err) +
-              ' Chưa xác nhận được việc lưu hoặc dọn tệp đã tải. Hãy bấm Kiểm tra lại tệp; không tải thêm bản sao.',
+              ' Chưa xác nhận được kết quả lưu. Tệp được giữ lại; hãy kiểm tra lại, không tải thêm bản sao.',
           );
         }
       }
@@ -171,16 +198,24 @@ export function ClinicalRecords() {
     setRecovering(true);
     setFileError('');
     try {
-      const outcome = await reconcileLabUpload(pendingUpload);
-      setPendingUpload(null);
+      const outcome = await reconcileLabUpload(pendingUpload.filePath);
+      if (outcome === 'pending') {
+        setStage('error');
+        setFileError(
+          'Chưa thấy kết quả lưu. Tệp vẫn được giữ; thử kiểm tra lại sau hoặc nhờ quản trị đối chiếu.',
+        );
+        return;
+      }
+      rememberPending(null);
       if (outcome === 'linked') {
         await reload();
+        setParams({ request: pendingUpload.requestId }, { replace: true });
         setStage('done');
         setLabForm(false);
-        setMessage('Đã kiểm tra: kết quả và tệp đã được lưu.');
+        setMessage('Đã kiểm tra: kết quả của ' + pendingUpload.requestId + ' và tệp đã được lưu.');
       } else {
         setStage('idle');
-        setMessage('Đã dọn tệp chưa lưu. Bạn có thể lưu lại kết quả.');
+        setMessage('Đã dọn tệp cục bộ chưa lưu. Bạn có thể lưu lại kết quả.');
       }
     } catch (err) {
       setFileError('Chưa xử lý được tệp đã tải. ' + explainError(err));
@@ -203,6 +238,24 @@ export function ClinicalRecords() {
         title="Phiếu khám & đơn thuốc"
         description="Lưu kết quả cho đúng lịch khám được phân công. Nội dung chuyên môn do bác sĩ nhập."
       />
+      {pendingUpload && !labForm && (
+        <section className="card" role="alert">
+          <h2>Tệp kết quả đang chờ kiểm tra</h2>
+          <p>
+            Yêu cầu {pendingUpload.requestId} chưa rõ kết quả lưu. Tệp được giữ lại; không tải thêm
+            bản sao.
+          </p>
+          <button
+            type="button"
+            className="button secondary"
+            disabled={recovering}
+            onClick={() => void recoverUpload()}
+          >
+            {recovering ? 'Đang kiểm tra tệp…' : 'Kiểm tra lại tệp'}
+          </button>
+          <Notice error>{fileError}</Notice>
+        </section>
+      )}
       {profile?.role === 'doctor' && !mine.length && <UnlinkedDoctorNotice />}
       <section className="card">
         <label>
@@ -354,11 +407,10 @@ export function ClinicalRecords() {
         <EditModal
           title="Thêm kết quả xét nghiệm"
           fields={labFields}
-          onClose={() => {
-            if (!pendingUpload) setLabForm(false);
-          }}
+          onClose={() => setLabForm(false)}
           onSave={saveLab}
-          canClose={!pendingUpload}
+          canClose={!recovering}
+          cancelLabel={pendingUpload ? 'Đóng và giữ tệp' : 'Hủy'}
           saveDisabled={!!pendingUpload}
         >
           <label className="field-space">

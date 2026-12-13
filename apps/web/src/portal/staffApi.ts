@@ -259,7 +259,10 @@ export async function removeLabFile(filePath: string) {
 }
 
 /** Resolve an uncertain save before deleting a possibly linked attachment. */
-export async function reconcileLabUpload(filePath: string): Promise<'linked' | 'removed'> {
+export async function reconcileLabUpload(
+  filePath: string,
+  options: { rejected?: boolean } = {},
+): Promise<'linked' | 'removed' | 'pending'> {
   if (supabase && !filePath.startsWith('mock://')) {
     const result = await supabase
       .from('portal_entries')
@@ -269,6 +272,9 @@ export async function reconcileLabUpload(filePath: string): Promise<'linked' | '
       .limit(1);
     if (result.error) throw Error(result.error.message);
     if (result.data?.length) return 'linked';
+    // An empty read can precede a delayed commit. Only a definite RPC rollback
+    // permits cleanup; timeouts, parse failures and missing responses do not.
+    if (!options.rejected) return 'pending';
   }
   await removeLabFile(filePath);
   return 'removed';

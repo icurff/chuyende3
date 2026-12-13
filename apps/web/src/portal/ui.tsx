@@ -134,11 +134,13 @@ export function EditModal({
   children,
   canClose = true,
   saveDisabled = false,
+  cancelLabel = 'Hủy',
 }: {
   title: string;
   fields: Field[];
   canClose?: boolean;
   saveDisabled?: boolean;
+  cancelLabel?: string;
   initial?: Record<string, unknown>;
   onClose: () => void;
   onSave: (data: Record<string, unknown>) => Promise<unknown>;
@@ -251,7 +253,7 @@ export function EditModal({
             disabled={busy || !canClose}
             onClick={onClose}
           >
-            Hủy
+            {cancelLabel}
           </button>
           <button className="button" disabled={busy || saveDisabled}>
             {busy ? 'Đang lưu…' : 'Lưu thay đổi'}

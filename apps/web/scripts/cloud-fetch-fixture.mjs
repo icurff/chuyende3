@@ -47,6 +47,14 @@ globalThis.fetch = async (input, init = {}) => {
       headers: { 'content-type': 'application/json' },
     });
   const denied = () => send({ code: '42501', message: 'Permission denied' }, 403);
+  if (scenario === 'gateway526')
+    return new Response('<html>Invalid SSL certificate</html>', {
+      status: 526,
+      headers: { 'content-type': 'text/html' },
+    });
+  if (scenario === 'network-outage') throw new TypeError('fetch failed');
+  if (scenario === 'catalog404' && url.pathname.endsWith('/portal_catalog'))
+    return send({ code: 'PGRST205', message: 'Could not find the table in the schema cache' }, 404);
   if (url.pathname === '/auth/v1/settings') return send({});
   if (url.pathname === '/auth/v1/token') {
     const k = account(body.email);

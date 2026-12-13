@@ -114,3 +114,29 @@ test('seed detects a zero-row optimistic update conflict', () => {
   assert.equal(r.status, 1);
   assert.match(r.stderr, /revision conflict/i);
 });
+
+test('probe treats HTTP 526 as unavailable, not missing schema', () => {
+  const r = run('probe-cloud.mjs', 'gateway526');
+  assert.equal(r.status, 1);
+  assert.equal(r.report.schemaReady, null);
+  assert.equal(r.report.authReady, null);
+  assert.equal(r.report.availability, 'unavailable');
+  assert.doesNotMatch(r.report.note, /migration chưa áp dụng/);
+});
+
+test('verify stops before QA logins if the Auth gateway is unavailable', () => {
+  const r = run('verify-cloud.mjs', 'gateway526');
+  assert.equal(r.status, 1);
+  assert.equal(r.report.availability, 'unavailable');
+  assert.ok(!r.calls.some((c) => c.path === '/auth/v1/token'));
+  assert.doesNotMatch(JSON.stringify(r.report), /<html>/i);
+});
+
+test('probe distinguishes a missing table from a network failure', () => {
+  const missing = run('probe-cloud.mjs', 'catalog404');
+  assert.equal(missing.report.schemaReady, false);
+  const offline = run('probe-cloud.mjs', 'network-outage');
+  assert.equal(offline.status, 1);
+  assert.equal(offline.report.schemaReady, null);
+  assert.equal(offline.report.availability, 'unavailable');
+});
