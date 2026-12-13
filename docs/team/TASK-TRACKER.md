@@ -87,3 +87,7 @@ QA/agent đã sửa bốn nhóm lỗi URL/ngày bắt buộc, thêm migration 00
 ## Chặng hoàn tất hồ sơ học phần
 
 Các task cũ giữ trạng thái/nguồn ban đầu, không tự đổi Done theo commit của agent. Nhận việc tiếp theo tại [Sprint Backlog](../agile/SPRINT-BACKLOG.csv), ghi người nhận thật; ưu tiên [Open Actions](../course/OPEN-ACTIONS.md). Nhóm 9 người, ba dev + QA; năm bạn còn lại có thể nhận research/UAT/hồ sơ/demo theo đề xuất trong Team Charter, không mặc định đã nhận.
+
+## Assignee và việc còn lại
+
+Đã gán assignee cho toàn bộ bảng GitHub, trong đó [15 Backlog chia ba người](../agile/ASSIGNMENTS.md). Trạng thái Backlog chưa tự đổi In progress; người được giao xác nhận khi bắt đầu. Các assignee của đầu ra Done là người bảo trì hiện tại.

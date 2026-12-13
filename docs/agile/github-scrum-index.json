@@ -35,7 +35,16 @@
       "title": "[SPR-01] Review OP-01..03 và Business Goals",
       "proposed_role": "PO / nhóm xác nhận",
       "status_at_creation": "Backlog",
-      "assigned": false
+      "assigned": true,
+      "primary_assignee": "thuan09523",
+      "assignees": [
+        "thuan09523"
+      ],
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
     },
     {
       "task_id": "SPR-02",
@@ -45,7 +54,17 @@
       "title": "[SPR-02] Xác nhận Team Charter, PO/SM và người nhận việc",
       "proposed_role": "Cả nhóm",
       "status_at_creation": "Backlog",
-      "assigned": false
+      "assigned": true,
+      "primary_assignee": "il2dottore",
+      "assignees": [
+        "il2dottore"
+      ],
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
     },
     {
       "task_id": "SPR-03",
@@ -55,7 +74,16 @@
       "title": "[SPR-03] Tiếp cận và phỏng vấn người phù hợp",
       "proposed_role": "Research / chưa chỉ định",
       "status_at_creation": "Backlog",
-      "assigned": false
+      "assigned": true,
+      "primary_assignee": "thuan09523",
+      "assignees": [
+        "thuan09523"
+      ],
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
     },
     {
       "task_id": "SPR-04",
@@ -65,7 +93,16 @@
       "title": "[SPR-04] Chọn môi trường/commit và chuẩn bị dữ liệu UAT",
       "proposed_role": "QA + TV3",
       "status_at_creation": "Backlog",
-      "assigned": false
+      "assigned": true,
+      "primary_assignee": "icurff",
+      "assignees": [
+        "icurff"
+      ],
+      "support": [
+        "nguyenthaison2408",
+        "il2dottore"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
     },
     {
       "task_id": "SPR-05",
@@ -75,7 +112,17 @@
       "title": "[SPR-05] Thực hiện UAT theo bốn vai trò phù hợp",
       "proposed_role": "QA + người tham gia thật",
       "status_at_creation": "Backlog",
-      "assigned": false
+      "assigned": true,
+      "primary_assignee": "il2dottore",
+      "assignees": [
+        "il2dottore"
+      ],
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
     },
     {
       "task_id": "SPR-06",
@@ -85,7 +132,15 @@
       "title": "[SPR-06] Kiểm chứng email tài khoản thử",
       "proposed_role": "QA + TV3",
       "status_at_creation": "Backlog",
-      "assigned": false
+      "assigned": true,
+      "primary_assignee": "icurff",
+      "assignees": [
+        "icurff"
+      ],
+      "support": [
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
     },
     {
       "task_id": "SPR-07",
@@ -95,7 +150,17 @@
       "title": "[SPR-07] Review PR #19 và đối chiếu đủ AC",
       "proposed_role": "Owner story + QA",
       "status_at_creation": "Backlog",
-      "assigned": false
+      "assigned": true,
+      "primary_assignee": "il2dottore",
+      "assignees": [
+        "il2dottore"
+      ],
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
     },
     {
       "task_id": "SPR-08",
@@ -105,7 +170,16 @@
       "title": "[SPR-08] Release candidate, smoke URL bàn giao",
       "proposed_role": "Người quản lý repo + QA",
       "status_at_creation": "Backlog",
-      "assigned": false
+      "assigned": true,
+      "primary_assignee": "icurff",
+      "assignees": [
+        "icurff"
+      ],
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
     },
     {
       "task_id": "SPR-09",
@@ -115,7 +189,16 @@
       "title": "[SPR-09] Đánh giá outcome từ dữ liệu thu được",
       "proposed_role": "PO + Research",
       "status_at_creation": "Backlog",
-      "assigned": false
+      "assigned": true,
+      "primary_assignee": "thuan09523",
+      "assignees": [
+        "thuan09523"
+      ],
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
     },
     {
       "task_id": "SPR-10",
@@ -125,7 +208,17 @@
       "title": "[SPR-10] Mỗi thành viên xác nhận đóng góp",
       "proposed_role": "9 thành viên",
       "status_at_creation": "Backlog",
-      "assigned": false
+      "assigned": true,
+      "primary_assignee": "il2dottore",
+      "assignees": [
+        "il2dottore"
+      ],
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
     },
     {
       "task_id": "SPR-11",
@@ -135,7 +228,17 @@
       "title": "[SPR-11] Thử dùng bốn Skills Kit và review đầu ra",
       "proposed_role": "PO/BA/Dev/QA được phân công",
       "status_at_creation": "Backlog",
-      "assigned": false
+      "assigned": true,
+      "primary_assignee": "thuan09523",
+      "assignees": [
+        "thuan09523"
+      ],
+      "support": [
+        "il2dottore",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
     },
     {
       "task_id": "SPR-12",
@@ -145,7 +248,17 @@
       "title": "[SPR-12] Rehearsal và retrospective thật",
       "proposed_role": "Cả nhóm",
       "status_at_creation": "Backlog",
-      "assigned": false
+      "assigned": true,
+      "primary_assignee": "il2dottore",
+      "assignees": [
+        "il2dottore"
+      ],
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
     }
   ],
   "existing_open_issues_to_reconcile": [
@@ -174,7 +287,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "thuan09523",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-02",
@@ -196,7 +311,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "thuan09523",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-03",
@@ -217,7 +334,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "thuan09523",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-04",
@@ -238,7 +357,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-05",
@@ -260,7 +381,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-06",
@@ -283,7 +406,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-07",
@@ -304,7 +429,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "icurff",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-08",
@@ -324,7 +451,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "icurff",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-09",
@@ -344,7 +473,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-10",
@@ -365,7 +496,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-11",
@@ -386,7 +519,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-12",
@@ -409,7 +544,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-13",
@@ -431,7 +568,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-14",
@@ -453,7 +592,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "icurff",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-15",
@@ -475,7 +616,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-16",
@@ -495,7 +638,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-17",
@@ -517,7 +662,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     }
   ],
   "merged_pull_requests": [
@@ -537,7 +684,8 @@
       },
       "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_n8E",
       "status": "Done",
-      "scope_type": "merged-pr-reference"
+      "scope_type": "merged-pr-reference",
+      "current_assignee": "thuan09523"
     },
     {
       "id": "PR_kwDOV2Jj2c8AAAABUmYcrw",
@@ -555,7 +703,8 @@
       },
       "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_n8s",
       "status": "Done",
-      "scope_type": "merged-pr-reference"
+      "scope_type": "merged-pr-reference",
+      "current_assignee": "il2dottore"
     },
     {
       "id": "PR_kwDOV2Jj2c8AAAABUs6KdQ",
@@ -573,7 +722,8 @@
       },
       "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_n-Q",
       "status": "Done",
-      "scope_type": "merged-pr-reference"
+      "scope_type": "merged-pr-reference",
+      "current_assignee": "icurff"
     },
     {
       "id": "PR_kwDOV2Jj2c8AAAABUtRKJA",
@@ -591,7 +741,8 @@
       },
       "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_n_U",
       "status": "Done",
-      "scope_type": "merged-pr-reference"
+      "scope_type": "merged-pr-reference",
+      "current_assignee": "thuan09523"
     },
     {
       "id": "PR_kwDOV2Jj2c8AAAABUt1CKA",
@@ -609,7 +760,177 @@
       },
       "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_oAc",
       "status": "Done",
-      "scope_type": "merged-pr-reference"
+      "scope_type": "merged-pr-reference",
+      "current_assignee": "icurff"
     }
-  ]
+  ],
+  "backlog_assignments": [
+    {
+      "issue_number": 20,
+      "primary_assignee": "thuan09523",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 21,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 22,
+      "primary_assignee": "thuan09523",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        20
+      ]
+    },
+    {
+      "issue_number": 23,
+      "primary_assignee": "icurff",
+      "support": [
+        "nguyenthaison2408",
+        "il2dottore"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 24,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        22,
+        23
+      ]
+    },
+    {
+      "issue_number": 25,
+      "primary_assignee": "icurff",
+      "support": [
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        23
+      ]
+    },
+    {
+      "issue_number": 26,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        23
+      ]
+    },
+    {
+      "issue_number": 27,
+      "primary_assignee": "icurff",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        24,
+        25,
+        26,
+        7,
+        10,
+        13
+      ]
+    },
+    {
+      "issue_number": 28,
+      "primary_assignee": "thuan09523",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        22,
+        24
+      ]
+    },
+    {
+      "issue_number": 29,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 30,
+      "primary_assignee": "thuan09523",
+      "support": [
+        "il2dottore",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 31,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        21,
+        23,
+        26
+      ]
+    },
+    {
+      "issue_number": 7,
+      "primary_assignee": "icurff",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 10,
+      "primary_assignee": "icurff",
+      "support": [
+        "thuan09523",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 13,
+      "primary_assignee": "icurff",
+      "support": [
+        "thuan09523",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    }
+  ],
+  "review_pr_assignees": [
+    "nguyenthaison2408"
+  ],
+  "assignment_source": "docs/agile/assignments.json"
 }

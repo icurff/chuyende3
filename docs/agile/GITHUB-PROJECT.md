@@ -2,7 +2,7 @@
 
 ## Đã tạo thật
 
-12 issue [#20–#31](https://github.com/icurff/chuyende3/issues?q=is%3Aissue+label%3Ascrum), milestone [Sprint hoàn thiện — đề xuất](https://github.com/icurff/chuyende3/milestone/1), nhãn scrum/research/qa/release. Mỗi issue có mục tiêu, vai trò đề xuất, phụ thuộc và tiêu chí Done; chưa tự gán người hoặc estimate.
+12 issue [#20–#31](https://github.com/icurff/chuyende3/issues?q=is%3Aissue+label%3Ascrum), milestone [Sprint hoàn thiện — đề xuất](https://github.com/icurff/chuyende3/milestone/1), nhãn scrum/research/qa/release. Mỗi issue có mục tiêu, phụ thuộc và tiêu chí Done; assignee đã được phân công theo yêu cầu người phụ trách tại [bảng phân công](ASSIGNMENTS.md). Estimate/ngày Sprint chưa chốt.
 Danh sách chính xác: [github-scrum-index.json](github-scrum-index.json). CSV Sprint Backlog giữ làm bản chuẩn bị; issue là nơi cập nhật thực tế để tránh hai trạng thái song song.
 
 ## Project đã tạo và kiểm tra
@@ -37,7 +37,7 @@ Tên: Healthcare Portal - Scrum. Nội dung từ repo icurff/chuyende3.
 ## Cách vận hành thật
 
 1. **Refinement:** PO được nhóm chọn làm rõ value/AC, phụ thuộc và ưu tiên trên issue.
-2. **Planning:** chốt Goal, độ dài/ngày Sprint và capacity; mỗi người tự nhận issue. Chỉ khi đó chuyển task đủ Ready vào Sprint thực.
+2. **Planning:** chốt Goal, độ dài/ngày Sprint và capacity; người đã được phân công xác nhận capacity và cách nhận việc. Chỉ khi đó chuyển task đủ Ready vào Sprint thực.
 3. **Daily:** người làm ghi việc hướng tới Goal, bước tiếp và blocker; đổi Status theo actual, không dựng log các ngày trước.
 4. **Làm và review:** In progress khi bắt đầu; In review khi có PR/artifact chờ review. Link PR bằng References nếu không muốn tự đóng khi merge; chỉ dùng Closes #... nếu DoD đúng.
 5. **Done:** reviewer kiểm tra AC/evidence; người phụ trách đóng issue. Merge không tự chứng minh research/UAT đã xong.
@@ -45,7 +45,7 @@ Tên: Healthcare Portal - Scrum. Nội dung từ repo icurff/chuyende3.
 
 ## Phân công trên bảng
 
-thuan09523: patient FE; il2dottore: chuyên môn/admin/UI; icurff: Supabase; nguyenthaison2408: QA/sửa lỗi và chủ bảng. Đây là vai trò hiện hành, issue vẫn chưa gán người khi chưa tự nhận. PO/SM và Sprint Goal/ngày/capacity cần nhóm xác nhận.
+thuan09523: patient FE; il2dottore: chuyên môn/admin/UI; icurff: Supabase; nguyenthaison2408: QA/sửa lỗi và chủ bảng. Đã gán assignee cho 38 mục; 15 Backlog chia thuan09523 4 mục, il2dottore 5 mục, icurff 6 mục. [Phân công chi tiết](ASSIGNMENTS.md) ghi người chính, phối hợp, bước làm và đầu ra. Assignee Done là người bảo trì hiện tại, không đổi tác giả quá khứ. PO/SM và Sprint Goal/ngày/capacity cần nhóm xác nhận.
 
 ## Mô phỏng
 

@@ -18,3 +18,5 @@
 | G12 | Hoàn thiện đánh giá giá trị từ dữ liệu thu được | Outcome có nguồn hoặc kết luận chưa đủ bằng chứng | PO + research; không suy từ test pass thành nhu cầu |
 
 [Research](../research-discovery/validation/fieldwork-pack.md) · [UAT](../uat/README.md) · [Release gate](../release/RELEASE-GATE.md).
+
+Người điều phối thực hiện từng việc xem [phân công Backlog](../agile/ASSIGNMENTS.md). Vai trò quyết định ở bảng trên vẫn cần đúng người có trách nhiệm; gán assignee không tự bổ nhiệm PO/SM hoặc ký nghiệm thu.

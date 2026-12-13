@@ -32,7 +32,7 @@ Không dùng một JSON toàn cơ sở cho mọi người ghi chung. File y tế
 
 ## 8. Agile và phân công nhóm
 
-Mở GitHub Project https://github.com/users/nguyenthaison2408/projects/2/views/2. Chủ nguyenthaison2408, icurff/thuan09523/il2dottore có Write. Có 38 mục: 22 Done gồm 17 gói đầu ra có bằng chứng và 5 PR đã merge; còn 15 Backlog, PR #19 In review. Đầu ra chuẩn bị UAT đã tạo không có nghĩa UAT người thật đã diễn ra. Không cộng PR tham chiếu với gói việc trùng nguồn thành công sức độc lập. Nhóm cần chốt PO/SM, Sprint Goal/ngày/capacity; không gán task nhập bổ sung vào Sprint quá khứ.
+Mở GitHub Project https://github.com/users/nguyenthaison2408/projects/2/views/2. Cả 38 mục đã có assignee. 15 Backlog giao thuan09523 4 mục, il2dottore 5 mục, icurff 6 mục; nguyenthaison2408 giữ QA/sửa lỗi và phụ trách PR #19. Issue có bước làm, đầu ra và phụ thuộc. Assignee Done là người bảo trì hiện tại, không biến họ thành tác giả quá khứ. 22 Done vẫn gồm 17 gói đầu ra và 5 PR đã merge; chưa tự gán ngày/estimate hoặc xác nhận bắt đầu. PO/SM và Sprint Goal/capacity cần nhóm thống nhất.
 
 ## 9. AI Skills Kit bốn vai trò
 

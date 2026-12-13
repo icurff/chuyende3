@@ -56,13 +56,42 @@ def check():
     completed = json.loads((ROOT / "docs/agile/completed-work.json").read_text(encoding="utf-8"))["items"]
     expect(len(completed) == len(github.get("completed_items", [])), "Completed record/index mismatch")
     for item in completed:
-        expect(item["status"] == "Done" and item["sprint"] is None and item["assignee"] is None,
+        expect(item["status"] == "Done" and item["sprint"] is None and item.get("assignee_at_backfill", item.get("assignee")) is None,
                "Backfilled work unexpectedly assigned historical Sprint/owner")
         expect(bool(item["evidence_paths"]), "Completed work lacks evidence")
         for source in item["evidence_paths"]:
             expect((ROOT / source).is_file(), "Completed evidence missing: " + source)
     expect(all(x["state"] == "MERGED" and x["mergedAt"] for x in github.get("merged_pull_requests", [])),
            "A non-merged PR was classified as a merged reference")
+    assignments = json.loads((ROOT / "docs/agile/assignments.json").read_text(encoding="utf-8"))
+    expect(assignments["verification"]["verified_items"] == expected_items and
+           assignments["verification"]["unassigned_items"] == 0 and assignments["verification"]["states_unchanged"],
+           "Assignment readback incomplete")
+    assigned = assignments["backlog"]
+    expect(len(assigned) == 15 and {x["issue_number"] for x in assigned} ==
+           {x["issue_number"] for x in github["items"]} | {7, 10, 13}, "Backlog assignment coverage differs")
+    allowed = {"thuan09523", "il2dottore", "icurff", "nguyenthaison2408"}
+    expect(all(x["primary_assignee"] in allowed - {"nguyenthaison2408"} for x in assigned),
+           "Backlog primary owner differs from the requested three developers")
+    expect(all(set(x["support"]) <= allowed for x in assigned), "Unexpected collaborator")
+    snapshot = assignments["verification"]["snapshot"]
+    expect(len(snapshot) == expected_items and all(len(x["assignees"]) >= 1 for x in snapshot),
+           "A project item has no assignee")
+    graph = {x["issue_number"]: x["depends_on"] for x in assigned}
+    visited, active = set(), set()
+    def visit(number):
+        if number in active:
+            return False
+        if number in visited:
+            return True
+        active.add(number)
+        for parent in graph.get(number, []):
+            if parent not in graph or not visit(parent):
+                return False
+        active.remove(number)
+        visited.add(number)
+        return True
+    expect(all(visit(number) for number in graph), "Backlog dependencies have a cycle or unknown issue")
     slides = json.loads((ROOT / "docs/showcase/presentation.json").read_text(encoding="utf-8"))["slides"]
     deck = ROOT / "docs/showcase/Healthcare-Portal-Final.pptx"
     with zipfile.ZipFile(deck) as archive:

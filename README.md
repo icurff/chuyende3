@@ -12,6 +12,7 @@ Sản phẩm web phát triển theo hướng chức năng của [MediCare Plus](
 
 - [Lộ trình các bước của project](docs/PROJECT-ROADMAP.md).
 - [Bảng Scrum trên GitHub Projects](https://github.com/users/nguyenthaison2408/projects/2/views/2), có quyền cho bốn tài khoản.
+- [Phân công 15 Backlog cho ba thành viên](docs/agile/ASSIGNMENTS.md).
 - [Bảng nhận việc chi tiết cho ba thành viên](docs/team/TASK-TRACKER.md).
 - [Gallery giao diện web mới](docs/implementation/PRODUCT-GALLERY.md).
 - [Danh sách màn hình và thao tác](docs/implementation/FRONTEND-SCREEN-MAP.md).

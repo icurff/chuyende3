@@ -33,3 +33,7 @@ Một người có thể hỗ trợ hơn một vai trò trong nhóm học phần
 ## Phần nhóm cần xác nhận
 
 PO, SM, tên/mã thành viên, kênh làm việc, thời gian có thể tham gia, Sprint Goal, người nhận backlog và người duyệt release. Chưa xác nhận thì không ghi là đã thống nhất.
+
+## Phân công công việc hiện tại
+
+Người phụ trách đã yêu cầu gán assignee cho bảng GitHub. [Phân công chi tiết](ASSIGNMENTS.md) giao 15 Backlog cho ba thành viên; nguyenthaison2408 giữ QA/sửa lỗi. Người điều phối task Charter không tự trở thành PO/SM. Assignee của đầu ra Done là người bảo trì hiện tại, không là xác nhận đóng góp lịch sử.

@@ -20,7 +20,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "thuan09523",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-02",
@@ -42,7 +44,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "thuan09523",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-03",
@@ -63,7 +67,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "thuan09523",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-04",
@@ -84,7 +90,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-05",
@@ -106,7 +114,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-06",
@@ -129,7 +139,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-07",
@@ -150,7 +162,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "icurff",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-08",
@@ -170,7 +184,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "icurff",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-09",
@@ -190,7 +206,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-10",
@@ -211,7 +229,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-11",
@@ -232,7 +252,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-12",
@@ -255,7 +277,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-13",
@@ -277,7 +301,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-14",
@@ -299,7 +325,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "icurff",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-15",
@@ -321,7 +349,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-16",
@@ -341,7 +371,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     },
     {
       "task_id": "DONE-17",
@@ -363,7 +395,9 @@
       "status": "Done",
       "scope_type": "completed-output-record",
       "sprint": null,
-      "assignee": null
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
     }
   ]
 }

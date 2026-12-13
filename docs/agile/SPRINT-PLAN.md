@@ -8,7 +8,7 @@ Chưa có Sprint Planning được xác minh. Tên sprint, ngày bắt đầu/k�
 
 ## Candidate backlog
 
-[Sprint Backlog](SPRINT-BACKLOG.csv) chứa các việc chuẩn bị, tất cả chưa được xem là cam kết đã nhận. G02 nghiên cứu và G05 UAT không được đánh dấu xong từ việc tài liệu đã được tạo.
+[Sprint Backlog](SPRINT-BACKLOG.csv) đã có assignee theo [phân công hiện tại](ASSIGNMENTS.md). Việc được giao chưa đồng nghĩa đã bắt đầu hoặc cam kết Sprint; thành viên cần xác nhận capacity. G02 nghiên cứu và G05 UAT không được đánh dấu xong từ việc tài liệu đã được tạo.
 
 Thứ tự hợp lý: nhóm xác nhận mục tiêu/vai trò → kiểm tra bản RC và môi trường → thu research/UAT song song với hoàn thiện hồ sơ → xử lý feedback → review release → rehearsal.
 

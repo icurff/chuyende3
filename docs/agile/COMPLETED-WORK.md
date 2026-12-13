@@ -6,7 +6,7 @@
 
 - 17 gói việc đóng theo phạm vi đã tạo tài liệu, cấu hình hoặc hoàn thành đợt kiểm thử có báo cáo.
 - 5 PR đã merge được thêm như mục tham chiếu; không cộng chúng thành công sức độc lập với gói việc có nguồn trùng.
-- Không gán Sprint quá khứ, ngày công, estimate hoặc người nhận thay nhóm.
+- Không gán Sprint quá khứ, ngày công hoặc estimate. [Assignee hiện tại](ASSIGNMENTS.md) là người bảo trì/tái kiểm tra từ lúc phân công, không thay người thực hiện lịch sử.
 - Các PR nguồn và file có thể thuộc các phiên bản khác nhau; Done của đầu ra không thay nghiệm thu toàn sản phẩm.
 
 ## 17 gói việc
