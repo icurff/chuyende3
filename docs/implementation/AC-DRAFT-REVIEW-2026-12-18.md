@@ -28,15 +28,15 @@ Chi tiết từng dòng ở [AC-SIGNOFF.csv](../product-requirements/AC-SIGNOFF.
 
 "ĐẠT (test)" nghĩa là có test liên quan đạt, người review vẫn phải xác nhận test đó đủ cho AC.
 
-## Gap cần issue theo dõi
+## Gap và issue theo dõi
 
 | Mã | AC | Vấn đề | Vị trí | Draft có sẵn bản sửa | Đề xuất người nhận |
 |---|---|---|---|---|---|
-| GAP-01 | W05-AC2, W16-AC2 | Chọn hồ sơ người thân rồi sửa tên: yêu cầu vẫn gắn ID hồ sơ cũ | `apps/web/src/pages/Booking.tsx:96,325` | #8 | thuan09523 |
-| GAP-02 | W02-AC3 | Tóm tắt đặt lịch ghi cố định tên cơ sở | `Booking.tsx:351` | #8 | thuan09523 |
-| GAP-03 | W02-AC2 | Trang chi tiết vẫn mở cơ sở đã tạm dừng | `portal/CatalogPages.tsx:362` | #6 | thuan09523 |
-| GAP-04 | W15-AC3 | Lỗi mở tệp vẫn hiện "Chưa có tệp đính kèm" | `portal/HealthPages.tsx:440` | #12 | thuan09523 |
-| GAP-05 | W27-AC2 | Thiếu trạng thái trống ở Trang chủ, Dịch vụ, bác sĩ tại cơ sở | `Home.tsx:159,183`; `CatalogPages.tsx:388,400` | #6 | thuan09523 |
+| GAP-01 [#50](https://github.com/icurff/chuyende3/issues/50) | W05-AC2, W16-AC2 | Chọn hồ sơ người thân rồi sửa tên: yêu cầu vẫn gắn ID hồ sơ cũ | `apps/web/src/pages/Booking.tsx:96,325` | #8 | thuan09523 |
+| GAP-02 [#51](https://github.com/icurff/chuyende3/issues/51) | W02-AC3 | Tóm tắt đặt lịch ghi cố định tên cơ sở | `Booking.tsx:351` | #8 | thuan09523 |
+| GAP-03 [#52](https://github.com/icurff/chuyende3/issues/52) | W02-AC2 | Trang chi tiết vẫn mở cơ sở đã tạm dừng (chế độ local và tài khoản nhân viên; với Supabase, RLS đã ẩn khỏi người bệnh/khách) | `portal/CatalogPages.tsx:362` | #6 | thuan09523 |
+| GAP-04 [#53](https://github.com/icurff/chuyende3/issues/53) | W15-AC3 | Lỗi mở tệp vẫn hiện "Chưa có tệp đính kèm" | `portal/HealthPages.tsx:440` | #12 | thuan09523 |
+| GAP-05 [#54](https://github.com/icurff/chuyende3/issues/54) | W27-AC2 | Thiếu trạng thái trống ở Trang chủ, Dịch vụ, bác sĩ tại cơ sở | `Home.tsx:159,183`; `CatalogPages.tsx:388,400` | #6 | thuan09523 |
 
 Lỗi chữ, không chặn AC: người bệnh thấy nút "Hủy yêu cầu **thay người đặt**" (`components/RequestDetail.tsx:432`); câu "tìm lại trên cùng trình duyệt" (`:558`) không còn đúng khi dùng tài khoản cloud. Cả hai đã sửa trong #9, thuộc thuan09523.
 
@@ -63,5 +63,5 @@ Việc đóng, rebase hay mở review do tác giả Draft và người quản l�
 
 - Người được nhóm chọn review và ký từng AC.
 - thuan09523 xác nhận hướng xử lý 10 Draft; icurff kiểm ảnh hưởng BE.
-- Tạo issue theo dõi GAP-01..05.
+- Xử lý và kiểm lại GAP-01..05 (issue #50–#54).
 - Bằng chứng hosted/email/UAT cho các AC "MỘT PHẦN" (issue #23, #24, #25).
