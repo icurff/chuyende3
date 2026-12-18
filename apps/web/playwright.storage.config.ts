@@ -3,6 +3,7 @@ import { defineConfig } from '@playwright/test';
 // Synthetic Auth/Storage endpoints only; no hosted credentials or data.
 export default defineConfig({
   testDir: './e2e',
+  outputDir: 'test-results/storage',
   testMatch: 'storage-errors.spec.ts',
   timeout: 30_000,
   workers: 1,

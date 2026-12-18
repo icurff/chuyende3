@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
+  outputDir: 'test-results/e2e',
   testIgnore: ['storage-errors.spec.ts'],
   fullyParallel: true,
   timeout: 30_000,
