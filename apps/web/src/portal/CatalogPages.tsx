@@ -359,8 +359,11 @@ export function Facilities() {
 export function FacilityDetail() {
   const { id } = useParams(),
     { catalog } = usePortal();
-  const f = catalog.find((c) => c.kind === 'facility' && c.id === id);
+  const f = catalog.find((c) => c.kind === 'facility' && c.id === id && c.data.active !== false);
   if (!f) return <NoData title="Không tìm thấy cơ sở" />;
+  const doctors = catalog.filter(
+    (c) => doctorAcceptsBookings(catalog, c) && val(c, 'facilityId') === id,
+  );
   return (
     <>
       <Heading overline="CƠ SỞ Y TẾ" title={val(f, 'name')} description={val(f, 'description')} />
@@ -387,18 +390,18 @@ export function FacilityDetail() {
       </div>
       <Section title="Bác sĩ tại cơ sở">
         <div className="physician-grid">
-          {catalog
-            .filter((c) => doctorAcceptsBookings(catalog, c) && val(c, 'facilityId') === id)
-            .map((d) => (
-              <DoctorCard doctor={d} key={d.id} />
-            ))}
+          {doctors.map((d) => (
+            <DoctorCard doctor={d} key={d.id} />
+          ))}
         </div>
+        {!doctors.length && <NoData title="Chưa có bác sĩ đang nhận lịch tại cơ sở này" />}
       </Section>
     </>
   );
 }
 export function Services() {
   const { catalog } = usePortal();
+  const services = catalog.filter((c) => c.kind === 'service' && c.data.active !== false);
   return (
     <>
       <Heading
@@ -407,32 +410,31 @@ export function Services() {
         description="Thông tin dịch vụ và phí tham khảo được quản lý từ cùng danh mục của cơ sở."
       />
       <div className="service-grid">
-        {catalog
-          .filter((c) => c.kind === 'service' && c.data.active !== false)
-          .map((s) => (
-            <article key={s.id} className="card service-card">
-              <span className="service-symbol">
-                <Stethoscope size={27} />
+        {services.map((s) => (
+          <article key={s.id} className="card service-card">
+            <span className="service-symbol">
+              <Stethoscope size={27} />
+            </span>
+            <span className="specialty">{val(s, 'specialty')}</span>
+            <h2>{val(s, 'name')}</h2>
+            <p>{val(s, 'description')}</p>
+            <div className="service-price">
+              <strong>{money(num(s, 'price'))}</strong>
+              <span>
+                <Clock3 size={14} />
+                {num(s, 'duration')} phút
               </span>
-              <span className="specialty">{val(s, 'specialty')}</span>
-              <h2>{val(s, 'name')}</h2>
-              <p>{val(s, 'description')}</p>
-              <div className="service-price">
-                <strong>{money(num(s, 'price'))}</strong>
-                <span>
-                  <Clock3 size={14} />
-                  {num(s, 'duration')} phút
-                </span>
-              </div>
-              <Link
-                className="button secondary full"
-                to={'/bac-si?specialty=' + encodeURIComponent(val(s, 'specialty'))}
-              >
-                Chọn bác sĩ <ArrowRight size={16} />
-              </Link>
-            </article>
-          ))}
+            </div>
+            <Link
+              className="button secondary full"
+              to={'/bac-si?specialty=' + encodeURIComponent(val(s, 'specialty'))}
+            >
+              Chọn bác sĩ <ArrowRight size={16} />
+            </Link>
+          </article>
+        ))}
       </div>
+      {!services.length && <NoData title="Chưa có dịch vụ đang được cung cấp" />}
       <div className="info-panel">
         <Check size={19} />
         <p>
