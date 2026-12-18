@@ -2,8 +2,18 @@ name: Recovery checks
 on:
   pull_request:
     branches: [main]
+    paths:
+      - apps/web/**
+      - .github/workflows/recovery.yml
+      - .github/workflows/ci.yml
+      - .gitattributes
   push:
     branches: [main]
+    paths:
+      - apps/web/**
+      - .github/workflows/recovery.yml
+      - .github/workflows/ci.yml
+      - .gitattributes
   workflow_dispatch:
 permissions:
   contents: read
