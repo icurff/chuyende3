@@ -1,9 +1,9 @@
 # MOCK_ENDPOINTS — Frontend chuyên môn, quản trị (TV2)
 
-Nhánh: `member-02-clinical-web`. Phạm vi: [member-02-clinical-web.md](docs/team/member-02-clinical-web.md).
+Nhánh: `member-02-clinical-web`. Phạm vi: [member-02-clinical-web.md](../team/members/member-02-clinical-web.md).
 
 Mọi chỗ màn lễ tân / bác sĩ / quản trị cần backend đều đi qua **một file adapter duy nhất**:
-[apps/web/src/portal/staffApi.ts](apps/web/src/portal/staffApi.ts). Màn hình không gọi thẳng `supabase.rpc`, `supabase.storage` hay `localStorage`.
+[apps/web/src/portal/staffApi.ts](../../apps/web/src/portal/staffApi.ts). Màn hình không gọi thẳng `supabase.rpc`, `supabase.storage` hay `localStorage`.
 
 Mỗi hàm có hai nhánh:
 

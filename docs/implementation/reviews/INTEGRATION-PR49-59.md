@@ -3,7 +3,7 @@
 Các PR bổ sung đối chiếu AC, hồ sơ học phần, sửa GAP-01..05 và công cụ kiểm thử. Báo cáo do agent thực hiện theo yêu cầu người phụ trách; không phải chữ ký nghiệm thu của người dùng. Trạng thái merge/SHA main hiện tại xem GitHub.
 
 ## Bản đã kiểm
-[Summary](evidence/integration-pr49-59/summary.json) ghi commit tích hợp local và Git tree apps/web, supabase. Lượt tích hợp giữ đầy đủ test:storage, test:recovery, smoke:release và ba testIgnore chuyên biệt. Không thay migration/RPC/RLS hoặc ghi dữ liệu hosted.
+[Summary](../evidence/integration-pr49-59/summary.json) ghi commit tích hợp local và Git tree apps/web, supabase. Lượt tích hợp giữ đầy đủ test:storage, test:recovery, smoke:release và ba testIgnore chuyên biệt. Không thay migration/RPC/RLS hoặc ghi dữ liệu hosted.
 
 ## Kết quả
 | Lớp | Kết quả | Phạm vi |

@@ -4,6 +4,10 @@ Project web cho bài cuối kỳ môn **Quản lý dự án với Agile/Scrum**.
 
 Sản phẩm web phát triển theo hướng chức năng của [MediCare Plus](https://github.com/nguyenthaison2408/medicare-plus). Nhóm học phần có 9 người; kế hoạch triển khai hiện tại gồm **3 thành viên phát triển + người phụ trách QA/sửa lỗi**.
 
+## Bắt đầu từ đây
+
+[Mục lục tài liệu](docs/README.md) · [Bản đồ repository](docs/PROJECT-MAP.md) · [Tra vị trí file đã chuyển](docs/FILE-LOCATIONS.md).
+
 ## Hồ sơ học phần
 
 [Bộ bàn giao theo 36 đầu ra](docs/course/README.md) · [Skills Kit bốn vai trò](docs/ai-skills/README.md) · [Slide và báo cáo](docs/showcase/README.md) · [Release và hướng dẫn sử dụng](docs/release/README.md).
@@ -12,7 +16,7 @@ Sản phẩm web phát triển theo hướng chức năng của [MediCare Plus](
 
 - [Lộ trình các bước của project](docs/PROJECT-ROADMAP.md).
 - [Bảng Scrum trên GitHub Projects](https://github.com/users/nguyenthaison2408/projects/2/views/2), có quyền cho bốn tài khoản.
-- [Phân công 15 Backlog cho ba thành viên](docs/agile/ASSIGNMENTS.md).
+- [Phân công Backlog ban đầu cho ba thành viên](docs/agile/ASSIGNMENTS.md).
 - [Bảng nhận việc chi tiết cho ba thành viên](docs/team/TASK-TRACKER.md).
 - [Gallery giao diện web mới](docs/implementation/PRODUCT-GALLERY.md).
 - [Danh sách màn hình và thao tác](docs/implementation/FRONTEND-SCREEN-MAP.md).
@@ -53,24 +57,37 @@ npm run test:db
 npm run test:e2e
 ```
 
-Unit test dùng Vitest; SQL/RLS dùng PostgreSQL cục bộ PGlite với ngữ cảnh Auth/Storage kiểm thử; browser test dùng Playwright/Chrome ở 1440/768/375px. Xem [review cuối PR #19](docs/implementation/PR19-FINAL-REVIEW.md). Local và hosted được ghi riêng; recovery email trọn luồng còn chưa xác nhận. Kết quả lịch sử không thay UAT hoặc nghiệm thu từng AC.
+Unit test dùng Vitest; SQL/RLS dùng PostgreSQL cục bộ PGlite với ngữ cảnh Auth/Storage kiểm thử; browser test dùng Playwright/Chrome ở 1440/768/375px. Xem [mục lục review](docs/implementation/reviews/README.md) và [báo cáo tích hợp PR #49–#59](docs/implementation/reviews/INTEGRATION-PR49-59.md). Local và hosted được ghi riêng; recovery email trọn luồng còn chưa xác nhận. Kết quả lịch sử không thay UAT hoặc nghiệm thu từng AC.
 
 ## Cấu trúc repository
 
 ```text
-apps/web/                       # Ứng dụng React đang phát triển
-supabase/
-  migrations/                   # Schema, RLS, RPC, Storage, Realtime, quản trị quyền
-  seed.sql                      # Danh mục khởi tạo, không tạo dữ liệu bệnh án
-  README.md                     # Các bước kết nối project thật
+apps/web/                              # Mã sản phẩm và kiểm thử
+supabase/                              # Schema, RLS, RPC, Storage và seed
 docs/
-  implementation/               # Screen map, kiến trúc, gallery, bằng chứng
-  product-requirements/         # PRD v0.3 và hồ sơ yêu cầu trước đó
-  design-prototype/             # Design web v2 và tài nguyên Stitch trước đó
-  research-discovery/           # Nguồn, giả định và kế hoạch kiểm chứng
-  team/                         # Phân công hiện hành và lịch sử
-prototype/                      # HTML tham chiếu giai đoạn thiết kế trước
-.agents/skills/                 # Skills nhóm đã tìm hiểu
+  README.md                            # Mục lục tài liệu
+  course/                              # 36 đầu ra và hiện trạng học phần
+  research-discovery/                  # Vấn đề, người dùng, giả định và kiểm chứng
+  design-prototype/
+    prototype/                         # HTML tham chiếu xuất từ Stitch
+  product-requirements/                # PRD, rules, stories và AC
+  implementation/
+    reviews/                           # Báo cáo review và tích hợp
+    evidence/                          # Bằng chứng gốc giữ nguyên
+  agile/                               # Scrum, Charter, Sprint và quyết định
+  team/
+    members/                           # Hồ sơ ba thành viên phát triển
+    handoffs/                          # Bàn giao frontend
+    exports/                           # File gửi nhóm
+  ai-skills/                           # Bộ skill, prompt và ví dụ
+  uat/                                 # Kịch bản và kết quả nghiệm thu
+  release/                             # Smoke, release và hướng dẫn sử dụng
+  showcase/                            # Slide, demo và retrospective
+  simulation/                          # Nội dung AI mô phỏng có nhãn
+  archive/                             # Tài liệu nguồn
+tools/                                 # Công cụ dựng và kiểm tra hồ sơ
+.agents/skills/                        # Skills Kit của nhóm
+local-only/                            # Tệp cục bộ được Git ignore
 ```
 
 Có thể tra cứu bản nguồn tài liệu tại [archive](docs/archive/README.md) và Git. [Bản đồ project](docs/PROJECT-MAP.md) giúp tra vị trí file cũ. Không dùng số ca kiểm thử hoặc kết quả của dự án tham khảo để nghiệm thu dự án này.

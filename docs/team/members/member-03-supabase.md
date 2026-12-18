@@ -156,7 +156,7 @@ Task/Story/AC → file và thay đổi → cách chạy/tài khoản QA → expe
 
 Báo chặn khi thiếu contract, quyền môi trường hoặc dữ liệu cần thiết. Không tự đổi enum/RPC/schema dùng chung; gửi thay đổi cùng phần ảnh hưởng cho các thành viên liên quan.
 
-[Phân công chung](VIBE-CODING-WEB-SUPABASE.md) · [Product Backlog](../product-requirements/PRODUCT-BACKLOG.md).
+[Phân công chung](../VIBE-CODING-WEB-SUPABASE.md) · [Product Backlog](../../product-requirements/PRODUCT-BACKLOG.md).
 
 ## Sửa lỗi đã tái hiện trên app — TV3
 

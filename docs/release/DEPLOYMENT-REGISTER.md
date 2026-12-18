@@ -16,4 +16,4 @@ Nguồn: [GitHub snapshot](../course/verified-evidence.json); không phải giá
 Mẫu lần deploy: environment / URL / SHA / migration / config không bí mật / người thực hiện / thời điểm / smoke / rollback / reviewer. Chưa điền như một lần triển khai mới.
 Không lưu secrets. Preview dùng chung backend cần khoanh dữ liệu QA và cleanup theo quyền, không xóa lịch sử để làm báo cáo đẹp.
 
-Lượt tích hợp: [báo cáo](../implementation/INTEGRATION-PR49-59.md) ghi smoke chỉ đọc trên URL công khai và kết quả test bản ghép. Smoke public không chứng minh SHA deploy, Auth redirect, đủ AC hoặc UAT. #23 và #27 tiếp tục mở cho quyết định môi trường/bàn giao.
+Lượt tích hợp: [báo cáo](../implementation/reviews/INTEGRATION-PR49-59.md) ghi smoke chỉ đọc trên URL công khai và kết quả test bản ghép. Smoke public không chứng minh SHA deploy, Auth redirect, đủ AC hoặc UAT. #23 và #27 tiếp tục mở cho quyết định môi trường/bàn giao.

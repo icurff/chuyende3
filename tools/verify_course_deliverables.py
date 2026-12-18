@@ -102,15 +102,17 @@ def check():
     pdf = (ROOT / "docs/showcase/Healthcare-Portal-Final.pdf").read_bytes()
     expect(len(re.findall(rb"/Type\s*/Page\b", pdf)) == 16, "PDF page count differs")
     directories = ["docs/course", "docs/agile", "docs/ai-skills", "docs/uat",
-                   "docs/release", "docs/showcase", "docs/simulation", ".github/ISSUE_TEMPLATE", "tools"]
+                   "docs/release", "docs/showcase", "docs/simulation", ".github/ISSUE_TEMPLATE", "tools",
+                   "docs/implementation/reviews"]
     candidates = {path.relative_to(ROOT).as_posix()
                   for folder in directories for path in (ROOT / folder).rglob("*") if path.is_file()}
     candidates.update(path.relative_to(ROOT).as_posix() for path in skill_paths)
-    candidates.update([".github/pull_request_template.md", "README.md", "docs/PROJECT-MAP.md", "docs/PROJECT-ROADMAP.md",
+    candidates.update([".github/pull_request_template.md", "README.md", "docs/README.md", "docs/FILE-LOCATIONS.md", "docs/PROJECT-MAP.md", "docs/PROJECT-ROADMAP.md",
+        "docs/design-prototype/prototype/README.md",
         "docs/implementation/README.md", "docs/implementation/SUPABASE-CONTRACT.md",
         "docs/implementation/VERCEL-DEPLOY.md",
-        "docs/implementation/PR19-FINAL-REVIEW.md",
-        "docs/implementation/INTEGRATION-PR49-59.md",
+        "docs/implementation/reviews/PR19-FINAL-REVIEW.md",
+        "docs/implementation/reviews/INTEGRATION-PR49-59.md",
         "docs/implementation/evidence/integration-pr49-59/summary.json",
         "docs/implementation/evidence/integration-pr49-59/hosted-readonly.json",
         "docs/implementation/evidence/2026-12-13/pr19-final-review/summary.json",
@@ -125,8 +127,8 @@ def check():
         "docs/research-discovery/findings/root-cause-hypotheses.md",
         "docs/research-discovery/validation/fieldwork-pack.md",
         "docs/research-discovery/prioritized-assumptions.md",
-        "docs/team/TASK-TRACKER.md", "docs/team/patient-handoff-fe1-12.md",
-        "docs/team/member-02-handoff.md"])
+        "docs/team/TASK-TRACKER.md", "docs/team/handoffs/patient-handoff-fe1-12.md",
+        "docs/team/handoffs/member-02-handoff.md"])
     candidates = sorted(candidates)
     checked = []
     for relative in candidates:

@@ -17,7 +17,7 @@ Không chạy lại hosted, email hay UAT. Bằng chứng hosted được dẫn 
 
 ## Kết quả 84 AC
 
-Chi tiết từng dòng ở [AC-SIGNOFF.csv](../product-requirements/AC-SIGNOFF.csv), cột `actual`.
+Chi tiết từng dòng ở [AC-SIGNOFF.csv](../../product-requirements/AC-SIGNOFF.csv), cột `actual`.
 
 | Kết luận | Số AC | Nghĩa |
 |---|---|---|

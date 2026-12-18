@@ -37,7 +37,7 @@ Có story/AC, file hoặc RPC phụ trách, dữ liệu cần dùng, quyền, l�
 
 Có thay đổi review được hoặc kết luận review có căn cứ; tự kiểm tra phù hợp; PR gắn task/story; hướng dẫn tái hiện và bằng chứng đã loại bí mật; xử lý feedback và QA đối chiếu AC. Với cloud phải có kết quả trên project dùng chung, không chỉ local.
 
-[Task TV1](../team/member-01-patient-web.md) · [Task TV2](../team/member-02-clinical-web.md) · [Task TV3](../team/member-03-supabase.md).
+[Task TV1](../team/members/member-01-patient-web.md) · [Task TV2](../team/members/member-02-clinical-web.md) · [Task TV3](../team/members/member-03-supabase.md).
 
 ## Mẫu theo dõi
 

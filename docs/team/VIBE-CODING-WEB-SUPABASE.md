@@ -10,9 +10,9 @@ Bản nền đã có các màn và test cục bộ. Project Supabase, danh mục
 
 | Người | Phụ trách | File đầu mối | Số task |
 |---|---|---|---|
-| [TV1](member-01-patient-web.md) | Frontend người bệnh: Auth, danh mục, đặt/lịch/QR, gia đình, hồ sơ đọc, thuốc, chat, tài khoản/hỗ trợ | portal/ các màn patient, pages/Booking/Lookup | 12 |
-| [TV2](member-02-clinical-web.md) | Frontend lễ tân/bác sĩ/quản trị, component, layout/route và responsive chung | StaffPages, AdminUsers, Shell, RequestDetail, Reception, ui/styles | 12 |
-| [TV3](member-03-supabase.md) | Supabase, schema/RPC/RLS, Auth, Storage, Realtime, môi trường và tích hợp | supabase/, lib/supabase, PortalProvider, domain/types dùng chung | 14 |
+| [TV1](members/member-01-patient-web.md) | Frontend người bệnh: Auth, danh mục, đặt/lịch/QR, gia đình, hồ sơ đọc, thuốc, chat, tài khoản/hỗ trợ | portal/ các màn patient, pages/Booking/Lookup | 12 |
+| [TV2](members/member-02-clinical-web.md) | Frontend lễ tân/bác sĩ/quản trị, component, layout/route và responsive chung | StaffPages, AdminUsers, Shell, RequestDetail, Reception, ui/styles | 12 |
+| [TV3](members/member-03-supabase.md) | Supabase, schema/RPC/RLS, Auth, Storage, Realtime, môi trường và tích hợp | supabase/, lib/supabase, PortalProvider, domain/types dùng chung | 14 |
 | Bạn | QA và sửa lỗi theo lựa chọn | Review AC/PR, ghi bug, sửa/retest và tổng hợp bằng chứng | Không gán module phát triển riêng |
 
 Mỗi developer tự kiểm tra phần mình trước khi gửi QA. Các bạn phối hợp nghiên cứu/thiết kế theo vai trò phụ trách; nếu chưa có người tham gia thật thì giữ đúng trạng thái giả thuyết.
@@ -127,7 +127,7 @@ Estimate và lịch Sprint do nhóm thống nhất sau khi nhận việc. Nếu 
 
 TV1/TV2/TV3 có thể bắt đầu song song. TV3 làm tuần tự các thay đổi cùng function/migration; TV1 không tự sửa RPC/provider, TV2 giữ staffApi/Clinical. Các task patient khác vẫn có PR Draft nhưng không phải lỗi mới được suy đoán từ lượt audit này.
 
-Chi tiết nhận việc: cuối [TV1](member-01-patient-web.md), [TV2](member-02-clinical-web.md), [TV3](member-03-supabase.md). Các mục F là công việc con của 38 task gốc, không tự cộng tiến độ Done.
+Chi tiết nhận việc: cuối [TV1](members/member-01-patient-web.md), [TV2](members/member-02-clinical-web.md), [TV3](members/member-03-supabase.md). Các mục F là công việc con của 38 task gốc, không tự cộng tiến độ Done.
 
 ### Kết quả sau sửa
 
