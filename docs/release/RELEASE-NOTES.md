@@ -21,4 +21,4 @@ Thanh toán online, AI y tế, push/email nhắc lịch, camera QR, video/eKYC/B
 Chọn SHA/URL, review PR, đối chiếu migration/backend, Auth redirect, [smoke](SMOKE-CHECKLIST.md) và [gate](RELEASE-GATE.md). Không sửa migration đã áp dụng. Tài liệu không phải lệnh merge hoặc thay đổi backend live.
 
 ## Kiểm thử và tích hợp tiếp theo
-[Review PR #49–#59](../implementation/INTEGRATION-PR49-59.md) bổ sung kết quả unit/SQL/E2E, regression signed URL response/network và thử lại, recovery giả lập, CI trình duyệt và smoke chọn URL. Các lượt lịch sử ở trên giữ nguyên phạm vi nguồn. Email thật/UAT/84 AC/production sign-off vẫn chờ; chưa tạo tag phát hành.
+[Review PR #49–#59](../implementation/reviews/INTEGRATION-PR49-59.md) bổ sung kết quả unit/SQL/E2E, regression signed URL response/network và thử lại, recovery giả lập, CI trình duyệt và smoke chọn URL. Các lượt lịch sử ở trên giữ nguyên phạm vi nguồn. Email thật/UAT/84 AC/production sign-off vẫn chờ; chưa tạo tag phát hành.

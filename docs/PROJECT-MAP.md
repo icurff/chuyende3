@@ -1,29 +1,28 @@
 # Bản đồ Healthcare Portal
 
-## Tìm theo công việc
+[Tất cả tài liệu](README.md) · [Lộ trình học phần](PROJECT-ROADMAP.md) · [Vị trí file đã chuyển](FILE-LOCATIONS.md).
 
 | Cần làm | Đường dẫn |
 |---|---|
-| Theo dõi Scrum, backlog và tiến độ thật | [GitHub Project](https://github.com/users/nguyenthaison2408/projects/2/views/2), [quy trình vận hành](agile/GITHUB-PROJECT.md) |
-| Theo toàn bộ trình tự của môn học | [Project Roadmap](PROJECT-ROADMAP.md) |
-| Chạy sản phẩm React | [apps/web](../apps/web/README.md) |
-| Tìm hiểu vấn đề/người dùng/giả định | [Research & Discovery](research-discovery/README.md) |
-| Review thiết kế và prototype | [Design System & Prototype](design-prototype/README.md) |
-| Tra yêu cầu/rules/story/backlog | [Product Requirements](product-requirements/README.md) |
-| Xem giao diện theo vai trò | [Screen Map](implementation/FRONTEND-SCREEN-MAP.md), [Gallery](implementation/PRODUCT-GALLERY.md) |
-| Tạo môi trường dùng chung | [Supabase](../supabase/README.md) |
-| Nhận việc cho ba thành viên | [Team](team/README.md), [Task Tracker](team/TASK-TRACKER.md) |
-| Tra kết quả kiểm tra local | [Web Review](implementation/WEB-REVIEW-2026-12-04.md) |
-| Tra tài liệu nguồn trước khi thống nhất | [Archive](archive/README.md), Git |
+| Chạy ứng dụng | [apps/web](../apps/web/README.md) |
+| Chuẩn bị backend | [supabase](../supabase/README.md) |
+| Xem tiến độ và nhận việc | [GitHub Project](https://github.com/users/nguyenthaison2408/projects/2/views/2), [Team](team/README.md) |
+| Theo 36 đầu ra học phần | [Course](course/README.md) |
+| Tìm tài liệu theo giai đoạn | [Mục lục docs](README.md) |
+| Xem prototype HTML xuất Stitch | [Prototype](design-prototype/prototype/README.md) |
+| Xem review và bằng chứng | [Reviews](implementation/reviews/README.md), [Evidence](implementation/evidence/) |
+| Tra nguồn và tài liệu mô phỏng | [Archive](archive/README.md), [Simulation](simulation/README.md) |
 
-## Cấu trúc
+## Cấu trúc chính
 
-apps/web chứa mã sản phẩm. supabase chứa schema/quyền/RPC/seed và hướng dẫn. docs chia theo bước làm, với tài liệu chính ở đầu từng thư mục. prototype, reviews, evidence và archive giữ nguồn/bằng chứng tham khảo, không thay ứng dụng React đang phát triển.
+- apps/web: mã ứng dụng, test và script frontend.
+- supabase: migrations, seed và hướng dẫn backend.
+- docs: hồ sơ học phần theo giai đoạn; mỗi khu vực có README.
+- tools: công cụ dựng/kiểm tra tài liệu và cấu hình GitHub Project.
+- .agents/skills: Skills Kit của nhóm.
+- local-only: công cụ cục bộ, QA, log và checkout review; được Git ignore.
+- .stitch: trạng thái công cụ Stitch, giữ đúng nơi công cụ sử dụng.
 
-Các đường dẫn cũ PRD-WEB-v0.3, DESIGN-WEB-v2 và VIBE-CODING-3-DEVELOPERS được giữ như chỉ dẫn tới tài liệu thống nhất. Skill vẫn ở .agents/skills; file cá nhân/bản ghi thô không công khai để ngoài Git.
+Một số file tên cũ như DESIGN-WEB-v2, PRD-WEB-v0.3 và VIBE-CODING-3-DEVELOPERS là chỉ dẫn tới tài liệu thống nhất để các liên kết cũ tiếp tục hoạt động.
 
-Không tạo hoặc di chuyển Healthcare Portal vào thư mục vku-survey. Mã đang dùng nằm trong repository này.
-
-## Hồ sơ bổ sung
-
-[36 đầu ra học phần](course/README.md) · [Agile/Scrum](agile/README.md) · [Skills Kit](ai-skills/README.md) · [UAT](uat/README.md) · [Release](release/README.md) · [Slide và showcase](showcase/README.md) · [Hiện trạng](course/CURRENT-STATE.md).
+Bản ghi trong evidence và các ZIP nguồn giữ nguyên nội dung. Không di chuyển Healthcare Portal vào workspace vku-survey.

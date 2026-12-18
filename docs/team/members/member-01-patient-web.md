@@ -136,11 +136,11 @@ Task/Story/AC → file và thay đổi → cách chạy/tài khoản QA → expe
 
 Báo chặn khi thiếu contract, quyền môi trường hoặc dữ liệu cần thiết. Không tự đổi enum/RPC/schema dùng chung; gửi thay đổi cùng phần ảnh hưởng cho các thành viên liên quan.
 
-[Phân công chung](VIBE-CODING-WEB-SUPABASE.md) · [Product Backlog](../product-requirements/PRODUCT-BACKLOG.md).
+[Phân công chung](../VIBE-CODING-WEB-SUPABASE.md) · [Product Backlog](../../product-requirements/PRODUCT-BACKLOG.md).
 
 ## Sửa lỗi đã tái hiện trên app — TV1
 
-Owner: **thuan09523**. Bản sửa sáu lỗi hiện đã có trong PR #19 và được QA/agent kiểm chứng hosted 8/8; các mục dưới chuyển sang review/retest và giải quyết conflict với PR đang có, không làm lại bản sửa trùng lặp. Căn cứ: [biên bản chạy app](VIBE-CODING-WEB-SUPABASE.md#kết-quả-kiểm-tra-app-và-phân-công-sửa-lỗi), không chỉ checklist rà mã. Không mở PR trùng với bản sửa đã có trong các PR Draft; cập nhật nhánh từ main và bổ sung ca lỗi thực tế.
+Owner: **thuan09523**. Bản sửa sáu lỗi hiện đã có trong PR #19 và được QA/agent kiểm chứng hosted 8/8; các mục dưới chuyển sang review/retest và giải quyết conflict với PR đang có, không làm lại bản sửa trùng lặp. Căn cứ: [biên bản chạy app](../VIBE-CODING-WEB-SUPABASE.md#kết-quả-kiểm-tra-app-và-phân-công-sửa-lỗi), không chỉ checklist rà mã. Không mở PR trùng với bản sửa đã có trong các PR Draft; cập nhật nhánh từ main và bổ sung ca lỗi thực tế.
 
 ### FE1-F01 — RUN-01: tạo trùng hồ sơ Bản thân (P1, phối hợp TV3)
 

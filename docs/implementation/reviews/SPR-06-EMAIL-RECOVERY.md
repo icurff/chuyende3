@@ -2,7 +2,7 @@
 
 Issue: [#25](https://github.com/icurff/chuyende3/issues/25) · Phụ thuộc: [#23](https://github.com/icurff/chuyende3/issues/23)
 
-**Trạng thái: chưa kiểm chứng trọn luồng; cần xác nhận tài khoản thử.** Người dùng đã báo nhận email; link, đổi mật khẩu và đăng nhập lại chưa được kiểm tra. Xem [bộ test case cho QA](../uat/SPR-06-TEST-CASES.md).
+**Trạng thái: chưa kiểm chứng trọn luồng; cần xác nhận tài khoản thử.** Người dùng đã báo nhận email; link, đổi mật khẩu và đăng nhập lại chưa được kiểm tra. Xem [bộ test case cho QA](../../uat/SPR-06-TEST-CASES.md).
 
 ## Kết quả kiểm tra ngày 18/12/2026
 
@@ -13,7 +13,7 @@ Issue: [#25](https://github.com/icurff/chuyende3/issues/25) · Phụ thuộc: [#
 - Playwright desktop: kịch bản `patient pages, detail pages and auth screens render without errors or overflow` đạt (1/1). Test chạy với Supabase bị tắt, chỉ kiểm tra trang hiển thị; không kiểm tra gửi thư, link hay đổi mật khẩu. Docker daemon không kết nối được nên chưa chạy Supabase local.
 - Dịch vụ hộp thư thử qua API không kết nối được; chưa tạo hộp thư hay tài khoản trên hosted. Sau đó người dùng cung cấp một địa chỉ Gmail để kiểm tra: ngày 18/12, một yêu cầu recovery tới địa chỉ này được Auth trả HTTP 200 với redirect về Site URL ở trên. Người dùng xác nhận đã nhận thư; chưa xác nhận địa chỉ đó là tài khoản thử và chưa kiểm tra link hay đổi mật khẩu. HTTP 200 không xác nhận địa chỉ tồn tại trong Auth.
 - Truy cập ẩn danh URL `/quen-mat-khau` trên Site URL ở trên dẫn đến trang đăng nhập Vercel. Chưa xác nhận người thử có quyền truy cập hoặc URL này là môi trường UAT được chọn.
-- Bằng chứng cũ ngày 09/12 chỉ ghi API nhận yêu cầu HTTP 200; không xác nhận thư đến, mở link hay đổi mật khẩu. Xem [kết quả kiểm thử trước](evidence/2026-12-09/full-audit-fix-verification/index.html). Không coi HTTP 200 là pass.
+- Bằng chứng cũ ngày 09/12 chỉ ghi API nhận yêu cầu HTTP 200; không xác nhận thư đến, mở link hay đổi mật khẩu. Xem [kết quả kiểm thử trước](../evidence/2026-12-09/full-audit-fix-verification/index.html). Không coi HTTP 200 là pass.
 - #23 hiện hiển thị đã đóng, nhưng phần mô tả còn yêu cầu chốt URL/SHA UAT; comment dẫn đến phiếu dự thảo PR #56 chưa merge/review. Cần xác nhận trực tiếp phiếu môi trường được nhóm chấp nhận trước khi dùng làm căn cứ.
 
 ## Chuẩn bị trước khi chạy thật

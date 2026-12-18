@@ -1,6 +1,6 @@
 # Test case SPR-06 — Khôi phục mật khẩu qua email
 
-**Phạm vi:** [Issue #25](https://github.com/icurff/chuyende3/issues/25), [US-W01-AC3](../product-requirements/AC-SIGNOFF.csv). Bộ ca dành cho QA và người phụ trách Auth; đây là kế hoạch kiểm thử, không phải kết quả nghiệm thu. Theo dõi kết quả đã có tại [phiếu evidence SPR-06](../implementation/SPR-06-EMAIL-RECOVERY.md).
+**Phạm vi:** [Issue #25](https://github.com/icurff/chuyende3/issues/25), [US-W01-AC3](../product-requirements/AC-SIGNOFF.csv). Bộ ca dành cho QA và người phụ trách Auth; đây là kế hoạch kiểm thử, không phải kết quả nghiệm thu. Theo dõi kết quả đã có tại [phiếu evidence SPR-06](../implementation/reviews/SPR-06-EMAIL-RECOVERY.md).
 
 **Test tự động:** chạy `npm --prefix apps/web run test:recovery`. Playwright dùng Auth giả lập và cổng local riêng, kiểm tra gửi yêu cầu/redirect, cập nhật mật khẩu và đăng xuất với phiên giả lập, lỗi Auth, email không hợp lệ, mật khẩu ngắn và thiếu phiên. Không chứng minh nhận email, link thật, thời hạn token hoặc đăng nhập hosted; những bước đó vẫn cần kiểm tra thực tế bên dưới.
 

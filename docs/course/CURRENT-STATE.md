@@ -2,7 +2,7 @@
 
 ## Tích hợp tiếp theo
 
-PR #19 đã squash-merge vào main 98f8462554e785bb0fe7b1e08469bfe38f18790a. Sáu PR #49/#55/#56/#57/#58/#59 bổ sung đối chiếu AC, hồ sơ, sửa GAP-01..05, regression Storage, recovery và công cụ smoke. [Review tích hợp](../implementation/INTEGRATION-PR49-59.md) ghi đúng bản đã test và các giới hạn. SHA main hiện hành và merge từng PR xem GitHub; phiên bản release/URL vẫn cần nhóm chọn.
+PR #19 đã squash-merge vào main 98f8462554e785bb0fe7b1e08469bfe38f18790a. Sáu PR #49/#55/#56/#57/#58/#59 bổ sung đối chiếu AC, hồ sơ, sửa GAP-01..05, regression Storage, recovery và công cụ smoke. [Review tích hợp](../implementation/reviews/INTEGRATION-PR49-59.md) ghi đúng bản đã test và các giới hạn. SHA main hiện hành và merge từng PR xem GitHub; phiên bản release/URL vẫn cần nhóm chọn.
 
 ## Bằng chứng PR #19 (lịch sử)
 Mã ứng dụng được review mới nhất: **48fcb437fa5d60996dadf1ba6bc43dbfd0569536**.
@@ -11,7 +11,7 @@ Main trước lượt merge này: fa72a63b3f87742edddd82a165a770b9aa65e1d1. [Sna
 Frontend React/TypeScript/Vite; backend Supabase Auth, PostgreSQL/RLS, RPC, Storage private và Realtime. Migrations 001–008: SQL local đã chạy lại; bằng chứng ledger hosted trước đó được giữ, không có migration mới trong review cuối.
 
 ## Kiểm chứng của lượt review PR #19
-Nguồn: [review cuối PR #19](../implementation/PR19-FINAL-REVIEW.md), [summary](../implementation/evidence/2026-12-13/pr19-final-review/summary.json), [hosted read-only](../implementation/evidence/2026-12-13/pr19-final-review/hosted-readonly.json).
+Nguồn: [review cuối PR #19](../implementation/reviews/PR19-FINAL-REVIEW.md), [summary](../implementation/evidence/2026-12-13/pr19-final-review/summary.json), [hosted read-only](../implementation/evidence/2026-12-13/pr19-final-review/hosted-readonly.json).
 
 | Lớp | Kết quả | Phạm vi |
 |---|---|---|

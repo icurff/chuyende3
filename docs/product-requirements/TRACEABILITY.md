@@ -24,7 +24,7 @@ N01–N07 là nhu cầu giả thuyết trong Research; phạm vi chức năng do
 - Màn: [Screen Map](../implementation/FRONTEND-SCREEN-MAP.md).
 - Mã: [apps/web/src](../../apps/web/src/), [migration](../../supabase/migrations/).
 - Local: [unit/domain](../../apps/web/src/domain/model.test.ts), [calendar rules](../../apps/web/src/portal/availability.test.ts), [browser](../../apps/web/e2e/product.spec.ts), [SQL/RLS](../../apps/web/scripts/test-database.mjs).
-- Kết quả: [báo cáo web](../implementation/WEB-REVIEW-2026-12-04.md).
+- Kết quả: [báo cáo web](../implementation/reviews/WEB-REVIEW-2026-12-04.md).
 - Cloud: [baseline hosted/local](../implementation/evidence/2026-12-09/round-02-fix-verification/baseline.json), không thay UAT.
 - UAT: [kế hoạch/kết quả](../uat/README.md), hiện NOT_RUN.
 - AC: [84 dòng sign-off](AC-SIGNOFF.csv), cần gắn test case cụ thể và người review.

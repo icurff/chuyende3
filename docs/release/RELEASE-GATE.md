@@ -8,7 +8,7 @@
 
 Đây là gate đề xuất, chưa được nhóm ký; bằng chứng kỹ thuật không chứng minh nhu cầu hay phù hợp vận hành y tế.
 ## Đánh giá
-[Review cuối PR #19](../implementation/PR19-FINAL-REVIEW.md) có bằng chứng mới cho mã 48fcb43: local và hosted read-only được ghi riêng. UAT NOT_RUN, 84 AC chưa ký, recovery email trọn luồng và production smoke vẫn chưa được xác nhận. Trạng thái merge nguồn theo GitHub; merge mã không thay release gate. **Chưa đủ cơ sở xác nhận release toàn bộ.**
+[Review cuối PR #19](../implementation/reviews/PR19-FINAL-REVIEW.md) có bằng chứng mới cho mã 48fcb43: local và hosted read-only được ghi riêng. UAT NOT_RUN, 84 AC chưa ký, recovery email trọn luồng và production smoke vẫn chưa được xác nhận. Trạng thái merge nguồn theo GitHub; merge mã không thay release gate. **Chưa đủ cơ sở xác nhận release toàn bộ.**
 Có thể chuẩn bị trình bày học phần bằng dữ liệu giả và nêu giới hạn; không đổi nhãn thành chấp nhận dùng thực tế.
 ## Mẫu quyết định
 SHA/URL: …; evidence: …; AC/gap/defect: …; quyết định/lý do: …; người có quyền: …; follow-up: ….

@@ -9,7 +9,7 @@
 - Kiểm tra bổ sung điều hướng trang đầu cho bốn vai trò: đạt, không có pageerror trong kịch bản.
 - Đã xem ảnh dashboard desktop/mobile, bác sĩ, gia đình và quản trị. Các nhóm route trong kịch bản không tràn ngang toàn trang.
 
-Bằng chứng rút gọn: [product/verification-summary.json](evidence/2026-12-04/product/verification-summary.json). Ảnh và [gallery](PRODUCT-GALLERY.md) dùng dữ liệu phát triển giả định. Chi tiết test có thể chạy lại từ mã; trace/result cục bộ ở apps/web/test-results, không commit dữ liệu trace tự động.
+Bằng chứng rút gọn: [product/verification-summary.json](../evidence/2026-12-04/product/verification-summary.json). Ảnh và [gallery](../PRODUCT-GALLERY.md) dùng dữ liệu phát triển giả định. Chi tiết test có thể chạy lại từ mã; trace/result cục bộ ở apps/web/test-results, không commit dữ liệu trace tự động.
 
 ## Kịch bản trình duyệt
 
@@ -32,7 +32,7 @@ Không đọc lẫn booking/gia đình/chat/tệp của tài khoản khác; bác
 
 Nhóm chưa tạo project Supabase. Chưa xác minh trên hosted: Auth/email/redirect thực nhận, WebSocket Realtime giữa máy, Storage service thật, quota, cạnh tranh nhiều kết nối và deploy URL.
 
-Browser test dùng local adapter; việc đổi vai trò trong test không chứng minh đăng nhập/phân quyền cloud. Kiểm tra SQL mô phỏng ngữ cảnh Auth/Storage, không gọi Supabase hosted. Cần chạy [kịch bản cloud](../../supabase/README.md) trước khi nghiệm thu dùng chung.
+Browser test dùng local adapter; việc đổi vai trò trong test không chứng minh đăng nhập/phân quyền cloud. Kiểm tra SQL mô phỏng ngữ cảnh Auth/Storage, không gọi Supabase hosted. Cần chạy [kịch bản cloud](../../../supabase/README.md) trước khi nghiệm thu dùng chung.
 
 Chưa nghiệm thu mọi AC trước đây hoặc yêu cầu chấm học phần. Chưa đánh giá đầy đủ screen reader, tương phản mọi trạng thái, zoom 200%, Safari/Firefox, thiết bị/camera thật. AI y tế, thanh toán online và gửi thông báo ngoài ứng dụng chưa tích hợp.
 

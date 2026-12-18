@@ -23,7 +23,7 @@
 | Dữ liệu lỗi/reset | JSON lỗi/schema lỗi khóa UI; mảng requests rỗng không tự seed; reset cần xác nhận; hủy giữ dữ liệu; reset xóa form |
 | Responsive | Các route chính không tràn ngang toàn trang ở 375/768/1440; mobile/tablet tiếp nhận dùng thẻ |
 
-Ảnh giao diện tại [evidence/2026-12-04](evidence/2026-12-04/). Kết quả browser rút gọn trong `browser-summary.json`; log/trace chi tiết được tạo local ở `apps/web/test-results/`, không commit trace tự động.
+Ảnh giao diện tại [evidence/2026-12-04](../evidence/2026-12-04/). Kết quả browser rút gọn trong `browser-summary.json`; log/trace chi tiết được tạo local ở `apps/web/test-results/`, không commit trace tự động.
 
 ## Cách chạy lại
 

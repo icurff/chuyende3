@@ -1,6 +1,6 @@
 # FE1-12 — Hướng dẫn, giới hạn sản phẩm và bàn giao patient
 
-> Hồ sơ bàn giao tại thời điểm gốc. Hiện trạng cloud/test xem [CURRENT-STATE](../course/CURRENT-STATE.md); không tự suy toàn bộ task thành Done hoặc gán commit agent cho thành viên.
+> Hồ sơ bàn giao tại thời điểm gốc. Hiện trạng cloud/test xem [CURRENT-STATE](../../course/CURRENT-STATE.md); không tự suy toàn bộ task thành Done hoặc gán commit agent cho thành viên.
 
 ## 1. Cập nhật nội dung trợ giúp
 
@@ -62,10 +62,10 @@ Script hiện có trong PR #17 ghi ảnh và `visual-result.json` vào `docs/imp
 
 ## 4. Hosted QA
 
-1. Project Supabase của nhóm đã có 5 bảng `portal_*` và Realtime bật cho 4 bảng ứng dụng. Kiểm tra trạng thái migration trước khi áp dụng phần còn thiếu; không chạy lại toàn bộ migration khởi tạo trên schema đã tồn tại. Bảng `portal_catalog` được kiểm tra trực tiếp trong Table Editor đang có 0 bản ghi, cần người quản lý nạp danh mục đã xác nhận trước khi kiểm thử đặt lịch cloud. Xem [runbook Supabase](../../supabase/README.md).
+1. Project Supabase của nhóm đã có 5 bảng `portal_*` và Realtime bật cho 4 bảng ứng dụng. Kiểm tra trạng thái migration trước khi áp dụng phần còn thiếu; không chạy lại toàn bộ migration khởi tạo trên schema đã tồn tại. Bảng `portal_catalog` được kiểm tra trực tiếp trong Table Editor đang có 0 bản ghi, cần người quản lý nạp danh mục đã xác nhận trước khi kiểm thử đặt lịch cloud. Xem [runbook Supabase](../../../supabase/README.md).
 2. Sao chép `apps/web/.env.example` thành `apps/web/.env.local`, điền `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY`, rồi khởi động lại Vite. Legacy anon key, nếu dùng, cũng đặt dưới tên biến `VITE_SUPABASE_PUBLISHABLE_KEY`; không dùng biến `VITE_SUPABASE_ANON_KEY`. Chỉ dùng khóa public ở frontend, không đưa secret/service_role key vào biến `VITE_*` hoặc commit file env.
 3. Cấu hình Auth redirect URL cho đăng ký và reset password.
-4. Chuẩn bị các tài khoản QA hư cấu patient A, patient B, doctor, reception và admin theo [runbook](../../supabase/README.md#2b-tạo-tài-khoản-qa-và-kiểm-tra-hosted). Trong lần kiểm tra dashboard trước đó, Auth chưa có tài khoản; hiện chưa có thông tin đăng nhập QA để chạy kiểm thử hosted. Không dùng dữ liệu bệnh nhân thật.
+4. Chuẩn bị các tài khoản QA hư cấu patient A, patient B, doctor, reception và admin theo [runbook](../../../supabase/README.md#2b-tạo-tài-khoản-qa-và-kiểm-tra-hosted). Trong lần kiểm tra dashboard trước đó, Auth chưa có tài khoản; hiện chưa có thông tin đăng nhập QA để chạy kiểm thử hosted. Không dùng dữ liệu bệnh nhân thật.
 5. Xác minh RLS: user B không đọc profile, family, message, record, file hoặc payment của user A.
 6. Xác minh booking transaction/idempotency, two-user slot contention, check-in/cancel lock, storage signed URL expiry và Realtime reconnect.
 7. Ghi lại browser, role, thời gian, request ID giả, actual result và ảnh/log. Không đưa bệnh án/dữ liệu người thật lên GitHub.

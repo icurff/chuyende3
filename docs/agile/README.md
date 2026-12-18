@@ -20,4 +20,4 @@ Scrum là cách nhóm xác định mục tiêu, tự quản lý công việc, ki
 
 [Phân công Backlog ban đầu cho ba thành viên](ASSIGNMENTS.md) · [Assignees và kết quả đọc lại](assignments.json). Snapshot ban đầu có đủ assignee cho 38 mục; gán việc không tự xác nhận đã bắt đầu.
 
-[Review tích hợp các PR mới](../implementation/INTEGRATION-PR49-59.md). Các snapshot trong repo giữ lịch sử; bảng live có cả PR mới và trạng thái task đã được đối chiếu bằng chứng. #22/#23 được mở lại vì chưa đủ căn cứ Done; các lỗi #50–#54 theo kết quả sửa và merge #57. Không coi merge PR chuẩn bị hồ sơ là hoàn thành UAT/Charter/nghiên cứu.
+[Review tích hợp các PR mới](../implementation/reviews/INTEGRATION-PR49-59.md). Các snapshot trong repo giữ lịch sử; bảng live có cả PR mới và trạng thái task đã được đối chiếu bằng chứng. #22/#23 được mở lại vì chưa đủ căn cứ Done; các lỗi #50–#54 theo kết quả sửa và merge #57. Không coi merge PR chuẩn bị hồ sơ là hoàn thành UAT/Charter/nghiên cứu.

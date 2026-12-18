@@ -1,6 +1,6 @@
 # Phiếu môi trường UAT (SPR-04, issue #23)
 
-**Chờ nhóm xác nhận môi trường UAT.** #23 được mở lại khi review vì trạng thái Done chưa có đủ bằng chứng. [Review tích hợp](../implementation/INTEGRATION-PR49-59.md) ghi kiểm tra QA chỉ đọc mới; các mục chưa kiểm không được tự đổi thành đạt.
+**Chờ nhóm xác nhận môi trường UAT.** #23 được mở lại khi review vì trạng thái Done chưa có đủ bằng chứng. [Review tích hợp](../implementation/reviews/INTEGRATION-PR49-59.md) ghi kiểm tra QA chỉ đọc mới; các mục chưa kiểm không được tự đổi thành đạt.
 
 | Mục | Giá trị đề xuất | Kiểm ngày 18/12 |
 |---|---|---|

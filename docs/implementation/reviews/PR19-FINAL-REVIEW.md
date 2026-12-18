@@ -1,6 +1,6 @@
 # Review cuối PR #19
 Mã ứng dụng đã kiểm tra: **48fcb437fa5d60996dadf1ba6bc43dbfd0569536**. Base đối chiếu: fa72a63. Báo cáo này ghi kết quả trước merge; trạng thái merge hiện hành xem [PR #19](https://github.com/icurff/chuyende3/pull/19).
-[Summary có cấu trúc](evidence/2026-12-13/pr19-final-review/summary.json) · [Hosted read-only](evidence/2026-12-13/pr19-final-review/hosted-readonly.json).
+[Summary có cấu trúc](../evidence/2026-12-13/pr19-final-review/summary.json) · [Hosted read-only](../evidence/2026-12-13/pr19-final-review/hosted-readonly.json).
 
 ## Phạm vi review
 Đối chiếu diff UI/provider, nghiệp vụ đặt/đổi/chốt/hủy, family/dose, ba migration 006–008, RPC/RLS/role/ownership, Storage/Realtime và bộ tài liệu/Skills Kit/Project. Review kỹ thuật do agent thực hiện theo yêu cầu người phụ trách, không thay chữ ký nghiệm thu của thành viên hoặc người dùng.

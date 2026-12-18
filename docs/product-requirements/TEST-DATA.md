@@ -43,4 +43,4 @@ Tất cả fixture dưới đây dành cho phát triển/QA, không phải ngư�
 
 Ghi thời điểm thực chạy vào bằng chứng khi cần truy vết.
 
-Local đã có test tại [mã kiểm tra](../../apps/web/README.md) và [báo cáo](../implementation/WEB-REVIEW-2026-12-04.md). Test trên một PostgreSQL local không thay ca tranh chấp giữa nhiều kết nối/thiết bị trên Supabase hosted.
+Local đã có test tại [mã kiểm tra](../../apps/web/README.md) và [báo cáo](../implementation/reviews/WEB-REVIEW-2026-12-04.md). Test trên một PostgreSQL local không thay ca tranh chấp giữa nhiều kết nối/thiết bị trên Supabase hosted.

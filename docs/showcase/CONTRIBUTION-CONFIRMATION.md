@@ -16,7 +16,7 @@ Bổ sung cuối ngày 18/12: tài khoản il2dottore mở thêm #49, #55, #56, 
 - **Tác giả Git** là người đứng tên commit. Commit trên Draft chưa nằm trong `main`.
 - **Người merge** không đồng nghĩa người review.
 - **Người phụ trách** (assignee) là trách nhiệm hiện tại, không chứng minh đã làm việc đó trong quá khứ.
-- **Agent:** [review cuối PR #19](../implementation/PR19-FINAL-REVIEW.md) ghi rõ review do agent thực hiện theo yêu cầu người phụ trách. Git không đủ để tách phần agent trong các commit khác, nên mỗi người tự khai.
+- **Agent:** [review cuối PR #19](../implementation/reviews/PR19-FINAL-REVIEW.md) ghi rõ review do agent thực hiện theo yêu cầu người phụ trách. Git không đủ để tách phần agent trong các commit khác, nên mỗi người tự khai.
 
 ## Phiếu tự xác nhận (chưa điền)
 
@@ -42,4 +42,4 @@ Năm thành viên chưa có tài khoản GitHub trong repo vẫn điền đượ
 Đủ phiếu của từng người, có người kiểm chéo, rồi cập nhật `MEMBER-CONTRIBUTIONS.csv` (cột `self_report`, `review_status`, `reviewer`).
 
 ## Lượt tích hợp tiếp theo
-PR #49/#55/#56/#57 của il2dottore, #58/#59 của icurff được đối chiếu trong [review tích hợp](../implementation/INTEGRATION-PR49-59.md). Các review/merge do agent thao tác theo yêu cầu người phụ trách, không là nhận xét tự viết của thành viên hoặc xác nhận công sức. Trạng thái hiện hành xem GitHub; phiếu tự xác nhận bên trên vẫn để người đó điền.
+PR #49/#55/#56/#57 của il2dottore, #58/#59 của icurff được đối chiếu trong [review tích hợp](../implementation/reviews/INTEGRATION-PR49-59.md). Các review/merge do agent thao tác theo yêu cầu người phụ trách, không là nhận xét tự viết của thành viên hoặc xác nhận công sức. Trạng thái hiện hành xem GitHub; phiếu tự xác nhận bên trên vẫn để người đó điền.
