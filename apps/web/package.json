@@ -19,7 +19,8 @@
     "verify:cloud": "node scripts/verify-cloud.mjs",
     "probe:cloud": "node scripts/probe-cloud.mjs",
     "capture:product": "node scripts/capture-product.mjs",
-    "test:cloud-scripts": "node scripts/test-cloud-checks.mjs"
+    "test:cloud-scripts": "node scripts/test-cloud-checks.mjs",
+    "test:recovery": "playwright test --config playwright.recovery.config.ts"
   },
   "engines": {
     "node": ">=22.12.0"
