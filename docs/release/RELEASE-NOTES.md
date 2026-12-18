@@ -7,6 +7,13 @@ Guard URL bác sĩ/thành viên sai không tự thay người; ngày sinh gia đ
 ## Kiểm chứng
 Nguồn ghi 40 unit, 115 SQL local, 14 script stub, 51 E2E fixture và 22 cloud checks đạt; hosted chức năng 57 pass/1 partial email. Đây là kết quả lịch sử trên commit nguồn, không phải lần chạy mới của đợt tài liệu.
 Chưa nghiệm thu đủ 84 AC/UAT, recovery email trọn luồng, production chứa bản sửa, tải cao, screen reader hoặc Safari/Firefox. Main chunk ~674 kB là cảnh báo build.
+## Lỗi đã biết trên main 98f8462
+- #50: sửa tên người được khám vẫn giữ hồ sơ người thân cũ.
+- #51: tóm tắt đặt lịch ghi cố định tên cơ sở.
+- #52: cơ sở tạm dừng vẫn mở được ở chế độ local hoặc tài khoản nhân viên.
+- #53: lỗi mở tệp kết quả hiện kèm "Chưa có tệp đính kèm".
+- #54: thiếu trạng thái trống ở danh mục.
+
 ## Chưa tích hợp
 Thanh toán online, AI y tế, push/email nhắc lịch, camera QR, video/eKYC/BHYT và PDF đơn ký số. Phí tham khảo/unpaid không phải giao dịch.
 ## Triển khai
