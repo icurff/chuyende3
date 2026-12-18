@@ -436,6 +436,10 @@ export function Labs() {
             <a className="button" href={url} target="_blank" rel="noreferrer">
               Mở tệp kết quả <Download size={16} />
             </a>
+          ) : error ? (
+            <button className="button secondary" onClick={() => void open(selected)}>
+              Thử lại
+            </button>
           ) : (
             <NoData title="Chưa có tệp đính kèm">{val(selected, 'description')}</NoData>
           )}
