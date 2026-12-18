@@ -19,6 +19,7 @@ if (
 
 export default defineConfig({
   testDir: './e2e',
+  outputDir: 'test-results/release-smoke',
   testMatch: 'release-smoke.spec.ts',
   timeout: 30_000,
   workers: 1,
