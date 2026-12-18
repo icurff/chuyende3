@@ -21,3 +21,14 @@ Phân biệt mục tiêu sản phẩm với mục tiêu nộp bài. Các outcome
 Bàn giao sản phẩm, bộ SDLC, Skills Kit và khả năng giải thích quyết định/Agile. Hoàn thành tài liệu và build là output học phần; không chứng minh BG-01..03 đã đạt.
 
 [Đánh giá giá trị](../../showcase/PRODUCT-VALUE-ASSESSMENT.md) · [UAT](../../uat/README.md).
+
+## Liên kết với cơ hội (đề xuất, chưa được nhóm xác nhận)
+
+| Goal | Cơ hội |
+|---|---|
+| BG-01 | OP-01 |
+| BG-02 | OP-03 |
+| BG-03 | OP-02 |
+| BG-04 | Ràng buộc chất lượng cho cả ba, không phải cơ hội riêng |
+
+Căn cứ và các điểm chưa khớp: [rà soát 18/12](opportunity-review-2026-12-18.md).
