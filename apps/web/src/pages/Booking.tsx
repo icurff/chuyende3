@@ -35,6 +35,7 @@ function BookingForm() {
       specialty: val(c, 'specialty'),
       description: val(c, 'description'),
       color: val(c, 'color', 'sage'),
+      facilityId: val(c, 'facilityId'),
     }));
   const [memberId, setMemberId] = useState(member?.id ?? '');
   const [doctorId, setDoctor] = useState(params.get('doctor') || doctors[0]?.id || ''),
@@ -51,6 +52,7 @@ function BookingForm() {
     operationId = useRef(crypto.randomUUID()),
     signature = useRef('');
   const doctor = doctors.find((d) => d.id === doctorId);
+  const facility = catalog.find((c) => c.kind === 'facility' && c.id === doctor?.facilityId);
   if (!db) return null;
   if (params.has('doctor') && !doctors.some((d) => d.id === params.get('doctor')))
     return (
@@ -322,7 +324,11 @@ function BookingForm() {
                 <input
                   name="patientName"
                   value={patientName}
-                  onChange={(e) => setPatientName(e.target.value)}
+                  onChange={(e) => {
+                    // A different name is a different person: do not keep the old profile ID.
+                    setPatientName(e.target.value);
+                    setMemberId('');
+                  }}
                   required
                   placeholder="Họ và tên người được khám"
                 />
@@ -348,10 +354,10 @@ function BookingForm() {
               <h2>Yêu cầu của bạn</h2>
             </div>
             <span className="summary-label">CƠ SỞ KHÁM</span>
-            <h3>An Tâm Healthcare</h3>
+            <h3>{facility && val(facility, 'name')}</h3>
             <p className="muted small">
               <MapPin size={14} />
-              Thông tin lịch hẹn tại An Tâm
+              {(facility && val(facility, 'address')) || 'Địa chỉ cơ sở chưa được cập nhật'}
             </p>
             <hr />
             <div className="selected-doctor">
