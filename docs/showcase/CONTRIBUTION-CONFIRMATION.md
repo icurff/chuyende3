@@ -11,6 +11,8 @@ Số liệu lấy từ git và GitHub ngày 18/12 (mã 98f8462). Số commit và
 | icurff | 5 | #3, #18 | | #18 | 0 | #23, #25, #27, #7, #10, #13 |
 | nguyenthaison2408 | 17 | #19 | | #1, #2, #3, #17, #19 | 0 | QA/sửa lỗi |
 
+Bổ sung cuối ngày 18/12: tài khoản il2dottore mở thêm #49, #55, #56, #57 (chưa merge, làm với agent hỗ trợ); chưa tính vào bảng trên.
+
 - **Tác giả Git** là người đứng tên commit. Commit trên Draft chưa nằm trong `main`.
 - **Người merge** không đồng nghĩa người review.
 - **Người phụ trách** (assignee) là trách nhiệm hiện tại, không chứng minh đã làm việc đó trong quá khứ.
