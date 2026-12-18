@@ -3,6 +3,7 @@ import { defineConfig } from '@playwright/test';
 // Dedicated server and fake endpoint prevent recovery tests from contacting hosted Auth.
 export default defineConfig({
   testDir: './e2e',
+  outputDir: 'test-results/recovery',
   testMatch: 'recovery.spec.ts',
   timeout: 30_000,
   workers: 1,
