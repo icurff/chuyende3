@@ -1,6 +1,6 @@
 # Phiếu môi trường UAT (SPR-04, issue #23)
 
-**Bản nháp do agent soạn ngày 18/12.** Issue #23 đã đóng nhưng repo chưa có phiếu này. Dòng "chưa kiểm" cần người giữ Supabase/Vercel xác nhận.
+**Chờ nhóm xác nhận môi trường UAT.** #23 được mở lại khi review vì trạng thái Done chưa có đủ bằng chứng. [Review tích hợp](../implementation/INTEGRATION-PR49-59.md) ghi kiểm tra QA chỉ đọc mới; các mục chưa kiểm không được tự đổi thành đạt.
 
 | Mục | Giá trị đề xuất | Kiểm ngày 18/12 |
 |---|---|---|
@@ -8,10 +8,10 @@
 | SHA | `main` sau khi quyết định PR #57 (hiện 98f8462) | Chưa đọc được SHA đang chạy |
 | Production hay preview | Cần chốt | Chưa kiểm |
 | Migration | 001–008 | Chưa kiểm lại; chỉ có ghi nhận cũ |
-| Tài khoản | `qa.patient.a`, `qa.patient.b`, `qa.reception`, `qa.doctor`, `qa.admin` (domain QA) | Chưa kiểm tồn tại |
-| Doctor UID | `bs-lan` liên kết `qa.doctor` | Chưa kiểm |
-| Catalog, Storage, Realtime | Theo seed và migration 004 | Chưa kiểm |
-| Dữ liệu | Chỉ dữ liệu giả | |
+| Tài khoản | `qa.patient.a`, `qa.patient.b`, `qa.reception`, `qa.doctor`, `qa.admin` (domain QA) | verify-cloud đăng nhập được năm tài khoản QA, role từ DB đúng (chỉ đọc) |
+| Doctor UID | `bs-lan` liên kết `qa.doctor` | verify-cloud đối chiếu đúng doctor UID |
+| Catalog, Storage, Realtime | Theo seed và migration 004 | Catalog đọc được; tệp QA tải đúng quyền và chặn khác owner; Realtime SUBSCRIBED, chưa thử event delivery mới |
+| Dữ liệu | Chỉ dữ liệu giả | Hai owner QA trả 0 family/medicine/dose; chưa sẵn sàng các tác vụ cần bản ghi này |
 | Dọn dữ liệu | [supabase/README.md mục 9](../../supabase/README.md) | Chưa diễn tập |
 
 ## Cách kiểm

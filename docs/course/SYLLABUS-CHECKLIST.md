@@ -36,7 +36,7 @@ Nguồn: [đề cương giảng viên](https://claude.ai/artifact/P4n5zVN9U6prFj
 | W3-02 | [Repository and project structure](../PROJECT-MAP.md) | Có repository/bản đồ; phân biệt nhánh/main |
 | W3-03 | [Database and API foundation](../implementation/SUPABASE-CONTRACT.md) | Có local/hosted 001–008; không suy mọi AC đạt |
 | W3-04 | [Initial working application](../implementation/PRODUCT-GALLERY.md) | Có app/report; không mặc định production |
-| W3-05 | [Pull Requests and code review records](../course/verified-evidence.json) | Có PR/checks snapshot; PR #19 chưa merge |
+| W3-05 | [Pull Requests and code review records](../course/verified-evidence.json) | PR #19 đã merge; các PR mới và kết quả review theo GitHub và báo cáo tích hợp |
 
 ## Tuần 4
 

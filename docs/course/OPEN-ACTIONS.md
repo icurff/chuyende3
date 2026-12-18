@@ -10,7 +10,7 @@
 | G04 | Tổ chức planning/review/retro cho phần việc còn lại | Ngày thực tế, người tham gia và quyết định | SM được nhóm chọn; không tạo biên bản quá khứ |
 | G05 | Chạy UAT với người đại diện bối cảnh sử dụng | Kết quả tác vụ, lỗi, feedback và quyết định | QA điều phối; người nghiệm thu có thật |
 | G06 | Kiểm tra email bằng hộp thư được phép | Nhận thư, link đúng domain, đổi mật khẩu tài khoản thử | QA + TV3; không thay mật khẩu tài khoản có sẵn |
-| G07 | Review PR #19 và chọn bản release | Commit/tag, URL đích và quyết định phê duyệt | Người quản lý repo; không tự coi đã merge |
+| G07 | Chọn bản release sau khi tích hợp các PR đã review | Commit/tag, URL đích và quyết định phê duyệt | Người quản lý repo; đối chiếu SHA/URL; PR #19 đã merge, không thay quyết định release |
 | G08 | Chạy smoke test trên đúng URL bàn giao | Phiếu có môi trường/commit/người chạy/actual | QA + TV3; không lấy test localhost thay URL deploy |
 | G09 | Điền ma trận AC và đóng defect theo phạm vi | 84 dòng được review với bằng chứng phù hợp | QA + owner story; không ký thay |
 | G10 | Điền nhận xét retro và đóng góp thật của thành viên | Dẫn chứng PR/tài liệu/phiên làm việc đã có | Mỗi người tự xác nhận; agent không tính công cho người khác |
