@@ -22,7 +22,7 @@
 | 5. UAT, hướng dẫn, release notes | **Chưa đạt** | UAT NOT_RUN (#24) |
 | 6. Dữ liệu QA, secrets, phục hồi | Chưa xác nhận | Cần người quản lý Supabase và Vercel |
 
-**Đề xuất: chưa release.** Việc chặn rõ nhất về mã là #50; #51–#54 nhẹ hơn.
+**Đề xuất: chưa release.** Việc chặn rõ nhất về mã là #50; #51–#54 nhẹ hơn. Cả năm lỗi đã có bản sửa ở PR #57, chưa review và merge. Sau khi merge cần chọn lại SHA.
 
 ## Kế hoạch quay lui (đề xuất, chưa diễn tập)
 
