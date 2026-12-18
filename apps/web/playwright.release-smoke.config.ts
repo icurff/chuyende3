@@ -23,5 +23,10 @@ export default defineConfig({
   timeout: 30_000,
   workers: 1,
   reporter: 'list',
-  use: { baseURL: url.origin, channel: 'chrome', trace: 'off', screenshot: 'off' },
+  use: {
+    baseURL: url.origin,
+    channel: process.env.CI ? undefined : 'chrome',
+    trace: 'off',
+    screenshot: 'off',
+  },
 });
