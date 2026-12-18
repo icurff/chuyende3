@@ -1,0 +1,42 @@
+# Xác nhận đóng góp (SPR-10, issue #29)
+
+Số liệu lấy từ git và GitHub ngày 18/12 (mã 98f8462). Số commit và PR **không** đo công sức. Phần tự xác nhận do chính người đó điền.
+
+## Phân biệt vai trò
+
+| Tài khoản | Commit không phải merge trên `main` | PR mở: đã merge | PR mở: còn Draft | Đã bấm merge | GitHub review đã gửi | Backlog đang phụ trách |
+|---|---|---|---|---|---|---|
+| thuan09523 | 6 | #1, #17 | #4, #5, #6, #8, #9, #11, #12, #14, #15, #16 | 0 PR | 0 | #20, #22, #28, #30 |
+| il2dottore | 2 | #2 | | 0 PR | 0 | #21, #24, #26, #29, #31 |
+| icurff | 5 | #3, #18 | | #18 | 0 | #23, #25, #27, #7, #10, #13 |
+| nguyenthaison2408 | 17 | #19 | | #1, #2, #3, #17, #19 | 0 | QA/sửa lỗi |
+
+Bổ sung cuối ngày 18/12: tài khoản il2dottore mở thêm #49, #55, #56, #57 (chưa merge, làm với agent hỗ trợ); chưa tính vào bảng trên.
+
+- **Tác giả Git** là người đứng tên commit. Commit trên Draft chưa nằm trong `main`.
+- **Người merge** không đồng nghĩa người review.
+- **Người phụ trách** (assignee) là trách nhiệm hiện tại, không chứng minh đã làm việc đó trong quá khứ.
+- **Agent:** [review cuối PR #19](../implementation/PR19-FINAL-REVIEW.md) ghi rõ review do agent thực hiện theo yêu cầu người phụ trách. Git không đủ để tách phần agent trong các commit khác, nên mỗi người tự khai.
+
+## Phiếu tự xác nhận (chưa điền)
+
+Mỗi người sao chép khối này và điền phần của mình.
+
+```text
+Mã / tên / GitHub:
+Việc tôi đã tự làm (kèm link PR, file, phiên):
+Phần có AI hoặc agent hỗ trợ:
+Phần tôi review cho người khác:
+Phần được giao nhưng chưa làm:
+Ngày xác nhận:
+```
+
+Năm thành viên chưa có tài khoản GitHub trong repo vẫn điền được: nêu tài liệu, phiên họp hoặc việc hỗ trợ có người làm chứng.
+
+## Tin nhắn gửi nhóm (bản nháp)
+
+> Mỗi người điền phiếu trong `docs/showcase/CONTRIBUTION-CONFIRMATION.md` về phần của mình trước ngày …. Phần nào không có bằng chứng thì để trống, đừng điền thay nhau.
+
+## Xong khi
+
+Đủ phiếu của từng người, có người kiểm chéo, rồi cập nhật `MEMBER-CONTRIBUTIONS.csv` (cột `self_report`, `review_status`, `reviewer`).
