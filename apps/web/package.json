@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:storage": "playwright test --config playwright.storage.config.ts",
     "format": "prettier --write src e2e scripts *.ts *.json index.html README.md",
     "format:check": "prettier --check src e2e scripts *.ts *.json index.html README.md",
     "capture:concept": "node scripts/capture-concept.mjs",
@@ -18,7 +19,8 @@
     "verify:cloud": "node scripts/verify-cloud.mjs",
     "probe:cloud": "node scripts/probe-cloud.mjs",
     "capture:product": "node scripts/capture-product.mjs",
-    "test:cloud-scripts": "node scripts/test-cloud-checks.mjs"
+    "test:cloud-scripts": "node scripts/test-cloud-checks.mjs",
+    "test:recovery": "playwright test --config playwright.recovery.config.ts"
   },
   "engines": {
     "node": ">=22.12.0"

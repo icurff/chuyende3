@@ -1,13 +1,15 @@
 import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
+  outputDir: 'test-results/e2e',
+  testIgnore: ['storage-errors.spec.ts', 'recovery.spec.ts'],
   fullyParallel: true,
   timeout: 30_000,
   retries: 0,
   reporter: [['list'], ['json', { outputFile: 'test-results/browser-results.json' }]],
   use: {
     baseURL: 'http://127.0.0.1:5174',
-    channel: 'chrome',
+    channel: process.env.CI ? undefined : 'chrome',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
