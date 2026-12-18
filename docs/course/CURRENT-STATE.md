@@ -1,12 +1,16 @@
 # Hiện trạng và nguồn kiểm chứng
 
-## Phiên bản và merge
+## Tích hợp tiếp theo
+
+PR #19 đã squash-merge vào main 98f8462554e785bb0fe7b1e08469bfe38f18790a. Sáu PR #49/#55/#56/#57/#58/#59 bổ sung đối chiếu AC, hồ sơ, sửa GAP-01..05, regression Storage, recovery và công cụ smoke. [Review tích hợp](../implementation/INTEGRATION-PR49-59.md) ghi đúng bản đã test và các giới hạn. SHA main hiện hành và merge từng PR xem GitHub; phiên bản release/URL vẫn cần nhóm chọn.
+
+## Bằng chứng PR #19 (lịch sử)
 Mã ứng dụng được review mới nhất: **48fcb437fa5d60996dadf1ba6bc43dbfd0569536**.
 Nhánh: docs/team-follow-up-3160836; [PR #19](https://github.com/icurff/chuyende3/pull/19) là nguồn trạng thái merge trực tiếp.
 Main trước lượt merge này: fa72a63b3f87742edddd82a165a770b9aa65e1d1. [Snapshot cũ](verified-evidence.json) giữ làm lịch sử, không là giám sát realtime.
 Frontend React/TypeScript/Vite; backend Supabase Auth, PostgreSQL/RLS, RPC, Storage private và Realtime. Migrations 001–008: SQL local đã chạy lại; bằng chứng ledger hosted trước đó được giữ, không có migration mới trong review cuối.
 
-## Kiểm chứng mới nhất
+## Kiểm chứng của lượt review PR #19
 Nguồn: [review cuối PR #19](../implementation/PR19-FINAL-REVIEW.md), [summary](../implementation/evidence/2026-12-13/pr19-final-review/summary.json), [hosted read-only](../implementation/evidence/2026-12-13/pr19-final-review/hosted-readonly.json).
 
 | Lớp | Kết quả | Phạm vi |

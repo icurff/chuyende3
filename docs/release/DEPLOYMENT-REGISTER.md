@@ -3,9 +3,9 @@ Nguồn: [GitHub snapshot](../course/verified-evidence.json); không phải giá
 
 | Môi trường | Bản/trạng thái có nguồn | Cần bổ sung |
 |---|---|---|
-| Branch / PR #19 | docs/team-follow-up-3160836; PR mở trong snapshot | SHA mới, reviewer, quyết định |
+| PR #19 | Đã merge main 98f8462 | Giữ snapshot cũ làm lịch sử |
 | Vercel preview | Vercel check success trong snapshot | URL cụ thể, SHA, smoke đúng URL |
-| Main | fa72a63 tại lần đối chiếu | Chưa chứa bản sửa PR #19 trong snapshot |
+| Main | Đã chứa PR #19; các PR tiếp theo theo trạng thái GitHub | Ghi đúng SHA được chọn cho UAT/release |
 | Production | Chưa xác nhận URL/SHA sau bản sửa | Người có quyền deploy, URL, Auth redirect, smoke |
 | Supabase hosted QA | Có bằng chứng migrations 001–008 | Kiểm tra môi trường release; preview không mặc định tách dữ liệu |
 
@@ -15,3 +15,5 @@ Nguồn: [GitHub snapshot](../course/verified-evidence.json); không phải giá
 
 Mẫu lần deploy: environment / URL / SHA / migration / config không bí mật / người thực hiện / thời điểm / smoke / rollback / reviewer. Chưa điền như một lần triển khai mới.
 Không lưu secrets. Preview dùng chung backend cần khoanh dữ liệu QA và cleanup theo quyền, không xóa lịch sử để làm báo cáo đẹp.
+
+Lượt tích hợp: [báo cáo](../implementation/INTEGRATION-PR49-59.md) ghi smoke chỉ đọc trên URL công khai và kết quả test bản ghép. Smoke public không chứng minh SHA deploy, Auth redirect, đủ AC hoặc UAT. #23 và #27 tiếp tục mở cho quyết định môi trường/bàn giao.

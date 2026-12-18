@@ -16,6 +16,8 @@ Scrum là cách nhóm xác định mục tiêu, tự quản lý công việc, ki
 
 [Dùng GitHub Projects](GITHUB-PROJECT.md) và [12 issue Scrum](https://github.com/icurff/chuyende3/issues?q=is%3Aissue+label%3Ascrum). [Project Scrum đã hoạt động](https://github.com/users/nguyenthaison2408/projects/2/views/2), có quyền cho đúng bốn tài khoản; xem [index](github-scrum-index.json) và [verification](github-project-verification.json). [Bộ mô phỏng](../simulation/README.md) không thay bằng chứng công việc thật.
 
-[Xem các công việc đã hoàn thành](COMPLETED-WORK.md): 17 gói việc và 5 PR đã merge, có bằng chứng và giới hạn; bảng hiện có 38 mục.
+[Xem các công việc đã hoàn thành](COMPLETED-WORK.md): 17 gói việc và 5 PR đã merge, có bằng chứng và giới hạn; con số 38 mục thuộc snapshot ban đầu. Trạng thái hiện tại xem trực tiếp GitHub Project.
 
-[Phân công 15 Backlog cho ba thành viên](ASSIGNMENTS.md) · [Assignees và kết quả đọc lại](assignments.json). Cả 38 mục đã có assignee; gán việc không tự xác nhận đã bắt đầu.
+[Phân công Backlog ban đầu cho ba thành viên](ASSIGNMENTS.md) · [Assignees và kết quả đọc lại](assignments.json). Snapshot ban đầu có đủ assignee cho 38 mục; gán việc không tự xác nhận đã bắt đầu.
+
+[Review tích hợp các PR mới](../implementation/INTEGRATION-PR49-59.md). Các snapshot trong repo giữ lịch sử; bảng live có cả PR mới và trạng thái task đã được đối chiếu bằng chứng. #22/#23 được mở lại vì chưa đủ căn cứ Done; các lỗi #50–#54 theo kết quả sửa và merge #57. Không coi merge PR chuẩn bị hồ sơ là hoàn thành UAT/Charter/nghiên cứu.

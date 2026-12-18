@@ -1,6 +1,6 @@
 # Xác nhận đóng góp (SPR-10, issue #29)
 
-Số liệu lấy từ git và GitHub ngày 18/12 (mã 98f8462). Số commit và PR **không** đo công sức. Phần tự xác nhận do chính người đó điền.
+Số liệu bảng dưới là snapshot git/GitHub trước lượt tích hợp (mã 98f8462), không phải bộ đếm hiện hành. Số commit và PR **không** đo công sức. Phần tự xác nhận do chính người đó điền.
 
 ## Phân biệt vai trò
 
@@ -40,3 +40,6 @@ Năm thành viên chưa có tài khoản GitHub trong repo vẫn điền đượ
 ## Xong khi
 
 Đủ phiếu của từng người, có người kiểm chéo, rồi cập nhật `MEMBER-CONTRIBUTIONS.csv` (cột `self_report`, `review_status`, `reviewer`).
+
+## Lượt tích hợp tiếp theo
+PR #49/#55/#56/#57 của il2dottore, #58/#59 của icurff được đối chiếu trong [review tích hợp](../implementation/INTEGRATION-PR49-59.md). Các review/merge do agent thao tác theo yêu cầu người phụ trách, không là nhận xét tự viết của thành viên hoặc xác nhận công sức. Trạng thái hiện hành xem GitHub; phiếu tự xác nhận bên trên vẫn để người đó điền.

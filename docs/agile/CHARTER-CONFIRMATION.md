@@ -17,7 +17,7 @@
 | Kênh làm việc | Chưa đề xuất | | | |
 | Duyệt Charter và DoD | Bản trong repo | | | |
 
-Ghi chú về cách review: tính tới 18/12, chưa PR nào trong repo có GitHub review.
+Ghi chú: snapshot chuẩn bị ban đầu chưa có GitHub review. Lượt review tích hợp tiếp theo do agent thực hiện theo yêu cầu người phụ trách; xem [báo cáo tích hợp](../implementation/INTEGRATION-PR49-59.md). Review agent không thay quyết định Charter hoặc nghiệm thu của nhóm.
 
 ## 2. Từng thành viên (9 người)
 
