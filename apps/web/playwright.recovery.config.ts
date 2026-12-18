@@ -5,8 +5,9 @@ export default defineConfig({
   testDir: './e2e',
   testMatch: 'recovery.spec.ts',
   timeout: 30_000,
+  workers: 1,
   reporter: 'list',
-  use: { baseURL: 'http://127.0.0.1:5175', channel: 'chrome' },
+  use: { baseURL: 'http://127.0.0.1:5175', channel: process.env.CI ? undefined : 'chrome' },
   webServer: {
     command:
       'node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5175 --strictPort --bypass-lock',
