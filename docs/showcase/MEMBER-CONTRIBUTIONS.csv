@@ -1,6 +1,6 @@
 member_slot,actual_name,known_github,role_or_proposal,accepted_tasks,pr_or_artifact_evidence,self_report,review_status,reviewer
 TV01,,thuan09523,FE người bệnh,,PR do tài khoản mở (GitHub 18/12): đã merge #1 #17; Draft #4 #5 #6 #8 #9 #11 #12 #14 #15 #16. Chưa PR nào có GitHub review,,CHUA_XAC_NHAN,
-TV02,,il2dottore,FE chuyên môn/quản trị và UI chung,,PR do tài khoản mở (GitHub 18/12): đã merge #2. Chưa có GitHub review,,CHUA_XAC_NHAN,
+TV02,,il2dottore,FE chuyên môn/quản trị và UI chung,,PR do tài khoản mở (GitHub 18/12): đã merge #2; đang mở chưa merge #49 #55 #56 #57 (làm với agent hỗ trợ). Chưa có GitHub review,,CHUA_XAC_NHAN,
 TV03,,icurff,Supabase/tích hợp,,PR do tài khoản mở (GitHub 18/12): đã merge #3 #18. Chưa có GitHub review,,CHUA_XAC_NHAN,
 TV04,,nguyenthaison2408,Người phụ trách QA/sửa lỗi; cần xác nhận tên,,"PR do tài khoản mở (GitHub 18/12): đã merge #19 (có phần agent hỗ trợ review/sửa, xem PR19-FINAL-REVIEW.md). Chưa có GitHub review",,CHUA_XAC_NHAN,
 TV05,,,Chưa xác nhận; đề xuất hỗ trợ research/UAT/hồ sơ/demo,,,,CHUA_XAC_NHAN,
