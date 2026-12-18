@@ -6,5 +6,7 @@ Web React bốn vai trò, Auth/RPC/RLS/Storage/Realtime, 8 migrations; PR và b�
 ## Cách đánh giá đề xuất
 Với mỗi goal, ghi công việc trước đây, tác vụ trên sản phẩm, cách đo, actual, trợ giúp, phản chứng và quyết định. Phỏng vấn trước demo để tránh dẫn dắt. Ngưỡng chỉ dùng sau khi nhóm thống nhất và gắn nhãn đề xuất.
 Nếu không tiếp cận được người dùng, kết luận chỉ là giá trị dự kiến và mức hoàn thành kỹ thuật. Không tạo dữ liệu mẫu như measurement thật.
+## Nguồn theo từng goal (18/12)
+[Phiếu bằng chứng outcome](OUTCOME-EVIDENCE-SHEET.md): sổ bằng chứng nghiên cứu còn trống, UAT NOT_RUN, nên chưa đánh giá được outcome nào.
 ## Kết luận hiện tại
 Có nền kỹ thuật để trình diễn và tiếp tục học hỏi; chưa xác nhận nhu cầu/giá trị vận hành. UAT, 84 AC và release còn theo [Open Actions](../course/OPEN-ACTIONS.md). Phạm vi rộng không chứng minh đã giải đúng vấn đề.

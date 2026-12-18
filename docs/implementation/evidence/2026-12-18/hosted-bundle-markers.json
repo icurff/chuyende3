@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-18T10:42:42.798Z",
+  "base": "https://chuyende3.vercel.app",
+  "files": [
+    "/assets/index-CvfcTp5Q.js",
+    "/assets/Home-tAf20le_.js",
+    "/assets/CatalogPages-PKT31P1l.js",
+    "/assets/AppointmentPages-uuoqRl-Q.js",
+    "/assets/download-CAAAiPRy.js",
+    "/assets/qr-code-CYfDS-43.js",
+    "/assets/HealthPages-Dxdf_O1M.js",
+    "/assets/file-text-CRZDUQmV.js",
+    "/assets/AccountPages-BszFcFlK.js",
+    "/assets/save-B39FBMdg.js",
+    "/assets/StaffPages-BfoAfYaz.js",
+    "/assets/CommunicationPages-DiVCpN-T.js",
+    "/assets/AuthPages-oRwT8cGa.js",
+    "/assets/AdminUsers-H6t5EIIp.js"
+  ],
+  "markers": {
+    "antam.pendingLabUpload.v1": true,
+    "Không tìm thấy bác sĩ nhận lịch": true,
+    "Đóng và giữ tệp": true
+  }
+}
