@@ -1,6 +1,19 @@
 # Smoke trước báo cáo/release — chưa chạy trong đợt này
 Ghi URL, SHA, migration ledger, người chạy, giờ, actual và evidence cho từng dòng. Các dòng hiện NOT_RUN.
 
+## Smoke tự động các trang công khai
+
+Chọn URL gốc của bản cần kiểm tra, rồi chạy trong PowerShell tại thư mục gốc repository:
+
+```powershell
+$env:RELEASE_SMOKE_URL = 'https://<domain-da-chon>'
+npm --prefix apps/web run smoke:release
+```
+
+Lệnh mở và reload `/dang-nhap`, `/quen-mat-khau`, `/dat-lai-mat-khau`, `/tong-quan`; kiểm tra HTTP 200, đúng origin/route, nội dung trang và lỗi JavaScript. Chỉ dùng URL gốc HTTPS (HTTP cho localhost); không đưa token vào URL. Lệnh không đăng nhập, tạo dữ liệu hoặc triển khai. Cần đối chiếu URL với SHA và môi trường trước khi dùng kết quả làm evidence; lệnh không tự xác minh SHA. Các ca S02–S12 vẫn cần kiểm tra tương ứng, bao gồm role, Storage, Realtime và recovery thực tế.
+
+Ngày 18/12/2026: chạy 4/4 ca đạt trên Vite local ở chế độ fixture; đây là kiểm tra công cụ, không phải smoke bản bàn giao. Một ca `/dang-nhap` trên `https://chuyende3-nguyeniah2810-9057s-projects.vercel.app` bị chuyển sang đăng nhập Vercel khi truy cập ẩn danh; chưa kiểm tra được ứng dụng tại URL đó và chưa xác nhận URL/SHA này cho release. Chạy lại trên URL được chọn với quyền truy cập phù hợp.
+
 | ID | Thử trên môi trường mục tiêu | Mong đợi | Actual |
 |---|---|---|---|
 | S01 | Mở/reload deep link | Không 404/JS crash, đúng build | NOT_RUN |
