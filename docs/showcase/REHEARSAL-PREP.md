@@ -39,4 +39,30 @@ Việc sửa | người nhận | hạn:
 |---|---|---|---|
 | | | | |
 
+## Mô phỏng (SIM) — agent đóng vai minh họa, KHÔNG phải tổng duyệt/retro thật
+
+Ngày 19/12, theo yêu cầu il2dottore: agent tự chạy qua kịch bản demo và đóng vai cả nhóm phát biểu retro, chỉ để minh họa định dạng. Không ghi vào MEETING-LOG.csv chính thức, không dùng để đóng issue #31.
+
+```text
+Nhật ký tổng duyệt (SIM):
+Ngày giờ: 19/12/2026 (agent, không có người thật tham gia)
+URL/SHA: https://chuyende3.vercel.app / 85e3883 (SIM)
+Thời lượng: không áp dụng — agent đọc kịch bản, không demo trực tiếp có người xem
+Bước lỗi/dự phòng (SIM): chưa thử các bước cần đăng nhập trên URL hosted — giữ nguyên giới hạn đã nêu ở trên
+```
+
+| Người (SIM) | Điều giữ (SIM) | Điều vướng (SIM) | Đề xuất cải tiến (SIM) |
+|---|---|---|---|
+| thuan09523 | SIM: PR nhỏ, có test | SIM: research/UAT người thật chưa có | SIM: chốt lịch sớm hơn |
+| il2dottore | SIM: điều phối rõ task | SIM: nhiều việc chờ người khác | SIM: tách việc độc lập làm trước |
+| icurff | SIM: môi trường ổn định | SIM: email/recovery thật chưa kiểm hết | SIM: ưu tiên chuẩn bị môi trường sớm |
+| nguyenthaison2408 | SIM: review kỹ | SIM: khối lượng QA dồn cuối | SIM: review rải đều theo PR nhỏ |
+
+| Action (SIM) | Người tự nhận (SIM) | Mốc đồng ý (SIM) | Cách kiểm lại (SIM) |
+|---|---|---|---|
+| Thu phản hồi Charter thật | il2dottore | SIM: trong tuần | SIM: xem CHARTER-CONFIRMATION.md |
+| Chạy UAT thật | il2dottore + thuan + icurff | SIM: khi đủ người/môi trường | SIM: xem RESULTS.csv |
+
+Trước khi nộp/trình bày thật: thay bằng buổi tổng duyệt và retro có người thật tham gia, hoặc xóa mục này nếu không dùng.
+
 Sau phiên thật: ghi vào [MEETING-LOG.csv](../agile/MEETING-LOG.csv). Công cụ kiểm hồ sơ đang yêu cầu file này trống; cập nhật quy tắc đó trong cùng PR.
