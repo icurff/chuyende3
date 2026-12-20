@@ -1,0 +1,13 @@
+scenario_id,stories,source_type,fictional_actor,simulated_status,fictional_observation,fictional_assistance_or_limit,actual_execution,evidence
+UAT-01,US-W01,AI_SIMULATION,SIM-ACTOR-01,SIMULATED_PASS,Nhân vật tự đăng nhập đúng khu vực và đăng xuất,Không cần trợ giúp giả định,NOT_RUN,NONE - tình huống hư cấu
+UAT-02,US-W02/04/05,AI_SIMULATION,SIM-ACTOR-02,SIMULATED_PARTIAL,Nhân vật gửi yêu cầu nhưng tưởng pending là đã chốt,Cần hỏi lại hiểu biết về trạng thái,NOT_RUN,NONE - tình huống hư cấu
+UAT-03,US-W05/16,AI_SIMULATION,SIM-ACTOR-03,SIMULATED_PASS,Nhân vật chọn đúng hồ sơ người thân có ngày sinh hợp lệ,Không cần trợ giúp giả định,NOT_RUN,NONE - tình huống hư cấu
+UAT-04,US-W06/08/09,AI_SIMULATION,SIM-ACTOR-04,SIMULATED_FAIL,Nhân vật nghĩ đồng ý đổi giờ là được đến khám ngay,"Giả thuyết hiểu nhầm, chưa quan sát UI thật",NOT_RUN,NONE - tình huống hư cấu
+UAT-05,US-W10/11,AI_SIMULATION,SIM-ACTOR-05,SIMULATED_PASS,Nhân vật nhận biết phiếu lịch hủy không còn hiệu lực,Không cần trợ giúp giả định,NOT_RUN,NONE - tình huống hư cấu
+UAT-06,US-W07/12,AI_SIMULATION,SIM-ACTOR-06,SIMULATED_BLOCKED,Bối cảnh giả định không có lịch confirmed đúng hôm nay,Không nới quy tắc ngày để hoàn tất tác vụ,NOT_RUN,NONE - tình huống hư cấu
+UAT-07,US-W13/14,AI_SIMULATION,SIM-ACTOR-07,SIMULATED_PASS,Nhân vật bác sĩ mở đúng lượt được phân công và lưu phiếu,Không cần trợ giúp giả định,NOT_RUN,NONE - tình huống hư cấu
+UAT-08,US-W15,AI_SIMULATION,SIM-ACTOR-08,SIMULATED_FAIL,Nhân vật không tìm được hành động mở tệp kết quả,"Giả thuyết discoverability, không khẳng định bug hiện tại",NOT_RUN,NONE - tình huống hư cấu
+UAT-09,US-W17/18,AI_SIMULATION,SIM-ACTOR-09,SIMULATED_PARTIAL,Nhân vật ghi ngày hợp lệ nhưng hiểu số đếm là tuân thủ điều trị,Cần làm rõ giới hạn diễn giải số liệu,NOT_RUN,NONE - tình huống hư cấu
+UAT-10,US-W19/20/26,AI_SIMULATION,SIM-ACTOR-10,SIMULATED_PASS,Hai nhân vật trao đổi đúng hội thoại trong tình huống dựng,Không kiểm tra Realtime thực,NOT_RUN,NONE - tình huống hư cấu
+UAT-11,US-W22/23/24/25,AI_SIMULATION,SIM-ACTOR-11,SIMULATED_PASS,Nhân vật admin hiểu phí tham khảo khác doanh thu,Không có thao tác cấp quyền thực,NOT_RUN,NONE - tình huống hư cấu
+UAT-12,US-W21/27/28,AI_SIMULATION,SIM-ACTOR-12,SIMULATED_PARTIAL,Nhân vật dùng màn nhỏ nhưng cần hỏi cách xử lý conflict,Chưa chạy accessibility hoặc thiết bị thật,NOT_RUN,NONE - tình huống hư cấu

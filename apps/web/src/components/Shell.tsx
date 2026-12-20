@@ -35,7 +35,8 @@ import { usePortal } from '../data/PortalProvider';
 import { roleLabels, val, type Role } from '../portal/types';
 import { Notice } from '../portal/ui';
 export function Shell() {
-  const { profile, isCloud, connection, error, loading, reload, signOut, reset, db, entries } = usePortal(),
+  const { profile, isCloud, connection, error, loading, reload, signOut, reset, db, entries } =
+      usePortal(),
     location = useLocation(),
     navigate = useNavigate();
   const [menu, setMenu] = useState(false),
@@ -84,14 +85,17 @@ export function Shell() {
             : []),
         ] as const);
   const links = staff ? staffLinks : patientLinks;
-  const readMarker = entries.find(
-    (entry) => entry.kind === 'preference' && val(entry, 'key') === 'notificationsReadAt',
+  const readAt = val(
+    entries.find((e) => e.kind === 'preference' && val(e, 'key') === 'notificationsReadAt'),
+    'at',
   );
-  const readAt = val(readMarker, 'at');
-  const unreadCount = (db?.requests ?? []).reduce(
-    (count, request) => count + request.events.filter((event) => event.at > readAt).length,
-    0,
-  );
+  const unread =
+    profile && profile.metadata.notifications !== false
+      ? (db?.requests ?? []).reduce(
+          (count, r) => count + r.events.filter((e) => e.at > readAt).length,
+          0,
+        )
+      : 0;
   useEffect(() => {
     setMenu(false);
     window.scrollTo(0, 0);
@@ -203,12 +207,10 @@ export function Shell() {
             <Link
               className="notification-bell"
               to="/thong-bao"
-              aria-label={
-                unreadCount > 0 ? 'Thông báo, ' + unreadCount + ' chưa đọc' : 'Thông báo'
-              }
+              aria-label={unread > 0 ? 'Thông báo, ' + unread + ' chưa đọc' : 'Thông báo'}
             >
               <Bell size={20} />
-              {unreadCount > 0 && <i aria-hidden="true" />}
+              {unread > 0 && <i aria-hidden="true" />}
             </Link>
             <span className="top-separator" />
             {profile ? (
@@ -350,10 +352,16 @@ export function Access({ roles }: { roles?: Role[] }) {
   const { profile, isCloud, loading } = usePortal();
   const location = useLocation();
   if (loading) return null;
-  if (!profile && isCloud) {
-    const next = location.pathname + location.search + location.hash;
-    return <Navigate to={'/dang-nhap?next=' + encodeURIComponent(next)} replace />;
-  }
+  if (!profile && isCloud)
+    return (
+      <Navigate
+        to={
+          '/dang-nhap?next=' +
+          encodeURIComponent(location.pathname + location.search + location.hash)
+        }
+        replace
+      />
+    );
   if (roles && profile && !roles.includes(profile.role))
     return (
       <section className="card empty" role="alert">

@@ -1,6 +1,6 @@
 # Healthcare Portal — Traceability
 
-N01–N07 là nhu cầu giả thuyết trong Research; phạm vi chức năng do người phụ trách chọn. Mã/test xác minh kỹ thuật trong phạm vi đã thử, chưa xác nhận nhu cầu hoặc hosted cloud.
+N01–N07 là nhu cầu giả thuyết trong Research; phạm vi chức năng do người phụ trách chọn. Mã/test xác minh kỹ thuật trong phạm vi đã thử, chưa xác nhận nhu cầu. Hosted cloud đã có bằng chứng giới hạn theo commit tại [CURRENT-STATE](../course/CURRENT-STATE.md).
 
 | Nhu cầu / hành trình | Yêu cầu / story | Nhóm màn hoặc mã | Task phụ trách | Cách kiểm tra |
 |---|---|---|---|---|
@@ -24,8 +24,10 @@ N01–N07 là nhu cầu giả thuyết trong Research; phạm vi chức năng do
 - Màn: [Screen Map](../implementation/FRONTEND-SCREEN-MAP.md).
 - Mã: [apps/web/src](../../apps/web/src/), [migration](../../supabase/migrations/).
 - Local: [unit/domain](../../apps/web/src/domain/model.test.ts), [calendar rules](../../apps/web/src/portal/availability.test.ts), [browser](../../apps/web/e2e/product.spec.ts), [SQL/RLS](../../apps/web/scripts/test-database.mjs).
-- Kết quả: [báo cáo web](../implementation/WEB-REVIEW-2026-12-04.md).
-- Cloud và UAT: chưa có bằng chứng được xác minh; ghi thêm sau khi nhóm chạy.
+- Kết quả: [báo cáo web](../implementation/reviews/WEB-REVIEW-2026-12-04.md).
+- Cloud: [baseline hosted/local](../implementation/evidence/2026-12-09/round-02-fix-verification/baseline.json), không thay UAT.
+- UAT: [kế hoạch/kết quả](../uat/README.md), hiện NOT_RUN.
+- AC: [84 dòng sign-off](AC-SIGNOFF.csv), cần gắn test case cụ thể và người review.
 
 ## Truy vết lúc bàn giao
 
