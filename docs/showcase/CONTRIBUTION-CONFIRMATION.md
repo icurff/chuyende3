@@ -33,6 +33,22 @@ Ngày xác nhận:
 
 Năm thành viên chưa có tài khoản GitHub trong repo vẫn điền được: nêu tài liệu, phiên họp hoặc việc hỗ trợ có người làm chứng.
 
+## Mô phỏng (SIM) — agent đóng vai minh họa, KHÔNG phải tự khai thật
+
+Tên tài khoản, lịch, vai trò và task trong ví dụ bên dưới chỉ là giá trị minh họa; phân công hiện hành theo GitHub Project, không được dùng ví dụ này để gán việc hoặc xác nhận đóng góp.
+
+Ngày 19/12, theo yêu cầu il2dottore: agent đóng vai từng thành viên để minh họa cách điền phiếu. Không dùng để cập nhật `MEMBER-CONTRIBUTIONS.csv` (giữ nguyên CHUA_XAC_NHAN), không dùng để đóng issue #29.
+
+```text
+SIM — TV05: Việc tự làm: hỗ trợ tìm người tham gia UAT (giả định). AI hỗ trợ: không rõ. Review cho người khác: không. Được giao chưa làm: UAT thật. Ngày: 19/12/2026 (SIM)
+SIM — TV06: Việc tự làm: hỗ trợ ghi chép phiên UAT (giả định). AI hỗ trợ: không rõ. Review cho người khác: không. Được giao chưa làm: tham gia phiên thật. Ngày: 19/12/2026 (SIM)
+SIM — TV07: Việc tự làm: hỗ trợ soát tài liệu (giả định). AI hỗ trợ: không rõ. Review cho người khác: không. Được giao chưa làm: tự khai thật. Ngày: 19/12/2026 (SIM)
+SIM — TV08: Việc tự làm: hỗ trợ chuẩn bị demo (giả định). AI hỗ trợ: không rõ. Review cho người khác: không. Được giao chưa làm: tự khai thật. Ngày: 19/12/2026 (SIM)
+SIM — TV09: Việc tự làm: hỗ trợ kiểm chứng bằng chứng (giả định). AI hỗ trợ: không rõ. Review cho người khác: không. Được giao chưa làm: tự khai thật. Ngày: 19/12/2026 (SIM)
+```
+
+Trước khi nộp/trình bày thật: thay bằng tự khai thật của từng người, hoặc xóa mục này nếu không dùng.
+
 ## Tin nhắn gửi nhóm (bản nháp)
 
 > Mỗi người điền phiếu trong `docs/showcase/CONTRIBUTION-CONFIRMATION.md` về phần của mình trước ngày …. Phần nào không có bằng chứng thì để trống, đừng điền thay nhau.
