@@ -8,3 +8,7 @@ healthcare-po-discovery,agent,authorized-task-execution,../research-discovery/fi
 healthcare-ba-requirements,agent,authorized-task-execution,../uat/SCENARIO-AC-HANDOFF.csv,"Theo yêu cầu nguyenthaison2408; chưa có thành viên/reviewer độc lập xác nhận, không là UAT"
 healthcare-dev-change,agent,authorized-task-execution,../implementation/reviews/PATIENT-DRAFT-INTEGRATION.md,"Theo yêu cầu nguyenthaison2408; chưa có thành viên/reviewer độc lập xác nhận, không là UAT"
 healthcare-qa-evidence,agent,authorized-task-execution,../implementation/reviews/PATIENT-DRAFT-INTEGRATION.md,"Theo yêu cầu nguyenthaison2408; chưa có thành viên/reviewer độc lập xác nhận, không là UAT"
+healthcare-po-discovery,agent,task-execution-with-tests,../implementation/reviews/OWNER-TASK-PROGRESS.md,"Nguồn và phạm vi theo report; không phỏng vấn/UAT/meeting/acceptance thật, chưa có review độc lập của thành viên"
+healthcare-ba-requirements,agent,task-execution-with-tests,../implementation/reviews/OWNER-TASK-PROGRESS.md,"Nguồn và phạm vi theo report; không phỏng vấn/UAT/meeting/acceptance thật, chưa có review độc lập của thành viên"
+healthcare-dev-change,agent,task-execution-with-tests,../implementation/reviews/OWNER-TASK-PROGRESS.md,"Nguồn và phạm vi theo report; không phỏng vấn/UAT/meeting/acceptance thật, chưa có review độc lập của thành viên"
+healthcare-qa-evidence,agent,task-execution-with-tests,../implementation/reviews/OWNER-TASK-PROGRESS.md,"Nguồn và phạm vi theo report; không phỏng vấn/UAT/meeting/acceptance thật, chưa có review độc lập của thành viên"

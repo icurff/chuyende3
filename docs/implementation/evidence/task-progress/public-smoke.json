@@ -1,0 +1,50 @@
+{
+  "source_type": "AGENT_PUBLIC_TECHNICAL_SMOKE",
+  "origin": "https://chuyende3.vercel.app",
+  "environment_selection": "NOT_CONFIRMED",
+  "deployment_sha": "NOT_VERIFIED",
+  "stats": {
+    "startTime": "2026-12-20T08:06:58.443Z",
+    "duration": 8613.437,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "title": "public route and reload: /dang-nhap",
+      "status": "expected",
+      "actual": [
+        "passed"
+      ]
+    },
+    {
+      "title": "public route and reload: /quen-mat-khau",
+      "status": "expected",
+      "actual": [
+        "passed"
+      ]
+    },
+    {
+      "title": "public route and reload: /dat-lai-mat-khau",
+      "status": "expected",
+      "actual": [
+        "passed"
+      ]
+    },
+    {
+      "title": "public route and reload: /tong-quan",
+      "status": "expected",
+      "actual": [
+        "passed"
+      ]
+    }
+  ],
+  "exit_code": 0,
+  "limits": [
+    "No login or business-data mutation",
+    "Not real UAT",
+    "Build identity/ledger/recovery chain still incomplete"
+  ]
+}

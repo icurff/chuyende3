@@ -10,3 +10,8 @@ python tools/verify_course_deliverables.py
 Script ưu tiên dependencies local-only/document-tools nếu đã có; cả hai môi trường đều bị Git ignore.
 Nội dung nguồn là docs/showcase/presentation.json. PowerPoint có text chỉnh sửa và speaker notes; HTML/PDF cùng nội dung. PDF cần npm run setup và Chrome/Chromium có sẵn cho Playwright.
 Kiểm tra tài liệu không chạy lại E2E/hosted ứng dụng. Sửa nội dung phải giữ trạng thái nghiên cứu/UAT và nguồn số liệu; không đánh dấu hoàn thành hoạt động thực tế chỉ vì script pass.
+
+
+## Ghi nhận kết quả thực
+Validator hiện cho phép sổ có dữ liệu thật theo [EVIDENCE-RECORDS](../docs/uat/EVIDENCE-RECORDS.md), không còn bắt UAT/meeting trống hoặc mọi AC chưa ký mãi mãi.
+Chạy python -m unittest discover -s tools -p "test_*.py" trước verify_course_deliverables.py. Nguồn HUMAN_* do người ghi khai báo vẫn cần con người kiểm chứng; test tự động chỉ kiểm cấu trúc/liên kết.

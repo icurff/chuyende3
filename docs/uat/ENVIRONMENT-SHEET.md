@@ -28,3 +28,9 @@ QA xác nhận dùng được (chưa điền): …; ngày: ….
 Người phụ trách #23 hiện là nguyenthaison2408. Trong lượt rà Draft đã chạy lại verify:cloud mặc định chỉ đọc: 17 kiểm tra đạt, không mutation hosted. Đây là kiểm Auth/role/catalog/quyền trong phạm vi script, không xác nhận ledger đang chạy, URL-SHA deployment, data cho đủ 12 scenario, Storage event hoặc môi trường đủ UAT.
 [Bàn giao scenario→AC/dữ liệu](SCENARIO-AC-HANDOFF.csv) ghi điều kiện từng tác vụ. URL alias vẫn chưa được chứng minh đúng SHA; chưa đổi đề xuất thành môi trường được nhóm chấp nhận.
 Các bảng có ngày phía trên là nguồn lịch sử, không phải kết quả chạy mới.
+
+
+## Dữ liệu QA được đếm lại
+Nguồn [exact HEAD counts theo RLS](../implementation/evidence/task-progress/hosted-readiness.json) ghi thời điểm thực tế, không là số liệu vận hành hoặc số người nghiên cứu. Patient A hiện có 2 family, 3 medicine, 3 dose, 2 record, 3 lab; patient B có 1 family, 0 medicine/dose/record/lab. Như vậy ghi nhận “hai owner đều 0 family/medicine/dose” phía trên chỉ là lịch sử.
+Các số đếm không xác nhận nội dung/ID/ngày của từng ca đã đủ hoặc đã chạy UAT; reception đọc 0 record/lab trong khi doctor/admin thấy dữ liệu là phạm vi quan sát đọc, không thay đầy đủ ma trận quyền.
+Người phụ trách xác nhận chưa chọn môi trường UAT/hộp thư thử riêng. [Công cụ build identity](../release/BUILD-IDENTITY.md) mới ở nhánh triển khai, chưa mặc định đã có trên URL thật. Ledger và event Realtime chưa kiểm ở lượt đếm này.

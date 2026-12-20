@@ -1,0 +1,176 @@
+{
+  "mode": "read-only",
+  "checkedAt": "2026-12-20T07:58:43.840Z",
+  "projectRef": "dqtmyvhmziiqctrqgtmg",
+  "countMethod": "PostgREST exact HEAD counts under each QA role; not estimated table rows",
+  "accounts": [
+    {
+      "code": "patientA",
+      "expectedRole": "patient",
+      "auth": "PASS",
+      "role": "patient",
+      "counts": {
+        "family": {
+          "status": "READ",
+          "count": 2
+        },
+        "medicine": {
+          "status": "READ",
+          "count": 3
+        },
+        "dose": {
+          "status": "READ",
+          "count": 3
+        },
+        "record": {
+          "status": "READ",
+          "count": 2
+        },
+        "lab": {
+          "status": "READ",
+          "count": 3
+        },
+        "message": {
+          "status": "READ",
+          "count": 14
+        },
+        "requests": {
+          "status": "READ",
+          "count": 24
+        }
+      },
+      "roleMatches": true
+    },
+    {
+      "code": "patientB",
+      "expectedRole": "patient",
+      "auth": "PASS",
+      "role": "patient",
+      "counts": {
+        "family": {
+          "status": "READ",
+          "count": 1
+        },
+        "medicine": {
+          "status": "READ",
+          "count": 0
+        },
+        "dose": {
+          "status": "READ",
+          "count": 0
+        },
+        "record": {
+          "status": "READ",
+          "count": 0
+        },
+        "lab": {
+          "status": "READ",
+          "count": 0
+        },
+        "message": {
+          "status": "READ",
+          "count": 0
+        },
+        "requests": {
+          "status": "READ",
+          "count": 1
+        }
+      },
+      "roleMatches": true
+    },
+    {
+      "code": "reception",
+      "expectedRole": "reception",
+      "auth": "PASS",
+      "role": "reception",
+      "counts": {
+        "checkin": {
+          "status": "READ",
+          "count": 4
+        },
+        "record": {
+          "status": "READ",
+          "count": 0
+        },
+        "lab": {
+          "status": "READ",
+          "count": 0
+        },
+        "message": {
+          "status": "READ",
+          "count": 0
+        },
+        "requests": {
+          "status": "READ",
+          "count": 25
+        }
+      },
+      "roleMatches": true
+    },
+    {
+      "code": "doctor",
+      "expectedRole": "doctor",
+      "auth": "PASS",
+      "role": "doctor",
+      "counts": {
+        "checkin": {
+          "status": "READ",
+          "count": 4
+        },
+        "record": {
+          "status": "READ",
+          "count": 2
+        },
+        "lab": {
+          "status": "READ",
+          "count": 3
+        },
+        "message": {
+          "status": "READ",
+          "count": 14
+        },
+        "requests": {
+          "status": "READ",
+          "count": 17
+        }
+      },
+      "roleMatches": true
+    },
+    {
+      "code": "admin",
+      "expectedRole": "admin",
+      "auth": "PASS",
+      "role": "admin",
+      "counts": {
+        "checkin": {
+          "status": "READ",
+          "count": 4
+        },
+        "record": {
+          "status": "READ",
+          "count": 2
+        },
+        "lab": {
+          "status": "READ",
+          "count": 3
+        },
+        "message": {
+          "status": "READ",
+          "count": 0
+        },
+        "requests": {
+          "status": "READ",
+          "count": 25
+        }
+      },
+      "roleMatches": true
+    }
+  ],
+  "notChecked": [
+    "deployed frontend SHA",
+    "migration ledger",
+    "Storage downloads",
+    "Realtime event delivery",
+    "mutations"
+  ]
+}

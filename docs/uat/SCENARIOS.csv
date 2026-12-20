@@ -1,13 +1,13 @@
 id,role,stories,task,expected,routes,status
 UAT-01,patient,US-W01,Truy cập tài khoản rồi đăng xuất,Đúng role; đổi user không lẫn dữ liệu,/tong-quan,NOT_RUN
-UAT-02,patient,US-W02/04/05,"Tìm bác sĩ, gửi lịch mong muốn",Đúng bác sĩ/giờ; pending chưa giữ chỗ,/bac-si; /dat-lich,NOT_RUN
+UAT-02,patient,US-W02/03/04/05,"Tìm/xem chi tiết bác sĩ, gửi lịch mong muốn",Đúng bác sĩ/giờ; pending chưa giữ chỗ,/bac-si; /dat-lich,NOT_RUN
 UAT-03,patient,US-W05/16,Thêm người thân và đặt hộ,"Ngày hợp lệ; đúng ID, liên hệ riêng",/gia-dinh; /dat-lich,NOT_RUN
 UAT-04,patient + reception,US-W06/08/09,Giải quyết đề nghị đổi giờ,Đồng ý chưa chốt; lễ tân xác nhận,/lich-hen; /quan-ly/lich-hen,NOT_RUN
-UAT-05,patient + reception,US-W10/11,Xem phiếu và hủy lịch được phép,"QR đúng request; hủy cần lý do, phiếu hết hiệu lực",/lich-hen; /phieu-hen/:id,NOT_RUN
+UAT-05,patient + reception,US-W10/11/28,"Xem phiếu, lưu phương thức tại cơ sở (unpaid), hủy lịch được phép","QR đúng request; hủy cần lý do, phiếu hết hiệu lực",/lich-hen; /phieu-hen/:id,NOT_RUN
 UAT-06,reception,US-W07/12,Tìm lịch chốt hôm nay và tiếp nhận,Đúng ngày; không lặp; số server cấp,/quan-ly/tiep-don,NOT_RUN
 UAT-07,doctor,US-W13/14,"Mở lượt phân công đang khám, lưu phiếu","Đúng requestId, quyền và trường bắt buộc",/chuyen-mon/lich-kham; /chuyen-mon/ho-so,NOT_RUN
 UAT-08,doctor + patient,US-W15,Đính kèm rồi đọc kết quả,"Tệp hợp lệ, private; người khác bị chặn",/chuyen-mon/ho-so; /ket-qua,NOT_RUN
 UAT-09,patient,US-W17/18,Ghi thuốc theo đơn và nhật ký,Đúng thuốc/ngày; không suy hiệu quả điều trị,/tu-thuoc; /nhat-ky-thuoc,NOT_RUN
 UAT-10,patient + doctor,US-W19/20/26,Trao đổi riêng và xem cập nhật,Tin thật hai bên; không lộ người thứ ba,/tin-nhan; /thong-bao,NOT_RUN
 UAT-11,admin,US-W22/23/24/25,"Sửa danh mục, kiểm tra quyền/báo cáo","Trusted role, chặn stale/admin cuối; không suy doanh thu",/quan-ly,NOT_RUN
-UAT-12,mọi role phù hợp,US-W21/27/28,Thử màn nhỏ và xử lý lỗi,Có hướng xử lý; hiểu giới hạn tích hợp,theo tác vụ,NOT_RUN
+UAT-12,mọi role phù hợp,US-W21/27/28,"Thử màn nhỏ, cập nhật tài khoản/tùy chọn, xử lý lỗi và hiểu giới hạn tích hợp",Có hướng xử lý; hiểu giới hạn tích hợp,theo tác vụ,NOT_RUN

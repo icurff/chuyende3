@@ -1,0 +1,10 @@
+{
+  "origin": "https://chuyende3.vercel.app",
+  "expectedSha": "cc32708c193f4583f5706b18fceef4d192ab9236",
+  "checkedAt": "2026-12-20T08:06:56.689Z",
+  "status": "BLOCKED",
+  "httpStatus": 200,
+  "reason": "Build metadata is unavailable, redirected, protected, or not JSON.",
+  "purpose": "Technical probe of known public candidate; not a team-selected UAT environment",
+  "new_identity_feature_deployed": false
+}
