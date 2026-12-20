@@ -1,0 +1,131 @@
+{
+  "runId": "1796783011976",
+  "startedAt": "2026-12-09T02:23:31.980Z",
+  "baseURL": "http://127.0.0.1:5173",
+  "project": "https://dqtmyvhmziiqctrqgtmg.supabase.co",
+  "tests": [
+    {
+      "id": "PASS-ROLES",
+      "status": "pass",
+      "summary": "Four roles open their areas; patient cannot open admin accounts."
+    },
+    {
+      "id": "RUN-01",
+      "status": "confirmed",
+      "summary": "UI and RPC allow a second self profile for the same owner.",
+      "owner": "TV1 + TV3",
+      "before": 1,
+      "after": 2,
+      "evidence": "RUN-01-duplicate-self.png"
+    },
+    {
+      "id": "PASS-QUEUE",
+      "status": "pass",
+      "summary": "Confirmed QA appointment checks in through reception UI with server queue number.",
+      "requestId": "YC-92603AD99B18"
+    },
+    {
+      "id": "RUN-02",
+      "status": "confirmed",
+      "summary": "Patient still sees Cancel after check-in; submitting then fails instead of hiding/disabling action.",
+      "owner": "TV1",
+      "requestId": "YC-92603AD99B18",
+      "error": "Cannot cancel a past, checked-in, or completed appointment",
+      "evidence": "RUN-02-cancel-after-checkin.png",
+      "serverProtection": "blocked as expected"
+    },
+    {
+      "id": "PASS-CLINICAL",
+      "status": "pass",
+      "summary": "Doctor blocked before examination; reception calls patient, doctor saves record, patient reads it.",
+      "requestId": "YC-92603AD99B18"
+    },
+    {
+      "id": "RUN-03",
+      "status": "confirmed",
+      "summary": "UI deletes medicine with dose history; server allows deletion and leaves orphan dose counted in overview.",
+      "owner": "TV1 + TV3",
+      "medicineId": "b0680ef3-d735-4464-9fd2-2016df5dab5d",
+      "doseId": "b1839cc5-23e8-4459-84c6-01f7caf96681",
+      "overview": "ĐÃ GHI NHẬN\n1/0 lượt hôm nay\nNgày theo dõi",
+      "evidence": "RUN-03-orphan-dose.png",
+      "cleanup": "Restored the synthetic medicine using its original ID after capturing the orphan evidence; dose now links to QA medicine again."
+    },
+    {
+      "id": "RUN-04",
+      "status": "confirmed",
+      "summary": "Medication overview still labels a selected past day as today.",
+      "owner": "TV1",
+      "selectedDate": "2026-12-08",
+      "overview": "ĐÃ GHI NHẬN\n0/0 lượt hôm nay\nNgày theo dõi",
+      "evidence": "RUN-04-log-date-label.png"
+    },
+    {
+      "id": "RUN-05",
+      "status": "confirmed",
+      "summary": "Direct hosted RPC accepts a booking for 08:00 today after 08:00; created QA request cancelled after proof.",
+      "owner": "TV3",
+      "requestId": "YC-280E89FD62D1",
+      "date": "2026-12-09",
+      "time": "08:00",
+      "cleanup": "cancelled, retained in audit history"
+    },
+    {
+      "id": "RUN-06",
+      "status": "confirmed",
+      "summary": "Injected save+cleanup network failures leave uploaded orphan; UI reports save error without cleanup failure/path/retry; orphan removed after evidence.",
+      "owner": "TV2",
+      "faultInjection": true,
+      "uiText": "Thêm kết quả xét nghiệm\nTên kết quả *\nLoại tài liệu *\nChọn\nXét nghiệm\nChẩn đoán hình ảnh\nTài liệu khác\nGhi chú kết quả\nTệp kết quả (PDF/PNG/JPG, tối đa 2MB, không bắt buộc)\nChưa lưu được kết quả.\n\nMất kết nối. Thao tác chưa được xác nhận lưu — hãy kiểm tra lại trước khi thử.\n\nHủy\nLưu thay đổi",
+      "filePath": "10b3e9e6-a96c-4341-9501-4050fbdef0b9/e1fc2ffb-1b07-45b9-895c-04b1caccdad5.pdf",
+      "evidence": "RUN-06-silent-orphan-cleanup-failure.png",
+      "cleanup": "removed via doctor API after routes restored"
+    },
+    {
+      "id": "PASS-MOBILE",
+      "status": "pass",
+      "summary": "375px: patient appointments, reception queue, admin accounts have no horizontal overflow."
+    }
+  ],
+  "created": [
+    {
+      "type": "request",
+      "id": "YC-92603AD99B18",
+      "label": "fresh visit for UI audit"
+    },
+    {
+      "type": "entry",
+      "kind": "medicine",
+      "id": "b0680ef3-d735-4464-9fd2-2016df5dab5d"
+    },
+    {
+      "type": "entry",
+      "kind": "dose",
+      "id": "b1839cc5-23e8-4459-84c6-01f7caf96681"
+    },
+    {
+      "type": "request",
+      "id": "YC-280E89FD62D1",
+      "label": "Past-slot RPC validation audit"
+    }
+  ],
+  "cleanup": [
+    {
+      "id": "f99f545b-034a-4f8d-b5ee-feb4f4da1a88",
+      "removed": true
+    },
+    {
+      "filePath": "10b3e9e6-a96c-4341-9501-4050fbdef0b9/e1fc2ffb-1b07-45b9-895c-04b1caccdad5.pdf",
+      "removed": true
+    },
+    {
+      "id": "b0680ef3-d735-4464-9fd2-2016df5dab5d",
+      "action": "restored QA medicine to repair test-induced orphan"
+    }
+  ],
+  "limits": [
+    "Only synthetic QA accounts; upload failures explicitly injected; not a full regression or user research."
+  ],
+  "finishedAt": "2026-12-09T02:24:19.084Z",
+  "applicationSource": "fa72a63b3f87742edddd82a165a770b9aa65e1d1"
+}

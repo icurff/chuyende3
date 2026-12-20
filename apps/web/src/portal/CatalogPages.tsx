@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
@@ -12,18 +12,21 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { usePortal } from '../data/PortalProvider';
+import { doctorAcceptsBookings } from './availability';
 import { DoctorAvatar, Heading, NoData, Notice, SearchInput, Section } from './ui';
 import { money, num, val, type CatalogItem } from './types';
 export function DoctorCard({ doctor }: { doctor: CatalogItem }) {
   const { entries, saveEntry } = usePortal(),
     [error, setError] = useState(''),
-    [busy, setBusy] = useState(false);
+    [busy, setBusy] = useState(false),
+    saving = useRef(false);
   const saved = entries.find(
       (e) => e.kind === 'preference' && val(e, 'favoriteDoctorId') === doctor.id,
     ),
     favorite = saved?.data.saved === true;
   async function toggle() {
-    if (busy) return;
+    if (saving.current) return;
+    saving.current = true;
     setBusy(true);
     setError('');
     try {
@@ -31,6 +34,7 @@ export function DoctorCard({ doctor }: { doctor: CatalogItem }) {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Không thể lưu bác sĩ.');
     } finally {
+      saving.current = false;
       setBusy(false);
     }
   }
@@ -40,10 +44,11 @@ export function DoctorCard({ doctor }: { doctor: CatalogItem }) {
         <DoctorAvatar doctor={doctor} />
         <button
           className={'favorite-button ' + (favorite ? 'saved' : '')}
+          disabled={busy}
+          aria-busy={busy}
+          aria-pressed={favorite}
           onClick={() => void toggle()}
           aria-label={favorite ? 'Bỏ lưu bác sĩ' : 'Lưu bác sĩ'}
-          aria-pressed={favorite}
-          disabled={busy}
         >
           <Heart size={17} fill={favorite ? 'currentColor' : 'none'} />
         </button>
@@ -90,7 +95,7 @@ export function Doctors() {
     setQuery(params.get('q') ?? '');
     setSpecialty(params.get('specialty') ?? 'Tất cả');
   }, [params]);
-  const all = catalog.filter((c) => c.kind === 'doctor' && c.data.active !== false);
+  const all = catalog.filter((c) => doctorAcceptsBookings(catalog, c));
   const specialties = ['Tất cả', ...new Set(all.map((d) => val(d, 'specialty')))];
   const filtered = all.filter(
     (d) =>
@@ -118,6 +123,7 @@ export function Doctors() {
         />
         <button
           className={'button secondary ' + (favorite ? 'selected' : '')}
+          aria-pressed={favorite}
           onClick={() => setFavorite(!favorite)}
         >
           <Heart size={16} />
@@ -129,6 +135,7 @@ export function Doctors() {
           <button
             className={specialty === s ? 'active' : ''}
             key={s}
+            aria-pressed={specialty === s}
             onClick={() => setSpecialty(s)}
           >
             {s}
@@ -155,7 +162,7 @@ export function DoctorDetail() {
     [review, setReview] = useState(''),
     [rating, setRating] = useState('5'),
     [notice, setNotice] = useState('');
-  const doctor = catalog.find((c) => c.kind === 'doctor' && c.id === id && c.data.active !== false);
+  const doctor = catalog.find((c) => c.id === id && doctorAcceptsBookings(catalog, c));
   if (!doctor)
     return (
       <NoData
@@ -253,13 +260,9 @@ export function DoctorDetail() {
                 <br />
                 {val(facility, 'address')}
               </p>
-              {facility ? (
-                <Link className="text-link" to={'/co-so-y-te/' + facility.id}>
-                  Xem cơ sở <ArrowRight size={14} />
-                </Link>
-              ) : (
-                <p className="muted">Thông tin cơ sở chưa được cập nhật.</p>
-              )}
+              <Link className="text-link" to={'/co-so-y-te/' + facility?.id}>
+                Xem cơ sở <ArrowRight size={14} />
+              </Link>
             </div>
           </Section>
           <Section title="Gửi đánh giá">
@@ -359,10 +362,11 @@ export function Facilities() {
 export function FacilityDetail() {
   const { id } = useParams(),
     { catalog } = usePortal();
-  const f = catalog.find(
-    (c) => c.kind === 'facility' && c.id === id && c.data.active !== false,
-  );
+  const f = catalog.find((c) => c.kind === 'facility' && c.id === id && c.data.active !== false);
   if (!f) return <NoData title="Không tìm thấy cơ sở" />;
+  const doctors = catalog.filter(
+    (c) => doctorAcceptsBookings(catalog, c) && val(c, 'facilityId') === id,
+  );
   return (
     <>
       <Heading overline="CƠ SỞ Y TẾ" title={val(f, 'name')} description={val(f, 'description')} />
@@ -388,21 +392,12 @@ export function FacilityDetail() {
         </div>
       </div>
       <Section title="Bác sĩ tại cơ sở">
-        {catalog.some(
-          (c) => c.kind === 'doctor' && val(c, 'facilityId') === id && c.data.active !== false,
-        ) ? (
-          <div className="physician-grid">
-            {catalog
-              .filter(
-                (c) => c.kind === 'doctor' && val(c, 'facilityId') === id && c.data.active !== false,
-              )
-              .map((d) => (
-                <DoctorCard doctor={d} key={d.id} />
-              ))}
-          </div>
-        ) : (
-          <NoData title="Chưa có bác sĩ đang nhận lịch tại cơ sở này" />
-        )}
+        <div className="physician-grid">
+          {doctors.map((d) => (
+            <DoctorCard doctor={d} key={d.id} />
+          ))}
+        </div>
+        {!doctors.length && <NoData title="Chưa có bác sĩ đang nhận lịch tại cơ sở này" />}
       </Section>
     </>
   );
@@ -440,7 +435,7 @@ export function Services() {
               Chọn bác sĩ <ArrowRight size={16} />
             </Link>
           </article>
-          ))}
+        ))}
       </div>
       {!services.length && <NoData title="Chưa có dịch vụ đang được cung cấp" />}
       <div className="info-panel">

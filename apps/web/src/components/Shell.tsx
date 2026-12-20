@@ -32,10 +32,11 @@ import {
   Layers,
 } from 'lucide-react';
 import { usePortal } from '../data/PortalProvider';
-import { roleLabels, type Role } from '../portal/types';
+import { roleLabels, val, type Role } from '../portal/types';
 import { Notice } from '../portal/ui';
 export function Shell() {
-  const { profile, isCloud, connection, error, loading, reload, signOut, reset, db } = usePortal(),
+  const { profile, isCloud, connection, error, loading, reload, signOut, reset, db, entries } =
+      usePortal(),
     location = useLocation(),
     navigate = useNavigate();
   const [menu, setMenu] = useState(false),
@@ -84,6 +85,17 @@ export function Shell() {
             : []),
         ] as const);
   const links = staff ? staffLinks : patientLinks;
+  const readAt = val(
+    entries.find((e) => e.kind === 'preference' && val(e, 'key') === 'notificationsReadAt'),
+    'at',
+  );
+  const unread =
+    profile && profile.metadata.notifications !== false
+      ? (db?.requests ?? []).reduce(
+          (count, r) => count + r.events.filter((e) => e.at > readAt).length,
+          0,
+        )
+      : 0;
   useEffect(() => {
     setMenu(false);
     window.scrollTo(0, 0);
@@ -194,7 +206,7 @@ export function Shell() {
           <div className="top-actions">
             <Link className="notification-bell" to="/thong-bao" aria-label="Thông báo">
               <Bell size={20} />
-              <i />
+              {unread > 0 && <i aria-hidden="true" />}
             </Link>
             <span className="top-separator" />
             {profile ? (
@@ -337,7 +349,15 @@ export function Access({ roles }: { roles?: Role[] }) {
   const location = useLocation();
   if (loading) return null;
   if (!profile && isCloud)
-    return <Navigate to={'/dang-nhap?next=' + encodeURIComponent(location.pathname)} replace />;
+    return (
+      <Navigate
+        to={
+          '/dang-nhap?next=' +
+          encodeURIComponent(location.pathname + location.search + location.hash)
+        }
+        replace
+      />
+    );
   if (roles && profile && !roles.includes(profile.role))
     return (
       <section className="card empty" role="alert">

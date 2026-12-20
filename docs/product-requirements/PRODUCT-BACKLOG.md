@@ -4,7 +4,7 @@
 
 ## Trạng thái chung
 
-Có mã frontend/nền Supabase và kết quả local. Chưa có project hosted được xác minh; chưa gán tên người nhận, estimate hoặc lịch Sprint. Cột Done phải do nhóm/QA ghi theo AC và bằng chứng, không suy từ tài liệu này.
+Có mã và bằng chứng local/hosted tại [CURRENT-STATE](../course/CURRENT-STATE.md). [Sprint bổ sung](../agile/SPRINT-PLAN.md) là đề xuất, chưa phải lịch/estimate nhóm đã nhận. Cột Done phải do nhóm/QA ghi theo AC và bằng chứng, không suy từ tài liệu này.
 
 | Epic | Story | Ưu tiên | Owner chính / phối hợp | Phụ thuộc và đầu ra |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ Có story/AC, file hoặc RPC phụ trách, dữ liệu cần dùng, quyền, l�
 
 Có thay đổi review được hoặc kết luận review có căn cứ; tự kiểm tra phù hợp; PR gắn task/story; hướng dẫn tái hiện và bằng chứng đã loại bí mật; xử lý feedback và QA đối chiếu AC. Với cloud phải có kết quả trên project dùng chung, không chỉ local.
 
-[Task TV1](../team/member-01-patient-web.md) · [Task TV2](../team/member-02-clinical-web.md) · [Task TV3](../team/member-03-supabase.md).
+[Task TV1](../team/members/member-01-patient-web.md) · [Task TV2](../team/members/member-02-clinical-web.md) · [Task TV3](../team/members/member-03-supabase.md).
 
 ## Mẫu theo dõi
 

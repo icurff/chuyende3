@@ -1,0 +1,86 @@
+{
+  "startedAt": "2026-12-09T04:51:29.229Z",
+  "project": "https://dqtmyvhmziiqctrqgtmg.supabase.co",
+  "baseURL": "http://127.0.0.1:5173",
+  "migration": "202612090006_runtime_integrity",
+  "checks": [
+    {
+      "id": "RUN-01",
+      "pass": true,
+      "evidence": "RUN-01-protected.png",
+      "serverRejected": 2,
+      "selfCount": 1
+    },
+    {
+      "id": "RUN-02",
+      "pass": true,
+      "requestId": "YC-06B81C72B935",
+      "evidence": "RUN-02-protected.png"
+    },
+    {
+      "id": "RUN-03",
+      "pass": true,
+      "evidence": "RUN-03-protected.png",
+      "overview": "ĐÃ GHI NHẬN\n3/3 lượt hôm nay\nNgày theo dõi",
+      "serverError": "Cannot delete medicine with dose history"
+    },
+    {
+      "id": "RUN-04",
+      "pass": true,
+      "selectedDate": "2026-12-08",
+      "overview": "ĐÃ GHI NHẬN\n0/3 lượt ngày 8/12/2026\nNgày theo dõi",
+      "evidence": "RUN-04-protected.png"
+    },
+    {
+      "id": "RUN-05",
+      "pass": true,
+      "serverError": "The selected slot is unavailable",
+      "persistedRequests": 0
+    },
+    {
+      "id": "RUN-06",
+      "pass": true,
+      "faultInjection": true,
+      "evidence": "RUN-06-recovery-visible.png",
+      "orphanRemoved": true,
+      "retrySavedExactlyOne": true
+    },
+    {
+      "id": "LOST-SAVE-RESPONSE",
+      "pass": true,
+      "saveCommitted": true,
+      "responseDropped": true,
+      "attachmentPreserved": true
+    },
+    {
+      "id": "DOSE-DELETE-RACE",
+      "pass": true,
+      "doseAccepted": false,
+      "deleteAccepted": true,
+      "parentRows": 0,
+      "doseRows": 0
+    }
+  ],
+  "qaCreated": [
+    {
+      "kind": "request",
+      "id": "YC-06B81C72B935"
+    },
+    {
+      "kind": "lab",
+      "id": "400c2fa2-f6c1-4001-965c-1e585f1a67b6",
+      "filePath": "10b3e9e6-a96c-4341-9501-4050fbdef0b9/12081935-1a48-4c86-b091-8eeba293690b.png"
+    },
+    {
+      "kind": "lab",
+      "id": "6a496bad-bb12-4e4c-855c-bc5a3e815954",
+      "filePath": "10b3e9e6-a96c-4341-9501-4050fbdef0b9/2b1117d9-ec38-4025-900c-2dc670e23701.png"
+    },
+    {
+      "kind": "medicine",
+      "id": "d07a51d1-74e2-4749-8e21-92ce10a6cab4"
+    }
+  ],
+  "finishedAt": "2026-12-09T04:51:59.525Z",
+  "failed": 0
+}

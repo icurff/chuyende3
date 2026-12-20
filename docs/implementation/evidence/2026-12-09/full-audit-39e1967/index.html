@@ -1,0 +1,465 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Báo cáo kiểm thử Healthcare Portal</title><style>body{margin:0;background:#f4f7fb;color:#18334d;font:16px/1.6 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:32px 20px}h1{font-size:30px;line-height:1.25}h2{margin-top:36px}section,article,details{background:white;padding:20px;margin:16px 0;border:1px solid #dce5ee;border-radius:12px}article.P1{border-left:6px solid #bd2338}article.P2{border-left:6px solid #bb7118}article.P3{border-left:6px solid #477ba5}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #dce5ee;text-align:left;padding:10px;vertical-align:top}a{color:#086caa}code{overflow-wrap:anywhere;font-size:13px}p,li{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}.scroll{overflow:auto}.metrics{display:flex;gap:12px;flex-wrap:wrap}.metrics b{background:#fff;border:1px solid #dce5ee;padding:14px;border-radius:8px}.fail{color:#a51e32}.pass{color:#08766b}.partial{color:#875d0d}label{display:block}input,select{font:inherit;padding:8px;margin:8px;border:1px solid #c6d4e1;border-radius:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}small{color:#536779}article h3{margin-top:0}</style><main><section><strong>Đã có bản sửa cho 11 lỗi của báo cáo này.</strong> <a href="../full-audit-fix-verification/index.html">Xem kết quả kiểm chứng sau sửa</a>. Nội dung bên dưới là bằng chứng của bản 39e1967 trước sửa.</section>
+<h1>Báo cáo kiểm thử Healthcare Portal</h1><p>Bản kiểm tra: commit 39e1967, nhánh docs/team-follow-up-3160836, PR #19 chưa merge. App tại http://127.0.0.1:5173, kết nối Supabase thật; 5 tài khoản QA giả lập theo 4 vai trò và khách chưa đăng nhập. Đây là kiểm thử phần mềm, không phải nghiên cứu người dùng hay nghiệm thu lâm sàng.</p><section><strong>Chưa thể kết luận hoàn thiện. Các trang mở được ở ba kích thước, nhưng còn 11 lỗi chức năng đã tái hiện. Cần xử lý lỗi gắn nhầm tệp kết quả trước khi bàn giao.</strong><p><a href="results.json">Hosted results JSON</a> · <a href="issues.json">Issues JSON</a> · <a href="coverage.json">28 stories / 84 AC</a> · <a href="baseline.json">Baseline evidence</a></p></section>
+<div class="metrics"><b>Route patterns: 53</b><b>Page/access checks: 285</b><b>Hosted cases: 45</b><b>Pass: 33</b><b>Confirmed bugs: 11</b><b>Partial: 1</b></div>
+<p>285/285 page/access checks passed; 0 uncaught page errors. Widths: 1440 / 768 / 375 px. Route checks validate render/access/layout only.</p>
+<h2>Baseline</h2><div class="scroll"><table><tr><th>Layer</th><th>Result</th><th>Environment</th></tr>
+<tr><td>Build</td><td>PASS</td><td>TypeScript + Vite; main JS ~672 kB warning</td></tr>
+<tr><td>Unit</td><td>36 / 36</td><td>Vitest local</td></tr>
+<tr><td>SQL/RLS</td><td>63 / 63</td><td>PGlite local, isolated fixed clock</td></tr>
+<tr><td>Cloud script tests</td><td>12 / 12</td><td>Unit/stub tests</td></tr>
+<tr><td>E2E</td><td>36 / 36</td><td>Local fixtures, three viewports</td></tr>
+<tr><td>Earlier six-fix regression</td><td>8 / 8</td><td>Hosted evidence linked below</td></tr>
+</table></div><p><a href="../runtime-fix-verification/results.json">Earlier hosted fix regression</a>. Different layers are not a combined acceptance percentage.</p>
+<h2>Lỗi cần sửa</h2><p>P1: Cần sửa trước bàn giao vì sai nội dung kết quả sức khỏe. P2: Ảnh hưởng thao tác, dữ liệu hoặc tính nhất quán; nên sửa trước nghiệm thu. P3: Lỗi điều hướng hoặc chỉ báo giao diện.</p><label>Tìm lỗi <input id="search" type="search"><select id="priority"><option value="">All priorities</option><option>P1</option><option>P2</option><option>P3</option></select></label>
+<article class="bug P1" data-priority="P1"><h3>QA-FULL-01 / P1 — Mở kết quả thứ hai nhưng đường dẫn tệp thuộc kết quả thứ nhất</h3><p><b>TV1</b> · <code>LAB-VIEWER-RESPONSE-RACE</code> · US-W15-AC3</p>
+<p><b>Tái hiện:</b> Vào Kết quả; mở A có tệp, giữ chậm phản hồi signed URL của A; mở B; sau đó cho phản hồi A về.</p>
+<p><b>Mong đợi:</b> Tiêu đề B phải luôn đi cùng tệp B hoặc trạng thái chưa có tệp của B.</p>
+<p><b>Quan sát:</b> Phản hồi A ghi đè URL trong viewer đang chọn B. Tái hiện bằng phản hồi Storage thật được trì hoãn, trong cùng tài khoản QA.</p>
+<p><b>Hướng sửa đề xuất:</b> Dùng mã phiên yêu cầu/selected ID để bỏ phản hồi cũ; đóng viewer phải vô hiệu hóa phản hồi đang chờ.</p>
+<p><b>Vị trí code:</b> apps/web/src/portal/HealthPages.tsx:352</p>
+<a href="LAB-VIEWER-RESPONSE-RACE.png">Ảnh bằng chứng</a>
+</article>
+<article class="bug P2" data-priority="P2"><h3>QA-FULL-02 / P2 — Không lưu được tùy chọn thông báo</h3><p><b>TV1 + TV3</b> · <code>SETTINGS-PERSISTENCE</code> · US-W21-AC1</p>
+<p><b>Tái hiện:</b> Đăng nhập bệnh nhân; mở Cài đặt; bật/tắt thông báo.</p>
+<p><b>Mong đợi:</b> Lưu tùy chọn rồi reload vẫn giữ giá trị mới.</p>
+<p><b>Quan sát:</b> RPC từ chối: null value in column display_name violates not-null constraint. UI gửi metadata riêng; RPC lại luôn gán display_name từ trường vắng mặt.</p>
+<p><b>Hướng sửa đề xuất:</b> Thống nhất cập nhật từng phần giữa frontend và RPC; trường vắng mặt giữ giá trị cũ, dữ liệu không hợp lệ phải bị từ chối.</p>
+<p><b>Vị trí code:</b> apps/web/src/data/PortalProvider.tsx:491; supabase/migrations/202612040001_portal_core.sql:106</p>
+<a href="SETTINGS-PERSISTENCE.png">Ảnh bằng chứng</a>
+</article>
+<article class="bug P2" data-priority="P2"><h3>QA-FULL-03 / P2 — Nhấp lưu bác sĩ hai lần tạo hai tùy chọn trùng</h3><p><b>TV1 + TV3</b> · <code>FAVORITE-DOUBLE-CLICK</code> · US-W03-AC2</p>
+<p><b>Tái hiện:</b> Chọn bác sĩ chưa có preference của QA; nhấp đúp trái tim khi phản hồi ghi về chậm.</p>
+<p><b>Mong đợi:</b> Một tài khoản chỉ có một trạng thái lưu cho mỗi bác sĩ.</p>
+<p><b>Quan sát:</b> Hai RPC thật tạo hai dòng preference cho cùng bác sĩ. Bộ lọc dùng any(saved), card dùng dòng đầu, nên có nguy cơ hiển thị mâu thuẫn.</p>
+<p><b>Hướng sửa đề xuất:</b> Khóa thao tác khi đang lưu và bảo đảm duy nhất/upsert theo owner + favoriteDoctorId ở server; xử lý dữ liệu trùng đã có.</p>
+<p><b>Vị trí code:</b> apps/web/src/portal/CatalogPages.tsx:17</p>
+<a href="FAVORITE-DOUBLE-CLICK.png">Ảnh bằng chứng</a>
+</article>
+<article class="bug P2" data-priority="P2"><h3>QA-FULL-04 / P2 — Gửi tin nhắn ở hội thoại cũ làm mất bản nháp hội thoại mới</h3><p><b>TV1 + TV2</b> · <code>MESSAGE-SWITCH-DRAFT-RACE</code> · US-W19</p>
+<p><b>Tái hiện:</b> Bác sĩ gửi tin tới QA A với phản hồi chậm; chuyển QA B; nhập bản nháp; cho phản hồi gửi tới A hoàn tất.</p>
+<p><b>Mong đợi:</b> Bản nháp ở B phải còn nguyên.</p>
+<p><b>Quan sát:</b> setBody(&#x27;&#x27;) sau khi gửi A hoàn tất xóa nội dung đang soạn ở B. Tin gửi dùng dữ liệu QA, được lưu thật.</p>
+<p><b>Hướng sửa đề xuất:</b> Quản lý bản nháp theo peer ID và chỉ xóa bản nháp của lần gửi tương ứng.</p>
+<p><b>Vị trí code:</b> apps/web/src/portal/CommunicationPages.tsx:17</p>
+<a href="MESSAGE-SWITCH-DRAFT-RACE.png">Ảnh bằng chứng</a>
+</article>
+<article class="bug P2" data-priority="P2"><h3>QA-FULL-05 / P2 — Bác sĩ thuộc cơ sở tạm dừng vẫn hiện trong danh sách nhận lịch</h3><p><b>TV1 + TV2</b> · <code>CATALOG-INACTIVE-FACILITY-DOCTOR</code> · US-W03-AC3; US-W22</p>
+<p><b>Tái hiện:</b> Tạo cơ sở và bác sĩ QA đang hoạt động; tạm dừng cơ sở, giữ bác sĩ active; tải danh sách bác sĩ.</p>
+<p><b>Mong đợi:</b> Danh mục nhận lịch loại bác sĩ khi cơ sở không hoạt động, hoặc giải thích rõ trạng thái.</p>
+<p><b>Quan sát:</b> Card bác sĩ vẫn xuất hiện. Server đã có guard chặn cơ sở tạm dừng, nên đây là bất nhất giữa lựa chọn giao diện và khả năng đặt lịch.</p>
+<p><b>Hướng sửa đề xuất:</b> Dùng cùng quy tắc khả dụng của bác sĩ và cơ sở cho danh sách, chi tiết và form đặt lịch.</p>
+<p><b>Vị trí code:</b> apps/web/src/portal/CatalogPages.tsx:86</p>
+<a href="CATALOG-INACTIVE-FACILITY-DOCTOR.png">Ảnh bằng chứng</a>
+</article>
+<article class="bug P2" data-priority="P2"><h3>QA-FULL-06 / P2 — RPC nhận dữ liệu thuốc không hợp lệ</h3><p><b>TV3 + TV1</b> · <code>MEDICINE-SERVER-VALIDATION</code> · US-W17-AC1</p>
+<p><b>Tái hiện:</b> Gọi portal_save_entry bằng tài khoản QA với time=99:99, expiry=not-a-date, thiếu người dùng và liều theo đơn.</p>
+<p><b>Mong đợi:</b> Server kiểm tra trường bắt buộc và kiểu ngày/giờ trước khi ghi.</p>
+<p><b>Quan sát:</b> Server lưu thành công. stock=0.5 cũng được nhận; quy tắc cho số lẻ cần được nhóm xác định, còn giờ/ngày sai và trường bắt buộc thiếu đã rõ.</p>
+<p><b>Hướng sửa đề xuất:</b> Đồng bộ validation UI/RPC theo hợp đồng; xác định rõ đơn vị và miền giá trị số lượng, không suy ra liều y khoa.</p>
+<p><b>Vị trí code:</b> supabase/migrations/202612040003_entities.sql:48</p>
+</article>
+<article class="bug P2" data-priority="P2"><h3>QA-FULL-07 / P2 — Lưu được ngày sinh ở tương lai trong Tài khoản</h3><p><b>TV1 + TV3</b> · <code>PROFILE-FUTURE-BIRTHDATE</code> · US-W21-AC1</p>
+<p><b>Tái hiện:</b> Mở Tài khoản QA; nhập ngày sinh 2030-01-01; lưu; kiểm tra metadata trên Supabase.</p>
+<p><b>Mong đợi:</b> Chặn ngày sinh sau ngày hiện tại ở UI và server.</p>
+<p><b>Quan sát:</b> Ngày sinh tương lai được lưu. Hồ sơ QA đã được phục hồi sau kiểm thử.</p>
+<p><b>Hướng sửa đề xuất:</b> Kiểm tra ngày theo múi giờ Việt Nam ở cả hai phía, phân biệt ngày trống được phép với ngày sai.</p>
+<p><b>Vị trí code:</b> apps/web/src/portal/AccountPages.tsx:18; supabase/migrations/202612040001_portal_core.sql:106</p>
+<a href="PROFILE-FUTURE-BIRTHDATE.png">Ảnh bằng chứng</a>
+</article>
+<article class="bug P2" data-priority="P2"><h3>QA-FULL-08 / P2 — Đăng nhập làm mất query bác sĩ và fragment của trang đích</h3><p><b>TV1</b> · <code>AUTH-DEEP-LINK</code> · US-W01-AC2; US-W02-AC3</p>
+<p><b>Tái hiện:</b> Chưa đăng nhập, mở /dat-lich?doctor=bs-ha#slot.</p>
+<p><b>Mong đợi:</b> next giữ đầy đủ pathname + search + hash rồi phục hồi lựa chọn sau đăng nhập.</p>
+<p><b>Quan sát:</b> next chỉ còn /dat-lich.</p>
+<p><b>Hướng sửa đề xuất:</b> Giữ đủ URL nội bộ và tiếp tục kiểm tra chống chuyển hướng tới website ngoài.</p>
+<p><b>Vị trí code:</b> apps/web/src/components/Shell.tsx:335</p>
+<a href="AUTH-DEEP-LINK.png">Ảnh bằng chứng</a>
+</article>
+<article class="bug P2" data-priority="P2"><h3>QA-FULL-09 / P2 — Form đăng ký chấp nhận tên và điện thoại chỉ có khoảng trắng</h3><p><b>TV1</b> · <code>AUTH-REGISTER-WHITESPACE</code> · US-W01-AC1</p>
+<p><b>Tái hiện:</b> Nhập tên và điện thoại bằng dấu cách; email và mật khẩu đủ điều kiện; đồng ý điều khoản; gửi.</p>
+<p><b>Mong đợi:</b> Chặn trường rỗng sau trim trước khi gọi Auth.</p>
+<p><b>Quan sát:</b> Yêu cầu signup được khởi tạo với tên/điện thoại rỗng sau trim. Bài kiểm thử chặn request trước mạng, không tạo tài khoản hay gửi thư cho địa chỉ giả.</p>
+<p><b>Hướng sửa đề xuất:</b> Kiểm tra chuỗi sau trim, thông báo ngay tại trường; kiểm tra tương ứng ở backend theo yêu cầu đăng ký.</p>
+<p><b>Vị trí code:</b> apps/web/src/portal/AuthPages.tsx:42</p>
+<a href="AUTH-REGISTER-WHITESPACE.png">Ảnh bằng chứng</a>
+</article>
+<article class="bug P3" data-priority="P3"><h3>QA-FULL-10 / P3 — Tài khoản nhân viên có liên kết dẫn đến trang không có quyền</h3><p><b>TV2</b> · <code>STAFF-ACCOUNT-LINKS</code> · US-W21; US-W27</p>
+<p><b>Tái hiện:</b> Đăng nhập lễ tân; mở Tài khoản; bấm Hồ sơ gia đình hoặc Hồ sơ sức khỏe.</p>
+<p><b>Mong đợi:</b> Liên kết phù hợp vai trò.</p>
+<p><b>Quan sát:</b> Liên kết dẫn vào route chỉ dành cho bệnh nhân và hiển thị Không có quyền truy cập.</p>
+<p><b>Hướng sửa đề xuất:</b> Hiển thị liên kết theo role hoặc thay bằng khu vực nhân viên phù hợp.</p>
+<p><b>Vị trí code:</b> apps/web/src/portal/AccountPages.tsx:18</p>
+<a href="STAFF-ACCOUNT-LINKS.png">Ảnh bằng chứng</a>
+</article>
+<article class="bug P3" data-priority="P3"><h3>QA-FULL-11 / P3 — Chấm thông báo vẫn sáng sau khi đánh dấu đã đọc tất cả</h3><p><b>TV1</b> · <code>NOTIFICATION-READ-INDICATOR</code> · US-W20</p>
+<p><b>Tái hiện:</b> Mở Thông báo; đánh dấu đã đọc; reload.</p>
+<p><b>Mong đợi:</b> Chỉ báo phản ánh số sự kiện chưa đọc và tùy chọn nhận thông báo.</p>
+<p><b>Quan sát:</b> Read marker đã lưu trên Supabase nhưng chấm ở chuông vẫn hiện; Shell luôn render thẻ i.</p>
+<p><b>Hướng sửa đề xuất:</b> Tính unread từ read marker và sự kiện thực tế; tránh chấm tĩnh.</p>
+<p><b>Vị trí code:</b> apps/web/src/components/Shell.tsx:195</p>
+<a href="NOTIFICATION-READ-INDICATOR.png">Ảnh bằng chứng</a>
+</article>
+<h2>Phần chưa đủ bằng chứng nghiệm thu</h2><ul><li>Auth: đã gửi một yêu cầu recovery tới hộp thư được người dùng cho phép, HTTP 200; chưa xác nhận thư đến và chưa mở liên kết/đổi mật khẩu. HTTP 200 không chứng minh địa chỉ có tài khoản. Đăng ký tài khoản mới và xác nhận email chưa được kiểm chứng trọn luồng.</li><li>Đã thử Realtime tin nhắn thật và tranh chấp xác nhận cùng slot. Chưa phải kiểm thử tải, mất mạng dài hạn, mọi kiểu reconnect hoặc toàn bộ tổ hợp thao tác nhiều người.</li><li>Kiểm tra web bằng Chrome/Chromium headless ở 1440, 768, 375 px. Chưa nghiệm thu Safari, Firefox, thiết bị quét QR thật, screen reader và mọi tiêu chí accessibility.</li><li>Còn cần đối chiếu đủ từng điều kiện của 28 user stories/84 AC. Ma trận đi kèm chỉ rõ bằng chứng và khoảng thiếu; không gán hoàn thành story chỉ từ việc trang mở được.</li><li>Chưa có người dùng thật tham gia UAT hoặc nghiên cứu xác nhận nhu cầu. Dữ liệu QA và đánh giá ẩn không phải khảo sát hay lời chứng thực khách hàng.</li></ul>
+<h2>Chức năng chưa triển khai / giới hạn phạm vi</h2><ul><li>Thanh toán: chỉ lưu phương thức tại cơ sở và trạng thái unpaid; chưa có cổng thanh toán online.</li><li>Thông báo: có sự kiện trong ứng dụng; chưa có push/email nhắc lịch ngoài ứng dụng.</li><li>Trợ lý: nội dung FAQ/hướng dẫn; chưa có AI tư vấn y khoa.</li><li>Đơn thuốc hiện có chức năng xem/xuất nội dung văn bản; chưa có bản PDF chuẩn hóa hay chữ ký số.</li><li>QR: tạo/tải phiếu và nhận mã bằng nhập/quét kiểu bàn phím; chưa triển khai luồng camera quét trên điện thoại.</li></ul>
+<h2>Phân biệt lỗi công cụ và lỗi sản phẩm</h2><ul><li>Đã sửa locator của bài kiểm thử: phân biệt ô tìm kiếm toàn cục và ô tìm bác sĩ; trạng thái không tìm thấy không bắt buộc có h1; chờ role redirect cuối cùng thay vì quan sát đường dẫn / trung gian.</li><li>Dùng display_name từ portal_contacts; dùng portal_admin_users để kiểm tra quyền quản trị vì portal_profiles chỉ cho đọc hồ sơ của mình.</li><li>Chuỗi trạng thái đồng ý đúng là reschedule_accepted. Đã chạy lại đầy đủ trên hosted: tạo/idempotency/đề nghị/đồng ý/xác nhận/tải PNG QR/hủy/vô hiệu phiếu.</li><li>verify:cloud hiện báo thất bại ở Object not found khi patient B xin signed URL tệp private. Kiểm tra riêng đã xác nhận: doctor upload, tạo URL và tải tệp thành công; B bị chặn. Đây là lỗi phân loại kết quả của script, không kết luận Storage đang hỏng.</li><li>probe:cloud bằng public key có thể báo bucket missing do API quản trị bucket che giấu tài nguyên private; không đủ bằng chứng kết luận thiếu bucket. Không mở quyền bucket để làm bài kiểm tra xanh.</li></ul>
+<h2>Ma trận yêu cầu</h2><p>Each story below links its three acceptance conditions, relevant hosted cases and confirmed issues. Every condition remains subject to acceptance review; no story is marked complete from page rendering alone.</p>
+<details><summary>US-W01 — Đăng ký, đăng nhập và khôi phục</summary><p>Hosted: AUTH-INVALID-PASSWORD, AUTH-DEEP-LINK, AUTH-RECOVERY-REAL-EMAIL, AUTH-REGISTER-WHITESPACE, AUTH-SIGNOUT-CACHE, AUTH-LANDING-patientA, AUTH-LANDING-patientB, AUTH-LANDING-reception, AUTH-LANDING-doctor, AUTH-LANDING-admin</p><p>Issues: QA-FULL-08, QA-FULL-09</p><ul><li><b>US-W01-AC1</b>: Khi đăng ký hợp lệ, tài khoản được tạo qua Auth với role patient; không nhận quyền cao hơn từ metadata. <small>(not fully signed off)</small></li><li><b>US-W01-AC2</b>: Khi đăng nhập thành công, mở đúng khu vực theo role; đăng xuất/đổi user không còn dữ liệu người trước. <small>(not fully signed off)</small></li><li><b>US-W01-AC3</b>: Khi khôi phục mật khẩu hoặc thiếu cấu hình, hiển thị đúng kết quả; chưa gửi email thì không báo đã gửi. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W02 — Tìm bác sĩ, cơ sở và dịch vụ</summary><p>Hosted: CATALOG-SEARCH-EMPTY, CATALOG-UNKNOWN-DETAIL</p><p>Issues: QA-FULL-08</p><ul><li><b>US-W02-AC1</b>: Khi tìm/lọc danh mục đang nhận, kết quả khớp và giữ điều kiện chọn. <small>(not fully signed off)</small></li><li><b>US-W02-AC2</b>: Khi không có kết quả hoặc mã lạ, hiển thị trống/không tìm thấy, không thay bằng đối tượng khác. <small>(not fully signed off)</small></li><li><b>US-W02-AC3</b>: Khi chọn bác sĩ/dịch vụ/cơ sở, chuyển đúng thông tin vào bước xem hoặc đặt lịch. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W03 — Xem và lưu bác sĩ</summary><p>Hosted: FAVORITE-DOUBLE-CLICK, CATALOG-INACTIVE-FACILITY-DOCTOR</p><p>Issues: QA-FULL-03, QA-FULL-05</p><ul><li><b>US-W03-AC1</b>: Chi tiết hiển thị đúng bác sĩ, cơ sở, chuyên khoa và phí tham khảo. <small>(not fully signed off)</small></li><li><b>US-W03-AC2</b>: Lưu/bỏ lưu được giữ theo tài khoản sau reload; không ghi nhầm tùy chọn của người khác. <small>(not fully signed off)</small></li><li><b>US-W03-AC3</b>: Bác sĩ tạm dừng không xuất hiện như lựa chọn nhận lịch mới. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W04 — Chọn ngày và giờ</summary><p>Hosted: CATALOG-INACTIVE-FACILITY-DOCTOR, BOOKING-STATE-MACHINE-HOSTED, CONFIRM-CONCURRENT-SLOT-HOSTED</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W04-AC1</b>: Chỉ chọn/gửi slot thuộc lịch đang nhận; ngày/giờ bị chặn không được gửi thành công. <small>(not fully signed off)</small></li><li><b>US-W04-AC2</b>: Đổi bác sĩ/ngày xóa giờ đã chọn và giữ thông tin liên hệ/người khám. <small>(not fully signed off)</small></li><li><b>US-W04-AC3</b>: Khi chỗ thay đổi trước lúc gửi/chốt, kiểm tra lại dữ liệu hiện hành và báo lỗi đúng. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W05 — Gửi yêu cầu cho đúng người</summary><p>Hosted: BOOKING-STATE-MACHINE-HOSTED</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W05-AC1</b>: Form kiểm tra trường bắt buộc sau trim; tự đặt và đặt hộ giữ đúng thông tin. <small>(not fully signed off)</small></li><li><b>US-W05-AC2</b>: Khi chọn hồ sơ gia đình, gửi patientProfileId đúng chủ tài khoản; server chặn hồ sơ người khác. <small>(not fully signed off)</small></li><li><b>US-W05-AC3</b>: Lưu thành công trả một mã pending; retry cùng lượt không nhân đôi và chưa giữ chỗ. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W06 — Theo dõi trạng thái và lịch sử</summary><p>Hosted: REQUEST-CROSS-OWNER, BOOKING-STATE-MACHINE-HOSTED</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W06-AC1</b>: Mở mã của mình hiển thị trạng thái hiện hành sau reload hoặc nhận thay đổi được phép. <small>(not fully signed off)</small></li><li><b>US-W06-AC2</b>: Accepted/declined không được hiển thị như confirmed; chỉ confirmed có giờ chốt. <small>(not fully signed off)</small></li><li><b>US-W06-AC3</b>: Lịch sử giữ các vòng và sự kiện của đúng yêu cầu; mã lạ/không có quyền không mở dữ liệu khác. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W07 — Xử lý danh sách yêu cầu</summary><p>Hosted: No dedicated hosted functional case in this run; see local suite/page checks</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W07-AC1</b>: Tìm theo mã/người khám/liên hệ sau trim, không phân biệt hoa/thường trong phạm vi đã nêu. <small>(not fully signed off)</small></li><li><b>US-W07-AC2</b>: Count tính sau keyword trước status; các nhóm và cancelled theo BR-W19. <small>(not fully signed off)</small></li><li><b>US-W07-AC3</b>: Phân biệt danh sách trống với không khớp bộ lọc; mở đúng requestId từ desktop và mobile. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W08 — Xác nhận đúng giờ</summary><p>Hosted: BOOKING-STATE-MACHINE-HOSTED, CONFIRM-CONCURRENT-SLOT-HOSTED</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W08-AC1</b>: Pending/declined lấy giờ gốc; accepted lấy giờ đề nghị đã đồng ý của vòng hiện hành. <small>(not fully signed off)</small></li><li><b>US-W08-AC2</b>: Chỉ confirmed khi transaction thành công; hai lượt chốt cùng slot chỉ có một thành công. <small>(not fully signed off)</small></li><li><b>US-W08-AC3</b>: Nếu hết chỗ/stale/lỗi, không tăng sự kiện thành công hoặc tự chốt giờ khác. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W09 — Thỏa thuận đổi giờ</summary><p>Hosted: BOOKING-STATE-MACHINE-HOSTED</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W09-AC1</b>: Đề nghị hợp lệ có lý do/proposalId mới và không ghi đè vòng đang chờ. <small>(not fully signed off)</small></li><li><b>US-W09-AC2</b>: Chủ yêu cầu phản hồi đúng revision/proposalId; đồng ý vẫn chờ lễ tân, từ chối giữ requestedTime. <small>(not fully signed off)</small></li><li><b>US-W09-AC3</b>: Accepted hết chỗ cho phép đề nghị vòng mới theo quy tắc; phản hồi cũ không áp dụng cho vòng mới. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W10 — Hủy lịch có lý do</summary><p>Hosted: BOOKING-STATE-MACHINE-HOSTED</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W10-AC1</b>: Hủy được phép cần lý do, ghi lịch sử và chuyển cancelled. <small>(not fully signed off)</small></li><li><b>US-W10-AC2</b>: Hủy confirmed hợp lệ giải phóng slot nhưng giữ sự kiện giờ từng chốt. <small>(not fully signed off)</small></li><li><b>US-W10-AC3</b>: Chặn hủy khi đã qua ngày/tiếp đón/khám; không hiển thị phiếu QR như còn hiệu lực. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W11 — Sử dụng phiếu QR</summary><p>Hosted: BOOKING-STATE-MACHINE-HOSTED</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W11-AC1</b>: Chỉ lịch confirmed tạo phiếu từ mã yêu cầu; QR không chứa nội dung sức khỏe. <small>(not fully signed off)</small></li><li><b>US-W11-AC2</b>: Tải được ảnh QR của đúng yêu cầu và xem ngày/giờ đã xác nhận. <small>(not fully signed off)</small></li><li><b>US-W11-AC3</b>: Khi sai mã, chưa confirmed hoặc đã hủy, không tạo phiếu hợp lệ thay thế. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W12 — Tiếp đón và gọi khám</summary><p>Hosted: No dedicated hosted functional case in this run; see local suite/page checks</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W12-AC1</b>: Chỉ tiếp đón confirmed đúng ngày; server kiểm tra mã và cấp số thay vì tin số client. <small>(not fully signed off)</small></li><li><b>US-W12-AC2</b>: Một yêu cầu không được tiếp đón hai lần, kể cả thao tác lặp hoặc hai bên ghi. <small>(not fully signed off)</small></li><li><b>US-W12-AC3</b>: Gọi khám chuyển đúng waiting → examining; hiển thị trạng thái hiện hành và lỗi khi không được phép. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W13 — Xem lịch và người bệnh được phân công</summary><p>Hosted: CLINICAL-RECEPTION-READ</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W13-AC1</b>: Danh sách/ngày/bác sĩ chỉ chứa lịch tài khoản được phân công. <small>(not fully signed off)</small></li><li><b>US-W13-AC2</b>: Chi tiết gắn requestId; người trùng tên không bị gộp nhầm. <small>(not fully signed off)</small></li><li><b>US-W13-AC3</b>: Bác sĩ không phân công không đọc/ghi được lượt khác qua UI hoặc truy cập trực tiếp RPC/API. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W14 — Lưu phiếu khám và đơn thuốc</summary><p>Hosted: CLINICAL-RECEPTION-READ, CLINICAL-PATIENT-WRITE</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W14-AC1</b>: Lưu chỉ khi đúng phân công/quyền và đã bắt đầu khám; trường bắt buộc hợp lệ. <small>(not fully signed off)</small></li><li><b>US-W14-AC2</b>: Dữ liệu chủ/người khám lấy từ yêu cầu, không cho đổi liên kết phiếu đã lưu sang lượt khác. <small>(not fully signed off)</small></li><li><b>US-W14-AC3</b>: Lưu phiếu và hoàn tất hàng chờ nhất quán; người bệnh đọc của mình nhưng không sửa nội dung chuyên môn. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W15 — Tải và đọc tệp kết quả</summary><p>Hosted: CLINICAL-RECEPTION-READ, STORAGE-PRIVATE-POSITIVE-NEGATIVE, STORAGE-MIME-LIMIT, STORAGE-PATIENT-UPLOAD, LAB-VIEWER-RESPONSE-RACE</p><p>Issues: QA-FULL-01</p><ul><li><b>US-W15-AC1</b>: Upload đúng quyền, định dạng và giới hạn kích thước; lỗi lưu không để UI báo có kết quả thành công. <small>(not fully signed off)</small></li><li><b>US-W15-AC2</b>: Tệp ở bucket private, mở bằng quyền/URL có hạn; người không liên quan và lễ tân không đọc tệp lâm sàng. <small>(not fully signed off)</small></li><li><b>US-W15-AC3</b>: Kết quả gắn đúng requestId; không có tệp thì hiển thị đúng trạng thái, không tạo URL giả. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W16 — Quản lý hồ sơ gia đình</summary><p>Hosted: FAMILY-CRUD-CAS, FAMILY-DUPLICATE-SELF, FAMILY-FUTURE-DATE</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W16-AC1</b>: Thêm/sửa/xóa trong quyền chủ tài khoản; kiểm tra trường cần thiết và xác nhận trước xóa. <small>(not fully signed off)</small></li><li><b>US-W16-AC2</b>: Đặt hộ điền đúng thành viên, giữ liên hệ riêng và liên kết bằng ID. <small>(not fully signed off)</small></li><li><b>US-W16-AC3</b>: Chi tiết chỉ liên kết phiếu theo patientProfileId; người trùng tên không bị gộp. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W17 — Quản lý tủ thuốc</summary><p>Hosted: MEDICINE-VALID-CRUD, MEDICINE-SERVER-VALIDATION</p><p>Issues: QA-FULL-06</p><ul><li><b>US-W17-AC1</b>: Thêm/sửa/xóa thông tin thuốc thuộc tài khoản; trường số lượng/giờ/hạn cần hợp lệ. <small>(not fully signed off)</small></li><li><b>US-W17-AC2</b>: Reload giữ dữ liệu; quyền tài khoản khác không đọc hoặc sửa được. <small>(not fully signed off)</small></li><li><b>US-W17-AC3</b>: Nội dung ghi rõ theo đơn; hệ thống không tự tạo đơn hoặc chỉ định điều trị. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W18 — Ghi nhật ký dùng thuốc</summary><p>Hosted: DOSE-FUTURE-DATE, DOSE-ORPHAN-GUARD</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W18-AC1</b>: Ghi/bỏ ghi nhận gắn đúng thuốc và ngày; không nhân đôi một thuốc/ngày. <small>(not fully signed off)</small></li><li><b>US-W18-AC2</b>: Reload/tài khoản khác giữ đúng phạm vi dữ liệu; xung đột không ghi đè âm thầm. <small>(not fully signed off)</small></li><li><b>US-W18-AC3</b>: Số đếm từ các bản ghi thực có, không biểu diễn như thước đo tuân thủ/hiệu quả lâm sàng đã xác thực. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W19 — Trao đổi riêng hai chiều</summary><p>Hosted: MESSAGE-PRIVACY, MESSAGE-REALTIME-RECEIVE, MESSAGE-SWITCH-DRAFT-RACE</p><p>Issues: QA-FULL-04</p><ul><li><b>US-W19-AC1</b>: Chỉ hai bên đọc hội thoại; server xác định người gửi và người nhận hợp lệ. <small>(not fully signed off)</small></li><li><b>US-W19-AC2</b>: Tin đầu tiên từ người được phép xuất hiện cho người nhận; không mất hội thoại chỉ vì chưa có lịch. <small>(not fully signed off)</small></li><li><b>US-W19-AC3</b>: Gửi thành công lưu đúng một tin, không tự sinh phản hồi; cập nhật cloud được kiểm chứng riêng với hai tài khoản. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W20 — Đọc thông báo trong ứng dụng</summary><p>Hosted: NOTIFICATION-READ-INDICATOR</p><p>Issues: QA-FULL-11</p><ul><li><b>US-W20-AC1</b>: Thông báo dựa vào sự kiện yêu cầu trong quyền; mở đúng khu vực/tác vụ theo vai trò. <small>(not fully signed off)</small></li><li><b>US-W20-AC2</b>: Đánh dấu đã đọc lưu đúng tùy chọn tài khoản. <small>(not fully signed off)</small></li><li><b>US-W20-AC3</b>: Không coi trạng thái trong app là bằng chứng email/push đã gửi. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W21 — Quản lý hồ sơ và tùy chọn cá nhân</summary><p>Hosted: PROFILE-OWNERSHIP, PROFILE-FUTURE-BIRTHDATE, STAFF-ACCOUNT-LINKS, SETTINGS-PERSISTENCE</p><p>Issues: QA-FULL-02, QA-FULL-07, QA-FULL-10</p><ul><li><b>US-W21-AC1</b>: Sửa thông tin cho tài khoản hiện hành và lưu lại được; không tự sửa role bằng form/metadata. <small>(not fully signed off)</small></li><li><b>US-W21-AC2</b>: Tùy chọn và thông tin không lẫn sau đăng xuất/đổi tài khoản. <small>(not fully signed off)</small></li><li><b>US-W21-AC3</b>: Thiếu cấu hình hoặc lưu lỗi hiển thị rõ; không tạo quyền thật bằng công cụ xem vai trò cục bộ. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W22 — Quản lý danh mục</summary><p>Hosted: ADMIN-CATALOG-CRUD-CAS, CATALOG-INACTIVE-FACILITY-DOCTOR</p><p>Issues: QA-FULL-05</p><ul><li><b>US-W22-AC1</b>: Thêm/sửa/tạm dừng bác sĩ/cơ sở/dịch vụ theo quyền và validation cần thiết. <small>(not fully signed off)</small></li><li><b>US-W22-AC2</b>: Ngày làm việc/giờ chặn được áp dụng vào nhận lịch; liên kết doctor dùng tài khoản doctor hợp lệ. <small>(not fully signed off)</small></li><li><b>US-W22-AC3</b>: Thay đổi có revision; người sửa từ bản cũ bị chặn; tạm dừng giữ liên kết lịch sử. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W23 — Quản lý tài khoản và vai trò</summary><p>Hosted: ADMIN-PATIENT-ESCALATION, ADMIN-LAST-ADMIN-GUARD, ADMIN-GRANT-REVOKE-HOSTED</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W23-AC1</b>: Tài khoản mới mặc định patient; chỉ quản trị cấp quyền qua RPC tin cậy. <small>(not fully signed off)</small></li><li><b>US-W23-AC2</b>: Không hạ quyền admin cuối cùng; quyền cũ/stale phải được xem lại. <small>(not fully signed off)</small></li><li><b>US-W23-AC3</b>: Người thường không xem danh sách quản trị hoặc tự cấp quyền qua gọi trực tiếp. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W24 — Gửi và duyệt đánh giá</summary><p>Hosted: REVIEWS-NOT-UNVERIFIED-TESTIMONIALS</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W24-AC1</b>: Người bệnh gửi khi có lượt khám phù hợp; không tự đặt approved. <small>(not fully signed off)</small></li><li><b>US-W24-AC2</b>: Quản trị duyệt/ẩn; thay đổi hiển thị theo quyền và trạng thái công bố. <small>(not fully signed off)</small></li><li><b>US-W24-AC3</b>: Không dùng đánh giá mẫu hoặc nội bộ như lời chứng thực của khách hàng thật. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W25 — Xem báo cáo vận hành</summary><p>Hosted: ANALYTICS-HOSTED-TOTALS</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W25-AC1</b>: Số đếm/biểu đồ lấy từ tập dữ liệu trong quyền và định nghĩa trạng thái đã ghi. <small>(not fully signed off)</small></li><li><b>US-W25-AC2</b>: Dữ liệu trống hiển thị đúng, không thêm số liệu minh họa như hoạt động thật. <small>(not fully signed off)</small></li><li><b>US-W25-AC3</b>: Phí tham khảo không được cộng thành doanh thu khi chưa có giao dịch được xác thực. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W26 — Dùng chung, quyền và xung đột</summary><p>Hosted: REQUEST-CROSS-OWNER, CLINICAL-RECEPTION-READ, AUTH-SIGNOUT-CACHE, BOOKING-STATE-MACHINE-HOSTED, CONFIRM-CONCURRENT-SLOT-HOSTED</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W26-AC1</b>: Hai tài khoản nhận thay đổi được phép qua hosted Realtime và đọc lại theo RLS; không chỉ thử đổi vai trò local. <small>(not fully signed off)</small></li><li><b>US-W26-AC2</b>: Transaction/unique index/revision/idempotency chặn nhân đôi hoặc ghi đè; dữ liệu chưa rõ kết quả cần đọc lại. <small>(not fully signed off)</small></li><li><b>US-W26-AC3</b>: Đổi user/reconnect không lộ dữ liệu cũ; cloud lỗi không tự thay bằng fixture. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W27 — Sử dụng các trạng thái và kích thước</summary><p>Hosted: STAFF-ACCOUNT-LINKS</p><p>Issues: QA-FULL-10</p><ul><li><b>US-W27-AC1</b>: Màn chính không tràn ngang toàn trang ở 375/768/1440, action quan trọng vẫn dùng được. <small>(not fully signed off)</small></li><li><b>US-W27-AC2</b>: Có loading/empty/no-result/error/permission/conflict và hướng xử lý; không báo thành công giả. <small>(not fully signed off)</small></li><li><b>US-W27-AC3</b>: Form có label/focus, modal đóng/mở bằng bàn phím phù hợp; ghi rõ phần accessibility chưa kiểm tra đầy đủ. <small>(not fully signed off)</small></li></ul></details>
+<details><summary>US-W28 — Xem chi phí và hướng dẫn hỗ trợ</summary><p>Hosted: PAYMENT-NOT-FAKE-PAID</p><p>Issues: No confirmed defect from this sampled run; acceptance remains partial</p><ul><li><b>US-W28-AC1</b>: Lưu thanh toán tại cơ sở ở unpaid cho đúng yêu cầu; không tự đặt PAID. <small>(not fully signed off)</small></li><li><b>US-W28-AC2</b>: Hướng dẫn/FAQ dẫn đúng màn, ghi rõ chưa có AI y tế hoặc dịch vụ thanh toán online. <small>(not fully signed off)</small></li><li><b>US-W28-AC3</b>: Khi dịch vụ ngoài chưa cấu hình, không giả gửi email, gọi AI, quét camera hoặc thu tiền thành công. <small>(not fully signed off)</small></li></ul></details>
+<h2>45 hosted functional cases</h2><div class="scroll"><table><tr><th>Case</th><th>Role</th><th>Status</th><th>Evidence / result</th></tr>
+<tr><td><code>AUTH-INVALID-PASSWORD</code></td><td>anon</td><td class="pass">Đạt</td><td>UI rejects invalid credentials</td></tr>
+<tr><td><code>AUTH-DEEP-LINK</code></td><td>anon</td><td class="fail">Còn lỗi</td><td>Protected redirect loses doctor query/hash: next=/dat-lich <a href="AUTH-DEEP-LINK.png">PNG</a></td></tr>
+<tr><td><code>PROFILE-OWNERSHIP</code></td><td>patientA</td><td class="pass">Đạt</td><td>See results.json</td></tr>
+<tr><td><code>PROFILE-FUTURE-BIRTHDATE</code></td><td>patientA</td><td class="fail">Còn lỗi</td><td>UI and RPC persisted a future birth date <a href="PROFILE-FUTURE-BIRTHDATE.png">PNG</a></td></tr>
+<tr><td><code>STAFF-ACCOUNT-LINKS</code></td><td>reception</td><td class="fail">Còn lỗi</td><td>Staff account page exposes patient-only links which lead to access denied <a href="STAFF-ACCOUNT-LINKS.png">PNG</a></td></tr>
+<tr><td><code>FAMILY-CRUD-CAS</code></td><td>patientA</td><td class="pass">Đạt</td><td>Create, edit, persistence, stale-write and cross-owner guards</td></tr>
+<tr><td><code>FAMILY-DUPLICATE-SELF</code></td><td>patientA</td><td class="pass">Đạt</td><td>A matching entry already exists; reload the latest data.</td></tr>
+<tr><td><code>FAMILY-FUTURE-DATE</code></td><td>patientA</td><td class="pass">Đạt</td><td>Invalid birth date</td></tr>
+<tr><td><code>MEDICINE-VALID-CRUD</code></td><td>patientA</td><td class="pass">Đạt</td><td>See results.json</td></tr>
+<tr><td><code>MEDICINE-SERVER-VALIDATION</code></td><td>patientA</td><td class="fail">Còn lỗi</td><td>Server accepts invalid reminder time, non-date expiry and missing patientName/quantity despite UI required fields</td></tr>
+<tr><td><code>DOSE-FUTURE-DATE</code></td><td>patientA</td><td class="pass">Đạt</td><td>Invalid dose date or status</td></tr>
+<tr><td><code>DOSE-ORPHAN-GUARD</code></td><td>patientA</td><td class="pass">Đạt</td><td>Medicine not found</td></tr>
+<tr><td><code>REQUEST-CROSS-OWNER</code></td><td>patientB</td><td class="pass">Đạt</td><td>See results.json</td></tr>
+<tr><td><code>CLINICAL-RECEPTION-READ</code></td><td>reception</td><td class="pass">Đạt</td><td>See results.json</td></tr>
+<tr><td><code>CLINICAL-PATIENT-WRITE</code></td><td>patientA</td><td class="pass">Đạt</td><td>Assigned doctor authorization required</td></tr>
+<tr><td><code>MESSAGE-PRIVACY</code></td><td>patientB</td><td class="pass">Đạt</td><td>See results.json</td></tr>
+<tr><td><code>MESSAGE-REALTIME-RECEIVE</code></td><td>patientA</td><td class="pass">Đạt</td><td>Doctor API write appeared in patient browser without reload</td></tr>
+<tr><td><code>STORAGE-PRIVATE-POSITIVE-NEGATIVE</code></td><td>doctor</td><td class="pass">Đạt</td><td>Real upload, authorized signed URL/download, cross-owner denial</td></tr>
+<tr><td><code>STORAGE-MIME-LIMIT</code></td><td>doctor</td><td class="pass">Đạt</td><td>HTML and PDF over 2 MiB rejected by hosted Storage</td></tr>
+<tr><td><code>STORAGE-PATIENT-UPLOAD</code></td><td>patientA</td><td class="pass">Đạt</td><td>new row violates row-level security policy</td></tr>
+<tr><td><code>ADMIN-PATIENT-ESCALATION</code></td><td>patientA</td><td class="pass">Đạt</td><td>Administrator authorization required</td></tr>
+<tr><td><code>ADMIN-LAST-ADMIN-GUARD</code></td><td>admin</td><td class="pass">Đạt</td><td>Cannot demote the last administrator</td></tr>
+<tr><td><code>ADMIN-CATALOG-CRUD-CAS</code></td><td>admin</td><td class="pass">Đạt</td><td>Admin create/edit/persistence; patient write and stale revision denied</td></tr>
+<tr><td><code>PAYMENT-NOT-FAKE-PAID</code></td><td>patientA</td><td class="pass">Đạt</td><td>Server forces at-clinic/unpaid, no fake online payment</td></tr>
+<tr><td><code>REVIEWS-NOT-UNVERIFIED-TESTIMONIALS</code></td><td>patientA</td><td class="pass">Đạt</td><td>Unverified review stays hidden; admin moderation RPC succeeds</td></tr>
+<tr><td><code>FAVORITE-DOUBLE-CLICK</code></td><td>patientA</td><td class="fail">Còn lỗi</td><td>Double click persisted 2 conflicting preference rows for one doctor <a href="FAVORITE-DOUBLE-CLICK.png">PNG</a></td></tr>
+<tr><td><code>NOTIFICATION-READ-INDICATOR</code></td><td>patientA</td><td class="fail">Còn lỗi</td><td>Unread bell indicator remains visible after all notifications marked read and page reload <a href="NOTIFICATION-READ-INDICATOR.png">PNG</a></td></tr>
+<tr><td><code>AUTH-RECOVERY-REAL-EMAIL</code></td><td>anon</td><td class="partial">Chưa kiểm chứng trọn luồng</td><td>Auth accepted recovery request; inbox delivery and recovery link not yet confirmed <a href="AUTH-RECOVERY-REAL-EMAIL.png">PNG</a></td></tr>
+<tr><td><code>LAB-VIEWER-RESPONSE-RACE</code></td><td>patientA</td><td class="fail">Còn lỗi</td><td>Selected second result but delayed first response supplied the first result attachment <a href="LAB-VIEWER-RESPONSE-RACE.png">PNG</a></td></tr>
+<tr><td><code>AUTH-REGISTER-WHITESPACE</code></td><td>anon</td><td class="fail">Còn lỗi</td><td>Whitespace name/phone passed UI validation and reached signup API (request aborted before network) <a href="AUTH-REGISTER-WHITESPACE.png">PNG</a></td></tr>
+<tr><td><code>AUTH-SIGNOUT-CACHE</code></td><td>patientB</td><td class="pass">Đạt</td><td>Logout removes protected UI access and returns to login</td></tr>
+<tr><td><code>AUTH-LANDING-patientA</code></td><td>patientA</td><td class="pass">Đạt</td><td>See results.json</td></tr>
+<tr><td><code>AUTH-LANDING-patientB</code></td><td>patientB</td><td class="pass">Đạt</td><td>See results.json</td></tr>
+<tr><td><code>AUTH-LANDING-reception</code></td><td>reception</td><td class="pass">Đạt</td><td>See results.json</td></tr>
+<tr><td><code>AUTH-LANDING-doctor</code></td><td>doctor</td><td class="pass">Đạt</td><td>See results.json</td></tr>
+<tr><td><code>AUTH-LANDING-admin</code></td><td>admin</td><td class="pass">Đạt</td><td>See results.json</td></tr>
+<tr><td><code>CATALOG-SEARCH-EMPTY</code></td><td>patientA</td><td class="pass">Đạt</td><td>Doctor catalog search has no false results</td></tr>
+<tr><td><code>CATALOG-UNKNOWN-DETAIL</code></td><td>anon</td><td class="pass">Đạt</td><td>Unknown doctor displays explicit not-found state</td></tr>
+<tr><td><code>MESSAGE-SWITCH-DRAFT-RACE</code></td><td>doctor</td><td class="fail">Còn lỗi</td><td>Old conversation send completion erased new conversation unsent draft <a href="MESSAGE-SWITCH-DRAFT-RACE.png">PNG</a></td></tr>
+<tr><td><code>ANALYTICS-HOSTED-TOTALS</code></td><td>admin</td><td class="pass">Đạt</td><td>Totals match live DB; empty range stays zero; UI does not report consultation fees as revenue</td></tr>
+<tr><td><code>SETTINGS-PERSISTENCE</code></td><td>patientA</td><td class="fail">Còn lỗi</td><td>Settings save rejected <a href="SETTINGS-PERSISTENCE.png">PNG</a></td></tr>
+<tr><td><code>CATALOG-INACTIVE-FACILITY-DOCTOR</code></td><td>admin</td><td class="fail">Còn lỗi</td><td>Doctor attached to an inactive facility is still listed as accepting new appointments <a href="CATALOG-INACTIVE-FACILITY-DOCTOR.png">PNG</a></td></tr>
+<tr><td><code>BOOKING-STATE-MACHINE-HOSTED</code></td><td>patientA</td><td class="pass">Đạt</td><td>Hosted create/idempotent retry/propose/accept/stale denial/staff confirm/QR/cancel/invalidation; QR PNG browser download filename checked</td></tr>
+<tr><td><code>CONFIRM-CONCURRENT-SLOT-HOSTED</code></td><td>reception</td><td class="pass">Đạt</td><td>Two pending requests for same slot: exactly one confirms; other rejects; unassigned doctor cannot read</td></tr>
+<tr><td><code>ADMIN-GRANT-REVOKE-HOSTED</code></td><td>admin</td><td class="pass">Đạt</td><td>Trusted admin RPC grants role; admin users RPC confirms it; finally revokes QA B back to patient</td></tr>
+</table></div><details><summary>285 page/access checks</summary><div class="scroll"><table><tr><th>Role</th><th>Route</th><th>Width</th><th>Kind</th><th>Result</th></tr>
+<tr><td>anon</td><td>/dang-nhap</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dang-ky</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/quen-mat-khau</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tai-khoan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dat-lai-mat-khau</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/cai-dat</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tong-quan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tin-nhan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/bac-si</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/thong-bao</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/bac-si/bs-lan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/dat-lich</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/co-so-y-te</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tra-cuu</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/co-so-y-te/an-tam-center</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/yeu-cau/YC-1872CE19B3C5</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dich-vu</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/lich-hen</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/ho-tro</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tro-ly</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/lich-hen/YC-1872CE19B3C5</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/qa-route-not-found</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dang-nhap</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/phieu-hen/YC-1872CE19B3C5</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dang-ky</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/quen-mat-khau</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/thanh-toan/YC-1872CE19B3C5</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dat-lai-mat-khau</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ho-so-y-te</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tong-quan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/bac-si</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/bac-si/bs-lan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/co-so-y-te</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ket-qua</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/co-so-y-te/an-tam-center</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/gia-dinh</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dich-vu</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/ho-tro</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tu-thuoc</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tro-ly</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/qa-route-not-found</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/nhat-ky-thuoc</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dang-nhap</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dang-ky</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/quen-mat-khau</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dat-lai-mat-khau</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tai-khoan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tong-quan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/bac-si</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/cai-dat</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/bac-si/bs-lan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tin-nhan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/co-so-y-te</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/thong-bao</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/co-so-y-te/an-tam-center</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/dat-lich</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/dich-vu</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tra-cuu</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/ho-tro</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/yeu-cau/YC-1872CE19B3C5</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tro-ly</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/lich-hen</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/qa-route-not-found</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/lich-hen/YC-1872CE19B3C5</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/phieu-hen/YC-1872CE19B3C5</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/thanh-toan/YC-1872CE19B3C5</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ho-so-y-te</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ket-qua</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/gia-dinh</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tu-thuoc</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/nhat-ky-thuoc</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tai-khoan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/cai-dat</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tin-nhan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/thong-bao</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/dat-lich</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tra-cuu</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/yeu-cau/YC-1872CE19B3C5</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/lich-hen</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/lich-hen/YC-1872CE19B3C5</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/phieu-hen/YC-1872CE19B3C5</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/thanh-toan/YC-1872CE19B3C5</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ho-so-y-te</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/ket-qua</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/gia-dinh</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/tu-thuoc</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/nhat-ky-thuoc</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tai-khoan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tai-khoan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/cai-dat</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/cai-dat</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tin-nhan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tin-nhan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/thong-bao</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/thong-bao</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-hen</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/lich-kham</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-kham</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/benh-nhan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/tiep-don</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/benh-nhan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/ho-so</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tiep-nhan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tai-khoan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/cai-dat</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tai-khoan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tin-nhan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/cai-dat</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/thong-bao</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tin-nhan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/thong-bao</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/lich-kham</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-hen</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/benh-nhan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-kham</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/ho-so</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/tiep-don</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/benh-nhan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tai-khoan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/cai-dat</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tiep-nhan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tin-nhan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/thong-bao</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tai-khoan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/cai-dat</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/lich-kham</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tin-nhan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/benh-nhan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/thong-bao</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/chuyen-mon/ho-so</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-hen</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/lich-kham</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/tiep-don</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/benh-nhan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tiep-nhan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>reception</td><td>/</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tai-khoan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/cai-dat</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tin-nhan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/thong-bao</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-hen</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-kham</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/tiep-don</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/benh-nhan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tiep-nhan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/bac-si</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/dich-vu</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/co-so</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/danh-gia</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/thong-ke</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/tai-khoan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/lich-kham</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/benh-nhan</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/ho-so</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/</td><td>1440</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tai-khoan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/cai-dat</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tin-nhan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/thong-bao</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-hen</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-kham</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/tiep-don</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/benh-nhan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tiep-nhan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/bac-si</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/dich-vu</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/co-so</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/danh-gia</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/thong-ke</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/tai-khoan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/lich-kham</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/benh-nhan</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/ho-so</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/</td><td>768</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tai-khoan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/cai-dat</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tin-nhan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/thong-bao</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-hen</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/lich-kham</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/tiep-don</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/benh-nhan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tiep-nhan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/bac-si</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/dich-vu</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/co-so</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/danh-gia</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/thong-ke</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/quan-ly/tai-khoan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/lich-kham</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/benh-nhan</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/chuyen-mon/ho-so</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>admin</td><td>/</td><td>375</td><td>render/layout</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tai-khoan</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>anon</td><td>/cai-dat</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>anon</td><td>/tin-nhan</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>anon</td><td>/thong-bao</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/dat-lich</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tra-cuu</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/yeu-cau/YC-1872CE19B3C5</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/lich-hen</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/lich-hen/YC-1872CE19B3C5</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/phieu-hen/YC-1872CE19B3C5</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/thanh-toan/YC-1872CE19B3C5</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/ho-so-y-te</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/ket-qua</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/gia-dinh</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/tu-thuoc</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>reception</td><td>/nhat-ky-thuoc</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly/lich-hen</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly/lich-hen/YC-1872CE19B3C5</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly/lich-kham</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly/tiep-don</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly/benh-nhan</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/quan-ly/benh-nhan/YC-1872CE19B3C5</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tiep-nhan</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>doctor</td><td>/tiep-nhan/YC-1872CE19B3C5</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/quan-ly/bac-si</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/quan-ly/dich-vu</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/quan-ly/co-so</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/quan-ly/danh-gia</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/quan-ly/thong-ke</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/quan-ly/tai-khoan</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/chuyen-mon</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/chuyen-mon/lich-kham</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/chuyen-mon/benh-nhan</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/chuyen-mon/benh-nhan/YC-1872CE19B3C5</td><td>1440</td><td>guard</td><td>pass</td></tr>
+<tr><td>patientA</td><td>/chuyen-mon/ho-so</td><td>1440</td><td>guard</td><td>pass</td></tr>
+</table></div></details><h2>Dữ liệu QA và dọn dẹp</h2><p>Các tệp Storage tạm được xóa và kiểm tra bằng danh sách metadata; không dựa vào download URL có cache. Hồ sơ gia đình/thuốc QA tạm được xóa; hồ sơ và tùy chọn tài khoản được phục hồi; vai trò QA B trở lại patient; danh mục QA được tạm dừng. Preference trùng của bài thử đặt saved=false. Yêu cầu QA đã hủy vẫn nằm trong lịch sử; tin nhắn không cho sửa/xóa và đánh giá QA giữ ẩn vẫn được lưu. Không thay đổi tài khoản hay mật khẩu người dùng thật.</p><p>19 cleanup records; no reported cleanup failures. See results.json for details.</p><h2>Thứ tự xử lý</h2><ol><li>Fix result viewer attachment association first, then settings/save validation and race conditions.</li><li>Reproduce each issue with QA accounts; add a meaningful regression check and rerun the affected hosted flow.</li><li>Confirm actual email delivery/recovery and complete remaining acceptance/UAT before sign-off. PR #19 is not automatically merged by this audit.</li></ol><p><small>Commit 39e1967d3f43e6a33b20297872f0ccb536041abe · 2026-12-09T05:07:41.883Z to 2026-12-09T05:20:50.113Z (UTC evidence timestamps)</small></p></main><script>function filter(){let q=document.getElementById("search").value.toLocaleLowerCase("vi"),p=document.getElementById("priority").value;document.querySelectorAll(".bug").forEach(e=>e.hidden=!e.textContent.toLocaleLowerCase("vi").includes(q)||(p&&e.dataset.priority!==p))}document.getElementById("search").addEventListener("input",filter);document.getElementById("priority").addEventListener("change",filter)</script></html>
