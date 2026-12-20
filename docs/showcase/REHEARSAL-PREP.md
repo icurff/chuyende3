@@ -65,7 +65,7 @@ Bước lỗi/dự phòng (SIM): chưa thử các bước cần đăng nhập tr
 
 Trước khi nộp/trình bày thật: thay bằng buổi tổng duyệt và retro có người thật tham gia, hoặc xóa mục này nếu không dùng.
 
-Sau phiên thật: ghi vào [MEETING-LOG.csv](../agile/MEETING-LOG.csv). Công cụ kiểm hồ sơ đang yêu cầu file này trống; cập nhật quy tắc đó trong cùng PR.
+Sau phiên thật: ghi vào [MEETING-LOG.csv](../agile/MEETING-LOG.csv). Theo [định dạng nguồn thực](../uat/EVIDENCE-RECORDS.md); validator không còn bắt log trống nhưng vẫn cần nguồn và người review.
 
 ## Chuẩn bị theo phân công hiện hành
 Người phụ trách #31 hiện là nguyenthaison2408; chưa tự ghi đã tổng duyệt. PR #61 là ví dụ SIM chưa thực thi và không cung cấp chữ ký/thời lượng thực tế.

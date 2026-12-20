@@ -13,3 +13,5 @@
 [Quay lại triển khai](../README.md).
 
 - [Đối chiếu và tích hợp 10 Draft patient](PATIENT-DRAFT-INTEGRATION.md): kết luận từng PR, 99 E2E và giới hạn nghiệm thu.
+
+- [Thực hiện tiếp #20–#31](OWNER-TASK-PROGRESS.md): provenance, AC readiness, build identity và dữ liệu QA chỉ đọc.

@@ -62,4 +62,4 @@ Nguồn: unit 47/47, SQL/RLS 115/115, E2E local 54/54; [smoke ẩn danh trên UR
 
 ## Sau phiên
 
-Ghi mỗi tác vụ một dòng trong RESULTS.csv, gắn defect, retest, gửi QA review. Công cụ kiểm hồ sơ `tools/verify_course_deliverables.py` đang yêu cầu RESULTS.csv trống; cập nhật quy tắc đó trong cùng PR khi có kết quả thật.
+Ghi mỗi tác vụ một dòng trong RESULTS.csv, gắn defect, retest, gửi QA review. Theo [quy tắc nguồn và định dạng bản ghi](EVIDENCE-RECORDS.md); validator nhận kết quả có nguồn khai báo và không tự xác minh thay người review.

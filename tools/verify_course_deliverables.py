@@ -7,6 +7,7 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote
+from research_records import validate_records
 
 ROOT = Path(__file__).resolve().parents[1]
 def csv_rows(path):
@@ -28,12 +29,11 @@ def check():
     story_text = (ROOT / "docs/product-requirements/USER-STORIES.md").read_text(encoding="utf-8")
     ids = re.findall(r"\*\*(US-W[0-9]{2}-AC[0-9]+):", story_text)
     expect(len(ac) == 84 and {x["ac_id"] for x in ac} == set(ids), "AC register differs from story source")
-    expect(all(x["status"] == "NOT_SIGNED_OFF" and not x["reviewer"] for x in ac),
-           "An AC was signed without a verified reviewer")
     scenarios = csv_rows("docs/uat/SCENARIOS.csv")
-    expect(len(scenarios) == 12 and all(x["status"] == "NOT_RUN" for x in scenarios), "UAT scenarios/status mismatch")
-    expect(not csv_rows("docs/uat/RESULTS.csv"), "Unexpected UAT participant/results")
-    expect(not csv_rows("docs/agile/MEETING-LOG.csv"), "Unexpected historical meeting records")
+    expect(len(scenarios) == 12, "UAT scenario count differs")
+    errors.extend(validate_records(
+        ROOT, ac, scenarios, csv_rows("docs/uat/RESULTS.csv"),
+        csv_rows("docs/agile/MEETING-LOG.csv")))
     expect(len(csv_rows("docs/showcase/MEMBER-CONTRIBUTIONS.csv")) == 9, "Expected nine contribution slots")
     manifest = json.loads((ROOT / "docs/ai-skills/manifest.json").read_text(encoding="utf-8"))
     expect({x["role"] for x in manifest} == {"PO", "BA", "Developer", "QA"}, "Skill roles differ")

@@ -30,3 +30,6 @@ Ngày 18/12/2026: chạy 4/4 ca đạt trên Vite local ở chế độ fixture;
 | S12 | 375/768/1440 và bàn phím | Action dùng được, không tràn toàn trang | NOT_RUN |
 
 Ngày tiếp đón phải là hôm nay theo Việt Nam và thuộc lịch cơ sở hợp lệ. Không có slot phù hợp thì BLOCKED hoặc trình bày bằng chứng đã ghi có nhãn; không đổi đồng hồ/nới rule để demo.
+
+## Lượt kiểm public mới
+[Evidence](../implementation/evidence/task-progress/public-smoke.json) ghi 4 trang/reload đạt trên candidate đã biết, không đăng nhập và không chọn môi trường thay nhóm. SHA deployed vẫn chưa xác minh; S02–S12 không tự đổi PASS. [Build identity mới](BUILD-IDENTITY.md) cần review/deploy trước khi dùng trên URL thật.

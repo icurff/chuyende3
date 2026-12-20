@@ -10,3 +10,6 @@ Nếu không tiếp cận được người dùng, kết luận chỉ là giá t
 [Phiếu bằng chứng outcome](OUTCOME-EVIDENCE-SHEET.md): sổ bằng chứng nghiên cứu còn trống, UAT NOT_RUN, nên chưa đánh giá được outcome nào.
 ## Kết luận hiện tại
 Có nền kỹ thuật để trình diễn và tiếp tục học hỏi; chưa xác nhận nhu cầu/giá trị vận hành. UAT, 84 AC và release còn theo [Open Actions](../course/OPEN-ACTIONS.md). Phạm vi rộng không chứng minh đã giải đúng vấn đề.
+
+## Phần bổ sung kỹ thuật
+[Tiến độ #20–#31](../implementation/reviews/OWNER-TASK-PROGRESS.md) có validator nhận hồ sơ có nguồn, AC readiness, build identity và số đếm QA thực. Đây là output/khả năng kiểm chứng; BG-01..03 vẫn chưa có dữ liệu người thật hoặc baseline vận hành. Không dùng số bản ghi test làm số khách hàng, số lượt khảo sát hay chỉ số giá trị đạt được.

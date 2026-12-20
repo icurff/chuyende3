@@ -35,6 +35,11 @@ jobs:
         run: npm run test:db
       - name: Test cloud verification scripts
         run: npm run test:cloud-scripts
+      - name: Validate research evidence and task records
+        working-directory: .
+        run: |
+          python3 -m unittest discover -s tools -p "test_*.py"
+          python3 tools/verify_course_deliverables.py
       - name: Build
         run: npm run build
 

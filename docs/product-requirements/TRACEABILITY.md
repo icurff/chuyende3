@@ -32,3 +32,6 @@ N01–N07 là nhu cầu giả thuyết trong Research; phạm vi chức năng do
 ## Truy vết lúc bàn giao
 
 Mỗi PR ghi task → story/AC → thay đổi → lệnh/tình huống kiểm tra → actual/bằng chứng → giới hạn. Mỗi bug ghi AC bị ảnh hưởng và kết quả retest. Không suy ra mọi AC trong story đều đạt chỉ vì một ca tương tự đã qua.
+
+## Chuẩn bị nghiệm thu hiện hành
+[AC-READINESS](reviews/AC-READINESS.csv) nối đủ 84 AC tới 12 scenario. Trong lượt mới có 15 dòng được rà lại kỹ thuật; 69 dòng giữ nguồn baseline và ghi rõ chưa rà lại. Tất cả AC vẫn chưa ký. [Quy tắc nguồn](../uat/EVIDENCE-RECORDS.md) cho phép ghi actual có nguồn, không tự biến test kỹ thuật thành chữ ký.

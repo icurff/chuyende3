@@ -1,0 +1,15 @@
+{
+  "source_type": "LOCAL_BUILT_ARTIFACT_HTTP_CHECK",
+  "url": "http://127.0.0.1:5187/build-info.json",
+  "content_type": "application/json",
+  "metadata": {
+    "schemaVersion": 1,
+    "commit": "cc32708c193f4583f5706b18fceef4d192ab9236",
+    "commitSource": "git",
+    "workingTree": "dirty",
+    "builtAt": "2026-12-20T08:02:06.931Z"
+  },
+  "status": "PASS_FOR_ASSET_SHAPE",
+  "release_identity_status": "BLOCKED_DIRTY_LOCAL_WORKTREE",
+  "not_deployment_verification": true
+}
