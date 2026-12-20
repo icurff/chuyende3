@@ -13,3 +13,7 @@ Có thể chuẩn bị trình bày học phần bằng dữ liệu giả và nê
 ## Mẫu quyết định
 SHA/URL: …; evidence: …; AC/gap/defect: …; quyết định/lý do: …; người có quyền: …; follow-up: ….
 Không tự điền tên/ngày ký thay nhóm.
+
+## Đánh giá sau rà Draft patient
+PR #61 chỉ thêm SIM; các task #21/#24/#29/#31 chưa hoàn thiện và người phụ trách đã nhận lại. Bản bổ sung UI/test không tự cung cấp research/UAT/sign-off/email thật hoặc quyết định release. Tiếp tục chưa đủ cơ sở xác nhận bàn giao toàn bộ.
+Nguồn kiểm kỹ thuật và phiên bản sẽ ghi ở [báo cáo tích hợp Draft](../implementation/reviews/PATIENT-DRAFT-INTEGRATION.md); không dùng CI xanh hoặc số PR đã merge để thay các gate còn thiếu.

@@ -66,3 +66,8 @@ Bước lỗi/dự phòng (SIM): chưa thử các bước cần đăng nhập tr
 Trước khi nộp/trình bày thật: thay bằng buổi tổng duyệt và retro có người thật tham gia, hoặc xóa mục này nếu không dùng.
 
 Sau phiên thật: ghi vào [MEETING-LOG.csv](../agile/MEETING-LOG.csv). Công cụ kiểm hồ sơ đang yêu cầu file này trống; cập nhật quy tắc đó trong cùng PR.
+
+## Chuẩn bị theo phân công hiện hành
+Người phụ trách #31 hiện là nguyenthaison2408; chưa tự ghi đã tổng duyệt. PR #61 là ví dụ SIM chưa thực thi và không cung cấp chữ ký/thời lượng thực tế.
+Bảng rủi ro tại 98f8462 phía trên là lịch sử: GAP #50/#51/#53 đã sửa ở main, không tiếp tục dùng cảnh báo tránh sửa tên/summary sai/không phân biệt lỗi tệp làm hiện trạng. Rà nhãn hủy và kiểm thử mới theo [báo cáo tích hợp Draft](../implementation/reviews/PATIENT-DRAFT-INTEGRATION.md).
+Lúc chuẩn bị phiên thật vẫn phải ghi URL-SHA, doctor UID, dữ liệu giả và lịch hợp lệ hôm nay; email/UAT/AC/release còn mở. Một người trình diễn đổi qua các vai trò không được tính là buổi Review/Retro có đủ thành viên.

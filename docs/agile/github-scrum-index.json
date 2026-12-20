@@ -36,15 +36,12 @@
       "proposed_role": "PO / nhóm xác nhận",
       "status_at_creation": "Backlog",
       "assigned": true,
-      "primary_assignee": "thuan09523",
+      "primary_assignee": "nguyenthaison2408",
       "assignees": [
-        "thuan09523"
-      ],
-      "support": [
-        "il2dottore",
         "nguyenthaison2408"
       ],
-      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+      "support": [],
+      "assignment_status": "Tự nhận toàn bộ #20–#31 theo yêu cầu chủ tài khoản; phần chưa có bằng chứng vẫn mở"
     },
     {
       "task_id": "SPR-02",
@@ -55,16 +52,12 @@
       "proposed_role": "Cả nhóm",
       "status_at_creation": "Backlog",
       "assigned": true,
-      "primary_assignee": "il2dottore",
+      "primary_assignee": "nguyenthaison2408",
       "assignees": [
-        "il2dottore"
-      ],
-      "support": [
-        "thuan09523",
-        "icurff",
         "nguyenthaison2408"
       ],
-      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+      "support": [],
+      "assignment_status": "Tự nhận toàn bộ #20–#31 theo yêu cầu chủ tài khoản; phần chưa có bằng chứng vẫn mở"
     },
     {
       "task_id": "SPR-03",
@@ -75,15 +68,12 @@
       "proposed_role": "Research / chưa chỉ định",
       "status_at_creation": "Backlog",
       "assigned": true,
-      "primary_assignee": "thuan09523",
+      "primary_assignee": "nguyenthaison2408",
       "assignees": [
-        "thuan09523"
-      ],
-      "support": [
-        "il2dottore",
         "nguyenthaison2408"
       ],
-      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+      "support": [],
+      "assignment_status": "Tự nhận toàn bộ #20–#31 theo yêu cầu chủ tài khoản; phần chưa có bằng chứng vẫn mở"
     },
     {
       "task_id": "SPR-04",
@@ -94,15 +84,12 @@
       "proposed_role": "QA + TV3",
       "status_at_creation": "Backlog",
       "assigned": true,
-      "primary_assignee": "icurff",
+      "primary_assignee": "nguyenthaison2408",
       "assignees": [
-        "icurff"
+        "nguyenthaison2408"
       ],
-      "support": [
-        "nguyenthaison2408",
-        "il2dottore"
-      ],
-      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+      "support": [],
+      "assignment_status": "Tự nhận toàn bộ #20–#31 theo yêu cầu chủ tài khoản; phần chưa có bằng chứng vẫn mở"
     },
     {
       "task_id": "SPR-05",
@@ -113,16 +100,12 @@
       "proposed_role": "QA + người tham gia thật",
       "status_at_creation": "Backlog",
       "assigned": true,
-      "primary_assignee": "il2dottore",
+      "primary_assignee": "nguyenthaison2408",
       "assignees": [
-        "il2dottore"
-      ],
-      "support": [
-        "thuan09523",
-        "icurff",
         "nguyenthaison2408"
       ],
-      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+      "support": [],
+      "assignment_status": "Tự nhận toàn bộ #20–#31 theo yêu cầu chủ tài khoản; phần chưa có bằng chứng vẫn mở"
     },
     {
       "task_id": "SPR-06",
@@ -133,14 +116,12 @@
       "proposed_role": "QA + TV3",
       "status_at_creation": "Backlog",
       "assigned": true,
-      "primary_assignee": "icurff",
+      "primary_assignee": "nguyenthaison2408",
       "assignees": [
-        "icurff"
-      ],
-      "support": [
         "nguyenthaison2408"
       ],
-      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+      "support": [],
+      "assignment_status": "Tự nhận toàn bộ #20–#31 theo yêu cầu chủ tài khoản; phần chưa có bằng chứng vẫn mở"
     },
     {
       "task_id": "SPR-07",
@@ -151,16 +132,12 @@
       "proposed_role": "Owner story + QA",
       "status_at_creation": "Backlog",
       "assigned": true,
-      "primary_assignee": "il2dottore",
+      "primary_assignee": "nguyenthaison2408",
       "assignees": [
-        "il2dottore"
-      ],
-      "support": [
-        "thuan09523",
-        "icurff",
         "nguyenthaison2408"
       ],
-      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+      "support": [],
+      "assignment_status": "Tự nhận toàn bộ #20–#31 theo yêu cầu chủ tài khoản; phần chưa có bằng chứng vẫn mở"
     },
     {
       "task_id": "SPR-08",
@@ -171,15 +148,12 @@
       "proposed_role": "Người quản lý repo + QA",
       "status_at_creation": "Backlog",
       "assigned": true,
-      "primary_assignee": "icurff",
+      "primary_assignee": "nguyenthaison2408",
       "assignees": [
-        "icurff"
-      ],
-      "support": [
-        "il2dottore",
         "nguyenthaison2408"
       ],
-      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+      "support": [],
+      "assignment_status": "Tự nhận toàn bộ #20–#31 theo yêu cầu chủ tài khoản; phần chưa có bằng chứng vẫn mở"
     },
     {
       "task_id": "SPR-09",
@@ -190,15 +164,12 @@
       "proposed_role": "PO + Research",
       "status_at_creation": "Backlog",
       "assigned": true,
-      "primary_assignee": "thuan09523",
+      "primary_assignee": "nguyenthaison2408",
       "assignees": [
-        "thuan09523"
-      ],
-      "support": [
-        "il2dottore",
         "nguyenthaison2408"
       ],
-      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+      "support": [],
+      "assignment_status": "Tự nhận toàn bộ #20–#31 theo yêu cầu chủ tài khoản; phần chưa có bằng chứng vẫn mở"
     },
     {
       "task_id": "SPR-10",
@@ -209,16 +180,12 @@
       "proposed_role": "9 thành viên",
       "status_at_creation": "Backlog",
       "assigned": true,
-      "primary_assignee": "il2dottore",
+      "primary_assignee": "nguyenthaison2408",
       "assignees": [
-        "il2dottore"
-      ],
-      "support": [
-        "thuan09523",
-        "icurff",
         "nguyenthaison2408"
       ],
-      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+      "support": [],
+      "assignment_status": "Tự nhận toàn bộ #20–#31 theo yêu cầu chủ tài khoản; phần chưa có bằng chứng vẫn mở"
     },
     {
       "task_id": "SPR-11",
@@ -229,16 +196,12 @@
       "proposed_role": "PO/BA/Dev/QA được phân công",
       "status_at_creation": "Backlog",
       "assigned": true,
-      "primary_assignee": "thuan09523",
+      "primary_assignee": "nguyenthaison2408",
       "assignees": [
-        "thuan09523"
-      ],
-      "support": [
-        "il2dottore",
-        "icurff",
         "nguyenthaison2408"
       ],
-      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+      "support": [],
+      "assignment_status": "Tự nhận toàn bộ #20–#31 theo yêu cầu chủ tài khoản; phần chưa có bằng chứng vẫn mở"
     },
     {
       "task_id": "SPR-12",
@@ -249,16 +212,12 @@
       "proposed_role": "Cả nhóm",
       "status_at_creation": "Backlog",
       "assigned": true,
-      "primary_assignee": "il2dottore",
+      "primary_assignee": "nguyenthaison2408",
       "assignees": [
-        "il2dottore"
-      ],
-      "support": [
-        "thuan09523",
-        "icurff",
         "nguyenthaison2408"
       ],
-      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+      "support": [],
+      "assignment_status": "Tự nhận toàn bộ #20–#31 theo yêu cầu chủ tài khoản; phần chưa có bằng chứng vẫn mở"
     }
   ],
   "existing_open_issues_to_reconcile": [
@@ -932,5 +891,6 @@
   "review_pr_assignees": [
     "nguyenthaison2408"
   ],
-  "assignment_source": "docs/agile/assignments.json"
+  "assignment_source": "docs/agile/assignments.json",
+  "current_assignment_source": "Yêu cầu trực tiếp của nguyenthaison2408; PR61 chỉ SIM nên 4 task chưa xong được nhận lại"
 }

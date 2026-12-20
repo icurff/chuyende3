@@ -74,6 +74,16 @@ def check():
     expect(all(x["primary_assignee"] in allowed - {"nguyenthaison2408"} for x in assigned),
            "Backlog primary owner differs from the requested three developers")
     expect(all(set(x["support"]) <= allowed for x in assigned), "Unexpected collaborator")
+    current = assignments.get("current_assignments", [])
+    if current:
+        expect(len(current) == 12 and len({x["issue_number"] for x in current}) == 12,
+               "Current task ownership coverage differs")
+        index_owners = {x["issue_number"]: x["primary_assignee"] for x in github["items"]}
+        expect({x["issue_number"] for x in current} == set(index_owners),
+               "Current assignment/index issue set differs")
+        expect(all(x["primary_assignee"] in allowed and
+                   x["primary_assignee"] == index_owners.get(x["issue_number"]) for x in current),
+               "Current assignment/index owner differs")
     snapshot = assignments["verification"]["snapshot"]
     expect(len(snapshot) == expected_items and all(len(x["assignees"]) >= 1 for x in snapshot),
            "A project item has no assignee")

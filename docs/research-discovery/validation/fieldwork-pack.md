@@ -31,3 +31,7 @@
 Mỗi nhận định phải có mã nguồn, bối cảnh, loại dữ liệu, nội dung hỗ trợ/phản bác và giới hạn. Chưa có dữ liệu không tương đương “người dùng không có nhu cầu”; test ứng dụng qua không tương đương “người dùng cần portal”.
 
 Phỏng vấn nhu cầu và [UAT](../../uat/README.md) có mục tiêu khác nhau; không thay thế hai loại bằng chứng cho nhau.
+
+## Người điều phối và đầu vào đã chuẩn bị
+Người phụ trách #22 hiện là nguyenthaison2408. [Brief cơ hội](../findings/owner-opportunity-brief.md) bàn giao câu hỏi/nguồn/giới hạn cho A01/A04. Chủ tài khoản xác nhận chưa có bằng chứng mới; sổ tiếp cận và evidence không được điền người/kết quả giả.
+Có thể tự gửi lời mời theo quyền của mình; agent chưa liên hệ người tham gia.

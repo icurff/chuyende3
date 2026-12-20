@@ -1,0 +1,100 @@
+file,title,project,status,attempts,last_actual,duration_ms
+patient-auth.spec.ts,patient account profile and notification preferences persist in local mode,desktop,expected,1,passed,6211
+patient-auth.spec.ts,patient account profile and notification preferences persist in local mode,tablet,expected,1,passed,5001
+patient-auth.spec.ts,patient account profile and notification preferences persist in local mode,mobile,expected,1,passed,5759
+patient-auth.spec.ts,registration rejects whitespace-only profile fields and cloud auth never fakes success,desktop,expected,1,passed,4795
+patient-auth.spec.ts,registration rejects whitespace-only profile fields and cloud auth never fakes success,tablet,expected,1,passed,4040
+patient-auth.spec.ts,registration rejects whitespace-only profile fields and cloud auth never fakes success,mobile,expected,1,passed,5822
+patient-favorites.spec.ts,"doctor search, specialty filters and favorites persist for the current patient",desktop,expected,1,passed,5443
+patient-favorites.spec.ts,"doctor search, specialty filters and favorites persist for the current patient",tablet,expected,1,passed,5113
+patient-favorites.spec.ts,"doctor search, specialty filters and favorites persist for the current patient",mobile,expected,1,passed,5982
+patient-integration.spec.ts,notification read state is reflected in the global bell,desktop,expected,1,passed,3051
+patient-integration.spec.ts,notification read state is reflected in the global bell,tablet,expected,1,passed,3189
+patient-integration.spec.ts,notification read state is reflected in the global bell,mobile,expected,1,passed,3132
+patient-integration.spec.ts,"patient keyboard focus, skip link and form labels are accessible",desktop,expected,1,passed,2760
+patient-integration.spec.ts,"patient keyboard focus, skip link and form labels are accessible",tablet,expected,1,passed,2954
+patient-integration.spec.ts,"patient keyboard focus, skip link and form labels are accessible",mobile,expected,1,passed,2686
+patient-integration.spec.ts,local provider changes propagate to another open tab without sample fallback,desktop,expected,1,passed,4240
+patient-integration.spec.ts,local provider changes propagate to another open tab without sample fallback,tablet,expected,1,passed,4478
+patient-integration.spec.ts,local provider changes propagate to another open tab without sample fallback,mobile,expected,1,passed,4295
+patient-integration.spec.ts,family profiles with duplicate names stay distinct by ID and self profile is unique,desktop,expected,1,passed,6589
+patient-integration.spec.ts,family profiles with duplicate names stay distinct by ID and self profile is unique,tablet,expected,1,passed,5566
+patient-integration.spec.ts,family profiles with duplicate names stay distinct by ID and self profile is unique,mobile,expected,1,passed,5688
+patient-integration.spec.ts,patient records remain read-only and missing result files are explicit,desktop,expected,1,passed,4256
+patient-integration.spec.ts,patient records remain read-only and missing result files are explicit,tablet,expected,1,passed,2581
+patient-integration.spec.ts,patient records remain read-only and missing result files are explicit,mobile,expected,1,passed,2786
+patient-medicines.spec.ts,expired medicine warning and dose toggles preserve one entry for the correct day,desktop,expected,1,passed,7207
+patient-medicines.spec.ts,expired medicine warning and dose toggles preserve one entry for the correct day,tablet,expected,1,passed,6066
+patient-medicines.spec.ts,expired medicine warning and dose toggles preserve one entry for the correct day,mobile,expected,1,passed,5608
+patient-notifications.spec.ts,notification read marker persists and is scoped to the current profile,desktop,expected,1,passed,3671
+patient-notifications.spec.ts,notification read marker persists and is scoped to the current profile,tablet,expected,1,passed,2936
+patient-notifications.spec.ts,notification read marker persists and is scoped to the current profile,mobile,expected,1,passed,2757
+patient-payment.spec.ts,"booking, rescheduling, QR ticket and cancellation work end to end",desktop,expected,1,passed,15229
+patient-payment.spec.ts,"booking, rescheduling, QR ticket and cancellation work end to end",tablet,expected,1,passed,14454
+patient-payment.spec.ts,"booking, rescheduling, QR ticket and cancellation work end to end",mobile,expected,1,passed,13914
+portal-gaps.spec.ts,editing the patient name drops the linked family profile,desktop,expected,1,passed,3410
+portal-gaps.spec.ts,editing the patient name drops the linked family profile,tablet,expected,1,passed,3757
+portal-gaps.spec.ts,editing the patient name drops the linked family profile,mobile,expected,1,passed,3330
+portal-gaps.spec.ts,booking summary shows the facility of the chosen doctor,desktop,expected,1,passed,2360
+portal-gaps.spec.ts,booking summary shows the facility of the chosen doctor,tablet,expected,1,passed,2316
+portal-gaps.spec.ts,booking summary shows the facility of the chosen doctor,mobile,expected,1,passed,2395
+portal-gaps.spec.ts,an inactive facility cannot be opened by URL,desktop,expected,1,passed,2588
+portal-gaps.spec.ts,an inactive facility cannot be opened by URL,tablet,expected,1,passed,2747
+portal-gaps.spec.ts,an inactive facility cannot be opened by URL,mobile,expected,1,passed,2600
+portal-gaps.spec.ts,empty catalog areas explain that nothing is available,desktop,expected,1,passed,4952
+portal-gaps.spec.ts,empty catalog areas explain that nothing is available,tablet,expected,1,passed,4265
+portal-gaps.spec.ts,empty catalog areas explain that nothing is available,mobile,expected,1,passed,4675
+product.spec.ts,"patient pages, detail pages and auth screens render without errors or overflow",desktop,expected,1,passed,27848
+product.spec.ts,"patient pages, detail pages and auth screens render without errors or overflow",tablet,expected,1,passed,30435
+product.spec.ts,"patient pages, detail pages and auth screens render without errors or overflow",mobile,expected,1,passed,26561
+product.spec.ts,"staff, doctor and admin pages render with role guards",desktop,expected,1,passed,21047
+product.spec.ts,"staff, doctor and admin pages render with role guards",tablet,expected,1,passed,21791
+product.spec.ts,"staff, doctor and admin pages render with role guards",mobile,expected,1,passed,20136
+product.spec.ts,"booking, rescheduling, QR ticket and cancellation work end to end",desktop,expected,1,passed,12361
+product.spec.ts,"booking, rescheduling, QR ticket and cancellation work end to end",tablet,expected,1,passed,16372
+product.spec.ts,"booking, rescheduling, QR ticket and cancellation work end to end",mobile,expected,1,passed,11779
+product.spec.ts,family create/edit and member booking retain the right patient,desktop,expected,1,passed,4439
+product.spec.ts,family create/edit and member booking retain the right patient,tablet,expected,1,passed,5991
+product.spec.ts,family create/edit and member booking retain the right patient,mobile,expected,1,passed,4294
+product.spec.ts,medicine logging and two-way private local conversations persist,desktop,expected,1,passed,8439
+product.spec.ts,medicine logging and two-way private local conversations persist,tablet,expected,1,passed,9899
+product.spec.ts,medicine logging and two-way private local conversations persist,mobile,expected,1,passed,9560
+product.spec.ts,"check-in, examination and clinical record reach the patient",desktop,expected,1,passed,13268
+product.spec.ts,"check-in, examination and clinical record reach the patient",tablet,expected,1,passed,15936
+product.spec.ts,"check-in, examination and clinical record reach the patient",mobile,expected,1,passed,14464
+product.spec.ts,catalog changes reach patient views; missing IDs and missing cloud are explicit,desktop,expected,1,passed,7347
+product.spec.ts,catalog changes reach patient views; missing IDs and missing cloud are explicit,tablet,expected,1,passed,9067
+product.spec.ts,catalog changes reach patient views; missing IDs and missing cloud are explicit,mobile,expected,1,passed,7727
+product.spec.ts,"clinical web (TV2): desk filters, scope guards, queue rules and mocked role admin",desktop,expected,1,passed,13012
+product.spec.ts,"clinical web (TV2): desk filters, scope guards, queue rules and mocked role admin",tablet,expected,1,passed,13411
+product.spec.ts,"clinical web (TV2): desk filters, scope guards, queue rules and mocked role admin",mobile,expected,1,passed,13837
+product.spec.ts,corrupt local data blocks actions and empty data is not silently replaced,desktop,expected,1,passed,3869
+product.spec.ts,corrupt local data blocks actions and empty data is not silently replaced,tablet,expected,1,passed,3593
+product.spec.ts,corrupt local data blocks actions and empty data is not silently replaced,mobile,expected,1,passed,3319
+product.spec.ts,confirmation closes when another tab changes the appointment revision,desktop,expected,1,passed,5509
+product.spec.ts,confirmation closes when another tab changes the appointment revision,tablet,expected,1,passed,5196
+product.spec.ts,confirmation closes when another tab changes the appointment revision,mobile,expected,1,passed,5449
+product.spec.ts,staff attachments open as viewable blobs and blocked popups show an error,desktop,expected,1,passed,4752
+product.spec.ts,staff attachments open as viewable blobs and blocked popups show an error,tablet,expected,1,passed,5410
+product.spec.ts,staff attachments open as viewable blobs and blocked popups show an error,mobile,expected,1,passed,5679
+product.spec.ts,self profile selection and medicine history are protected,desktop,expected,1,passed,6801
+product.spec.ts,self profile selection and medicine history are protected,tablet,expected,1,passed,6333
+product.spec.ts,self profile selection and medicine history are protected,mobile,expected,1,passed,7089
+product.spec.ts,"audit regression: saved doctors, read markers and staff account links",desktop,expected,1,passed,7036
+product.spec.ts,"audit regression: saved doctors, read markers and staff account links",tablet,expected,1,passed,6125
+product.spec.ts,"audit regression: saved doctors, read markers and staff account links",mobile,expected,1,passed,7056
+product.spec.ts,audit regression: inactive facilities and invalid patient data,desktop,expected,1,passed,6257
+product.spec.ts,audit regression: inactive facilities and invalid patient data,tablet,expected,1,passed,6306
+product.spec.ts,audit regression: inactive facilities and invalid patient data,mobile,expected,1,passed,5285
+product.spec.ts,boundary regression: invalid doctor/member URLs require explicit recovery,desktop,expected,1,passed,6242
+product.spec.ts,boundary regression: invalid doctor/member URLs require explicit recovery,tablet,expected,1,passed,7462
+product.spec.ts,boundary regression: invalid doctor/member URLs require explicit recovery,mobile,expected,1,passed,4948
+product.spec.ts,boundary regression: valid linked doctor/member stay aligned after browser URL navigation,desktop,expected,1,passed,3214
+product.spec.ts,boundary regression: valid linked doctor/member stay aligned after browser URL navigation,tablet,expected,1,passed,3346
+product.spec.ts,boundary regression: valid linked doctor/member stay aligned after browser URL navigation,mobile,expected,1,passed,2463
+product.spec.ts,boundary regression: local dose writes reject missing and future dates,desktop,expected,1,passed,2461
+product.spec.ts,boundary regression: local dose writes reject missing and future dates,tablet,expected,1,passed,2116
+product.spec.ts,boundary regression: local dose writes reject missing and future dates,mobile,expected,1,passed,1647
+product.spec.ts,pending lab recovery survives reload and safe closing without crossing accounts,desktop,expected,1,passed,5312
+product.spec.ts,pending lab recovery survives reload and safe closing without crossing accounts,tablet,expected,1,passed,4010
+product.spec.ts,pending lab recovery survives reload and safe closing without crossing accounts,mobile,expected,1,passed,3020

@@ -1,0 +1,100 @@
+{
+  "source_type": "AGENT_TECHNICAL_VERIFICATION",
+  "requested_by": "nguyenthaison2408",
+  "verified_pr5_head": "8c2a5f76ca23b5fe1d4d67ea3ced0e8ab0422213",
+  "app_tree": "e483a9980266b0a2991281db6764447306c79b03",
+  "supabase_tree": "41e61d13c3bd115f948869a409962a406d72884b",
+  "composite_tree_matches_pr5": true,
+  "browser": {
+    "startTime": "2026-12-20T03:39:57.046Z",
+    "duration": 367384.666,
+    "expected": 99,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "core": [
+    {
+      "name": "format",
+      "command": [
+        "npm.cmd",
+        "run",
+        "format:check"
+      ],
+      "exit_code": 0,
+      "seconds": 8.0,
+      "checkedAt": "2026-12-20T03:36:25.127632+00:00"
+    },
+    {
+      "name": "unit",
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 4.1,
+      "checkedAt": "2026-12-20T03:36:29.256046+00:00"
+    },
+    {
+      "name": "cloud-script",
+      "command": [
+        "npm.cmd",
+        "run",
+        "test:cloud-scripts"
+      ],
+      "exit_code": 0,
+      "seconds": 4.3,
+      "checkedAt": "2026-12-20T03:36:33.602079+00:00"
+    },
+    {
+      "name": "build",
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 8.9,
+      "checkedAt": "2026-12-20T03:36:42.496802+00:00"
+    }
+  ],
+  "unit": {
+    "passed": 47,
+    "failed": 0
+  },
+  "cloud_scripts_stub": {
+    "passed": 17,
+    "failed": 0
+  },
+  "storage_mock": {
+    "passed": 2,
+    "failed": 0
+  },
+  "recovery_mock": {
+    "passed": 5,
+    "failed": 0
+  },
+  "sql_local": {
+    "passed": 115,
+    "failed": 0,
+    "engine": "PGlite",
+    "scope": "Executed earlier in same session on identical supabase tree; not reclassified as hosted"
+  },
+  "hosted_qa": {
+    "passed": 17,
+    "failed": 0,
+    "mode": "read-only",
+    "checkedAt": "2026-12-20T03:21:22.838Z",
+    "scope": "verify:cloud Auth/role/catalog/scoped reads; no hosted mutation; not full UAT readiness"
+  },
+  "first_attempt": "Stopped after a stale exact accessible-name selector failed; corrected to target named medicine, then full 99 suite passed",
+  "limits": [
+    "No real user research/UAT or meeting held",
+    "No 84-AC signoff",
+    "Real email/reset/login, deployed alias SHA, live ledger and final release decision not verified",
+    "Agent work is not a member self-report"
+  ],
+  "integrated_main_sha": "4f21e8d037e68a2ffd44d07ff766ccdd05877021",
+  "integrated_main_trees_match_tested": true,
+  "ci_pr5_final": "Web checks, Browser checks, Recovery browser tests and Vercel SUCCESS at 8c2a5f76"
+}
