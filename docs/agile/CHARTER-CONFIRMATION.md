@@ -35,6 +35,8 @@ Ghi chú: snapshot chuẩn bị ban đầu chưa có GitHub review. Lượt revi
 
 ## Mô phỏng (SIM) — agent đóng vai minh họa, KHÔNG phải xác nhận thật
 
+Tên tài khoản, lịch, vai trò và task trong ví dụ bên dưới chỉ là giá trị minh họa; phân công hiện hành theo GitHub Project, không được dùng ví dụ này để gán việc hoặc xác nhận đóng góp.
+
 Ngày 19/12, theo yêu cầu il2dottore: agent đóng vai từng thành viên để minh họa form hoạt động thế nào. Bảng này không phải chữ ký thật, không dùng để đóng issue #21, không ghi vào Charter/Sprint Plan chính thức.
 
 | Câu hỏi | Trả lời mô phỏng (SIM) |

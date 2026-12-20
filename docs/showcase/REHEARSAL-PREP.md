@@ -41,12 +41,12 @@ Việc sửa | người nhận | hạn:
 
 ## Mô phỏng (SIM) — agent đóng vai minh họa, KHÔNG phải tổng duyệt/retro thật
 
-Ngày 19/12, theo yêu cầu il2dottore: agent tự chạy qua kịch bản demo và đóng vai cả nhóm phát biểu retro, chỉ để minh họa định dạng. Không ghi vào MEETING-LOG.csv chính thức, không dùng để đóng issue #31.
+Ngày 19/12, theo yêu cầu il2dottore: agent đọc kịch bản và soạn lời phát biểu giả định, chỉ để minh họa định dạng; chưa có lượt demo trực tiếp hoặc phản hồi từ thành viên. Không ghi vào MEETING-LOG.csv chính thức, không dùng để đóng issue #31.
 
 ```text
 Nhật ký tổng duyệt (SIM):
 Ngày giờ: 19/12/2026 (agent, không có người thật tham gia)
-URL/SHA: https://chuyende3.vercel.app / 85e3883 (SIM)
+URL/SHA: <URL môi trường cần chọn> / <SHA deployed cần xác minh> (placeholder SIM)
 Thời lượng: không áp dụng — agent đọc kịch bản, không demo trực tiếp có người xem
 Bước lỗi/dự phòng (SIM): chưa thử các bước cần đăng nhập trên URL hosted — giữ nguyên giới hạn đã nêu ở trên
 ```

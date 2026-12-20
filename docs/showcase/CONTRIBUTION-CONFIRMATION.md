@@ -35,6 +35,8 @@ Năm thành viên chưa có tài khoản GitHub trong repo vẫn điền đượ
 
 ## Mô phỏng (SIM) — agent đóng vai minh họa, KHÔNG phải tự khai thật
 
+Tên tài khoản, lịch, vai trò và task trong ví dụ bên dưới chỉ là giá trị minh họa; phân công hiện hành theo GitHub Project, không được dùng ví dụ này để gán việc hoặc xác nhận đóng góp.
+
 Ngày 19/12, theo yêu cầu il2dottore: agent đóng vai từng thành viên để minh họa cách điền phiếu. Không dùng để cập nhật `MEMBER-CONTRIBUTIONS.csv` (giữ nguyên CHUA_XAC_NHAN), không dùng để đóng issue #29.
 
 ```text
