@@ -18,9 +18,10 @@ export function Messages() {
   const { profile, catalog, entries, saveEntry, isCloud, contacts } = usePortal(),
     [selected, setSelected] = useState(''),
     [query, setQuery] = useState(''),
-    [body, setBody] = useState(''),
-    [error, setError] = useState(''),
-    [busy, setBusy] = useState(false),
+    [drafts, setDrafts] = useState<Record<string, string>>({}),
+    [errors, setErrors] = useState<Record<string, string>>({}),
+    [sendingTo, setSendingTo] = useState<string | null>(null),
+    sendLock = useRef(false),
     end = useRef<HTMLDivElement>(null);
   const localContacts: Profile[] =
     profile?.role === 'doctor'
@@ -47,6 +48,9 @@ export function Messages() {
   const peers = (isCloud ? contacts : localContacts).filter((c) => c.id !== profile?.id);
   const peer = peers.find((p) => p.id === selected) ?? peers[0],
     list = peers.filter((p) => p.displayName.toLowerCase().includes(query.trim().toLowerCase()));
+  const body = peer ? (drafts[peer.id] ?? '') : '',
+    error = peer ? (errors[peer.id] ?? '') : '',
+    busy = sendingTo === peer?.id;
   const messages = entries
     .filter(
       (e) =>
@@ -60,21 +64,28 @@ export function Messages() {
     end.current?.scrollIntoView({ block: 'nearest' });
   }, [messages.length, peer?.id]);
   async function send() {
-    if (!body.trim() || !peer || busy) return;
-    setBusy(true);
-    setError('');
+    if (!body.trim() || !peer || sendLock.current) return;
+    const recipient = peer.id,
+      submitted = body;
+    sendLock.current = true;
+    setSendingTo(recipient);
+    setErrors((all) => ({ ...all, [recipient]: '' }));
     try {
       await saveEntry(
         'message',
-        { body: body.trim(), senderName: profile?.displayName, peerName: peer.displayName },
+        { body: submitted.trim(), senderName: profile?.displayName, peerName: peer.displayName },
         undefined,
-        { peerId: peer.id },
+        { peerId: recipient },
       );
-      setBody('');
+      setDrafts((all) => (all[recipient] === submitted ? { ...all, [recipient]: '' } : all));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Không gửi được tin nhắn.');
+      setErrors((all) => ({
+        ...all,
+        [recipient]: err instanceof Error ? err.message : 'Không gửi được tin nhắn.',
+      }));
     } finally {
-      setBusy(false);
+      sendLock.current = false;
+      setSendingTo(null);
     }
   }
   return (
@@ -97,8 +108,7 @@ export function Messages() {
               key={p.id}
               onClick={() => {
                 setSelected(p.id);
-                setBody('');
-                setError('');
+                setErrors((all) => ({ ...all, [p.id]: '' }));
               }}
             >
               <span className="user-avatar">
@@ -170,7 +180,7 @@ export function Messages() {
               >
                 <input
                   value={body}
-                  onChange={(e) => setBody(e.target.value)}
+                  onChange={(e) => setDrafts((all) => ({ ...all, [peer.id]: e.target.value }))}
                   maxLength={4000}
                   placeholder="Nhập nội dung tin nhắn…"
                   aria-label="Nội dung tin nhắn"
@@ -178,7 +188,8 @@ export function Messages() {
                 />
                 <button
                   className="button"
-                  disabled={busy || !body.trim()}
+                  disabled={sendingTo !== null || !body.trim()}
+                  aria-busy={busy}
                   aria-label="Gửi tin nhắn"
                 >
                   <Send size={18} />
@@ -215,7 +226,10 @@ export function Notifications() {
             onClick={() => {
               void saveEntry(
                 'preference',
-                { key: 'notificationsReadAt', at: new Date().toISOString() },
+                {
+                  key: 'notificationsReadAt',
+                  at: [new Date().toISOString(), ...events.map((e) => e.at)].sort().at(-1)!,
+                },
                 read,
               ).catch((err) => setError(String(err)));
             }}
@@ -292,14 +306,44 @@ const faqs = [
     label: 'Xem hồ sơ',
   },
   {
+    q: 'Tôi có thể hủy lịch khi nào?',
+    a: 'Bạn có thể gửi yêu cầu hủy khi lịch còn hợp lệ và chưa được tiếp đón hoặc bắt đầu khám; cần nêu lý do. Hệ thống không cho phép hủy lịch đã qua ngày hẹn, đã tiếp đón hoặc đã khám. Nếu giao diện vẫn còn nút hủy, thao tác gửi đi cũng sẽ bị từ chối. Nếu cần hỗ trợ, hãy liên hệ cơ sở khám.',
+    to: '/lich-hen',
+    label: 'Quản lý lịch hẹn',
+  },
+  {
+    q: 'Khi nào tôi nhận được mã QR phiếu hẹn?',
+    a: 'Mã QR chỉ xuất hiện sau khi lễ tân xác nhận lịch. Yêu cầu đang chờ, đã từ chối hoặc đã hủy không có phiếu QR hợp lệ. Mã QR chỉ chứa mã yêu cầu, không chứa nội dung sức khỏe.',
+    to: '/lich-hen',
+    label: 'Xem trạng thái lịch',
+  },
+  {
+    q: 'Tôi mở tệp kết quả khám như thế nào?',
+    a: 'Vào mục Kết quả xét nghiệm và chọn tệp được cấp quyền. Hệ thống hỗ trợ PDF, PNG hoặc JPG tối đa 2 MB; liên kết tệp cloud là liên kết bảo mật có thời hạn. Nếu không có tệp hoặc liên kết lỗi, hãy kiểm tra lại hoặc liên hệ cơ sở.',
+    to: '/ket-qua',
+    label: 'Mở kết quả',
+  },
+  {
+    q: 'Trợ lý có thể chẩn đoán hoặc kê thuốc không?',
+    a: 'Không. Trợ lý hiện chỉ tìm trong nội dung hướng dẫn tĩnh, không kết nối AI y tế, không chẩn đoán và không kê đơn. Nội dung trên website không thay thế tư vấn của bác sĩ.',
+    to: '/tro-ly',
+    label: 'Xem giới hạn trợ lý',
+  },
+  {
+    q: 'Tôi có thể dùng tin nhắn cho tình huống cấp cứu không?',
+    a: 'Không. Tin nhắn là kênh trao đổi không khẩn cấp và có thể không được đọc ngay. Nếu có dấu hiệu cấp cứu, hãy gọi dịch vụ cấp cứu tại địa phương hoặc đến cơ sở cấp cứu gần nhất.',
+    to: '/tin-nhan',
+    label: 'Mở tin nhắn',
+  },
+  {
     q: 'Website đã hỗ trợ thanh toán trực tuyến chưa?',
-    a: 'Hiện chưa cấu hình cổng thanh toán trực tuyến. Bạn có thể chọn thanh toán tại cơ sở; website không báo đã thu tiền khi chưa có xác nhận giao dịch.',
+    a: 'Hiện chưa cấu hình cổng thanh toán trực tuyến. Bạn có thể chọn thanh toán tại cơ sở; website hiện chỉ lưu lựa chọn thanh toán tại cơ sở với trạng thái chưa thanh toán, chưa có luồng xác nhận thu tiền.',
     to: '/lich-hen',
     label: 'Xem lịch khám',
   },
   {
     q: 'Vì sao máy khác chưa thấy thay đổi của tôi?',
-    a: 'Nhóm cần tạo project Supabase và cấu hình kết nối. Khi chưa kết nối, dữ liệu phát triển chỉ lưu trên trình duyệt. Sau khi kết nối, người dùng xem và sửa dữ liệu theo vai trò được cấp.',
+    a: 'Kiểm tra trạng thái kết nối và tài khoản trên từng thiết bị. Khi chưa kết nối, dữ liệu chỉ lưu trên trình duyệt đó. Khi có kết nối, dữ liệu hiển thị theo tài khoản và vai trò; thay đổi của người khác chỉ xuất hiện nếu bạn có quyền xem.',
     to: '/cai-dat',
     label: 'Kiểm tra kết nối',
   },

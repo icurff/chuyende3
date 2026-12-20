@@ -9,7 +9,10 @@ const ok = (condition, label) => {
   checks++;
   console.log('PASS ' + label);
 };
-const query = (sql, params = []) => db.query(sql, params);
+// Deterministic clock only for this isolated PGlite harness, including SQL function bodies.
+// Production migrations retain their real now() calls.
+const testClock = (sql) => sql.replace(/\bnow\(\)/g, "('2026-12-04T02:00:00Z'::timestamptz)");
+const query = (sql, params = []) => db.query(testClock(sql), params);
 const fail = async (fn, label) => {
   await assert.rejects(fn);
   checks++;
@@ -47,7 +50,76 @@ try {
   );
   const folder = new URL('../../../supabase/migrations/', import.meta.url);
   for (const name of (await readdir(folder)).filter((n) => n.endsWith('.sql')).sort()) {
-    await db.exec(await readFile(new URL(name, folder), 'utf8'));
+    if (name.includes('0007_')) {
+      await query(
+        'insert into auth.users(id,raw_user_meta_data) values(\'10000000-0000-0000-0000-000000000008\',\'{"display_name":"QA duplicate favorite owner"}\')',
+      );
+      await query(
+        'insert into public.portal_entries(kind,owner_id,data) values(\'preference\',\'10000000-0000-0000-0000-000000000008\',\'{"favoriteDoctorId":"bs-lan","saved":true}\'),(\'preference\',\'10000000-0000-0000-0000-000000000008\',\'{"favoriteDoctorId":"bs-lan","saved":false}\')',
+      );
+    }
+    if (name.includes('0008_')) {
+      const owner = '10000000-0000-0000-0000-000000000009';
+      await query('insert into auth.users(id,raw_user_meta_data) values($1,$2::jsonb)', [
+        owner,
+        JSON.stringify({ display_name: 'QA legacy date preflight' }),
+      ]);
+      const legacyFamily = '90000000-0000-0000-0000-000000000011';
+      await query(
+        'insert into public.portal_entries(id,kind,owner_id,data) values($1,\'family\',$2,\'{"name":"QA missing legacy birthday"}\')',
+        [legacyFamily, owner],
+      );
+      const migration = testClock(await readFile(new URL(name, folder), 'utf8'));
+      await assert.rejects(() => db.exec(migration), /Existing family birth dates require review/);
+      await db.exec('rollback');
+      ok(
+        (await query('select id from public.portal_entries where id=$1', [legacyFamily])).rows
+          .length === 1,
+        'date migration preflight preserves invalid legacy family for review',
+      );
+      ok(
+        (await query("select to_regprocedure('public.portal_valid_patient_day(jsonb)') as fn"))
+          .rows[0].fn === null,
+        'failed date migration rolls back schema changes',
+      );
+      await query('delete from public.portal_entries where id=$1', [legacyFamily]);
+      const legacyMedicine = '90000000-0000-0000-0000-000000000012',
+        legacyDose = '90000000-0000-0000-0000-000000000013';
+      await query(
+        "insert into public.portal_entries(id,kind,owner_id,data) values($1,'medicine',$2,$3::jsonb)",
+        [
+          legacyMedicine,
+          owner,
+          JSON.stringify({
+            name: 'QA preflight medicine',
+            patientName: 'QA',
+            quantity: 'Synthetic only',
+            instruction: 'Synthetic only',
+            time: '08:00',
+            stock: 1,
+          }),
+        ],
+      );
+      for (const payload of [
+        { medicineId: legacyMedicine, taken: true },
+        { medicineId: legacyMedicine, date: '2026-12-4', taken: true },
+      ]) {
+        await query(
+          "insert into public.portal_entries(id,kind,owner_id,data) values($1,'dose',$2,$3::jsonb)",
+          [legacyDose, owner, JSON.stringify(payload)],
+        );
+        await assert.rejects(() => db.exec(migration), /Existing dose dates require review/);
+        await db.exec('rollback');
+        ok(
+          (await query('select id from public.portal_entries where id=$1', [legacyDose])).rows
+            .length === 1,
+          'date preflight preserves invalid legacy dose for review',
+        );
+        await query('delete from public.portal_entries where id=$1', [legacyDose]);
+      }
+      await query('delete from public.portal_entries where id=$1', [legacyMedicine]);
+    }
+    await db.exec(testClock(await readFile(new URL(name, folder), 'utf8')));
     console.log('APPLIED ' + name);
   }
   await db.exec(await readFile(new URL('../../../supabase/seed.sql', import.meta.url), 'utf8'));
@@ -400,6 +472,265 @@ try {
     ),
     'first-time sender appears in clinician contacts',
   );
+
+  await as(ids.a);
+  const self = await entity('family', {
+    name: 'QA self',
+    relation: 'Bản thân',
+    birthDate: '2000-01-01',
+  });
+  ok(!!self.id, 'first self profile allowed');
+  await fail(
+    () => entity('family', { name: 'QA duplicate', relation: 'Bản thân', birthDate: '2000-01-01' }),
+    'duplicate self denied',
+  );
+  const revisedSelf = await entity('family', { ...self.data, name: 'QA self edited' }, self);
+  ok(revisedSelf.revision === 2, 'editing own self profile allowed');
+  const relative = await entity('family', {
+    name: 'QA relative',
+    relation: 'Con',
+    birthDate: '2010-01-01',
+  });
+  await fail(
+    () => entity('family', { ...relative.data, relation: 'Bản thân' }, relative),
+    'converting another family member to duplicate self denied',
+  );
+  await as(messenger);
+  ok(
+    !!(
+      await entity('family', {
+        name: 'QA independent self',
+        relation: 'Bản thân',
+        birthDate: '2000-01-01',
+      })
+    ).id,
+    'different owner can have own self',
+  );
+  await as(ids.a);
+  const medicine = await entity('medicine', {
+    name: 'QA item',
+    patientName: 'QA patient',
+    quantity: 'Synthetic only',
+    time: '08:00',
+    instruction: 'QA only',
+    stock: 1,
+  });
+  const dose = await entity('dose', { medicineId: medicine.id, date, taken: true });
+  await fail(
+    () => query('select public.portal_delete_entry($1,$2)', [medicine.id, medicine.revision]),
+    'cannot delete medicine with dose history',
+  );
+  ok(
+    (await query('select id from public.portal_entries where id=$1', [medicine.id])).rows.length ===
+      1,
+    'blocked deletion preserves medicine',
+  );
+  const secondMedicine = await entity('medicine', {
+    name: 'QA item 2',
+    patientName: 'QA patient',
+    quantity: 'Synthetic only',
+    time: '08:00',
+    instruction: 'QA only',
+    stock: 1,
+  });
+  await fail(
+    () => entity('dose', { ...dose.data, medicineId: secondMedicine.id }, dose),
+    'cannot reassign dose to another medicine',
+  );
+  await fail(
+    () => entity('dose', { ...dose.data, date: '2026-12-03' }, dose),
+    'cannot change dose history date',
+  );
+  await query('select public.portal_delete_entry($1,$2)', [
+    secondMedicine.id,
+    secondMedicine.revision,
+  ]);
+  ok(
+    (await query('select id from public.portal_entries where id=$1', [secondMedicine.id])).rows
+      .length === 0,
+    'unused medicine can be deleted',
+  );
+  await fail(
+    () =>
+      cmd({
+        type: 'create',
+        submissionId: randomUUID(),
+        input: { ...input, requestedTime: '08:00' },
+      }),
+    'past slot rejected at server',
+  );
+  await fail(
+    () =>
+      cmd({
+        type: 'create',
+        submissionId: randomUUID(),
+        input: { ...input, requestedTime: '09:00' },
+      }),
+    'current slot rejected at server',
+  );
+  ok(
+    !!(
+      await cmd({
+        type: 'create',
+        submissionId: randomUUID(),
+        input: { ...input, date: '2026-12-05', requestedTime: '08:00' },
+      })
+    ).id,
+    'future-day slot allowed',
+  );
+  await db.exec('reset role');
+  await query(
+    "update public.portal_catalog set data=jsonb_set(data,'{active}','false') where id='an-tam-center'",
+  );
+  await as(ids.a);
+  await fail(
+    () =>
+      cmd({
+        type: 'create',
+        submissionId: randomUUID(),
+        input: { ...input, requestedTime: '14:00' },
+      }),
+    'inactive facility rejected at server',
+  );
+  await db.exec('reset role');
+  await query(
+    "update public.portal_catalog set data=jsonb_set(data,'{active}','true') where id='an-tam-center'",
+  );
+
+  await as(ids.a);
+  const profileBefore = (await query('select * from public.portal_profiles where id=$1', [ids.a]))
+    .rows[0];
+  await rpc('portal_update_profile', {
+    metadata: { notifications: false, address: 'QA preserved' },
+  });
+  const partial = (await query('select * from public.portal_profiles where id=$1', [ids.a]))
+    .rows[0];
+  ok(
+    partial.display_name === profileBefore.display_name &&
+      partial.phone === profileBefore.phone &&
+      partial.metadata.notifications === false,
+    'metadata-only profile update preserves name and phone',
+  );
+  await rpc('portal_update_profile', { metadata: { notifications: true } });
+  ok(
+    (await query('select metadata from public.portal_profiles where id=$1', [ids.a])).rows[0]
+      .metadata.address === 'QA preserved',
+    'partial metadata merge preserves other keys',
+  );
+  for (const birthDate of ['2030-01-01', '2026-02-30', 'not-a-date', null]) {
+    await fail(
+      () => rpc('portal_update_profile', { metadata: { birthDate } }),
+      'invalid or future birth date rejected: ' + birthDate,
+    );
+  }
+  for (const displayName of ['', '   ', null])
+    await fail(
+      () => rpc('portal_update_profile', { displayName }),
+      'blank/null display name rejected',
+    );
+  await rpc('portal_update_profile', { metadata: { birthDate: '2000-02-29' } });
+  ok(
+    (await query('select metadata from public.portal_profiles where id=$1', [ids.a])).rows[0]
+      .metadata.birthDate === '2000-02-29',
+    'valid leap-day profile birthday accepted',
+  );
+  const validMedicine = {
+    name: 'QA validation item',
+    patientName: 'QA patient',
+    quantity: 'Synthetic only',
+    time: '08:00',
+    instruction: 'QA software test',
+    stock: 2,
+    expiry: '2027-01-01',
+  };
+  for (const patch of [
+    { patientName: '' },
+    { quantity: ' ' },
+    { time: '99:99' },
+    { expiry: '2026-02-30' },
+    { expiry: 'not-a-date' },
+    { stock: 0.5 },
+    { stock: -1 },
+  ])
+    await fail(
+      () => entity('medicine', { ...validMedicine, ...patch }),
+      'invalid medicine rejected: ' + JSON.stringify(patch),
+    );
+  const favorite = await entity('preference', { favoriteDoctorId: 'bs-lan', saved: true });
+  await fail(
+    () => entity('preference', { favoriteDoctorId: 'bs-lan', saved: true }),
+    'duplicate favorite denied across different entity IDs',
+  );
+  const unstarred = await entity(
+    'preference',
+    { favoriteDoctorId: 'bs-lan', saved: false },
+    favorite,
+  );
+  ok(unstarred.data.saved === false, 'existing favorite can be unsaved with revision');
+  await fail(
+    () => entity('preference', { favoriteDoctorId: 'missing-doctor', saved: true }),
+    'favorite of unknown doctor rejected',
+  );
+  await db.exec('reset role');
+  const archived = (
+    await query(
+      "select data from public.portal_entries where owner_id='10000000-0000-0000-0000-000000000008'",
+    )
+  ).rows;
+  ok(
+    archived.length === 2 &&
+      archived.filter((e) => e.data.favoriteDoctorId).length === 1 &&
+      archived.filter((e) => e.data.supersededFavorite?.originalData).length === 1,
+    'migration preserves duplicate original payloads and retains one canonical favorite',
+  );
+
+  await as(ids.a);
+  for (const invalid of [
+    undefined,
+    null,
+    '',
+    ' ',
+    '2026-12-4',
+    '2026-02-30',
+    'not-a-date',
+    '2030-01-01',
+    42,
+    [],
+    {},
+  ]) {
+    const familyData = { name: 'QA rejected birthday', birthDate: invalid };
+    const doseData = { medicineId: medicine.id, date: invalid, taken: true };
+    await fail(
+      () => entity('family', familyData),
+      'family rejects absent/noncanonical/invalid date: ' + JSON.stringify(invalid),
+    );
+    await fail(
+      () => entity('dose', doseData),
+      'dose rejects absent/noncanonical/invalid date: ' + JSON.stringify(invalid),
+    );
+  }
+  await fail(
+    () => entity('family', { ...relative.data, birthDate: '' }, relative),
+    'family update cannot remove required birthday',
+  );
+  const leap = await entity('family', { name: 'QA leap date', birthDate: '2000-02-29' });
+  ok(leap.data.birthDate === '2000-02-29', 'canonical valid leap birthday accepted');
+  const pastDose = await entity('dose', {
+    medicineId: medicine.id,
+    date: '2026-12-03',
+    taken: false,
+  });
+  ok(pastDose.data.date === '2026-12-03', 'canonical past dose date accepted');
+  await fail(
+    () => entity('dose', { medicineId: medicine.id, date: '2026-12-03', taken: true }),
+    'canonical daily dose remains unique',
+  );
+  await as(ids.b);
+  await fail(
+    () => entity('dose', { medicineId: medicine.id, date: '2026-12-03', taken: true }),
+    'date validation does not bypass dose ownership',
+  );
+
   console.log(
     JSON.stringify({
       passed: checks,

@@ -37,9 +37,9 @@ Giữ đủ nhánh từ chối, hủy hợp lệ, hết chỗ, sai mã, thiếu 
 
 ## 5. Phạm vi tích hợp
 
-**Đã có nền mã:** React/TypeScript/Vite, Supabase client, năm migration và seed danh mục; local adapter để phát triển khi chưa có cấu hình.
+**Đã triển khai và có bằng chứng:** React/TypeScript/Vite, Supabase Auth/RPC/RLS/Storage/Realtime, migrations 001–008 và seed; local adapter dùng khi chưa cấu hình. Xem [hiện trạng](../course/CURRENT-STATE.md) để biết commit và phạm vi từng lớp test.
 
-**Cần hoàn tất:** project Supabase của nhóm, áp dụng migration, Auth/redirect, vai trò/liên kết bác sĩ, kiểm tra Realtime/Storage và quyền trên hosted, môi trường deploy và UAT.
+**Cần hoàn tất:** đối chiếu [84 AC](AC-SIGNOFF.csv), UAT người thật, recovery email trọn luồng, xác nhận URL/SHA production và [gate release](../release/RELEASE-GATE.md). Không xem kết quả QA hosted là nghiệm thu nhu cầu.
 
 **Chưa tích hợp dịch vụ:** AI y tế, cổng thanh toán online, camera QR, video khám, eKYC, BHYT và email/push lịch hẹn. Trang hỗ trợ tìm trong hướng dẫn. Lựa chọn thanh toán tại cơ sở lưu unpaid. Không tự báo đã thu tiền, gửi thông báo hoặc gọi AI thành công.
 

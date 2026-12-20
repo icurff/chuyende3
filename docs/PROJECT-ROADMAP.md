@@ -67,7 +67,7 @@ Thực hiện:
 
 **Đầu ra:** mã nguồn, migration, cấu hình mẫu, kết quả test, bug list và hướng dẫn chạy. [Phân công](team/VIBE-CODING-WEB-SUPABASE.md) · [Supabase](../supabase/README.md).
 
-**Điều kiện bàn giao:** luồng qua cloud thực sự chạy giữa các tài khoản; dữ liệu được bảo vệ; lỗi không báo thành công giả. Nhóm hiện chưa có project Supabase được cấu hình.
+**Điều kiện bàn giao:** luồng qua cloud thực sự chạy giữa các tài khoản; dữ liệu được bảo vệ; lỗi không báo thành công giả. Supabase hosted và migrations 001–008 đã có bằng chứng tại [CURRENT-STATE](course/CURRENT-STATE.md); UAT, recovery email trọn luồng và release production còn cần hoàn thành.
 
 ## 5. Present Full Product — bàn giao và báo cáo
 
@@ -83,3 +83,7 @@ Thực hiện:
 **Đầu ra:** sản phẩm chạy được, tài liệu hướng dẫn, kịch bản trình bày, slide/báo cáo học phần, bằng chứng kiểm thử và danh sách giới hạn.
 
 **Điều kiện bàn giao:** số liệu và đóng góp có nguồn; AI, thanh toán online, camera và email không được mô tả là đã hoạt động nếu chưa tích hợp/kiểm chứng.
+
+## Đối chiếu sáu tuần của học phần
+
+Dùng [ma trận 36 đầu ra](course/SYLLABUS-CHECKLIST.md) để tra toàn bộ hồ sơ; thứ tự kỹ thuật ở trên không thay cấu trúc tuần của đề cương. [Việc nhóm còn phải thực hiện](course/OPEN-ACTIONS.md), [Agile](agile/README.md), [Skills Kit](ai-skills/README.md), [Showcase](showcase/README.md).

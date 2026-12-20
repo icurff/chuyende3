@@ -10,19 +10,24 @@ import {
   ShieldCheck,
   Stethoscope,
 } from 'lucide-react';
-import { clinicAvailable } from '../portal/availability';
+import { clinicAvailable, doctorAcceptsBookings } from '../portal/availability';
 import { usePortal } from '../data/PortalProvider';
 import { formatDate, slots } from '../domain/model';
 import { ErrorMessage, Forward, PageTitle, StepTitle } from '../components/ui';
 import { today, nextDays, val } from '../portal/types';
 const dates = [today(), ...nextDays(4)];
 export function Booking() {
+  const [params] = useSearchParams();
+  // A new URL context must not reuse a previous doctor/member selection.
+  return <BookingForm key={params.toString()} />;
+}
+function BookingForm() {
   const { db, run, catalog, entries, profile } = usePortal(),
     navigate = useNavigate();
   const [params] = useSearchParams();
   const member = entries.find((e) => e.kind === 'family' && e.id === params.get('member'));
   const doctors = catalog
-    .filter((c) => c.kind === 'doctor' && c.data.active !== false)
+    .filter((c) => doctorAcceptsBookings(catalog, c))
     .map((c) => ({
       id: c.id,
       name: val(c, 'name'),
@@ -30,6 +35,7 @@ export function Booking() {
       specialty: val(c, 'specialty'),
       description: val(c, 'description'),
       color: val(c, 'color', 'sage'),
+      facilityId: val(c, 'facilityId'),
     }));
   const [memberId, setMemberId] = useState(member?.id ?? '');
   const [doctorId, setDoctor] = useState(params.get('doctor') || doctors[0]?.id || ''),
@@ -45,13 +51,37 @@ export function Booking() {
   const submissionId = useRef(crypto.randomUUID()),
     operationId = useRef(crypto.randomUUID()),
     signature = useRef('');
-  const doctor = doctors.find((d) => d.id === doctorId) ?? doctors[0];
+  const doctor = doctors.find((d) => d.id === doctorId);
+  const facility = catalog.find((c) => c.kind === 'facility' && c.id === doctor?.facilityId);
   if (!db) return null;
+  if (params.has('doctor') && !doctors.some((d) => d.id === params.get('doctor')))
+    return (
+      <section className="card empty" role="alert">
+        <h1>Không tìm thấy bác sĩ nhận lịch</h1>
+        <p>Bác sĩ trong đường dẫn không tồn tại hoặc đã tạm dừng nhận lịch. Vui lòng chọn lại.</p>
+        <Link className="button" to="/bac-si">
+          Chọn lại bác sĩ
+        </Link>
+      </section>
+    );
+  if (params.has('member') && (!member || member.ownerId !== profile?.id))
+    return (
+      <section className="card empty" role="alert">
+        <h1>Không tìm thấy hồ sơ người thân</h1>
+        <p>Hồ sơ trong đường dẫn không tồn tại hoặc không thuộc tài khoản của bạn.</p>
+        <Link className="button" to="/gia-dinh">
+          Chọn lại hồ sơ gia đình
+        </Link>
+      </section>
+    );
   if (!doctor)
     return (
       <section className="card empty">
         <h1>Chưa có bác sĩ mở lịch</h1>
-        <p>Danh mục bác sĩ sẽ được hiển thị khi cơ sở cập nhật.</p>
+        <p>Bác sĩ đã chọn không còn nhận lịch. Vui lòng xem danh sách hiện tại.</p>
+        <Link className="button" to="/bac-si">
+          Chọn lại bác sĩ
+        </Link>
       </section>
     );
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -294,7 +324,11 @@ export function Booking() {
                 <input
                   name="patientName"
                   value={patientName}
-                  onChange={(e) => setPatientName(e.target.value)}
+                  onChange={(e) => {
+                    // A different name is a different person: do not keep the old profile ID.
+                    setPatientName(e.target.value);
+                    setMemberId('');
+                  }}
                   required
                   placeholder="Họ và tên người được khám"
                 />
@@ -320,10 +354,10 @@ export function Booking() {
               <h2>Yêu cầu của bạn</h2>
             </div>
             <span className="summary-label">CƠ SỞ KHÁM</span>
-            <h3>An Tâm Healthcare</h3>
+            <h3>{facility && val(facility, 'name')}</h3>
             <p className="muted small">
               <MapPin size={14} />
-              Thông tin lịch hẹn tại An Tâm
+              {(facility && val(facility, 'address')) || 'Địa chỉ cơ sở chưa được cập nhật'}
             </p>
             <hr />
             <div className="selected-doctor">

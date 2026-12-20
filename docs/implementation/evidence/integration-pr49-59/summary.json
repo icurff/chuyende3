@@ -1,0 +1,145 @@
+{
+  "scope": "Integration of PR49,55,56,57,58,59; local code and hosted read-only evidence are distinct",
+  "localIntegrationCommit": "5275d11d8ae8e40cadc01ec53b49f5bed0134c29",
+  "testedAppTree": "fe5091d02606c3291082797ec28f1fa4ba3cf752",
+  "testedSupabaseTree": "41e61d13c3bd115f948869a409962a406d72884b",
+  "core": [
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "format:check"
+      ],
+      "exit_code": 0,
+      "seconds": 19.0
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 3.3
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "test:db"
+      ],
+      "exit_code": 0,
+      "seconds": 7.7
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "test:cloud-scripts"
+      ],
+      "exit_code": 0,
+      "seconds": 9.5
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 46.1
+    }
+  ],
+  "format": {
+    "defaultCheck": "pass after LF normalization",
+    "file": "final-format.log"
+  },
+  "browser": {
+    "stats": {
+      "startTime": "2026-12-18T16:59:24.552Z",
+      "duration": 272251.42,
+      "expected": 66,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "command": "npm run test:e2e -- --workers=2",
+    "mode": "Chromium fixtures desktop/tablet/mobile"
+  },
+  "isolated": [
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "test:storage"
+      ],
+      "exit_code": 0,
+      "seconds": 56.1
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "test:recovery"
+      ],
+      "exit_code": 0,
+      "seconds": 36.4
+    }
+  ],
+  "storageRegression": {
+    "beforeFixFailed": 2,
+    "afterFixPassed": 2,
+    "cases": [
+      "signed URL HTTP failure then retry",
+      "signed URL network failure then retry"
+    ],
+    "source": "HealthPages.tsx before PR57 vs fixed version"
+  },
+  "resolvedHarnessIssue": {
+    "issue": "Concurrent Playwright suites deleted each others trace files under a shared outputDir",
+    "fix": "Distinct e2e/storage/recovery/release-smoke outputDir",
+    "discardedRun": "Interrupted after artifact ENOENT; not a passing execution"
+  },
+  "hostedQA": {
+    "passed": 17,
+    "mode": "read-only",
+    "source": "verify-cloud.mjs rerun during final integration",
+    "businessWrites": 0,
+    "checkedAt": "2026-12-18T17:16:46.944Z"
+  },
+  "hostedDetail": {
+    "mode": "read-only-business-data",
+    "checkedAt": "2026-12-18T17:16:46.944Z",
+    "dataChecks": {
+      "scope": "Only patient A/B synthetic QA owners; actual returned rows, not estimated counts",
+      "rows": 0,
+      "invalidFamilyDates": 0,
+      "invalidDoseDates": 0,
+      "orphanDoses": 0
+    },
+    "storage": {
+      "authorizedExistingQaDownload": "pass",
+      "unrelatedPatientDenied": "pass",
+      "newFilesWritten": 0
+    },
+    "realtime": {
+      "subscription": "SUBSCRIBED",
+      "eventDelivery": "NOT_RETESTED - no business mutation performed"
+    },
+    "passed": true
+  },
+  "publicSmoke": {
+    "passed": 4,
+    "url": "https://chuyende3.vercel.app",
+    "mode": "anonymous read-only",
+    "deployedSha": "not established by smoke"
+  },
+  "notValidated": [
+    "real-user research",
+    "UAT",
+    "84 AC sign-off",
+    "real recovery email link/password/login",
+    "fresh Realtime mutation event delivery",
+    "full hosted integrity through write cases",
+    "production release sign-off"
+  ]
+}
