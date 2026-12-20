@@ -46,6 +46,7 @@ export function DoctorCard({ doctor }: { doctor: CatalogItem }) {
           className={'favorite-button ' + (favorite ? 'saved' : '')}
           disabled={busy}
           aria-busy={busy}
+          aria-pressed={favorite}
           onClick={() => void toggle()}
           aria-label={favorite ? 'Bỏ lưu bác sĩ' : 'Lưu bác sĩ'}
         >
@@ -122,6 +123,7 @@ export function Doctors() {
         />
         <button
           className={'button secondary ' + (favorite ? 'selected' : '')}
+          aria-pressed={favorite}
           onClick={() => setFavorite(!favorite)}
         >
           <Heart size={16} />
@@ -133,6 +135,7 @@ export function Doctors() {
           <button
             className={specialty === s ? 'active' : ''}
             key={s}
+            aria-pressed={specialty === s}
             onClick={() => setSpecialty(s)}
           >
             {s}

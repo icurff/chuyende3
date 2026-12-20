@@ -453,7 +453,7 @@ const medicineFields: Field[] = [
   { name: 'patientName', label: 'Người sử dụng', required: true },
   { name: 'quantity', label: 'Liều theo đơn đã được kê', required: true },
   { name: 'time', label: 'Giờ nhắc', type: 'time', required: true },
-  { name: 'stock', label: 'Số lượng còn', type: 'number', min: '0' },
+  { name: 'stock', label: 'Số lượng còn', type: 'number', min: '0', step: '1' },
   { name: 'expiry', label: 'Hạn sử dụng', type: 'date' },
   { name: 'instruction', label: 'Hướng dẫn theo đơn', type: 'textarea', required: true },
 ];
@@ -501,6 +501,9 @@ export function Medicines() {
                 ['expiry', 'Hạn dùng'],
               ]}
             />
+            {val(e, 'expiry') && val(e, 'expiry') < today() && (
+              <p className="field-error">Ngày hết hạn đã qua: {val(e, 'expiry')}</p>
+            )}
             <p className="medicine-instruction">{val(e, 'instruction')}</p>
             <div className="inline-actions">
               <button className="button secondary" onClick={() => setEditing(e)}>
@@ -509,7 +512,7 @@ export function Medicines() {
               </button>
               <button
                 className="icon-button danger"
-                aria-label="Xóa thuốc"
+                aria-label={'Xóa thuốc ' + val(e, 'name')}
                 disabled={entries.some((d) => d.kind === 'dose' && val(d, 'medicineId') === e.id)}
                 title={
                   entries.some((d) => d.kind === 'dose' && val(d, 'medicineId') === e.id)
@@ -547,7 +550,9 @@ export function Medicines() {
 export function MedicationLog() {
   const { entries, saveEntry } = usePortal(),
     [date, setDate] = useState(today()),
-    [error, setError] = useState('');
+    [error, setError] = useState(''),
+    [busyIds, setBusyIds] = useState<string[]>([]);
+  const busyRef = useRef(new Set<string>());
   const meds = entries.filter((e) => e.kind === 'medicine'),
     taken = entries.filter(
       (e) =>
@@ -556,6 +561,20 @@ export function MedicationLog() {
         e.data.taken === true &&
         meds.some((m) => m.id === val(e, 'medicineId')),
     );
+  async function toggleDose(medicine: Entry, dose: Entry | undefined, checked: boolean) {
+    if (busyRef.current.has(medicine.id)) return;
+    busyRef.current.add(medicine.id);
+    setBusyIds([...busyRef.current]);
+    setError('');
+    try {
+      await saveEntry('dose', { medicineId: medicine.id, date, taken: !checked }, dose);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Không thể lưu nhật ký sử dụng.');
+    } finally {
+      busyRef.current.delete(medicine.id);
+      setBusyIds([...busyRef.current]);
+    }
+  }
   return (
     <>
       <Heading
@@ -610,14 +629,15 @@ export function MedicationLog() {
               </div>
               <button
                 className={'button ' + (checked ? 'secondary' : '')}
-                onClick={() => {
-                  void saveEntry('dose', { medicineId: m.id, date, taken: !checked }, dose).catch(
-                    (err) => setError(String(err)),
-                  );
-                }}
+                disabled={busyIds.includes(m.id)}
+                onClick={() => void toggleDose(m, dose, checked)}
               >
                 <Check size={16} />
-                {checked ? 'Đã ghi nhận' : 'Ghi nhận đã dùng'}
+                {busyIds.includes(m.id)
+                  ? 'Đang lưu…'
+                  : checked
+                    ? 'Đã ghi nhận'
+                    : 'Ghi nhận đã dùng'}
               </button>
             </article>
           );

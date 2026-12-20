@@ -23,8 +23,17 @@ export function AuthPage({ mode = 'login' }: { mode?: 'login' | 'register' | 'fo
   };
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (busy) return;
     setError('');
     setMessage('');
+    if (mode === 'register' && !name.trim()) {
+      setError('Vui lòng nhập họ và tên.');
+      return;
+    }
+    if (mode === 'register' && !phone.trim()) {
+      setError('Vui lòng nhập số điện thoại.');
+      return;
+    }
     if (!supabase) {
       setError(
         'Nhóm chưa kết nối Supabase. Đăng nhập và gửi email sẽ hoạt động sau khi cấu hình project. Bạn vẫn có thể xem giao diện cục bộ.',
@@ -144,6 +153,7 @@ export function AuthPage({ mode = 'login' }: { mode?: 'login' | 'register' | 'fo
                 Họ và tên
                 <input
                   autoComplete="name"
+                  maxLength={120}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
@@ -153,6 +163,7 @@ export function AuthPage({ mode = 'login' }: { mode?: 'login' | 'register' | 'fo
                 Số điện thoại
                 <input
                   type="tel"
+                  maxLength={40}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   required

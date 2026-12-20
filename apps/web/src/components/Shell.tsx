@@ -204,7 +204,11 @@ export function Shell() {
             />
           </form>
           <div className="top-actions">
-            <Link className="notification-bell" to="/thong-bao" aria-label="Thông báo">
+            <Link
+              className="notification-bell"
+              to="/thong-bao"
+              aria-label={unread > 0 ? 'Thông báo, ' + unread + ' chưa đọc' : 'Thông báo'}
+            >
               <Bell size={20} />
               {unread > 0 && <i aria-hidden="true" />}
             </Link>
