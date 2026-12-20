@@ -1,0 +1,43 @@
+{
+  "mode": "public frontend and Auth preflight; no business writes or emails",
+  "checkedAt": "2026-12-20T08:56:13.190487+00:00",
+  "candidateOrigin": "https://chuyende3.vercel.app",
+  "sourceSha": "753becd10539cf1e9b5343667650c9f2746ea830",
+  "identity": {
+    "origin": "https://chuyende3.vercel.app",
+    "expectedSha": "753becd10539cf1e9b5343667650c9f2746ea830",
+    "checkedAt": "2026-12-20T08:56:12.958Z",
+    "status": "PASS",
+    "httpStatus": 200,
+    "observedSha": "753becd10539cf1e9b5343667650c9f2746ea830",
+    "workingTree": "clean",
+    "reason": "Build metadata matches the selected commit; deployment source and release approval remain separate checks."
+  },
+  "frontendBackend": {
+    "scriptAssetsRead": 1,
+    "expectedProjectRef": "dqtmyvhmziiqctrqgtmg",
+    "observedProjectRefs": [
+      "dqtmyvhmziiqctrqgtmg"
+    ],
+    "projectMatches": true,
+    "configuredPublicKeyPresent": true,
+    "literalSecretKeyPatternFound": false,
+    "limitations": "Literal frontend configuration comparison only; does not read Vercel environment settings or prove absence of all secrets."
+  },
+  "auth": {
+    "settingsHttp": 200,
+    "publicFlags": {
+      "disable_signup": false,
+      "mailer_autoconfirm": false,
+      "phone_autoconfirm": false
+    },
+    "siteUrlAndRedirectAllowlist": "UNAVAILABLE via public settings; management/dashboard source still required",
+    "emailDelivery": "NOT_RUN - no dedicated account/mailbox selected"
+  },
+  "cors": {
+    "preflightHttp": 200,
+    "allowOrigin": "*",
+    "candidateOriginAllowed": true
+  },
+  "mutations": 0
+}

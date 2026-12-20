@@ -480,7 +480,9 @@ try {
     });
   }
   await Promise.all(
-    Object.values(session).map(({ client }) => client.auth.signOut().catch(() => undefined)),
+    Object.values(session).map(({ client }) =>
+      client.auth.signOut({ scope: 'local' }).catch(() => undefined),
+    ),
   );
 }
 

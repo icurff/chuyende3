@@ -1,0 +1,31 @@
+{
+  "mode": "read-only-business-data",
+  "checkedAt": "2026-12-20T08:58:09.507Z",
+  "sourceSha": "753becd10539cf1e9b5343667650c9f2746ea830",
+  "dataChecks": {
+    "scope": "Read separately as patient A/B owners under RLS; actual returned rows, not admin visibility or estimated counts",
+    "rows": 9,
+    "invalidFamilyDates": 0,
+    "invalidDoseDates": 0,
+    "orphanDoses": 0
+  },
+  "storage": {
+    "authorizedExistingQaDownload": "pass",
+    "patientOwnerDownload": "pass",
+    "unrelatedPatientDenied": "pass",
+    "newFilesWritten": 0
+  },
+  "realtime": {
+    "subscription": "SUBSCRIBED",
+    "eventDelivery": "NOT_RETESTED - no business mutation performed"
+  },
+  "qaCalendar": {
+    "todayVietnam": "2026-12-20",
+    "qaRequestsRead": 25,
+    "confirmedToday": 0,
+    "confirmedFuture": 0,
+    "confirmedPast": 4,
+    "note": "Existing QA owners only; no request created, moved, checked in or cancelled. Counts do not certify scenario execution."
+  },
+  "passed": true
+}

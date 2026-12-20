@@ -1,0 +1,79 @@
+{
+  "project": "https://dqtmyvhmziiqctrqgtmg.supabase.co",
+  "mode": "read-only",
+  "availability": "reachable",
+  "checkedAt": "2026-12-20T08:58:49.122Z",
+  "passed": 17,
+  "failed": 0,
+  "results": [
+    {
+      "name": "anon đọc được catalog đã seed",
+      "ok": true
+    },
+    {
+      "name": "anon không đọc được yêu cầu đặt lịch",
+      "ok": true
+    },
+    {
+      "name": "đăng nhập patientA",
+      "ok": true
+    },
+    {
+      "name": "đăng nhập patientB",
+      "ok": true
+    },
+    {
+      "name": "đăng nhập reception",
+      "ok": true
+    },
+    {
+      "name": "đăng nhập doctor",
+      "ok": true
+    },
+    {
+      "name": "đăng nhập admin",
+      "ok": true
+    },
+    {
+      "name": "patient chỉ đọc profile của mình",
+      "ok": true
+    },
+    {
+      "name": "role lấy từ database đúng seed",
+      "ok": true
+    },
+    {
+      "name": "bác sĩ bs-lan đã liên kết đúng tài khoản",
+      "ok": true
+    },
+    {
+      "name": "patient thường không gọi được portal_admin_users",
+      "ok": true
+    },
+    {
+      "name": "tìm yêu cầu sẵn có của patient A",
+      "ok": true
+    },
+    {
+      "name": "patient B không đọc được yêu cầu của patient A",
+      "ok": true
+    },
+    {
+      "name": "lễ tân đọc được yêu cầu",
+      "ok": true
+    },
+    {
+      "name": "bác sĩ được phân công đọc được yêu cầu",
+      "ok": true
+    },
+    {
+      "name": "lễ tân không đọc được phiếu khám/kết quả",
+      "ok": true
+    },
+    {
+      "name": "patient B không đọc được tin nhắn của người khác",
+      "ok": true
+    }
+  ],
+  "redaction": "Details containing QA emails/IDs omitted; stdout raw stays local-only."
+}

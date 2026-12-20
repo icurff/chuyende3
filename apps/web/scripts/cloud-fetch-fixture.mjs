@@ -40,7 +40,13 @@ globalThis.fetch = async (input, init = {}) => {
     const sub = JSON.parse(Buffer.from(auth.split('.')[1], 'base64url')).sub;
     actor = Object.keys(ids).find((k) => ids[k] === sub) || 'anon';
   } catch {}
-  calls.push({ path: url.pathname, method, actor, command: body.command?.type });
+  calls.push({
+    path: url.pathname,
+    method,
+    actor,
+    command: body.command?.type,
+    scope: url.searchParams.get('scope'),
+  });
   const send = (data, status = 200) =>
     new Response(status === 204 ? null : JSON.stringify(data), {
       status,

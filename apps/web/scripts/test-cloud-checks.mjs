@@ -46,7 +46,9 @@ test('default verify only reads business data, even with an existing appointment
       (c) => c.path.includes('portal_command') || c.path.includes('/storage/v1/object/'),
     ),
   );
-  assert.equal(r.calls.filter((c) => c.path === '/auth/v1/logout').length, 5);
+  const logouts = r.calls.filter((c) => c.path === '/auth/v1/logout');
+  assert.equal(logouts.length, 5);
+  assert.ok(logouts.every((call) => call.scope === 'local'));
 });
 test('missing admin session stops dependent checks cleanly', () => {
   const r = run('verify-cloud.mjs', 'admin-missing');
