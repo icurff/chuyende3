@@ -1,0 +1,21 @@
+{
+  "mode": "read-only-business-data",
+  "checkedAt": "2026-12-18T17:16:46.944Z",
+  "dataChecks": {
+    "scope": "Only patient A/B synthetic QA owners; actual returned rows, not estimated counts",
+    "rows": 0,
+    "invalidFamilyDates": 0,
+    "invalidDoseDates": 0,
+    "orphanDoses": 0
+  },
+  "storage": {
+    "authorizedExistingQaDownload": "pass",
+    "unrelatedPatientDenied": "pass",
+    "newFilesWritten": 0
+  },
+  "realtime": {
+    "subscription": "SUBSCRIBED",
+    "eventDelivery": "NOT_RETESTED - no business mutation performed"
+  },
+  "passed": true
+}

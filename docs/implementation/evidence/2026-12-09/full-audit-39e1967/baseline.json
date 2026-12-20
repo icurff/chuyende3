@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "39e1967d3f43e6a33b20297872f0ccb536041abe",
+  "build": {
+    "status": "passed",
+    "warning": "Main JS chunk approximately 672 kB; optimization warning, not a failed build"
+  },
+  "unit": {
+    "passed": 36,
+    "failed": 0,
+    "command": "npm test --prefix apps/web"
+  },
+  "database": {
+    "passed": 63,
+    "failed": 0,
+    "command": "npm run test:db --prefix apps/web",
+    "environment": "Local PGlite isolated clock, not hosted Supabase"
+  },
+  "cloudScripts": {
+    "passed": 12,
+    "failed": 0,
+    "command": "npm run test:cloud-scripts --prefix apps/web",
+    "environment": "Script unit/stub checks, not hosted Supabase"
+  },
+  "e2e": {
+    "command": "npm run test:e2e --prefix apps/web -- --workers=2",
+    "environment": "Local fixture backend; Chromium widths 1440,768,375; fixed clock",
+    "stats": {
+      "startTime": "2026-12-09T04:58:39.728Z",
+      "duration": 189912.61299999998,
+      "expected": 36,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "priorFixRegression": {
+    "report": "../runtime-fix-verification/results.json",
+    "passed": 8,
+    "failed": 0,
+    "environment": "Hosted Supabase, earlier same-day evidence"
+  },
+  "evidenceNote": "Build/unit/SQL/cloud-script results observed from command output in this audit session; E2E stats extracted from Playwright JSON. Counts represent different layers, not one combined acceptance percentage."
+}

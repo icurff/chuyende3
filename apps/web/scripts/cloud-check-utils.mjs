@@ -19,7 +19,9 @@ export function permissionDenied(error) {
 }
 export function bucketState(result) {
   if (result.status === 200) return 'ready';
-  if (/NoSuchBucket|Bucket not found/i.test(result.body)) return 'missing';
+  // This endpoint is queried with a public key. Private buckets may be concealed as not found.
+  if ([400, 404].includes(result.status) && /NoSuchBucket|Bucket not found/i.test(result.body))
+    return 'unknown';
   if ([401, 403].includes(result.status)) return 'unknown';
   return 'error';
 }

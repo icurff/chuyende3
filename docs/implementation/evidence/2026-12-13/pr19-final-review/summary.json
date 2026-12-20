@@ -1,0 +1,80 @@
+{
+  "review": "PR #19 final review",
+  "baseCommit": "fa72a63b3f87742edddd82a165a770b9aa65e1d1",
+  "testedApplicationCommit": "48fcb437fa5d60996dadf1ba6bc43dbfd0569536",
+  "fixes": [
+    {
+      "id": "PR19-FINAL-01",
+      "issue": "An empty lookup after a lost save response could delete an attachment before its delayed transaction committed",
+      "resolution": "Preserve uncertain uploads, allow removal only for explicit transactional rejection, keep per-account session recovery references",
+      "regression": "Delayed commit test failed before fix; now passes with no Storage deletion"
+    },
+    {
+      "id": "PR19-FINAL-02",
+      "issue": "Hosted gateway/network failures were misdiagnosed as missing schema and triggered dependent QA Auth attempts",
+      "resolution": "Report unknown/unavailable schema and fail fast without emitting raw HTML or suggesting reseeding",
+      "regression": "Gateway526, network outage and table404 are distinct test scenarios"
+    }
+  ],
+  "checks": {
+    "format": "passed",
+    "build": {
+      "status": "passed",
+      "warning": "Main JS chunk ~676 kB"
+    },
+    "unit": {
+      "passed": 47,
+      "failed": 0
+    },
+    "sql": {
+      "passed": 115,
+      "failed": 0,
+      "engine": "PGlite; local only"
+    },
+    "cloudScriptTests": {
+      "passed": 17,
+      "failed": 0,
+      "scope": "unit/stub"
+    },
+    "e2e": {
+      "passed": 54,
+      "failed": 0,
+      "stats": {
+        "startTime": "2026-12-13T06:29:49.394Z",
+        "duration": 223189.879,
+        "expected": 54,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "scope": "Chromium local fixture; 1440/768/375"
+    },
+    "hostedReadOnly": {
+      "passed": 17,
+      "failed": 0,
+      "scope": "Real QA Auth/RLS and existing QA data; no business writes"
+    },
+    "storageReadOnly": {
+      "authorizedExistingQaDownload": "pass",
+      "unrelatedPatientDenied": "pass",
+      "newFilesWritten": 0
+    },
+    "realtimeReadOnly": {
+      "subscription": "SUBSCRIBED",
+      "eventDelivery": "NOT_RETESTED - no business mutation performed"
+    }
+  },
+  "hostedIncident": {
+    "initial": "HTTP 526 from Auth/Data API",
+    "retry": "Recovered; Auth/catalog reachable, 17 hosted read-only checks passed",
+    "cause": "Not established; no recovery or migration action performed"
+  },
+  "limits": [
+    "Email delivery/link/password recovery remains unconfirmed",
+    "Real-user research/UAT and 84-AC sign-off remain pending",
+    "No new hosted write/race/cleanup/Realtime-delivery test in this review",
+    "Migration ledger/current live function definitions not re-read; migrations unchanged, prior hosted evidence retained",
+    "Uncertain orphan upload requires later reconciliation/manual review if no save ever commits"
+  ],
+  "mergeScope": "Source-code merge authorized by user; not product UAT/release sign-off"
+}

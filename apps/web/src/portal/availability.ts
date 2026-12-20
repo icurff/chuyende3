@@ -1,5 +1,14 @@
 import { available, type Database } from '../domain/model';
 import { today, val, type CatalogItem } from './types';
+export function doctorAcceptsBookings(catalog: CatalogItem[], doctor: CatalogItem) {
+  return (
+    doctor.kind === 'doctor' &&
+    doctor.data.active !== false &&
+    catalog.some(
+      (c) => c.kind === 'facility' && c.id === val(doctor, 'facilityId') && c.data.active !== false,
+    )
+  );
+}
 export function clinicAvailable(
   db: Database,
   catalog: CatalogItem[],
@@ -8,7 +17,14 @@ export function clinicAvailable(
   time: string,
 ) {
   const doctor = catalog.find((c) => c.kind === 'doctor' && c.id === doctorId);
-  if (!doctor || doctor.data.active === false || date < today()) return false;
+  if (!doctor || !doctorAcceptsBookings(catalog, doctor) || date < today()) return false;
+  const clock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(new Date());
+  if (date === today() && time <= clock) return false;
   const days = val(doctor, 'workingDays', '1,2,3,4,5,6') || '1,2,3,4,5,6';
   const day = new Date(date + 'T12:00:00Z').getUTCDay().toString();
   if (
