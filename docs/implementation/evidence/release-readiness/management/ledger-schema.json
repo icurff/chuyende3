@@ -1,0 +1,149 @@
+{
+  "projectRef": "dqtmyvhmziiqctrqgtmg",
+  "sourceCommit": "50b4623ddaad11c13e834c1f88ead2d8414cc0a2",
+  "projectStatus": "ACTIVE_HEALTHY",
+  "schema": {
+    "observed_at": "2026-12-20 09:12:51.014283+00",
+    "tables": [
+      {
+        "rls": true,
+        "table": "portal_catalog"
+      },
+      {
+        "rls": true,
+        "table": "portal_entries"
+      },
+      {
+        "rls": true,
+        "table": "portal_operations"
+      },
+      {
+        "rls": true,
+        "table": "portal_profiles"
+      },
+      {
+        "rls": true,
+        "table": "portal_requests"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "medical-documents",
+        "public": false,
+        "file_size_limit": 2097152,
+        "allowed_mime_types": [
+          "application/pdf",
+          "image/png",
+          "image/jpeg"
+        ]
+      }
+    ],
+    "realtime": [
+      {
+        "table": "portal_catalog",
+        "publication": "supabase_realtime"
+      },
+      {
+        "table": "portal_entries",
+        "publication": "supabase_realtime"
+      },
+      {
+        "table": "portal_profiles",
+        "publication": "supabase_realtime"
+      },
+      {
+        "table": "portal_requests",
+        "publication": "supabase_realtime"
+      }
+    ]
+  },
+  "ledgerComparison": [
+    {
+      "version": "202612040001",
+      "expected_name": "portal_core",
+      "hosted_name": "portal_core",
+      "matches": true
+    },
+    {
+      "version": "202612040002",
+      "expected_name": "booking_commands",
+      "hosted_name": "booking_commands",
+      "matches": true
+    },
+    {
+      "version": "202612040003",
+      "expected_name": "entities",
+      "hosted_name": "entities",
+      "matches": true
+    },
+    {
+      "version": "202612040004",
+      "expected_name": "storage_realtime",
+      "hosted_name": "storage_realtime",
+      "matches": true
+    },
+    {
+      "version": "202612040005",
+      "expected_name": "admin_users",
+      "hosted_name": "admin_users",
+      "matches": true
+    },
+    {
+      "version": "202612090006",
+      "expected_name": "runtime_integrity",
+      "hosted_name": "runtime_integrity",
+      "matches": true
+    },
+    {
+      "version": "202612090007",
+      "expected_name": "full_audit_fixes",
+      "hosted_name": "full_audit_fixes",
+      "matches": true
+    },
+    {
+      "version": "202612090008",
+      "expected_name": "required_patient_dates",
+      "hosted_name": "required_patient_dates",
+      "matches": true
+    }
+  ],
+  "operationsPrivileges": {
+    "table_name": "portal_operations",
+    "anon_select": false,
+    "authenticated_select": false,
+    "authenticated_insert": false,
+    "policy_count": 0
+  },
+  "helperInspection": [
+    {
+      "name": "portal_can_read_request",
+      "arguments": "request_id text",
+      "securityDefiner": true,
+      "searchPath": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "portal_entry_visible",
+      "arguments": "item portal_entries",
+      "securityDefiner": true,
+      "searchPath": [
+        "search_path=\"\""
+      ]
+    },
+    {
+      "name": "portal_role",
+      "arguments": "",
+      "securityDefiner": true,
+      "searchPath": [
+        "search_path=\"\""
+      ]
+    }
+  ],
+  "limitations": [
+    "Ledger presence/name match does not prove unchanged definitions of every database object.",
+    "No business writes, migrations, permission changes or Auth setting changes performed.",
+    "Site URL and Auth redirect allowlist are not exposed by connected tool capabilities.",
+    "Realtime publication membership/subscription does not prove mutation event delivery."
+  ]
+}
