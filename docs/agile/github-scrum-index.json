@@ -1,0 +1,936 @@
+{
+  "repository": "icurff/chuyende3",
+  "authenticated_user": "nguyenthaison2408",
+  "milestone": {
+    "number": 1,
+    "title": "Sprint hoàn thiện — đề xuất",
+    "url": "https://github.com/icurff/chuyende3/milestone/1",
+    "proposal": true
+  },
+  "project": {
+    "id": "PVT_kwHOCe3n6c4Bvpn7",
+    "url": "https://github.com/users/nguyenthaison2408/projects/2",
+    "owner": "nguyenthaison2408",
+    "status": "CONFIGURED",
+    "private": true,
+    "sharing": "Write granted to the three confirmed repository collaborators",
+    "items_added_this_run": 0,
+    "group_by_status_ui_check": "VERIFIED_API_STATUS",
+    "team_access": {
+      "owner": "nguyenthaison2408",
+      "write": [
+        "icurff",
+        "thuan09523",
+        "il2dottore"
+      ]
+    },
+    "verification": "docs/agile/github-project-verification.json"
+  },
+  "items": [
+    {
+      "task_id": "SPR-01",
+      "issue_number": 20,
+      "url": "https://github.com/icurff/chuyende3/issues/20",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KUdg",
+      "title": "[SPR-01] Review OP-01..03 và Business Goals",
+      "proposed_role": "PO / nhóm xác nhận",
+      "status_at_creation": "Backlog",
+      "assigned": true,
+      "primary_assignee": "thuan09523",
+      "assignees": [
+        "thuan09523"
+      ],
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "task_id": "SPR-02",
+      "issue_number": 21,
+      "url": "https://github.com/icurff/chuyende3/issues/21",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KVAg",
+      "title": "[SPR-02] Xác nhận Team Charter, PO/SM và người nhận việc",
+      "proposed_role": "Cả nhóm",
+      "status_at_creation": "Backlog",
+      "assigned": true,
+      "primary_assignee": "il2dottore",
+      "assignees": [
+        "il2dottore"
+      ],
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "task_id": "SPR-03",
+      "issue_number": 22,
+      "url": "https://github.com/icurff/chuyende3/issues/22",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KVmw",
+      "title": "[SPR-03] Tiếp cận và phỏng vấn người phù hợp",
+      "proposed_role": "Research / chưa chỉ định",
+      "status_at_creation": "Backlog",
+      "assigned": true,
+      "primary_assignee": "thuan09523",
+      "assignees": [
+        "thuan09523"
+      ],
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "task_id": "SPR-04",
+      "issue_number": 23,
+      "url": "https://github.com/icurff/chuyende3/issues/23",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KWTg",
+      "title": "[SPR-04] Chọn môi trường/commit và chuẩn bị dữ liệu UAT",
+      "proposed_role": "QA + TV3",
+      "status_at_creation": "Backlog",
+      "assigned": true,
+      "primary_assignee": "icurff",
+      "assignees": [
+        "icurff"
+      ],
+      "support": [
+        "nguyenthaison2408",
+        "il2dottore"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "task_id": "SPR-05",
+      "issue_number": 24,
+      "url": "https://github.com/icurff/chuyende3/issues/24",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KWzw",
+      "title": "[SPR-05] Thực hiện UAT theo bốn vai trò phù hợp",
+      "proposed_role": "QA + người tham gia thật",
+      "status_at_creation": "Backlog",
+      "assigned": true,
+      "primary_assignee": "il2dottore",
+      "assignees": [
+        "il2dottore"
+      ],
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "task_id": "SPR-06",
+      "issue_number": 25,
+      "url": "https://github.com/icurff/chuyende3/issues/25",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KXTA",
+      "title": "[SPR-06] Kiểm chứng email tài khoản thử",
+      "proposed_role": "QA + TV3",
+      "status_at_creation": "Backlog",
+      "assigned": true,
+      "primary_assignee": "icurff",
+      "assignees": [
+        "icurff"
+      ],
+      "support": [
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "task_id": "SPR-07",
+      "issue_number": 26,
+      "url": "https://github.com/icurff/chuyende3/issues/26",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KX4A",
+      "title": "[SPR-07] Review PR #19 và đối chiếu đủ AC",
+      "proposed_role": "Owner story + QA",
+      "status_at_creation": "Backlog",
+      "assigned": true,
+      "primary_assignee": "il2dottore",
+      "assignees": [
+        "il2dottore"
+      ],
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "task_id": "SPR-08",
+      "issue_number": 27,
+      "url": "https://github.com/icurff/chuyende3/issues/27",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KYoQ",
+      "title": "[SPR-08] Release candidate, smoke URL bàn giao",
+      "proposed_role": "Người quản lý repo + QA",
+      "status_at_creation": "Backlog",
+      "assigned": true,
+      "primary_assignee": "icurff",
+      "assignees": [
+        "icurff"
+      ],
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "task_id": "SPR-09",
+      "issue_number": 28,
+      "url": "https://github.com/icurff/chuyende3/issues/28",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KZNw",
+      "title": "[SPR-09] Đánh giá outcome từ dữ liệu thu được",
+      "proposed_role": "PO + Research",
+      "status_at_creation": "Backlog",
+      "assigned": true,
+      "primary_assignee": "thuan09523",
+      "assignees": [
+        "thuan09523"
+      ],
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "task_id": "SPR-10",
+      "issue_number": 29,
+      "url": "https://github.com/icurff/chuyende3/issues/29",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KZ1Q",
+      "title": "[SPR-10] Mỗi thành viên xác nhận đóng góp",
+      "proposed_role": "9 thành viên",
+      "status_at_creation": "Backlog",
+      "assigned": true,
+      "primary_assignee": "il2dottore",
+      "assignees": [
+        "il2dottore"
+      ],
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "task_id": "SPR-11",
+      "issue_number": 30,
+      "url": "https://github.com/icurff/chuyende3/issues/30",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KaXQ",
+      "title": "[SPR-11] Thử dùng bốn Skills Kit và review đầu ra",
+      "proposed_role": "PO/BA/Dev/QA được phân công",
+      "status_at_creation": "Backlog",
+      "assigned": true,
+      "primary_assignee": "thuan09523",
+      "assignees": [
+        "thuan09523"
+      ],
+      "support": [
+        "il2dottore",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "task_id": "SPR-12",
+      "issue_number": 31,
+      "url": "https://github.com/icurff/chuyende3/issues/31",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9Ka8Q",
+      "title": "[SPR-12] Rehearsal và retrospective thật",
+      "proposed_role": "Cả nhóm",
+      "status_at_creation": "Backlog",
+      "assigned": true,
+      "primary_assignee": "il2dottore",
+      "assignees": [
+        "il2dottore"
+      ],
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "assignment_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    }
+  ],
+  "existing_open_issues_to_reconcile": [
+    7,
+    10,
+    13
+  ],
+  "review_pr": 19,
+  "completed_items": [
+    {
+      "task_id": "DONE-01",
+      "title": "Lập danh mục giả định, ưu tiên và kịch bản phỏng vấn",
+      "workstream": "Research",
+      "completion_scope": "Đã tạo bộ tài liệu chuẩn bị nghiên cứu.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/research-discovery/assumptions.md",
+        "docs/research-discovery/prioritized-assumptions.md",
+        "docs/research-discovery/interview-guide.md"
+      ],
+      "limit": "Chưa phỏng vấn người thật; không đánh dấu giả định đã validated.",
+      "issue_number": 32,
+      "url": "https://github.com/icurff/chuyende3/issues/32",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9Vd4Q",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_ncs",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "thuan09523",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-02",
+      "title": "Soạn Vision, Lean Canvas, proto-personas và Journey",
+      "workstream": "Product",
+      "completion_scope": "Đã mô tả ý tưởng, vai trò và hành trình trong bộ hồ sơ.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/research-discovery/findings/product-vision-v2.md",
+        "docs/research-discovery/findings/lean-canvas-v2.md",
+        "docs/research-discovery/findings/user-personas.md",
+        "docs/research-discovery/findings/customer-journey-map.md"
+      ],
+      "limit": "Personas và giá trị vẫn là giả thuyết, không là dữ liệu người dùng thật.",
+      "issue_number": 33,
+      "url": "https://github.com/icurff/chuyende3/issues/33",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9VgTA",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_nes",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "thuan09523",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-03",
+      "title": "Bổ sung ba cơ hội sản phẩm, mục tiêu và Opportunity Canvas",
+      "workstream": "Product",
+      "completion_scope": "Đã soạn ba vấn đề ứng viên, business goals/outcomes và canvas.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/research-discovery/findings/opportunity-backlog.md",
+        "docs/research-discovery/findings/business-goals-outcomes.md",
+        "docs/research-discovery/findings/opportunity-canvas.md"
+      ],
+      "limit": "Đầu ra tài liệu đã có; việc nhóm review và đo outcome vẫn mở ở SPR-01/SPR-09.",
+      "issue_number": 34,
+      "url": "https://github.com/icurff/chuyende3/issues/34",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9VikQ",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_nf4",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "thuan09523",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-04",
+      "title": "Chuẩn hóa Design System và bản đồ giao diện",
+      "workstream": "Product",
+      "completion_scope": "Đã tạo tài liệu màu/chữ/component/trạng thái, screen map và gallery web.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/design-prototype/DESIGN.md",
+        "docs/implementation/FRONTEND-SCREEN-MAP.md",
+        "docs/implementation/PRODUCT-GALLERY.md"
+      ],
+      "limit": "Không suy thành nghiệm thu mọi chức năng hoặc đã đồng bộ mọi thay đổi React về Stitch.",
+      "issue_number": 35,
+      "url": "https://github.com/icurff/chuyende3/issues/35",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9Vk6A",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_niE",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-05",
+      "title": "Hoàn thành đợt kiểm tra prototype lịch hẹn local",
+      "workstream": "QA",
+      "completion_scope": "Đã ghi báo cáo prototype: 24 flow, 18 state, 27 edge; có bản đóng gói và kiểm tra riêng.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/design-prototype/reviews/COMPLETION-2026-12-01.md",
+        "docs/design-prototype/evidence/2026-12-01/completed/flow-results.json",
+        "docs/design-prototype/evidence/2026-12-01/completed/state-results.json",
+        "docs/design-prototype/evidence/2026-12-01/completed/edge-results.json"
+      ],
+      "limit": "Bằng chứng kỹ thuật prototype lịch hẹn; không là UAT hoặc chứng minh nhu cầu; preview hosted có giới hạn trong report.",
+      "issue_number": 36,
+      "url": "https://github.com/icurff/chuyende3/issues/36",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9VnFQ",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_nkM",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-06",
+      "title": "Soạn PRD, Rules, 28 stories và sổ 84 AC",
+      "workstream": "Product",
+      "completion_scope": "Đã viết bộ yêu cầu có thể truy vết và trích đủ 84 AC vào sổ đối chiếu.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/product-requirements/PRD.md",
+        "docs/product-requirements/BUSINESS-RULES.md",
+        "docs/product-requirements/USER-STORIES.md",
+        "docs/product-requirements/TRACEABILITY.md",
+        "docs/product-requirements/AC-SIGNOFF.csv"
+      ],
+      "limit": "Hoàn tất soạn tài liệu, không ký nghiệm thu 84 AC; SPR-07 vẫn mở.",
+      "issue_number": 37,
+      "url": "https://github.com/icurff/chuyende3/issues/37",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9Vpmg",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_nl0",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-07",
+      "title": "Viết kiến trúc, hợp đồng Supabase và hướng dẫn cấu hình",
+      "workstream": "Backend",
+      "completion_scope": "Đã có kiến trúc FE/BE, bảng/RPC/quyền và hướng dẫn thiết lập.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/implementation/ARCHITECTURE-WEB-SUPABASE.md",
+        "docs/implementation/SUPABASE-CONTRACT.md",
+        "supabase/README.md"
+      ],
+      "limit": "Không xác nhận các câu hỏi review hợp đồng đã được cả nhóm trả lời.",
+      "issue_number": 38,
+      "url": "https://github.com/icurff/chuyende3/issues/38",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9VsCg",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_nng",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "icurff",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-08",
+      "title": "Áp dụng migration hosted đến 008 và ghi nhận preflight",
+      "workstream": "Backend",
+      "completion_scope": "Nguồn baseline xác nhận migration 008 đã áp dụng và ghi ledger; preflight không có ngày sai, không đổi ngày lịch sử.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/implementation/evidence/2026-12-09/round-02-fix-verification/baseline.json",
+        "supabase/migrations/202612090008_required_patient_dates.sql"
+      ],
+      "limit": "Đây là việc kỹ thuật có bằng chứng lịch sử; không thực hiện ghi backend mới trong lần bổ sung bảng.",
+      "issue_number": 39,
+      "url": "https://github.com/icurff/chuyende3/issues/39",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9Vupg",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_npk",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "icurff",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-09",
+      "title": "Chạy và lưu kết quả kiểm thử local cuối đợt sửa",
+      "workstream": "QA",
+      "completion_scope": "Report nguồn ghi 40 unit, 115 SQL/RLS PGlite, 14 script stub và 51 E2E fixture đạt.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/implementation/evidence/2026-12-09/round-02-fix-verification/baseline.json",
+        "docs/implementation/evidence/2026-12-09/round-02-fix-verification/index.html"
+      ],
+      "limit": "Không phải lần chạy mới; local không thay hosted, UAT hoặc phê duyệt release.",
+      "issue_number": 40,
+      "url": "https://github.com/icurff/chuyende3/issues/40",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9VxIg",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_nrI",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-10",
+      "title": "Chạy audit hosted và lưu báo cáo cùng giới hạn email",
+      "workstream": "QA",
+      "completion_scope": "Đợt kiểm tra nguồn đã hoàn tất ghi báo cáo: 22 cloud checks đạt; 285 lượt trang/quyền; 57 pass và 1 partial email.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/implementation/evidence/2026-12-09/round-02-fix-verification/baseline.json",
+        "docs/implementation/evidence/2026-12-09/round-02-fix-verification/results.json",
+        "docs/implementation/evidence/2026-12-09/round-02-fix-verification/regressions.json"
+      ],
+      "limit": "Done là hoàn thành đợt chạy và báo cáo, không khẳng định email trọn luồng hay bản sửa PR #19 đã merge.",
+      "issue_number": 41,
+      "url": "https://github.com/icurff/chuyende3/issues/41",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9Vzbg",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_ns8",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-11",
+      "title": "Tạo bốn Skills Kit và kiểm tra cấu trúc, ví dụ áp dụng",
+      "workstream": "Skills",
+      "completion_scope": "Đã viết bốn SKILL.md, prompt/manifest, usage log và ví dụ agent áp dụng; validation 4/4.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/ai-skills/README.md",
+        "docs/ai-skills/VALIDATION.md",
+        "docs/ai-skills/USAGE-LOG.csv"
+      ],
+      "limit": "Nhóm thực hành/review độc lập vẫn ở SPR-11; không gán sản phẩm agent thành đóng góp cá nhân.",
+      "issue_number": 42,
+      "url": "https://github.com/icurff/chuyende3/issues/42",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9V1lg",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_nuQ",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-12",
+      "title": "Chuẩn bị Charter, Sprint Backlog, DoD và mẫu Scrum",
+      "workstream": "Team",
+      "completion_scope": "Đã có bộ hồ sơ và mẫu để nhóm vận hành Scrum.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/agile/TEAM-CHARTER.md",
+        "docs/agile/SPRINT-PLAN.md",
+        "docs/agile/SPRINT-BACKLOG.csv",
+        "docs/agile/DEFINITION-OF-DONE.md",
+        "docs/agile/CEREMONIES.md"
+      ],
+      "limit": "Không chứng minh đã tổ chức sự kiện Scrum; người/vai trò/capacity/ngày Sprint còn cần xác nhận.",
+      "issue_number": 43,
+      "url": "https://github.com/icurff/chuyende3/issues/43",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9V3vQ",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_nwI",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-13",
+      "title": "Chuẩn bị bộ UAT gồm 12 kịch bản, consent và mẫu ghi chép",
+      "workstream": "QA",
+      "completion_scope": "Đã tạo đủ tài liệu điều phối và ghi kết quả UAT.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/uat/UAT-PLAN.md",
+        "docs/uat/SCENARIOS.csv",
+        "docs/uat/SESSION-TEMPLATE.md",
+        "docs/uat/UAT-RESULTS.md"
+      ],
+      "limit": "Chuẩn bị đã xong; UAT người thật vẫn NOT_RUN và SPR-05 chưa Done.",
+      "issue_number": 44,
+      "url": "https://github.com/icurff/chuyende3/issues/44",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9V7CA",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_nxs",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-14",
+      "title": "Soạn release notes, usage guide và checklist bàn giao",
+      "workstream": "Release",
+      "completion_scope": "Đã có release notes Unreleased, hướng dẫn bốn vai trò, smoke/gate và sổ deployment.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/release/RELEASE-NOTES.md",
+        "docs/release/USER-GUIDE.md",
+        "docs/release/SMOKE-CHECKLIST.md",
+        "docs/release/RELEASE-GATE.md"
+      ],
+      "limit": "Không có tuyên bố đã release production; smoke URL bàn giao và SPR-08 vẫn mở.",
+      "issue_number": 45,
+      "url": "https://github.com/icurff/chuyende3/issues/45",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9V94Q",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_n0I",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "icurff",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-15",
+      "title": "Dựng bộ 16 slide PowerPoint/PDF và kịch bản demo",
+      "workstream": "Release",
+      "completion_scope": "Đã xuất deck chỉnh sửa được/PDF 16 trang, speaker notes và demo script.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/showcase/Healthcare-Portal-Final.pptx",
+        "docs/showcase/Healthcare-Portal-Final.pdf",
+        "docs/showcase/FINAL-PRESENTATION.md",
+        "docs/showcase/DEMO-SCRIPT.md"
+      ],
+      "limit": "Chuẩn bị đầu ra trình bày đã xong; không tự nhận đã rehearsal hoặc báo cáo trước thầy.",
+      "issue_number": 46,
+      "url": "https://github.com/icurff/chuyende3/issues/46",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9WAVw",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_n4A",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "il2dottore",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-16",
+      "title": "Thiết lập bảng GitHub Scrum và quyền bốn tài khoản",
+      "workstream": "Team",
+      "completion_scope": "Đã tạo project private, 16 item ban đầu, views/fields và cấp Write cho ba cộng tác viên bên cạnh chủ project.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/agile/GITHUB-PROJECT.md",
+        "docs/agile/github-project-verification.json"
+      ],
+      "limit": "16 item là snapshot trước lần bổ sung lịch sử này; không là tổng số sau khi backfill.",
+      "issue_number": 47,
+      "url": "https://github.com/icurff/chuyende3/issues/47",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9WC8w",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_n6A",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    },
+    {
+      "task_id": "DONE-17",
+      "title": "Tạo bộ kết quả mô phỏng có nhãn cho nhóm luyện tập",
+      "workstream": "Product",
+      "completion_scope": "Đã soạn bộ lời thoại hư cấu, phân tích, 12 dòng UAT mẫu và kịch bản Scrum có nhãn SIM.",
+      "evidence_commit": "9347809a5a285e50928277159c4e57d72244f8ba",
+      "evidence_paths": [
+        "docs/simulation/README.md",
+        "docs/simulation/SIMULATED-INTERVIEWS.md",
+        "docs/simulation/SIMULATED-UAT.csv",
+        "docs/simulation/SIMULATED-SCRUM.md"
+      ],
+      "limit": "Chỉ hoàn thành việc tạo dữ liệu luyện tập; không dùng SIM làm nghiên cứu, UAT, KPI hoặc biên bản thật.",
+      "issue_number": 48,
+      "url": "https://github.com/icurff/chuyende3/issues/48",
+      "node_id": "I_kwDOV2Jj2c8AAAABn9WFYw",
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_n7Y",
+      "status": "Done",
+      "scope_type": "completed-output-record",
+      "sprint": null,
+      "assignee_at_backfill": null,
+      "current_assignee": "nguyenthaison2408",
+      "assignment_basis": "Current maintenance and re-verification, not asserted historical authorship"
+    }
+  ],
+  "merged_pull_requests": [
+    {
+      "id": "PR_kwDOV2Jj2c8AAAABUVi88Q",
+      "number": 1,
+      "title": "docs(research): complete FE1-01 patient research review",
+      "url": "https://github.com/icurff/chuyende3/pull/1",
+      "state": "MERGED",
+      "mergedAt": "2026-12-06T07:46:41Z",
+      "isDraft": false,
+      "author": {
+        "login": "thuan09523"
+      },
+      "mergeCommit": {
+        "oid": "2a619b4cb2ebc222a4e0adbea35f17c8aa8676b0"
+      },
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_n8E",
+      "status": "Done",
+      "scope_type": "merged-pr-reference",
+      "current_assignee": "thuan09523"
+    },
+    {
+      "id": "PR_kwDOV2Jj2c8AAAABUmYcrw",
+      "number": 2,
+      "title": "feat(clinical-web): giao diện lễ tân, bác sĩ, quản trị (TV2) với mock adapter",
+      "url": "https://github.com/icurff/chuyende3/pull/2",
+      "state": "MERGED",
+      "mergedAt": "2026-12-06T16:37:27Z",
+      "isDraft": false,
+      "author": {
+        "login": "il2dottore"
+      },
+      "mergeCommit": {
+        "oid": "06048c8e95cb21dc2845d0d5e0bf21eaa36da370"
+      },
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_n8s",
+      "status": "Done",
+      "scope_type": "merged-pr-reference",
+      "current_assignee": "il2dottore"
+    },
+    {
+      "id": "PR_kwDOV2Jj2c8AAAABUs6KdQ",
+      "number": 3,
+      "title": "feat: add Supabase contract and deployment documentation for Healthca…",
+      "url": "https://github.com/icurff/chuyende3/pull/3",
+      "state": "MERGED",
+      "mergedAt": "2026-12-07T04:02:20Z",
+      "isDraft": false,
+      "author": {
+        "login": "icurff"
+      },
+      "mergeCommit": {
+        "oid": "5bdf9fc6fbf830b2614b56cb769381904990745e"
+      },
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_n-Q",
+      "status": "Done",
+      "scope_type": "merged-pr-reference",
+      "current_assignee": "icurff"
+    },
+    {
+      "id": "PR_kwDOV2Jj2c8AAAABUtRKJA",
+      "number": 17,
+      "title": "docs(fe1-12): clarify patient help and handoff limits",
+      "url": "https://github.com/icurff/chuyende3/pull/17",
+      "state": "MERGED",
+      "mergedAt": "2026-12-07T04:57:00Z",
+      "isDraft": false,
+      "author": {
+        "login": "thuan09523"
+      },
+      "mergeCommit": {
+        "oid": "0af78dfb30120cc8d3eedb837464e3a5e859130c"
+      },
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_n_U",
+      "status": "Done",
+      "scope_type": "merged-pr-reference",
+      "current_assignee": "thuan09523"
+    },
+    {
+      "id": "PR_kwDOV2Jj2c8AAAABUt1CKA",
+      "number": 18,
+      "title": "ci: add web checks",
+      "url": "https://github.com/icurff/chuyende3/pull/18",
+      "state": "MERGED",
+      "mergedAt": "2026-12-07T05:14:19Z",
+      "isDraft": false,
+      "author": {
+        "login": "icurff"
+      },
+      "mergeCommit": {
+        "oid": "8963b531a25ca4456b01efce37745ad59047d08b"
+      },
+      "project_item_id": "PVTI_lAHOCe3n6c4Bvpn7zhQ_oAc",
+      "status": "Done",
+      "scope_type": "merged-pr-reference",
+      "current_assignee": "icurff"
+    }
+  ],
+  "backlog_assignments": [
+    {
+      "issue_number": 20,
+      "primary_assignee": "thuan09523",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 21,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 22,
+      "primary_assignee": "thuan09523",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        20
+      ]
+    },
+    {
+      "issue_number": 23,
+      "primary_assignee": "icurff",
+      "support": [
+        "nguyenthaison2408",
+        "il2dottore"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 24,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        22,
+        23
+      ]
+    },
+    {
+      "issue_number": 25,
+      "primary_assignee": "icurff",
+      "support": [
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        23
+      ]
+    },
+    {
+      "issue_number": 26,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        23
+      ]
+    },
+    {
+      "issue_number": 27,
+      "primary_assignee": "icurff",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        24,
+        25,
+        26,
+        7,
+        10,
+        13
+      ]
+    },
+    {
+      "issue_number": 28,
+      "primary_assignee": "thuan09523",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        22,
+        24
+      ]
+    },
+    {
+      "issue_number": 29,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 30,
+      "primary_assignee": "thuan09523",
+      "support": [
+        "il2dottore",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 31,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        21,
+        23,
+        26
+      ]
+    },
+    {
+      "issue_number": 7,
+      "primary_assignee": "icurff",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 10,
+      "primary_assignee": "icurff",
+      "support": [
+        "thuan09523",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    },
+    {
+      "issue_number": 13,
+      "primary_assignee": "icurff",
+      "support": [
+        "thuan09523",
+        "nguyenthaison2408"
+      ],
+      "depends_on": []
+    }
+  ],
+  "review_pr_assignees": [
+    "nguyenthaison2408"
+  ],
+  "assignment_source": "docs/agile/assignments.json"
+}

@@ -36,9 +36,9 @@ Tổng 69 ca kiểm tra hành vi/trạng thái/bàn phím trong ba nhóm đầu.
 
 ## Mở demo cho nhóm
 
-Mở [Mo-Demo.cmd](../../../prototype/Mo-Demo.cmd) trong thư mục `prototype`, hoặc làm theo [hướng dẫn](../../../prototype/README.md). Chương trình mở Opera GX tại địa chỉ localhost và phục vụ các trang cùng origin để giữ trạng thái mô phỏng.
+Mở [Mo-Demo.cmd](../prototype/Mo-Demo.cmd) trong thư mục `prototype`, hoặc làm theo [hướng dẫn](../prototype/README.md). Chương trình mở Opera GX tại địa chỉ localhost và phục vụ các trang cùng origin để giữ trạng thái mô phỏng.
 
-Bản HTML được sao chép nguyên nội dung từ ZIP, chỉ đặt lại thư mục đúng đường dẫn đã khai báo; [route-manifest.json](../../../prototype/route-manifest.json) ghi nguồn từng trang. Có trang bắt đầu để vào desktop/mobile/state sheet và đặt lại dữ liệu mô phỏng. Không dùng bản HTML cũ trong `assets` để trình diễn luồng mới.
+Bản HTML được sao chép nguyên nội dung từ ZIP, chỉ đặt lại thư mục đúng đường dẫn đã khai báo; [route-manifest.json](../prototype/route-manifest.json) ghi nguồn từng trang. Có trang bắt đầu để vào desktop/mobile/state sheet và đặt lại dữ liệu mô phỏng. Không dùng bản HTML cũ trong `assets` để trình diễn luồng mới.
 
 Trước buổi trình bày: đặt lại dữ liệu demo, thử một lượt desktop và một lượt mobile. Trình bày cả nhánh đồng ý lẫn từ chối đổi giờ; không mô tả gửi yêu cầu là đã đặt lịch thành công.
 

@@ -252,9 +252,32 @@ export async function uploadLabFile(ownerId: string, file: File, onProgress: (p:
 export async function removeLabFile(filePath: string) {
   if (!filePath) return;
   if (supabase && !filePath.startsWith('mock://')) {
-    await supabase.storage.from('medical-documents').remove([filePath]);
+    const result = await supabase.storage.from('medical-documents').remove([filePath]);
+    if (result.error) throw Error(result.error.message);
   }
   // MOCK: dữ liệu nằm trong JSON cục bộ nên không có gì để dọn.
+}
+
+/** Resolve an uncertain save before deleting a possibly linked attachment. */
+export async function reconcileLabUpload(
+  filePath: string,
+  options: { rejected?: boolean } = {},
+): Promise<'linked' | 'removed' | 'pending'> {
+  if (supabase && !filePath.startsWith('mock://')) {
+    const result = await supabase
+      .from('portal_entries')
+      .select('id')
+      .eq('kind', 'lab')
+      .eq('data->>filePath', filePath)
+      .limit(1);
+    if (result.error) throw Error(result.error.message);
+    if (result.data?.length) return 'linked';
+    // An empty read can precede a delayed commit. Only a definite RPC rollback
+    // permits cleanup; timeouts, parse failures and missing responses do not.
+    if (!options.rejected) return 'pending';
+  }
+  await removeLabFile(filePath);
+  return 'removed';
 }
 
 /** Cloud: signed URL 60 giây. Mock: data URL đã lưu cục bộ. */

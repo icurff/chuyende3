@@ -1,0 +1,173 @@
+{
+  "sourceCommit": "7b6c9493b5ac6c7b8c1ba7c74610cc2922d34d43",
+  "format": "passed",
+  "build": "passed",
+  "buildWarning": "Main JS chunk ~674 kB; not build failure",
+  "unit": {
+    "passed": 40,
+    "failed": 0
+  },
+  "sql": {
+    "passed": 115,
+    "failed": 0,
+    "engine": "PGlite PostgreSQL",
+    "scope": "SQL migrations and policies locally; not hosted Supabase Auth/Realtime"
+  },
+  "cloudScriptTests": {
+    "passed": 14,
+    "failed": 0,
+    "environment": "Stub/unit"
+  },
+  "e2e": {
+    "stats": {
+      "startTime": "2026-12-09T06:32:52.756Z",
+      "duration": 241933.084,
+      "expected": 51,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "environment": "Local fixtures, 1440/768/375 px; full final run"
+  },
+  "hostedCloud": {
+    "project": "https://dqtmyvhmziiqctrqgtmg.supabase.co",
+    "mode": "write",
+    "checkedAt": "2026-12-09T06:29:46.413Z",
+    "passed": 22,
+    "failed": 0,
+    "results": [
+      {
+        "name": "anon đọc được catalog đã seed",
+        "ok": true,
+        "detail": "5 dòng"
+      },
+      {
+        "name": "anon không đọc được yêu cầu đặt lịch",
+        "ok": true,
+        "detail": "bị chặn (permission denied for table portal_requests)"
+      },
+      {
+        "name": "đăng nhập patientA",
+        "ok": true,
+        "detail": "qa.patient.a@example.com"
+      },
+      {
+        "name": "đăng nhập patientB",
+        "ok": true,
+        "detail": "qa.patient.b@example.com"
+      },
+      {
+        "name": "đăng nhập reception",
+        "ok": true,
+        "detail": "qa.reception@example.com"
+      },
+      {
+        "name": "đăng nhập doctor",
+        "ok": true,
+        "detail": "qa.doctor@example.com"
+      },
+      {
+        "name": "đăng nhập admin",
+        "ok": true,
+        "detail": "qa.admin@example.com"
+      },
+      {
+        "name": "patient chỉ đọc profile của mình",
+        "ok": true,
+        "detail": "1 profile"
+      },
+      {
+        "name": "role lấy từ database đúng seed",
+        "ok": true,
+        "detail": "patient/reception/doctor/admin"
+      },
+      {
+        "name": "bác sĩ bs-lan đã liên kết đúng tài khoản",
+        "ok": true,
+        "detail": "bs-lan → doctor"
+      },
+      {
+        "name": "patient thường không gọi được portal_admin_users",
+        "ok": true,
+        "detail": "bị chặn"
+      },
+      {
+        "name": "patient A tạo yêu cầu đặt lịch",
+        "ok": true,
+        "detail": "YC-E5E0183E20E5 · 2026-12-10 08:00"
+      },
+      {
+        "name": "patient B không đọc được yêu cầu của patient A",
+        "ok": true,
+        "detail": "không thấy"
+      },
+      {
+        "name": "lễ tân đọc được yêu cầu",
+        "ok": true,
+        "detail": "thấy"
+      },
+      {
+        "name": "bác sĩ được phân công đọc được yêu cầu",
+        "ok": true,
+        "detail": "thấy"
+      },
+      {
+        "name": "patient B không hủy được yêu cầu của patient A",
+        "ok": true,
+        "detail": "bị chặn (Request not found or not authorized)"
+      },
+      {
+        "name": "lễ tân không đọc được phiếu khám/kết quả",
+        "ok": true,
+        "detail": "0 dòng"
+      },
+      {
+        "name": "patient B không đọc được tin nhắn của người khác",
+        "ok": true,
+        "detail": "0 dòng"
+      },
+      {
+        "name": "patient không upload được tệp y tế",
+        "ok": true,
+        "detail": "bị chặn (new row violates row-level security policy)"
+      },
+      {
+        "name": "lễ tân không upload được tệp y tế",
+        "ok": true,
+        "detail": "bị chặn (new row violates row-level security policy)"
+      },
+      {
+        "name": "doctor upload tệp y tế, tạo signed URL và dọn tệp",
+        "ok": true,
+        "detail": "signed URL OK, patient B bị chặn, đã dọn tệp"
+      },
+      {
+        "name": "cleanup QA appointment",
+        "ok": true,
+        "detail": "YC-E5E0183E20E5 cancelled; retained in audit history"
+      }
+    ]
+  },
+  "hostedAudit": {
+    "cases": 58,
+    "caseStatuses": {
+      "pass": 57,
+      "partial": 1
+    },
+    "pageChecks": 285,
+    "pageStatuses": {
+      "pass": 285
+    },
+    "pageErrors": 0,
+    "routePatterns": 53
+  },
+  "migration": {
+    "version": "202612090008",
+    "name": "required_patient_dates",
+    "applied": true,
+    "ledgerRecorded": true,
+    "preflightInvalidFamilyDates": 0,
+    "preflightInvalidDoseDates": 0,
+    "historicalDatesModified": false
+  }
+}

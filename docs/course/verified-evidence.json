@@ -1,0 +1,33 @@
+{
+  "capturedOn": "2026-12-13",
+  "pr": {
+    "number": 19,
+    "url": "https://github.com/icurff/chuyende3/pull/19",
+    "state": "open",
+    "merged": false,
+    "head": "a9ebd509fe7f67bc25e32d021d10daf418d90ae3",
+    "branch": "docs/team-follow-up-3160836"
+  },
+  "main": {
+    "sha": "fa72a63b3f87742edddd82a165a770b9aa65e1d1",
+    "summary": "feat: enhance Supabase configuration support for Vercel and update related documentation"
+  },
+  "checks": [
+    {
+      "name": "Vercel Preview Comments",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Web checks",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "statuses": [
+    {
+      "context": "Vercel",
+      "state": "success"
+    }
+  ]
+}

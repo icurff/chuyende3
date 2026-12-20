@@ -1,0 +1,954 @@
+{
+  "repository": "icurff/chuyende3",
+  "requested_by": "nguyenthaison2408",
+  "qa_owner": "nguyenthaison2408",
+  "backlog": [
+    {
+      "issue_number": 20,
+      "primary_assignee": "thuan09523",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [],
+      "steps": [
+        "Đối chiếu OP-01..03 với Problem Statement, A01/A04 và phạm vi sản phẩm.",
+        "Đề xuất ưu tiên định tính, giữ cả phản chứng và câu hỏi cần kiểm chứng.",
+        "Tổng hợp ý kiến nhóm, ghi quyết định thật và người xác nhận."
+      ],
+      "output": "Opportunity Backlog, Business Goals và Decision Log khớp nhau.",
+      "done_gate": "Có ý kiến/decision có nguồn; không suy nhu cầu từ số màn/test.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 21,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [],
+      "steps": [
+        "Điều phối nhóm xác nhận PO/SM, trách nhiệm và cách review.",
+        "Chốt Sprint Goal, ngày/capacity và cách nhận task khi nhóm thống nhất.",
+        "Cập nhật Charter, Sprint Plan và issue; không gắn lịch quá khứ."
+      ],
+      "output": "Team Charter và kế hoạch Sprint có xác nhận thật.",
+      "done_gate": "Assignee là người điều phối việc này, không tự trở thành Scrum Master/PO.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 22,
+      "primary_assignee": "thuan09523",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        20
+      ],
+      "steps": [
+        "Tìm người phù hợp, xin đồng ý và đặt lịch phỏng vấn; nhóm tự liên hệ.",
+        "Dùng câu hỏi hành vi, ghi sự việc thực và phản chứng theo mã ẩn danh.",
+        "Cập nhật evidence register; chưa tiếp cận được thì ghi blocker."
+      ],
+      "output": "Bản tổng hợp nguồn thật đã loại nhận diện, liên kết A01/A04.",
+      "done_gate": "Không dùng SIM hoặc bạn học nhập vai như người dùng thực.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 23,
+      "primary_assignee": "icurff",
+      "support": [
+        "nguyenthaison2408",
+        "il2dottore"
+      ],
+      "depends_on": [],
+      "steps": [
+        "Chọn SHA/URL dùng cho UAT, phân biệt preview và production.",
+        "Đối chiếu ledger 001–008, role QA, doctor UID, catalog và Storage/Realtime.",
+        "Chuẩn bị dữ liệu giả được phép và cách cleanup; không đưa secrets lên Git."
+      ],
+      "output": "Phiếu môi trường gồm SHA/URL/migration/tài khoản vai trò/dữ liệu QA.",
+      "done_gate": "QA kiểm tra môi trường dùng được; không tự đổi backend live chỉ từ việc nhận issue.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 24,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        22,
+        23
+      ],
+      "steps": [
+        "Điều phối các phiên UAT theo vai trò; thuan09523 hỗ trợ phía patient.",
+        "Người tham gia tự làm tác vụ, ghi actual/trợ giúp/defect và phần chưa thử.",
+        "Gửi QA review kết quả, tách diễn tập nội bộ với UAT mục tiêu."
+      ],
+      "output": "Session/result có mã, SHA/URL, evidence và quyết định.",
+      "done_gate": "Chỉ ghi kết quả thật; thiếu người tham gia hoặc môi trường thì chưa đóng.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 25,
+      "primary_assignee": "icurff",
+      "support": [
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        23
+      ],
+      "steps": [
+        "Kiểm tra Auth site URL/redirect và cấu hình email hiện hành.",
+        "Phối hợp QA dùng tài khoản thử và hộp thư được phép để kiểm tra thư/link/đổi mật khẩu/login.",
+        "Ghi actual hoặc blocker; nếu cần sửa, tạo thay đổi nhỏ và retest."
+      ],
+      "output": "Bằng chứng recovery trọn luồng hoặc blocker cụ thể, không có secrets.",
+      "done_gate": "HTTP 200 không đủ; không thay mật khẩu tài khoản cá nhân đang dùng.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 26,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        23
+      ],
+      "steps": [
+        "Review độc lập PR #19: UI/shared/chuyên môn; thuan09523 rà AC patient, icurff rà BE.",
+        "Đối chiếu từng AC với case/evidence; ghi phần chưa thử và không ký hàng loạt.",
+        "Tổng hợp nhận xét và yêu cầu sửa; QA tái kiểm thử, người có quyền quyết định merge."
+      ],
+      "output": "Review PR và sổ 84 AC có evidence/decision tương ứng.",
+      "done_gate": "Có thể bắt đầu review trước UAT; các AC còn thiếu email/UAT phải ghi thiếu, không tự merge.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 27,
+      "primary_assignee": "icurff",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        24,
+        25,
+        26,
+        7,
+        10,
+        13
+      ],
+      "steps": [
+        "Đề xuất RC/URL/SHA và đối chiếu release gate với reviewer.",
+        "Sau quyết định được phép mới triển khai; kiểm tra deep link/Auth/role/Storage/Realtime trên URL bàn giao.",
+        "Phối hợp QA chạy smoke, cập nhật release notes/deployment register và rollback."
+      ],
+      "output": "Bản bàn giao xác định, smoke actual và quyết định release.",
+      "done_gate": "Nhận issue không tự cấp phép merge/deploy; preview xanh không là production đã nghiệm thu.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 28,
+      "primary_assignee": "thuan09523",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        22,
+        24
+      ],
+      "steps": [
+        "Tổng hợp nguồn nghiên cứu/UAT theo BG-01..04 và các giả định.",
+        "Phân biệt output/outcome, ghi cả phản chứng và giới hạn lấy mẫu.",
+        "Cập nhật Value Assessment, đề xuất điều chỉnh có căn cứ."
+      ],
+      "output": "Đánh giá giá trị có nguồn và kết luận đúng phạm vi.",
+      "done_gate": "Không tạo KPI, tỷ lệ hoặc hiệu quả vận hành từ dữ liệu mô phỏng/test kỹ thuật.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 29,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [],
+      "steps": [
+        "Thu tự xác nhận đóng góp và link PR/artifact của từng thành viên trong phạm vi nhóm xác nhận.",
+        "Phân biệt tác giả Git, người review, người bảo trì và phần agent hỗ trợ.",
+        "Cập nhật contribution register, để trống phần chưa có nguồn."
+      ],
+      "output": "Bảng đóng góp có evidence và xác nhận của chính người liên quan.",
+      "done_gate": "Điều phối thu thông tin, không ký thay hoặc biến assignee Done thành tác giả quá khứ.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 30,
+      "primary_assignee": "thuan09523",
+      "support": [
+        "il2dottore",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [],
+      "steps": [
+        "thuan09523 thử quy trình PO; il2dottore thử BA; icurff thử Developer; người phụ trách QA thử QA.",
+        "Mỗi người lưu input, prompt/skill, output, lỗi phát hiện và giới hạn thật.",
+        "Tổng hợp usage log, đề xuất sửa kit và kiểm tra lại thay đổi."
+      ],
+      "output": "Bốn lượt thực hành do thành viên xác nhận và review đầu ra.",
+      "done_gate": "Ví dụ agent đã có không thay việc nhóm thực hành; thử skill không tự bổ nhiệm vai trò PO/SM.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 31,
+      "primary_assignee": "il2dottore",
+      "support": [
+        "thuan09523",
+        "icurff",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [
+        21,
+        23,
+        26
+      ],
+      "steps": [
+        "Điều phối tổng duyệt: thuan09523 patient/research, il2dottore staff/UI, icurff BE, người phụ trách QA trình bày test/giới hạn.",
+        "Chạy theo SHA/URL và lịch cơ sở hợp lệ; chuẩn bị bằng chứng ghi sẵn có nhãn nếu không tiếp đón được hôm nay.",
+        "Tổ chức retrospective thật, ghi người/ngày/nhận xét/action và người tự nhận."
+      ],
+      "output": "Rehearsal log, lỗi cần sửa và biên bản retro thực.",
+      "done_gate": "Có thể diễn tập preview có nhãn; không dùng kịch bản SIM làm biên bản đã họp.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 7,
+      "primary_assignee": "icurff",
+      "support": [
+        "il2dottore",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [],
+      "steps": [
+        "Đối chiếu issue cũ với bản sửa và report PR #19 trước khi viết lại code.",
+        "Kiểm tra active facility, giờ đã qua theo Việt Nam và positive control hợp lệ qua RPC.",
+        "Nếu còn gap thì tạo migration mới/test; nếu đã giải quyết, dẫn evidence và chờ quyết định đóng."
+      ],
+      "output": "Liên kết source/test/actual cho portal_available và quyết định issue.",
+      "done_gate": "Không sửa migration 006–008 đã áp dụng hoặc đóng từ việc chỉ thấy code tương tự.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 10,
+      "primary_assignee": "icurff",
+      "support": [
+        "thuan09523",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [],
+      "steps": [
+        "Đối chiếu quy tắc một self profile với migration/report hiện có.",
+        "Kiểm tra tạo trùng và cập nhật hợp lệ, owner khác không tác động được.",
+        "Ghi ca thực, source và đề nghị đóng hoặc sửa gap bằng migration mới."
+      ],
+      "output": "Bằng chứng constraint/RPC/ownership cho self profile.",
+      "done_gate": "Kiểm chứng dữ liệu QA đúng quyền; không xóa dữ liệu lịch sử để làm báo cáo đẹp.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    },
+    {
+      "issue_number": 13,
+      "primary_assignee": "icurff",
+      "support": [
+        "thuan09523",
+        "nguyenthaison2408"
+      ],
+      "depends_on": [],
+      "steps": [
+        "Đối chiếu ràng buộc thuốc/dose với bản sửa PR #19 và migrations đã áp dụng.",
+        "Rà xóa thuốc có dose, unique thuốc/ngày, ngày chuẩn và quyền owner.",
+        "Ghi test/actual/cleanup, yêu cầu sửa nếu còn lỗi và review quyết định đóng."
+      ],
+      "output": "Bằng chứng tích hợp medicine/dose và trạng thái giải quyết issue.",
+      "done_gate": "Phân biệt SQL local với hosted; không đổi ngày lịch sử hoặc sinh chỉ định y khoa.",
+      "assignment_type": "current backlog responsibility",
+      "acceptance_status": "Đã phân công theo yêu cầu; chưa xác nhận bắt đầu hoặc cam kết Sprint"
+    }
+  ],
+  "completed_artifact_maintainers": {
+    "DONE-01": "thuan09523",
+    "DONE-02": "thuan09523",
+    "DONE-03": "thuan09523",
+    "DONE-04": "il2dottore",
+    "DONE-05": "il2dottore",
+    "DONE-06": "il2dottore",
+    "DONE-07": "icurff",
+    "DONE-08": "icurff",
+    "DONE-09": "nguyenthaison2408",
+    "DONE-10": "nguyenthaison2408",
+    "DONE-11": "nguyenthaison2408",
+    "DONE-12": "il2dottore",
+    "DONE-13": "nguyenthaison2408",
+    "DONE-14": "icurff",
+    "DONE-15": "il2dottore",
+    "DONE-16": "nguyenthaison2408",
+    "DONE-17": "nguyenthaison2408"
+  },
+  "merged_pr_assignee_rule": "Assign verified PR author; preserves historical author metadata",
+  "historical_credit_policy": "Current assignee is responsible for maintenance/review now, not asserted historical authorship",
+  "assignment_receipt": [
+    {
+      "issue_or_pr_number": 20,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KUdg",
+      "primary_assignee": "thuan09523",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 21,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KVAg",
+      "primary_assignee": "il2dottore",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 22,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KVmw",
+      "primary_assignee": "thuan09523",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 23,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KWTg",
+      "primary_assignee": "icurff",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 24,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KWzw",
+      "primary_assignee": "il2dottore",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 25,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KXTA",
+      "primary_assignee": "icurff",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 26,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KX4A",
+      "primary_assignee": "il2dottore",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 27,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KYoQ",
+      "primary_assignee": "icurff",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 28,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KZNw",
+      "primary_assignee": "thuan09523",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 29,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KZ1Q",
+      "primary_assignee": "il2dottore",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 30,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9KaXQ",
+      "primary_assignee": "thuan09523",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 31,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9Ka8Q",
+      "primary_assignee": "il2dottore",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 7,
+      "node_id": "I_kwDOV2Jj2c8AAAABl5BUyQ",
+      "primary_assignee": "icurff",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 10,
+      "node_id": "I_kwDOV2Jj2c8AAAABl5DoIQ",
+      "primary_assignee": "icurff",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 13,
+      "node_id": "I_kwDOV2Jj2c8AAAABl5HB0g",
+      "primary_assignee": "icurff",
+      "assignment_type": "backlog_primary",
+      "status_before": "Backlog"
+    },
+    {
+      "issue_or_pr_number": 19,
+      "node_id": "PR_kwDOV2Jj2c8AAAABVTs3WQ",
+      "primary_assignee": "nguyenthaison2408",
+      "assignment_type": "qa_fix_pr_owner",
+      "status_before": "In review"
+    },
+    {
+      "issue_or_pr_number": 32,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9Vd4Q",
+      "primary_assignee": "thuan09523",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 33,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9VgTA",
+      "primary_assignee": "thuan09523",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 34,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9VikQ",
+      "primary_assignee": "thuan09523",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 35,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9Vk6A",
+      "primary_assignee": "il2dottore",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 36,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9VnFQ",
+      "primary_assignee": "il2dottore",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 37,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9Vpmg",
+      "primary_assignee": "il2dottore",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 38,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9VsCg",
+      "primary_assignee": "icurff",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 39,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9Vupg",
+      "primary_assignee": "icurff",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 40,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9VxIg",
+      "primary_assignee": "nguyenthaison2408",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 41,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9Vzbg",
+      "primary_assignee": "nguyenthaison2408",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 42,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9V1lg",
+      "primary_assignee": "nguyenthaison2408",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 43,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9V3vQ",
+      "primary_assignee": "il2dottore",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 44,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9V7CA",
+      "primary_assignee": "nguyenthaison2408",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 45,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9V94Q",
+      "primary_assignee": "icurff",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 46,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9WAVw",
+      "primary_assignee": "il2dottore",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 47,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9WC8w",
+      "primary_assignee": "nguyenthaison2408",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 48,
+      "node_id": "I_kwDOV2Jj2c8AAAABn9WFYw",
+      "primary_assignee": "nguyenthaison2408",
+      "assignment_type": "current_artifact_maintainer",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 1,
+      "node_id": "PR_kwDOV2Jj2c8AAAABUVi88Q",
+      "primary_assignee": "thuan09523",
+      "assignment_type": "verified_pr_author",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 2,
+      "node_id": "PR_kwDOV2Jj2c8AAAABUmYcrw",
+      "primary_assignee": "il2dottore",
+      "assignment_type": "verified_pr_author",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 3,
+      "node_id": "PR_kwDOV2Jj2c8AAAABUs6KdQ",
+      "primary_assignee": "icurff",
+      "assignment_type": "verified_pr_author",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 17,
+      "node_id": "PR_kwDOV2Jj2c8AAAABUtRKJA",
+      "primary_assignee": "thuan09523",
+      "assignment_type": "verified_pr_author",
+      "status_before": "Done"
+    },
+    {
+      "issue_or_pr_number": 18,
+      "node_id": "PR_kwDOV2Jj2c8AAAABUt1CKA",
+      "primary_assignee": "icurff",
+      "assignment_type": "verified_pr_author",
+      "status_before": "Done"
+    }
+  ],
+  "verification": {
+    "source": "GitHub GraphQL readback",
+    "verified_items": 38,
+    "unassigned_items": 0,
+    "backlog_primary_counts": {
+      "thuan09523": 4,
+      "il2dottore": 5,
+      "icurff": 6
+    },
+    "status_counts": {
+      "Backlog": 15,
+      "In review": 1,
+      "Done": 22
+    },
+    "states_unchanged": true,
+    "snapshot": [
+      {
+        "number": 20,
+        "title": "[SPR-01] Review OP-01..03 và Business Goals",
+        "assignees": [
+          "thuan09523"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 21,
+        "title": "[SPR-02] Xác nhận Team Charter, PO/SM và người nhận việc",
+        "assignees": [
+          "il2dottore"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 22,
+        "title": "[SPR-03] Tiếp cận và phỏng vấn người phù hợp",
+        "assignees": [
+          "thuan09523"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 23,
+        "title": "[SPR-04] Chọn môi trường/commit và chuẩn bị dữ liệu UAT",
+        "assignees": [
+          "icurff"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 24,
+        "title": "[SPR-05] Thực hiện UAT theo bốn vai trò phù hợp",
+        "assignees": [
+          "il2dottore"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 25,
+        "title": "[SPR-06] Kiểm chứng email tài khoản thử",
+        "assignees": [
+          "icurff"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 26,
+        "title": "[SPR-07] Review PR #19 và đối chiếu đủ AC",
+        "assignees": [
+          "il2dottore"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 27,
+        "title": "[SPR-08] Release candidate, smoke URL bàn giao",
+        "assignees": [
+          "icurff"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 28,
+        "title": "[SPR-09] Đánh giá outcome từ dữ liệu thu được",
+        "assignees": [
+          "thuan09523"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 29,
+        "title": "[SPR-10] Mỗi thành viên xác nhận đóng góp",
+        "assignees": [
+          "il2dottore"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 30,
+        "title": "[SPR-11] Thử dùng bốn Skills Kit và review đầu ra",
+        "assignees": [
+          "thuan09523"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 31,
+        "title": "[SPR-12] Rehearsal và retrospective thật",
+        "assignees": [
+          "il2dottore"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 7,
+        "title": "BE follow-up: enforce active facility and same-day time rules in portal_available",
+        "assignees": [
+          "icurff"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 10,
+        "title": "BE follow-up: enforce one self family profile per patient",
+        "assignees": [
+          "icurff"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 13,
+        "title": "BE follow-up: enforce medicine and daily dose integrity in RPC",
+        "assignees": [
+          "icurff"
+        ],
+        "status": "Backlog",
+        "state": "OPEN"
+      },
+      {
+        "number": 19,
+        "title": "fix: resolve portal audit findings and complete course handover",
+        "assignees": [
+          "nguyenthaison2408"
+        ],
+        "status": "In review",
+        "state": "OPEN"
+      },
+      {
+        "number": 32,
+        "title": "[DONE-01] Lập danh mục giả định, ưu tiên và kịch bản phỏng vấn",
+        "assignees": [
+          "thuan09523"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 33,
+        "title": "[DONE-02] Soạn Vision, Lean Canvas, proto-personas và Journey",
+        "assignees": [
+          "thuan09523"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 34,
+        "title": "[DONE-03] Bổ sung ba cơ hội sản phẩm, mục tiêu và Opportunity Canvas",
+        "assignees": [
+          "thuan09523"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 35,
+        "title": "[DONE-04] Chuẩn hóa Design System và bản đồ giao diện",
+        "assignees": [
+          "il2dottore"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 36,
+        "title": "[DONE-05] Hoàn thành đợt kiểm tra prototype lịch hẹn local",
+        "assignees": [
+          "il2dottore"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 37,
+        "title": "[DONE-06] Soạn PRD, Rules, 28 stories và sổ 84 AC",
+        "assignees": [
+          "il2dottore"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 38,
+        "title": "[DONE-07] Viết kiến trúc, hợp đồng Supabase và hướng dẫn cấu hình",
+        "assignees": [
+          "icurff"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 39,
+        "title": "[DONE-08] Áp dụng migration hosted đến 008 và ghi nhận preflight",
+        "assignees": [
+          "icurff"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 40,
+        "title": "[DONE-09] Chạy và lưu kết quả kiểm thử local cuối đợt sửa",
+        "assignees": [
+          "nguyenthaison2408"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 41,
+        "title": "[DONE-10] Chạy audit hosted và lưu báo cáo cùng giới hạn email",
+        "assignees": [
+          "nguyenthaison2408"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 42,
+        "title": "[DONE-11] Tạo bốn Skills Kit và kiểm tra cấu trúc, ví dụ áp dụng",
+        "assignees": [
+          "nguyenthaison2408"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 43,
+        "title": "[DONE-12] Chuẩn bị Charter, Sprint Backlog, DoD và mẫu Scrum",
+        "assignees": [
+          "il2dottore"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 44,
+        "title": "[DONE-13] Chuẩn bị bộ UAT gồm 12 kịch bản, consent và mẫu ghi chép",
+        "assignees": [
+          "nguyenthaison2408"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 45,
+        "title": "[DONE-14] Soạn release notes, usage guide và checklist bàn giao",
+        "assignees": [
+          "icurff"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 46,
+        "title": "[DONE-15] Dựng bộ 16 slide PowerPoint/PDF và kịch bản demo",
+        "assignees": [
+          "il2dottore"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 47,
+        "title": "[DONE-16] Thiết lập bảng GitHub Scrum và quyền bốn tài khoản",
+        "assignees": [
+          "nguyenthaison2408"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 48,
+        "title": "[DONE-17] Tạo bộ kết quả mô phỏng có nhãn cho nhóm luyện tập",
+        "assignees": [
+          "nguyenthaison2408"
+        ],
+        "status": "Done",
+        "state": "CLOSED"
+      },
+      {
+        "number": 1,
+        "title": "docs(research): complete FE1-01 patient research review",
+        "assignees": [
+          "thuan09523"
+        ],
+        "status": "Done",
+        "state": "MERGED"
+      },
+      {
+        "number": 2,
+        "title": "feat(clinical-web): giao diện lễ tân, bác sĩ, quản trị (TV2) với mock adapter",
+        "assignees": [
+          "il2dottore"
+        ],
+        "status": "Done",
+        "state": "MERGED"
+      },
+      {
+        "number": 3,
+        "title": "feat: add Supabase contract and deployment documentation for Healthca…",
+        "assignees": [
+          "icurff"
+        ],
+        "status": "Done",
+        "state": "MERGED"
+      },
+      {
+        "number": 17,
+        "title": "docs(fe1-12): clarify patient help and handoff limits",
+        "assignees": [
+          "thuan09523"
+        ],
+        "status": "Done",
+        "state": "MERGED"
+      },
+      {
+        "number": 18,
+        "title": "ci: add web checks",
+        "assignees": [
+          "icurff"
+        ],
+        "status": "Done",
+        "state": "MERGED"
+      }
+    ]
+  }
+}
