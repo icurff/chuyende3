@@ -11,6 +11,6 @@ Candidate https://chuyende3.vercel.app, SHA 753becd10539cf1e9b5343667650c9f2746e
 
 Không công bố nội dung hồ sơ/email/UUID/token/signed URL. Signed URL thời hạn ngắn chỉ trong bộ nhớ để kiểm tải tệp QA. Không seed/mutation/xóa dữ liệu; Auth cleanup local.
 QA ngày Việt Nam 2026-12-20: confirmed hôm nay/tương lai = 0, 4 confirmed quá khứ trong 25 request A/B. Không sửa ngày để demo.
-Chưa có ledger/Site URL/allowlist/SMTP/email delivery, event mutation mới, UAT hoặc sign-off. passed của inspector chỉ áp dụng phạm vi đọc có positive control, không có nghĩa đủ ca UAT.
+Lượt read-only ban đầu chưa đọc ledger. Sau kết nối Supabase, [management review](MANAGEMENT-REVIEW.md) đã đối chiếu 8/8 và cấu trúc/grants/advisors. Site URL/allowlist/SMTP/email delivery, event mutation mới, UAT/sign-off vẫn chưa có. passed của inspector chỉ áp dụng phạm vi đọc có positive control, không có nghĩa đủ ca UAT.
 
 Tái kiểm: [public inspector](../../../../tools/inspect-public-release.py), [hosted inspector](../../../../tools/inspect-release-readonly.mjs), [runbook](../../../uat/ENVIRONMENT-HANDOFF.md). Chi tiết thô giữ local-only.

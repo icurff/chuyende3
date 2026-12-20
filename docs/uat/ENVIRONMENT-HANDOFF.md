@@ -13,7 +13,7 @@ Hosted inspector dùng existing QA owners A/B, doctor/admin. Thiếu positive co
 
 ## Thứ tự phần còn chờ
 1. Nhóm chọn URL/SHA, Supabase QA project, account/mailbox và dữ liệu được phép dùng.
-2. Người có quyền chạy [SQL SELECT-only](VERIFY-HOSTED-LEDGER.sql), ghi project ref/thời gian và review cùng schema/migrations. Thiếu quyền/ledger thì UNAVAILABLE; không apply/repair/reset.
+2. Ledger hiện đã đối chiếu 8/8 bằng Supabase; [management review](../implementation/evidence/release-readiness/MANAGEMENT-REVIEW.md). Người có quyền tái kiểm trên môi trường được chọn bằng [SQL SELECT-only](VERIFY-HOSTED-LEDGER.sql), ghi project ref/thời gian và review cùng schema/migrations. Thiếu quyền/ledger thì UNAVAILABLE; không apply/repair/reset.
 3. Đối chiếu dashboard Auth Site URL/Redirect URLs với origin/route recovery của app; người có quyền kiểm email provider/SMTP. HTTP 200/CORS không chứng minh allowlist hoặc thư đến.
 4. Chốt ngày hợp lệ theo Asia/Ho_Chi_Minh/lịch cơ sở. QA hiện không có confirmed hôm nay/tương lai; tạo lượt mới sau khi được phép, không sửa ngày request lịch sử.
 5. Trước ghi dữ liệu: lập manifest cục bộ ID do phiên tạo, người tạo và phạm vi cleanup. SELECT đúng ID đối chiếu manifest trước khi xóa/hoàn tác được phép; giữ audit history theo hợp đồng. Không DELETE toàn bộ QA hoặc reset hosted.
