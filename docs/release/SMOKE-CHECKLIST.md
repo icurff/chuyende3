@@ -1,5 +1,5 @@
-# Smoke trước báo cáo/release — chưa chạy trong đợt này
-Ghi URL, SHA, migration ledger, người chạy, giờ, actual và evidence cho từng dòng. Các dòng hiện NOT_RUN.
+# Smoke trước báo cáo/release
+Candidate 753becd identity clean/public smoke 4/4: [evidence](../implementation/evidence/release-readiness/README.md). Ca chưa chạy trên môi trường nhóm chọn vẫn NOT_RUN.
 
 ## Smoke tự động các trang công khai
 
@@ -16,7 +16,7 @@ Ngày 18/12/2026: chạy 4/4 ca đạt trên Vite local ở chế độ fixture;
 
 | ID | Thử trên môi trường mục tiêu | Mong đợi | Actual |
 |---|---|---|---|
-| S01 | Mở/reload deep link | Không 404/JS crash, đúng build | NOT_RUN |
+| S01 | Mở/reload deep link | Không 404/JS crash, đúng build | PASS phạm vi 4 route public candidate 753becd; chưa gồm deep link authenticated |
 | S02 | Login/logout, đổi user | Đúng role, không lẫn dữ liệu | NOT_RUN |
 | S03 | URL doctor/member sai | Yêu cầu chọn lại, không tự đổi người | NOT_RUN |
 | S04 | Chọn slot đang nhận rồi gửi | Một pending, chưa giữ chỗ | NOT_RUN |
@@ -32,4 +32,4 @@ Ngày 18/12/2026: chạy 4/4 ca đạt trên Vite local ở chế độ fixture;
 Ngày tiếp đón phải là hôm nay theo Việt Nam và thuộc lịch cơ sở hợp lệ. Không có slot phù hợp thì BLOCKED hoặc trình bày bằng chứng đã ghi có nhãn; không đổi đồng hồ/nới rule để demo.
 
 ## Lượt kiểm public mới
-[Evidence](../implementation/evidence/task-progress/public-smoke.json) ghi 4 trang/reload đạt trên candidate đã biết, không đăng nhập và không chọn môi trường thay nhóm. SHA deployed vẫn chưa xác minh; S02–S12 không tự đổi PASS. [Build identity mới](BUILD-IDENTITY.md) cần review/deploy trước khi dùng trên URL thật.
+[Evidence](../implementation/evidence/task-progress/public-smoke.json) ghi 4 trang/reload đạt trên candidate đã biết, không đăng nhập và không chọn môi trường thay nhóm. Đây là nguồn lịch sử trước PR #65. [Evidence hiện hành](../implementation/evidence/release-readiness/README.md) đã xác minh SHA/clean candidate. S02–S12 không tự đổi PASS; Storage API không thay toàn bộ UI S08, SUBSCRIBED không thay event S10.

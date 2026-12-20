@@ -15,3 +15,7 @@ Kiểm tra tài liệu không chạy lại E2E/hosted ứng dụng. Sửa nội 
 ## Ghi nhận kết quả thực
 Validator hiện cho phép sổ có dữ liệu thật theo [EVIDENCE-RECORDS](../docs/uat/EVIDENCE-RECORDS.md), không còn bắt UAT/meeting trống hoặc mọi AC chưa ký mãi mãi.
 Chạy python -m unittest discover -s tools -p "test_*.py" trước verify_course_deliverables.py. Nguồn HUMAN_* do người ghi khai báo vẫn cần con người kiểm chứng; test tự động chỉ kiểm cấu trúc/liên kết.
+
+## Kiểm candidate cho #23/#27
+[inspect-public-release.py](inspect-public-release.py) nhận HTTPS origin và SHA đầy đủ; so cấu hình frontend/Auth CORS với public config riêng. [inspect-release-readonly.mjs](inspect-release-readonly.mjs) kiểm existing QA bằng owner, Storage và subscription, không mutation nghiệp vụ.
+Theo [runbook](../docs/uat/ENVIRONMENT-HANDOFF.md); giữ stdout thô của verify-cloud ngoài Git nếu có email/ID. [SQL ledger](../docs/uat/VERIFY-HOSTED-LEDGER.sql) chỉ chuẩn bị cho người có quyền, không được coi là đã thực thi.

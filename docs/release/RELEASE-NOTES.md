@@ -1,4 +1,9 @@
 # Release Notes — Unreleased / bản ứng viên
+## Hiện trạng có nguồn
+Candidate 753becd (PR #65) đã đối chiếu SHA/clean và public smoke 4/4. Lượt tiếp #23/#27 kiểm bundle→backend/Auth CORS, QA owner data, Storage và subscription: [evidence](../implementation/evidence/release-readiness/README.md). verify-cloud sửa cleanup scope local, có regression.
+Chưa chọn môi trường UAT/đọc ledger/Auth allowlist mới, chưa kiểm email/mutation event/UAT, 84 AC chưa ký. Chưa có release/tag: [gate](RELEASE-GATE.md).
+
+## Nguồn và kết quả lịch sử
 Chưa tạo tag hay phê duyệt release. Nguồn: PR #19, mã đã test 7b6c949, migrations 001–008; không đồng nhất main.
 ## Khả năng triển khai
 Web bốn vai trò: Auth, danh mục, đặt hộ, đề nghị/phản hồi/chốt/hủy, QR, tiếp đón, phiếu khám/đơn/tệp private, thuốc/nhật ký, chat/thông báo, quản trị và cập nhật theo quyền.

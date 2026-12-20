@@ -1,19 +1,14 @@
-# Sổ deployment
-Nguồn: [GitHub snapshot](../course/verified-evidence.json); không phải giám sát uptime.
+# Sổ deployment và candidate
+| Mục | Quan sát có nguồn |
+|---|---|
+| Candidate URL | https://chuyende3.vercel.app — chưa được nhóm chọn cho UAT |
+| SHA | 753becd10539cf1e9b5343667650c9f2746ea830 |
+| Nguồn deploy | PR #65 merge main; Vercel status success; HTTP metadata đúng SHA/clean |
+| Backend | Bundle khớp project dqtmyvhmziiqctrqgtmg/public key kiểm; chưa đọc env dashboard |
+| Smoke | 4/4 public sau merge; không authenticated UI |
+| Hosted QA | verify-cloud 17/17 read-only; Storage positive/negative và Realtime subscription có nguồn |
+| Chưa xác nhận | Ledger mới, Site URL/allowlist, email/event delivery/UAT/84 AC/release |
 
-| Môi trường | Bản/trạng thái có nguồn | Cần bổ sung |
-|---|---|---|
-| PR #19 | Đã merge main 98f8462 | Giữ snapshot cũ làm lịch sử |
-| Vercel preview | Vercel check success trong snapshot | URL cụ thể, SHA, smoke đúng URL |
-| Main | Đã chứa PR #19; các PR tiếp theo theo trạng thái GitHub | Ghi đúng SHA được chọn cho UAT/release |
-| Production | Chưa xác nhận URL/SHA sau bản sửa | Người có quyền deploy, URL, Auth redirect, smoke |
-| Supabase hosted QA | Có bằng chứng migrations 001–008 | Kiểm tra môi trường release; preview không mặc định tách dữ liệu |
-
-## Quan sát ngày 18/12 (không phải lần deploy mới)
-
-`https://chuyende3.vercel.app` trả trang và [bundle có các chuỗi do PR #19 thêm](../implementation/evidence/2026-12-18/hosted-bundle-markers.json). Chưa xác nhận SHA chính xác, Auth redirect hay smoke có đăng nhập. Xem [đề xuất RC](RC-PROPOSAL-2026-12-18.md).
-
-Mẫu lần deploy: environment / URL / SHA / migration / config không bí mật / người thực hiện / thời điểm / smoke / rollback / reviewer. Chưa điền như một lần triển khai mới.
-Không lưu secrets. Preview dùng chung backend cần khoanh dữ liệu QA và cleanup theo quyền, không xóa lịch sử để làm báo cáo đẹp.
-
-Lượt tích hợp: [báo cáo](../implementation/reviews/INTEGRATION-PR49-59.md) ghi smoke chỉ đọc trên URL công khai và kết quả test bản ghép. Smoke public không chứng minh SHA deploy, Auth redirect, đủ AC hoặc UAT. #23 và #27 tiếp tục mở cho quyết định môi trường/bàn giao.
+Nguồn timestamp và giới hạn: [evidence](../implementation/evidence/release-readiness/README.md). Đây là quan sát bản tự deploy từ Git, không ghi agent đã tự cấu hình dashboard. Các PR/kết quả cũ là lịch sử; xem [sổ trước](https://github.com/icurff/chuyende3/blob/753becd10539cf1e9b5343667650c9f2746ea830/docs/release/DEPLOYMENT-REGISTER.md).
+Theo [runbook](../uat/ENVIRONMENT-HANDOFF.md), chốt origin/SHA với nhóm; đối chiếu backend/ledger/redirect, dữ liệu và quyền cleanup; review từng [gate](RELEASE-GATE.md). #23/#27 vẫn mở.
+Rollback là kế hoạch chưa diễn tập: người có quyền chọn known-good deployment đã kiểm tương thích schema hiện tại. Không rollback DB hoặc chạy down migration tự động.
