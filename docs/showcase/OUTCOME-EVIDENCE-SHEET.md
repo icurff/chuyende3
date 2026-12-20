@@ -21,3 +21,7 @@ Số người theo vai trò: …; cách tuyển: …; vai trò còn thiếu: …
 | BG-02 | | | |
 | BG-03 | | | |
 | BG-04 | | | |
+
+## Đính chính nguồn kỹ thuật và người phụ trách
+#50–#54 đã được sửa/test/đóng qua PR #57 và review tích hợp; mô tả “#50 còn mở” trong bảng lịch sử phía trên không còn là blocker kỹ thuật hiện tại. Người phụ trách #28 hiện là nguyenthaison2408.
+BG-01..03 vẫn chưa có phép đo thật. Bộ test mới của Draft chỉ bổ sung output/evidence kỹ thuật, không là baseline vận hành hoặc outcome người dùng.

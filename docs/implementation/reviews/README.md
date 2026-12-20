@@ -11,3 +11,5 @@
 
 [Bằng chứng nguồn](../evidence/) giữ nguyên vị trí và nội dung; mỗi kết quả áp dụng theo commit/môi trường được ghi trong báo cáo.
 [Quay lại triển khai](../README.md).
+
+- [Đối chiếu và tích hợp 10 Draft patient](PATIENT-DRAFT-INTEGRATION.md): kết luận từng PR, 99 E2E và giới hạn nghiệm thu.

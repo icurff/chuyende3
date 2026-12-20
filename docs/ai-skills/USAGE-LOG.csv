@@ -4,3 +4,7 @@ healthcare-ba-requirements,agent,document-review,examples/ba-date-and-booking-re
 healthcare-dev-change,agent,document-review,examples/dev-handoff-plan.md,Không phỏng vấn/UAT/test ứng dụng mới
 healthcare-qa-evidence,agent,document-review,examples/qa-release-assessment.md,Không phỏng vấn/UAT/test ứng dụng mới
 healthcare-ba-requirements,agent,document-review,examples/ba-w05-w16-w18-2026-12-18.md,Chạy ngày 18/12 theo yêu cầu il2dottore; chưa có thành viên review
+healthcare-po-discovery,agent,authorized-task-execution,../research-discovery/findings/owner-opportunity-brief.md,"Theo yêu cầu nguyenthaison2408; chưa có thành viên/reviewer độc lập xác nhận, không là UAT"
+healthcare-ba-requirements,agent,authorized-task-execution,../uat/SCENARIO-AC-HANDOFF.csv,"Theo yêu cầu nguyenthaison2408; chưa có thành viên/reviewer độc lập xác nhận, không là UAT"
+healthcare-dev-change,agent,authorized-task-execution,../implementation/reviews/PATIENT-DRAFT-INTEGRATION.md,"Theo yêu cầu nguyenthaison2408; chưa có thành viên/reviewer độc lập xác nhận, không là UAT"
+healthcare-qa-evidence,agent,authorized-task-execution,../implementation/reviews/PATIENT-DRAFT-INTEGRATION.md,"Theo yêu cầu nguyenthaison2408; chưa có thành viên/reviewer độc lập xác nhận, không là UAT"

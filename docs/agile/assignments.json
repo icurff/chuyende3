@@ -950,5 +950,68 @@
         "state": "MERGED"
       }
     ]
-  }
+  },
+  "current_assignments": [
+    {
+      "issue_number": 20,
+      "primary_assignee": "nguyenthaison2408",
+      "source": "Direct owner request; unfinished PR61 tasks returned"
+    },
+    {
+      "issue_number": 21,
+      "primary_assignee": "nguyenthaison2408",
+      "source": "Direct owner request; unfinished PR61 tasks returned"
+    },
+    {
+      "issue_number": 22,
+      "primary_assignee": "nguyenthaison2408",
+      "source": "Direct owner request; unfinished PR61 tasks returned"
+    },
+    {
+      "issue_number": 23,
+      "primary_assignee": "nguyenthaison2408",
+      "source": "Direct owner request; unfinished PR61 tasks returned"
+    },
+    {
+      "issue_number": 24,
+      "primary_assignee": "nguyenthaison2408",
+      "source": "Direct owner request; unfinished PR61 tasks returned"
+    },
+    {
+      "issue_number": 25,
+      "primary_assignee": "nguyenthaison2408",
+      "source": "Direct owner request; unfinished PR61 tasks returned"
+    },
+    {
+      "issue_number": 26,
+      "primary_assignee": "nguyenthaison2408",
+      "source": "Direct owner request; unfinished PR61 tasks returned"
+    },
+    {
+      "issue_number": 27,
+      "primary_assignee": "nguyenthaison2408",
+      "source": "Direct owner request; unfinished PR61 tasks returned"
+    },
+    {
+      "issue_number": 28,
+      "primary_assignee": "nguyenthaison2408",
+      "source": "Direct owner request; unfinished PR61 tasks returned"
+    },
+    {
+      "issue_number": 29,
+      "primary_assignee": "nguyenthaison2408",
+      "source": "Direct owner request; unfinished PR61 tasks returned"
+    },
+    {
+      "issue_number": 30,
+      "primary_assignee": "nguyenthaison2408",
+      "source": "Direct owner request; unfinished PR61 tasks returned"
+    },
+    {
+      "issue_number": 31,
+      "primary_assignee": "nguyenthaison2408",
+      "source": "Direct owner request; unfinished PR61 tasks returned"
+    }
+  ],
+  "current_scope": "current_assignments áp dụng cho 12 issue đang mở; backlog và verification cũ giữ như snapshot phân công ba developer, không là trạng thái hiện hành"
 }

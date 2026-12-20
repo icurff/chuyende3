@@ -26,7 +26,7 @@ Ghi chú: snapshot chuẩn bị ban đầu chưa có GitHub review. Lượt revi
 | TV01 | | thuan09523 | | | | |
 | TV02 | | il2dottore | | | | |
 | TV03 | | icurff | | | | |
-| TV04 | | nguyenthaison2408 | | | | |
+| TV04 | | nguyenthaison2408 | Phụ trách task và QA; PO/SM chưa chỉ định | | #20–#31 (tự nhận qua yêu cầu chủ tài khoản) | |
 | TV05 | | | | | | |
 | TV06 | | | | | | |
 | TV07 | | | | | | |

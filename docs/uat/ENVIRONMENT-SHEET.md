@@ -23,3 +23,8 @@ Người có mật khẩu QA đặt `QA_SEED_PASSWORD` trong shell rồi chạy 
 `supabase/README.md` dặn chỉ seed tài khoản QA trên project QA, không dùng production. Nếu URL trên là bản bàn giao và dùng chung backend, nhóm phải xác nhận project nào là QA. Chú thích trong `seed-cloud.mjs` còn ghi migration 001–005; hiện đã tới 008.
 
 QA xác nhận dùng được (chưa điền): …; ngày: ….
+
+## Đầu mối và giới hạn hiện hành
+Người phụ trách #23 hiện là nguyenthaison2408. Trong lượt rà Draft đã chạy lại verify:cloud mặc định chỉ đọc: 17 kiểm tra đạt, không mutation hosted. Đây là kiểm Auth/role/catalog/quyền trong phạm vi script, không xác nhận ledger đang chạy, URL-SHA deployment, data cho đủ 12 scenario, Storage event hoặc môi trường đủ UAT.
+[Bàn giao scenario→AC/dữ liệu](SCENARIO-AC-HANDOFF.csv) ghi điều kiện từng tác vụ. URL alias vẫn chưa được chứng minh đúng SHA; chưa đổi đề xuất thành môi trường được nhóm chấp nhận.
+Các bảng có ngày phía trên là nguồn lịch sử, không phải kết quả chạy mới.

@@ -22,3 +22,6 @@ Mỗi lần dùng cần ghi task, input, skill/source, output, điều đã đư
 Các file healthcare-* là quy trình riêng của project. Bộ tham khảo PM [phuryn/pm-skills](https://github.com/phuryn/pm-skills) và các skill thiết kế đã cài có thể dùng bổ trợ theo phạm vi, không được nhận là do nhóm tự viết. Giữ license/nguồn của file tham khảo, không chép nguyên rồi đổi tên tác giả.
 
 Không có skill nào tự cấp quyền áp dụng database live, gửi tin cho người khác hoặc merge. Dùng lại trong project khác phải điều chỉnh paths/contract và xác minh lại các bất biến.
+
+## Lượt thực hiện task hiện hành
+Theo yêu cầu nguyenthaison2408, agent đã đọc cả bốn SKILL.md và áp dụng vào brief cơ hội, bàn giao scenario→AC, xử lý các PR và kiểm kỹ thuật. Usage log ghi executor=agent; chưa thay các lượt thực hành/review độc lập của thành viên. Xem [báo cáo tích hợp](../implementation/reviews/PATIENT-DRAFT-INTEGRATION.md).

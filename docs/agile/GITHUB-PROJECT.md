@@ -44,8 +44,8 @@ Tên: Healthcare Portal - Scrum. Nội dung từ repo icurff/chuyende3.
 6. **Review/Retro:** tạo issue ceremony bằng template, ghi ngày/người/quyết định thực và action issue. Dùng filter Sprint để xem increment, không dùng số file hoặc SIM làm outcome.
 
 ## Phân công trên bảng
-
-thuan09523: patient FE; il2dottore: chuyên môn/admin/UI; icurff: Supabase; nguyenthaison2408: QA/sửa lỗi và chủ bảng. Đã gán assignee cho 38 mục; 15 Backlog chia thuan09523 4 mục, il2dottore 5 mục, icurff 6 mục. [Phân công chi tiết](ASSIGNMENTS.md) ghi người chính, phối hợp, bước làm và đầu ra. Assignee Done là người bảo trì hiện tại, không đổi tác giả quá khứ. PO/SM và Sprint Goal/ngày/capacity cần nhóm xác nhận.
+@nguyenthaison2408 nhận #20–#31 theo yêu cầu mới nhất; #21/#24/#29/#31 chưa xong trong PR #61 nên đã nhận lại. Task FE1 của 10 PR cũ giữ cho tác giả thuan09523 theo phạm vi thực tế; không tự chuyển nghiên cứu/UAT/ceremony cho tác giả PR.
+[Phân công hiện hành](ASSIGNMENTS.md) và current_assignments trong assignments.json thay phân công ba gói trước đây. Các con số/snapshot trước merge PR #19 bên trên được giữ làm lịch sử; trạng thái hiện hành xem Project.
 
 ## Mô phỏng
 

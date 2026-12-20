@@ -11,7 +11,7 @@ Các dòng có nguồn dưới đây là tổng hợp hiện trạng từ yêu c
 | DEC-05 | Tệp kết quả private, quyền tại server, không gộp hồ sơ bằng tên | Contract/migrations và evidence |
 | DEC-06 | Chưa gọi thanh toán/AI/email nhắc lịch là đã tích hợp | PRD và giới hạn sản phẩm |
 | DEC-07 | Chọn OP-01 làm điểm vào nghiên cứu bổ sung | Đề xuất trong Opportunity Backlog; PO/nhóm chưa xác nhận |
-| DEC-08 | Vai trò PO/SM, Sprint Goal và người nhận các việc còn lại | Chờ Planning thật, không gán ngày quyết định |
+| DEC-08 | PO/SM, Goal và lịch còn chờ nhóm; người phụ trách đã nhận #20–#31 | Yêu cầu trực tiếp của nguyenthaison2408, không thay Planning/Charter |
 
 Quyết định mới phải ghi câu hỏi, phương án, nguồn, ai có quyền xác nhận, lý do và hệ quả. Nếu thông tin chỉ là suy luận của agent, ghi đúng là đề xuất.
 

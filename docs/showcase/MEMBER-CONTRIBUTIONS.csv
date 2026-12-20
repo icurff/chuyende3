@@ -2,7 +2,7 @@ member_slot,actual_name,known_github,role_or_proposal,accepted_tasks,pr_or_artif
 TV01,,thuan09523,FE người bệnh,,Tác giả PR đã merge #1/#17; Draft #4/#5/#6/#8/#9/#11/#12/#14/#15/#16 vẫn cần quyết định riêng. Không suy ra công sức từ số PR.,,CHUA_XAC_NHAN,
 TV02,,il2dottore,FE chuyên môn/quản trị và UI chung,,Tác giả #2/#49/#55/#56/#57; các PR mới có agent hỗ trợ và được review tích hợp. Trạng thái merge xem GitHub; phần tự xác nhận chưa điền.,,CHUA_XAC_NHAN,
 TV03,,icurff,Supabase/tích hợp,,"Tác giả #3/#18 và #58/#59; review tích hợp phân biệt recovery mock, smoke và xác nhận thực tế. Trạng thái hiện hành xem GitHub.",,CHUA_XAC_NHAN,
-TV04,,nguyenthaison2408,Người phụ trách QA/sửa lỗi; cần xác nhận tên,,Tác giả #19; yêu cầu agent review/sửa/test/merge các PR mới. Thao tác review/merge của agent không thay tự khai đóng góp của thành viên.,,CHUA_XAC_NHAN,
+TV04,,nguyenthaison2408,Người phụ trách QA/sửa lỗi; cần xác nhận tên,#20–#31 — tự nhận theo yêu cầu chủ tài khoản; chưa xác nhận hoàn thành,Tác giả #19; yêu cầu agent review/sửa/test/merge các PR mới. Thao tác review/merge của agent không thay tự khai đóng góp của thành viên. Phân công hiện hành: docs/agile/ASSIGNMENTS.md; không thay tự khai công sức.,,CHUA_XAC_NHAN,
 TV05,,,Chưa xác nhận; đề xuất hỗ trợ research/UAT/hồ sơ/demo,,,,CHUA_XAC_NHAN,
 TV06,,,Chưa xác nhận; đề xuất hỗ trợ research/UAT/hồ sơ/demo,,,,CHUA_XAC_NHAN,
 TV07,,,Chưa xác nhận; đề xuất hỗ trợ research/UAT/hồ sơ/demo,,,,CHUA_XAC_NHAN,
