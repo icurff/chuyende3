@@ -26,8 +26,9 @@ test('patient keyboard focus, skip link and form labels are accessible', async (
   expect(skipTop).toBe('10px');
 
   await page.goto('/dat-lich');
-  await expect(page.getByLabel('Tên người liên hệ')).toBeVisible();
-  await expect(page.getByLabel('Số điện thoại liên hệ')).toBeVisible();
+  await expect(page.getByLabel('Người liên hệ')).toBeVisible();
+  await expect(page.getByLabel('Số liên hệ')).toBeVisible();
+  await page.getByRole('radio', { name: 'Người thân', exact: true }).check();
   await expect(page.getByLabel('Tên người được khám')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Gửi yêu cầu đặt lịch' })).toBeVisible();
 });
