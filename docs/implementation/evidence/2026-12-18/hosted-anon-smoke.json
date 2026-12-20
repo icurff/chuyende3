@@ -1,0 +1,90 @@
+{
+  "scope": "Anonymous read-only page loads of the deployed site; no login, no writes. Deployed SHA not read from the site.",
+  "base": "https://chuyende3.vercel.app",
+  "checkedAt": "2026-12-17T17:13:17.765Z",
+  "widths": [
+    1440,
+    768,
+    375
+  ],
+  "pageLoads": 45,
+  "problems": [],
+  "nonGetRequests": [],
+  "routes1440": [
+    {
+      "route": "/bac-si",
+      "final": "/bac-si",
+      "h1": "Tìm bác sĩ đồng hành cùng bạn"
+    },
+    {
+      "route": "/ho-tro",
+      "final": "/ho-tro",
+      "h1": "Trung tâm trợ giúp"
+    },
+    {
+      "route": "/tong-quan",
+      "final": "/tong-quan",
+      "h1": "Chào bạn, chúc bạn một ngày khỏe mạnh!"
+    },
+    {
+      "route": "/dich-vu",
+      "final": "/dich-vu",
+      "h1": "Chăm sóc đúng nhu cầu của bạn"
+    },
+    {
+      "route": "/co-so-y-te",
+      "final": "/co-so-y-te",
+      "h1": "Không gian chăm sóc dành cho bạn"
+    },
+    {
+      "route": "/bac-si/bs-lan",
+      "final": "/bac-si/bs-lan",
+      "h1": "BS. Nguyễn Ngọc Lan"
+    },
+    {
+      "route": "/dang-nhap",
+      "final": "/dang-nhap",
+      "h1": "Chào mừng bạn trở lại"
+    },
+    {
+      "route": "/dang-ky",
+      "final": "/dang-ky",
+      "h1": "Bắt đầu hành trình chăm sóc"
+    },
+    {
+      "route": "/quen-mat-khau",
+      "final": "/quen-mat-khau",
+      "h1": "Bạn quên mật khẩu?"
+    },
+    {
+      "route": "/dat-lich?doctor=qa-does-not-exist",
+      "final": "/dang-nhap?next=%2Fdat-lich%3Fdoctor%3Dqa-does-not-exist",
+      "h1": "Chào mừng bạn trở lại"
+    },
+    {
+      "route": "/lich-hen",
+      "final": "/dang-nhap?next=%2Flich-hen",
+      "h1": "Chào mừng bạn trở lại"
+    },
+    {
+      "route": "/gia-dinh",
+      "final": "/dang-nhap?next=%2Fgia-dinh",
+      "h1": "Chào mừng bạn trở lại"
+    },
+    {
+      "route": "/ho-so-y-te",
+      "final": "/dang-nhap?next=%2Fho-so-y-te",
+      "h1": "Chào mừng bạn trở lại"
+    },
+    {
+      "route": "/quan-ly",
+      "final": "/dang-nhap?next=%2Fquan-ly",
+      "h1": "Chào mừng bạn trở lại"
+    },
+    {
+      "route": "/chuyen-mon",
+      "final": "/dang-nhap?next=%2Fchuyen-mon",
+      "h1": "Chào mừng bạn trở lại"
+    }
+  ]
+}

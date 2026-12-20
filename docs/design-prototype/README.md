@@ -32,6 +32,6 @@ Khi chưa có Supabase, các thao tác chạy trên dữ liệu phát triển c�
 
 ## Tài nguyên tham khảo
 
-[Project Stitch](https://stitch.google.com/projects/17731225245642953956), [HTML prototype](../../prototype/README.md), reviews/evidence/archive giữ dấu vết giai đoạn thiết kế. Thay đổi React chưa tự đồng bộ ngược sang Stitch. [Bản nguồn tài liệu](../archive/README.md) và Git giúp đối chiếu khi cần.
+[Project Stitch](https://stitch.google.com/projects/17731225245642953956), [HTML prototype xuất Stitch](prototype/README.md), reviews/evidence/archive giữ dấu vết giai đoạn thiết kế. Thay đổi React chưa tự đồng bộ ngược sang Stitch. [Bản nguồn tài liệu](../archive/README.md) và Git giúp đối chiếu khi cần.
 
 [Tiếp theo: Product Requirements](../product-requirements/README.md).

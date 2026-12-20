@@ -35,4 +35,4 @@ Ai đang quản lý nguồn lịch chuẩn? Quy trình tiếp đón/thăm khám 
 <a id="trang-thai-gia-dinh"></a>
 ## Trạng thái giả định
 
-[Assumptions](../assumptions.md) là danh mục đang dùng. [Ưu tiên nghiên cứu](../prioritized-assumptions.md) tập trung vào giá trị hành trình, quy trình vận hành và chia sẻ theo quyền. Chưa có kết quả phỏng vấn người thật. Chưa kết nối project Supabase hosted; test local không được dùng để kết luận đã đồng bộ giữa các máy.
+[Assumptions](../assumptions.md) là danh mục đang dùng. [Ưu tiên nghiên cứu](../prioritized-assumptions.md) tập trung vào giá trị hành trình, quy trình vận hành và chia sẻ theo quyền. Chưa có kết quả phỏng vấn người thật. Supabase hosted đã có bằng chứng kỹ thuật tại [CURRENT-STATE](../../course/CURRENT-STATE.md); điều này không xác nhận nhu cầu người dùng hoặc quy trình cơ sở.

@@ -1,0 +1,3410 @@
+{
+  "baseCommit": "39e1967d3f43e6a33b20297872f0ccb536041abe",
+  "source": "working tree with migration 007 and full-audit fixes",
+  "startedAt": "2026-12-09T05:33:38.835Z",
+  "baseURL": "http://127.0.0.1:5173",
+  "project": "https://dqtmyvhmziiqctrqgtmg.supabase.co",
+  "cases": [
+    {
+      "id": "AUTH-LANDING-patientA",
+      "area": "patientA",
+      "ac": [
+        "US-W01-AC2"
+      ],
+      "status": "pass",
+      "actual": "/tong-quan",
+      "expected": "/tong-quan"
+    },
+    {
+      "id": "AUTH-LANDING-patientB",
+      "area": "patientB",
+      "ac": [
+        "US-W01-AC2"
+      ],
+      "status": "pass",
+      "actual": "/tong-quan",
+      "expected": "/tong-quan"
+    },
+    {
+      "id": "AUTH-LANDING-reception",
+      "area": "reception",
+      "ac": [
+        "US-W01-AC2"
+      ],
+      "status": "pass",
+      "actual": "/quan-ly",
+      "expected": "/quan-ly"
+    },
+    {
+      "id": "AUTH-LANDING-doctor",
+      "area": "doctor",
+      "ac": [
+        "US-W01-AC2"
+      ],
+      "status": "pass",
+      "actual": "/chuyen-mon",
+      "expected": "/chuyen-mon"
+    },
+    {
+      "id": "AUTH-LANDING-admin",
+      "area": "admin",
+      "ac": [
+        "US-W01-AC2"
+      ],
+      "status": "pass",
+      "actual": "/quan-ly",
+      "expected": "/quan-ly"
+    },
+    {
+      "id": "AUTH-INVALID-PASSWORD",
+      "area": "anon",
+      "ac": [
+        "US-W01"
+      ],
+      "status": "pass",
+      "verified": "UI rejects invalid credentials",
+      "durationMs": 1317
+    },
+    {
+      "id": "AUTH-DEEP-LINK",
+      "area": "anon",
+      "ac": [
+        "US-W01"
+      ],
+      "status": "pass",
+      "next": "/dat-lich?doctor=bs-ha#slot",
+      "durationMs": 841
+    },
+    {
+      "id": "PROFILE-OWNERSHIP",
+      "area": "patientA",
+      "ac": [
+        "US-W21"
+      ],
+      "status": "pass",
+      "rows": 0,
+      "durationMs": 473
+    },
+    {
+      "id": "PROFILE-FUTURE-BIRTHDATE",
+      "area": "patientA",
+      "ac": [
+        "US-W21"
+      ],
+      "status": "pass",
+      "denial": "Invalid birth date",
+      "durationMs": 2249
+    },
+    {
+      "id": "STAFF-ACCOUNT-LINKS",
+      "area": "reception",
+      "ac": [
+        "US-W21",
+        "US-W27"
+      ],
+      "status": "pass",
+      "verified": "No unusable patient links for staff",
+      "durationMs": 3038
+    },
+    {
+      "id": "CATALOG-SEARCH-EMPTY",
+      "area": "patientA",
+      "ac": [
+        "US-W02"
+      ],
+      "status": "pass",
+      "verified": "Search has no false results",
+      "durationMs": 2023
+    },
+    {
+      "id": "CATALOG-UNKNOWN-DETAIL",
+      "area": "anon",
+      "ac": [
+        "US-W02"
+      ],
+      "status": "pass",
+      "heading": "Không tìm thấy bác sĩ",
+      "durationMs": 1501
+    },
+    {
+      "id": "FAMILY-CRUD-CAS",
+      "area": "patientA",
+      "ac": [
+        "US-W16"
+      ],
+      "status": "pass",
+      "entryId": "5cd3d41c-5346-4e01-a4d2-6912e53f9d4e",
+      "revision": 2,
+      "verified": "Create, edit, persistence, stale-write and cross-owner guards",
+      "durationMs": 3144
+    },
+    {
+      "id": "FAMILY-DUPLICATE-SELF",
+      "area": "patientA",
+      "ac": [
+        "US-W16"
+      ],
+      "status": "pass",
+      "denial": "A matching entry already exists; reload the latest data.",
+      "durationMs": 401
+    },
+    {
+      "id": "FAMILY-FUTURE-DATE",
+      "area": "patientA",
+      "ac": [
+        "US-W16"
+      ],
+      "status": "pass",
+      "denial": "Invalid birth date",
+      "durationMs": 233
+    },
+    {
+      "id": "MEDICINE-VALID-CRUD",
+      "area": "patientA",
+      "ac": [
+        "US-W17"
+      ],
+      "status": "pass",
+      "entryId": "52016945-3bd2-46f6-913c-9a1181d69436",
+      "revision": 2,
+      "durationMs": 2494
+    },
+    {
+      "id": "MEDICINE-SERVER-VALIDATION",
+      "area": "patientA",
+      "ac": [
+        "US-W17"
+      ],
+      "status": "pass",
+      "verified": "Hosted RPC rejects malformed time/expiry, missing required fields and fractional whole-unit stock",
+      "durationMs": 1147
+    },
+    {
+      "id": "DOSE-FUTURE-DATE",
+      "area": "patientA",
+      "ac": [
+        "US-W18"
+      ],
+      "status": "pass",
+      "denial": "Invalid dose date or status",
+      "durationMs": 446
+    },
+    {
+      "id": "DOSE-ORPHAN-GUARD",
+      "area": "patientA",
+      "ac": [
+        "US-W18"
+      ],
+      "status": "pass",
+      "denial": "Medicine not found",
+      "durationMs": 248
+    },
+    {
+      "id": "REQUEST-CROSS-OWNER",
+      "area": "patientB",
+      "ac": [
+        "US-W06",
+        "US-W26"
+      ],
+      "status": "pass",
+      "rows": 0,
+      "durationMs": 215
+    },
+    {
+      "id": "CLINICAL-RECEPTION-READ",
+      "area": "reception",
+      "ac": [
+        "US-W13",
+        "US-W14",
+        "US-W15",
+        "US-W26"
+      ],
+      "status": "pass",
+      "rows": 0,
+      "durationMs": 242
+    },
+    {
+      "id": "CLINICAL-PATIENT-WRITE",
+      "area": "patientA",
+      "ac": [
+        "US-W14"
+      ],
+      "status": "pass",
+      "denial": "Assigned doctor authorization required",
+      "durationMs": 246
+    },
+    {
+      "id": "MESSAGE-PRIVACY",
+      "area": "patientB",
+      "ac": [
+        "US-W19"
+      ],
+      "status": "pass",
+      "rows": 0,
+      "durationMs": 244
+    },
+    {
+      "id": "MESSAGE-REALTIME-RECEIVE",
+      "area": "patientA",
+      "ac": [
+        "US-W19"
+      ],
+      "status": "pass",
+      "verified": "Doctor API write appeared in patient browser without reload",
+      "syntheticData": "QA message retained as immutable conversation history",
+      "durationMs": 3051
+    },
+    {
+      "id": "MESSAGE-SWITCH-DRAFT-RACE",
+      "area": "doctor",
+      "ac": [
+        "US-W19"
+      ],
+      "status": "pass",
+      "verified": "Draft preserved across delayed send",
+      "durationMs": 3288
+    },
+    {
+      "id": "STORAGE-PRIVATE-POSITIVE-NEGATIVE",
+      "area": "doctor",
+      "ac": [
+        "US-W15"
+      ],
+      "status": "pass",
+      "verified": "Real upload, authorized signed URL/download, cross-owner denial",
+      "denial": "Object not found",
+      "diagnostic": "Object not found is expected concealment for unauthorized access to an existing private object",
+      "durationMs": 2603
+    },
+    {
+      "id": "STORAGE-MIME-LIMIT",
+      "area": "doctor",
+      "ac": [
+        "US-W15"
+      ],
+      "status": "pass",
+      "verified": "HTML and PDF over 2 MiB rejected by hosted Storage",
+      "durationMs": 1587
+    },
+    {
+      "id": "STORAGE-PATIENT-UPLOAD",
+      "area": "patientA",
+      "ac": [
+        "US-W15"
+      ],
+      "status": "pass",
+      "denial": "new row violates row-level security policy",
+      "durationMs": 260
+    },
+    {
+      "id": "ADMIN-PATIENT-ESCALATION",
+      "area": "patientA",
+      "ac": [
+        "US-W23"
+      ],
+      "status": "pass",
+      "denial": "Administrator authorization required",
+      "durationMs": 226
+    },
+    {
+      "id": "ADMIN-LAST-ADMIN-GUARD",
+      "area": "admin",
+      "ac": [
+        "US-W23"
+      ],
+      "status": "pass",
+      "denial": "Cannot demote the last administrator",
+      "durationMs": 266
+    },
+    {
+      "id": "ADMIN-CATALOG-CRUD-CAS",
+      "area": "admin",
+      "ac": [
+        "US-W22"
+      ],
+      "status": "pass",
+      "verified": "Admin create/edit/persistence; patient write and stale revision denied",
+      "durationMs": 3236
+    },
+    {
+      "id": "PAYMENT-NOT-FAKE-PAID",
+      "area": "patientA",
+      "ac": [
+        "US-W28"
+      ],
+      "status": "pass",
+      "verified": "Server forces at-clinic/unpaid, no fake online payment",
+      "entryId": "61caabad-4c3d-4e35-a5a0-dce7331f7855",
+      "durationMs": 440
+    },
+    {
+      "id": "REVIEWS-NOT-UNVERIFIED-TESTIMONIALS",
+      "area": "patientA",
+      "ac": [
+        "US-W24"
+      ],
+      "status": "pass",
+      "entryId": "780e28ab-03fb-446a-8188-7834444da284",
+      "verified": "Unverified review stays hidden; admin moderation RPC succeeds",
+      "syntheticData": "Retained hidden, not presented as research feedback",
+      "durationMs": 960
+    },
+    {
+      "id": "FAVORITE-DOUBLE-CLICK",
+      "area": "patientA",
+      "ac": [
+        "US-W03-AC2"
+      ],
+      "status": "pass",
+      "rpcCalls": 1,
+      "rowCount": 1,
+      "durationMs": 5405
+    },
+    {
+      "id": "NOTIFICATION-READ-INDICATOR",
+      "area": "patientA",
+      "ac": [
+        "US-W20"
+      ],
+      "status": "pass",
+      "markerPersisted": true,
+      "durationMs": 3355
+    },
+    {
+      "id": "BOOKING-STATE-MACHINE-HOSTED",
+      "area": "patientA",
+      "ac": [
+        "US-W04",
+        "US-W05",
+        "US-W06",
+        "US-W08",
+        "US-W09",
+        "US-W10",
+        "US-W11",
+        "US-W26"
+      ],
+      "status": "pass",
+      "date": "2026-12-11",
+      "verified": "Hosted create/idempotent retry/propose/accept/stale denial/staff confirm/QR/cancel/invalidation",
+      "durationMs": 6593
+    },
+    {
+      "id": "AUTH-RECOVERY-REAL-EMAIL",
+      "area": "anon",
+      "ac": [
+        "US-W01-AC3"
+      ],
+      "status": "partial",
+      "httpStatus": 200,
+      "message": "Auth accepted recovery request; inbox delivery and recovery link not yet confirmed",
+      "recipient": "User-provided test mailbox (redacted)",
+      "evidence": "AUTH-RECOVERY-REAL-EMAIL.png",
+      "limitation": "An accepted request does not prove that this email is registered or an email was delivered; existing account password unchanged",
+      "durationMs": 1622
+    },
+    {
+      "id": "LAB-VIEWER-RESPONSE-RACE",
+      "area": "patientA",
+      "ac": [
+        "US-W15-AC3"
+      ],
+      "status": "pass",
+      "verified": "Attachment stays associated with selected result",
+      "durationMs": 3258
+    },
+    {
+      "id": "CATALOG-INACTIVE-FACILITY-DOCTOR",
+      "area": "admin",
+      "ac": [
+        "US-W03-AC3",
+        "US-W04-AC1",
+        "US-W22"
+      ],
+      "status": "pass",
+      "created": [
+        "facility",
+        "service",
+        "doctor"
+      ],
+      "verified": "Inactive facility doctor hidden",
+      "durationMs": 4240
+    },
+    {
+      "id": "AUTH-REGISTER-WHITESPACE",
+      "area": "anon",
+      "ac": [
+        "US-W01-AC1"
+      ],
+      "status": "pass",
+      "verified": "Whitespace blocked before signup",
+      "durationMs": 1570
+    },
+    {
+      "id": "AUTH-SIGNOUT-CACHE",
+      "area": "patientB",
+      "ac": [
+        "US-W01",
+        "US-W26"
+      ],
+      "status": "pass",
+      "verified": "Logout removes protected UI access and returns to login",
+      "durationMs": 4411
+    },
+    {
+      "id": "ANALYTICS-HOSTED-TOTALS",
+      "area": "admin",
+      "ac": [
+        "US-W25"
+      ],
+      "status": "pass",
+      "actual": 15,
+      "hostedRows": 15,
+      "futureDateFilter": 0,
+      "verified": "Totals match live DB; empty range stays zero; UI does not report consultation fees as revenue",
+      "durationMs": 2875
+    },
+    {
+      "id": "SETTINGS-PERSISTENCE",
+      "area": "patientA",
+      "ac": [
+        "US-W21"
+      ],
+      "status": "pass",
+      "verified": "Notification preference persists after reload",
+      "durationMs": 4819
+    },
+    {
+      "id": "CONFIRM-CONCURRENT-SLOT-HOSTED",
+      "area": "reception",
+      "ac": [
+        "US-W04-AC3",
+        "US-W08-AC2",
+        "US-W26"
+      ],
+      "status": "pass",
+      "verified": "Two pending requests for same slot: exactly one confirms; other rejects; unassigned doctor cannot read",
+      "confirmed": 1,
+      "rejected": 1,
+      "durationMs": 1587
+    },
+    {
+      "id": "ADMIN-GRANT-REVOKE-HOSTED",
+      "area": "admin",
+      "ac": [
+        "US-W23"
+      ],
+      "status": "pass",
+      "verified": "Admin grants QA B role and revokes it in finally",
+      "durationMs": 1049
+    }
+  ],
+  "pages": [
+    {
+      "who": "anon",
+      "pattern": "/dang-nhap",
+      "route": "/dang-nhap",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Chào mừng bạn trở lại",
+      "finalPath": "/dang-nhap",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/dang-ky",
+      "route": "/dang-ky",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Bắt đầu hành trình chăm sóc",
+      "finalPath": "/dang-ky",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/tai-khoan",
+      "route": "/tai-khoan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tài khoản của tôi",
+      "finalPath": "/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/quen-mat-khau",
+      "route": "/quen-mat-khau",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Bạn quên mật khẩu?",
+      "finalPath": "/quen-mat-khau",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/dat-lai-mat-khau",
+      "route": "/dat-lai-mat-khau",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tạo mật khẩu mới",
+      "finalPath": "/dat-lai-mat-khau",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/cai-dat",
+      "route": "/cai-dat",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Cài đặt",
+      "finalPath": "/cai-dat",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/tong-quan",
+      "route": "/tong-quan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Chào bạn, chúc bạn một ngày khỏe mạnh!",
+      "finalPath": "/tong-quan",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/bac-si",
+      "route": "/bac-si",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tìm bác sĩ đồng hành cùng bạn",
+      "finalPath": "/bac-si",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/tin-nhan",
+      "route": "/tin-nhan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tin nhắn",
+      "finalPath": "/tin-nhan",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/bac-si/:id",
+      "route": "/bac-si/bs-lan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "BS. Nguyễn Ngọc Lan",
+      "finalPath": "/bac-si/bs-lan",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/thong-bao",
+      "route": "/thong-bao",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Thông báo",
+      "finalPath": "/thong-bao",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/co-so-y-te",
+      "route": "/co-so-y-te",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Không gian chăm sóc dành cho bạn",
+      "finalPath": "/co-so-y-te",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/dat-lich",
+      "route": "/dat-lich",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Đặt lịch khám, nhẹ nhàng hơn.",
+      "finalPath": "/dat-lich",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/co-so-y-te/:id",
+      "route": "/co-so-y-te/an-tam-center",
+      "width": 1440,
+      "status": "pass",
+      "heading": "An Tâm Medical Center",
+      "finalPath": "/co-so-y-te/an-tam-center",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/tra-cuu",
+      "route": "/tra-cuu",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Yêu cầu của bạn đang ở đâu?",
+      "finalPath": "/tra-cuu",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/dich-vu",
+      "route": "/dich-vu",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Chăm sóc đúng nhu cầu của bạn",
+      "finalPath": "/dich-vu",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/yeu-cau/:id",
+      "route": "/yeu-cau/YC-1872CE19B3C5",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/yeu-cau/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/ho-tro",
+      "route": "/ho-tro",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Trung tâm trợ giúp",
+      "finalPath": "/ho-tro",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/tro-ly",
+      "route": "/tro-ly",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Góc hỗ trợ chăm sóc",
+      "finalPath": "/tro-ly",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/lich-hen",
+      "route": "/lich-hen",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Lịch hẹn của tôi",
+      "finalPath": "/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "*",
+      "route": "/qa-route-not-found",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Không tìm thấy trang",
+      "finalPath": "/qa-route-not-found",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/dang-nhap",
+      "route": "/dang-nhap",
+      "width": 768,
+      "status": "pass",
+      "heading": "Chào mừng bạn trở lại",
+      "finalPath": "/dang-nhap",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/dang-ky",
+      "route": "/dang-ky",
+      "width": 768,
+      "status": "pass",
+      "heading": "Bắt đầu hành trình chăm sóc",
+      "finalPath": "/dang-ky",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/lich-hen/:id",
+      "route": "/lich-hen/YC-1872CE19B3C5",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/lich-hen/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/quen-mat-khau",
+      "route": "/quen-mat-khau",
+      "width": 768,
+      "status": "pass",
+      "heading": "Bạn quên mật khẩu?",
+      "finalPath": "/quen-mat-khau",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/dat-lai-mat-khau",
+      "route": "/dat-lai-mat-khau",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tạo mật khẩu mới",
+      "finalPath": "/dat-lai-mat-khau",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/phieu-hen/:id",
+      "route": "/phieu-hen/YC-1872CE19B3C5",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Sẵn sàng cho lịch khám của bạn",
+      "finalPath": "/phieu-hen/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/tong-quan",
+      "route": "/tong-quan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Chào bạn, chúc bạn một ngày khỏe mạnh!",
+      "finalPath": "/tong-quan",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/bac-si",
+      "route": "/bac-si",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tìm bác sĩ đồng hành cùng bạn",
+      "finalPath": "/bac-si",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/thanh-toan/:id",
+      "route": "/thanh-toan/YC-1872CE19B3C5",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Chi phí & phương thức thanh toán",
+      "finalPath": "/thanh-toan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/bac-si/:id",
+      "route": "/bac-si/bs-lan",
+      "width": 768,
+      "status": "pass",
+      "heading": "BS. Nguyễn Ngọc Lan",
+      "finalPath": "/bac-si/bs-lan",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/co-so-y-te",
+      "route": "/co-so-y-te",
+      "width": 768,
+      "status": "pass",
+      "heading": "Không gian chăm sóc dành cho bạn",
+      "finalPath": "/co-so-y-te",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/ho-so-y-te",
+      "route": "/ho-so-y-te",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Hồ sơ sức khỏe",
+      "finalPath": "/ho-so-y-te",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/co-so-y-te/:id",
+      "route": "/co-so-y-te/an-tam-center",
+      "width": 768,
+      "status": "pass",
+      "heading": "An Tâm Medical Center",
+      "finalPath": "/co-so-y-te/an-tam-center",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/ho-so-y-te/:id",
+      "route": "/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "width": 1440,
+      "status": "pass",
+      "heading": "[QA SAMPLE] Phiếu khám thử nghiệm",
+      "finalPath": "/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/dich-vu",
+      "route": "/dich-vu",
+      "width": 768,
+      "status": "pass",
+      "heading": "Chăm sóc đúng nhu cầu của bạn",
+      "finalPath": "/dich-vu",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/ho-tro",
+      "route": "/ho-tro",
+      "width": 768,
+      "status": "pass",
+      "heading": "Trung tâm trợ giúp",
+      "finalPath": "/ho-tro",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/don-thuoc/:id",
+      "route": "/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Đơn thuốc & hướng dẫn",
+      "finalPath": "/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/tro-ly",
+      "route": "/tro-ly",
+      "width": 768,
+      "status": "pass",
+      "heading": "Góc hỗ trợ chăm sóc",
+      "finalPath": "/tro-ly",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/ket-qua",
+      "route": "/ket-qua",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Kết quả xét nghiệm & chẩn đoán hình ảnh",
+      "finalPath": "/ket-qua",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "*",
+      "route": "/qa-route-not-found",
+      "width": 768,
+      "status": "pass",
+      "heading": "Không tìm thấy trang",
+      "finalPath": "/qa-route-not-found",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/dang-nhap",
+      "route": "/dang-nhap",
+      "width": 375,
+      "status": "pass",
+      "heading": "Chào mừng bạn trở lại",
+      "finalPath": "/dang-nhap",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/dang-ky",
+      "route": "/dang-ky",
+      "width": 375,
+      "status": "pass",
+      "heading": "Bắt đầu hành trình chăm sóc",
+      "finalPath": "/dang-ky",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/quen-mat-khau",
+      "route": "/quen-mat-khau",
+      "width": 375,
+      "status": "pass",
+      "heading": "Bạn quên mật khẩu?",
+      "finalPath": "/quen-mat-khau",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/gia-dinh",
+      "route": "/gia-dinh",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Hồ sơ gia đình",
+      "finalPath": "/gia-dinh",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/dat-lai-mat-khau",
+      "route": "/dat-lai-mat-khau",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tạo mật khẩu mới",
+      "finalPath": "/dat-lai-mat-khau",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/gia-dinh/:id",
+      "route": "/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1",
+      "width": 1440,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/tong-quan",
+      "route": "/tong-quan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Chào bạn, chúc bạn một ngày khỏe mạnh!",
+      "finalPath": "/tong-quan",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/bac-si",
+      "route": "/bac-si",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tìm bác sĩ đồng hành cùng bạn",
+      "finalPath": "/bac-si",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/tu-thuoc",
+      "route": "/tu-thuoc",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tủ thuốc gia đình",
+      "finalPath": "/tu-thuoc",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/bac-si/:id",
+      "route": "/bac-si/bs-lan",
+      "width": 375,
+      "status": "pass",
+      "heading": "BS. Nguyễn Ngọc Lan",
+      "finalPath": "/bac-si/bs-lan",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/nhat-ky-thuoc",
+      "route": "/nhat-ky-thuoc",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Nhật ký sử dụng thuốc",
+      "finalPath": "/nhat-ky-thuoc",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/co-so-y-te",
+      "route": "/co-so-y-te",
+      "width": 375,
+      "status": "pass",
+      "heading": "Không gian chăm sóc dành cho bạn",
+      "finalPath": "/co-so-y-te",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/",
+      "route": "/",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Chào A, chúc bạn một ngày khỏe mạnh!",
+      "finalPath": "/tong-quan",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/co-so-y-te/:id",
+      "route": "/co-so-y-te/an-tam-center",
+      "width": 375,
+      "status": "pass",
+      "heading": "An Tâm Medical Center",
+      "finalPath": "/co-so-y-te/an-tam-center",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/dich-vu",
+      "route": "/dich-vu",
+      "width": 375,
+      "status": "pass",
+      "heading": "Chăm sóc đúng nhu cầu của bạn",
+      "finalPath": "/dich-vu",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/tai-khoan",
+      "route": "/tai-khoan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tài khoản của tôi",
+      "finalPath": "/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/ho-tro",
+      "route": "/ho-tro",
+      "width": 375,
+      "status": "pass",
+      "heading": "Trung tâm trợ giúp",
+      "finalPath": "/ho-tro",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/cai-dat",
+      "route": "/cai-dat",
+      "width": 768,
+      "status": "pass",
+      "heading": "Cài đặt",
+      "finalPath": "/cai-dat",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/tro-ly",
+      "route": "/tro-ly",
+      "width": 375,
+      "status": "pass",
+      "heading": "Góc hỗ trợ chăm sóc",
+      "finalPath": "/tro-ly",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/tin-nhan",
+      "route": "/tin-nhan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tin nhắn",
+      "finalPath": "/tin-nhan",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "*",
+      "route": "/qa-route-not-found",
+      "width": 375,
+      "status": "pass",
+      "heading": "Không tìm thấy trang",
+      "finalPath": "/qa-route-not-found",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/thong-bao",
+      "route": "/thong-bao",
+      "width": 768,
+      "status": "pass",
+      "heading": "Thông báo",
+      "finalPath": "/thong-bao",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/dat-lich",
+      "route": "/dat-lich",
+      "width": 768,
+      "status": "pass",
+      "heading": "Đặt lịch khám, nhẹ nhàng hơn.",
+      "finalPath": "/dat-lich",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/tra-cuu",
+      "route": "/tra-cuu",
+      "width": 768,
+      "status": "pass",
+      "heading": "Yêu cầu của bạn đang ở đâu?",
+      "finalPath": "/tra-cuu",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/yeu-cau/:id",
+      "route": "/yeu-cau/YC-1872CE19B3C5",
+      "width": 768,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/yeu-cau/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/lich-hen",
+      "route": "/lich-hen",
+      "width": 768,
+      "status": "pass",
+      "heading": "Lịch hẹn của tôi",
+      "finalPath": "/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/lich-hen/:id",
+      "route": "/lich-hen/YC-1872CE19B3C5",
+      "width": 768,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/lich-hen/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/phieu-hen/:id",
+      "route": "/phieu-hen/YC-1872CE19B3C5",
+      "width": 768,
+      "status": "pass",
+      "heading": "Sẵn sàng cho lịch khám của bạn",
+      "finalPath": "/phieu-hen/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/thanh-toan/:id",
+      "route": "/thanh-toan/YC-1872CE19B3C5",
+      "width": 768,
+      "status": "pass",
+      "heading": "Chi phí & phương thức thanh toán",
+      "finalPath": "/thanh-toan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/ho-so-y-te",
+      "route": "/ho-so-y-te",
+      "width": 768,
+      "status": "pass",
+      "heading": "Hồ sơ sức khỏe",
+      "finalPath": "/ho-so-y-te",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/ho-so-y-te/:id",
+      "route": "/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "width": 768,
+      "status": "pass",
+      "heading": "[QA SAMPLE] Phiếu khám thử nghiệm",
+      "finalPath": "/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/don-thuoc/:id",
+      "route": "/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "width": 768,
+      "status": "pass",
+      "heading": "Đơn thuốc & hướng dẫn",
+      "finalPath": "/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/ket-qua",
+      "route": "/ket-qua",
+      "width": 768,
+      "status": "pass",
+      "heading": "Kết quả xét nghiệm & chẩn đoán hình ảnh",
+      "finalPath": "/ket-qua",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/gia-dinh",
+      "route": "/gia-dinh",
+      "width": 768,
+      "status": "pass",
+      "heading": "Hồ sơ gia đình",
+      "finalPath": "/gia-dinh",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/gia-dinh/:id",
+      "route": "/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1",
+      "width": 768,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/tu-thuoc",
+      "route": "/tu-thuoc",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tủ thuốc gia đình",
+      "finalPath": "/tu-thuoc",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/nhat-ky-thuoc",
+      "route": "/nhat-ky-thuoc",
+      "width": 768,
+      "status": "pass",
+      "heading": "Nhật ký sử dụng thuốc",
+      "finalPath": "/nhat-ky-thuoc",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/",
+      "route": "/",
+      "width": 768,
+      "status": "pass",
+      "heading": "Chào A, chúc bạn một ngày khỏe mạnh!",
+      "finalPath": "/tong-quan",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/tai-khoan",
+      "route": "/tai-khoan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tài khoản của tôi",
+      "finalPath": "/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/cai-dat",
+      "route": "/cai-dat",
+      "width": 375,
+      "status": "pass",
+      "heading": "Cài đặt",
+      "finalPath": "/cai-dat",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/tin-nhan",
+      "route": "/tin-nhan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tin nhắn",
+      "finalPath": "/tin-nhan",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/thong-bao",
+      "route": "/thong-bao",
+      "width": 375,
+      "status": "pass",
+      "heading": "Thông báo",
+      "finalPath": "/thong-bao",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/dat-lich",
+      "route": "/dat-lich",
+      "width": 375,
+      "status": "pass",
+      "heading": "Đặt lịch khám, nhẹ nhàng hơn.",
+      "finalPath": "/dat-lich",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/tra-cuu",
+      "route": "/tra-cuu",
+      "width": 375,
+      "status": "pass",
+      "heading": "Yêu cầu của bạn đang ở đâu?",
+      "finalPath": "/tra-cuu",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/yeu-cau/:id",
+      "route": "/yeu-cau/YC-1872CE19B3C5",
+      "width": 375,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/yeu-cau/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/lich-hen",
+      "route": "/lich-hen",
+      "width": 375,
+      "status": "pass",
+      "heading": "Lịch hẹn của tôi",
+      "finalPath": "/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/lich-hen/:id",
+      "route": "/lich-hen/YC-1872CE19B3C5",
+      "width": 375,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/lich-hen/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/phieu-hen/:id",
+      "route": "/phieu-hen/YC-1872CE19B3C5",
+      "width": 375,
+      "status": "pass",
+      "heading": "Sẵn sàng cho lịch khám của bạn",
+      "finalPath": "/phieu-hen/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/thanh-toan/:id",
+      "route": "/thanh-toan/YC-1872CE19B3C5",
+      "width": 375,
+      "status": "pass",
+      "heading": "Chi phí & phương thức thanh toán",
+      "finalPath": "/thanh-toan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/ho-so-y-te",
+      "route": "/ho-so-y-te",
+      "width": 375,
+      "status": "pass",
+      "heading": "Hồ sơ sức khỏe",
+      "finalPath": "/ho-so-y-te",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/ho-so-y-te/:id",
+      "route": "/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "width": 375,
+      "status": "pass",
+      "heading": "[QA SAMPLE] Phiếu khám thử nghiệm",
+      "finalPath": "/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/don-thuoc/:id",
+      "route": "/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "width": 375,
+      "status": "pass",
+      "heading": "Đơn thuốc & hướng dẫn",
+      "finalPath": "/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/ket-qua",
+      "route": "/ket-qua",
+      "width": 375,
+      "status": "pass",
+      "heading": "Kết quả xét nghiệm & chẩn đoán hình ảnh",
+      "finalPath": "/ket-qua",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/gia-dinh",
+      "route": "/gia-dinh",
+      "width": 375,
+      "status": "pass",
+      "heading": "Hồ sơ gia đình",
+      "finalPath": "/gia-dinh",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/gia-dinh/:id",
+      "route": "/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1",
+      "width": 375,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/tu-thuoc",
+      "route": "/tu-thuoc",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tủ thuốc gia đình",
+      "finalPath": "/tu-thuoc",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/nhat-ky-thuoc",
+      "route": "/nhat-ky-thuoc",
+      "width": 375,
+      "status": "pass",
+      "heading": "Nhật ký sử dụng thuốc",
+      "finalPath": "/nhat-ky-thuoc",
+      "overflow": false
+    },
+    {
+      "who": "patientA",
+      "pattern": "/",
+      "route": "/",
+      "width": 375,
+      "status": "pass",
+      "heading": "Chào A, chúc bạn một ngày khỏe mạnh!",
+      "finalPath": "/tong-quan",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/tai-khoan",
+      "route": "/tai-khoan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tài khoản của tôi",
+      "finalPath": "/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/tai-khoan",
+      "route": "/tai-khoan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tài khoản của tôi",
+      "finalPath": "/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/cai-dat",
+      "route": "/cai-dat",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Cài đặt",
+      "finalPath": "/cai-dat",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/cai-dat",
+      "route": "/cai-dat",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Cài đặt",
+      "finalPath": "/cai-dat",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/tin-nhan",
+      "route": "/tin-nhan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tin nhắn",
+      "finalPath": "/tin-nhan",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/tin-nhan",
+      "route": "/tin-nhan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tin nhắn",
+      "finalPath": "/tin-nhan",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/thong-bao",
+      "route": "/thong-bao",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Thông báo",
+      "finalPath": "/thong-bao",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/thong-bao",
+      "route": "/thong-bao",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Thông báo",
+      "finalPath": "/thong-bao",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly",
+      "route": "/quan-ly",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/quan-ly",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/lich-hen",
+      "route": "/quan-ly/lich-hen",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Mỗi yêu cầu, một bước chăm sóc.",
+      "finalPath": "/quan-ly/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon",
+      "route": "/chuyen-mon",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Một ngày chăm sóc bắt đầu từ đây",
+      "finalPath": "/chuyen-mon",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/lich-hen/:id",
+      "route": "/quan-ly/lich-hen/YC-1872CE19B3C5",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/quan-ly/lich-hen/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon/lich-kham",
+      "route": "/chuyen-mon/lich-kham",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Lịch khám & lịch làm việc",
+      "finalPath": "/chuyen-mon/lich-kham",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/lich-kham",
+      "route": "/quan-ly/lich-kham",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Lịch khám & lịch làm việc",
+      "finalPath": "/quan-ly/lich-kham",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon/benh-nhan",
+      "route": "/chuyen-mon/benh-nhan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Danh sách người bệnh",
+      "finalPath": "/chuyen-mon/benh-nhan",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/tiep-don",
+      "route": "/quan-ly/tiep-don",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tiếp đón & hàng chờ",
+      "finalPath": "/quan-ly/tiep-don",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon/benh-nhan/:id",
+      "route": "/chuyen-mon/benh-nhan/YC-1872CE19B3C5",
+      "width": 1440,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/chuyen-mon/benh-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/benh-nhan",
+      "route": "/quan-ly/benh-nhan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Danh sách người bệnh",
+      "finalPath": "/quan-ly/benh-nhan",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon/ho-so",
+      "route": "/chuyen-mon/ho-so",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Phiếu khám & đơn thuốc",
+      "finalPath": "/chuyen-mon/ho-so",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/benh-nhan/:id",
+      "route": "/quan-ly/benh-nhan/YC-1872CE19B3C5",
+      "width": 1440,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/quan-ly/benh-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/",
+      "route": "/",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Một ngày chăm sóc bắt đầu từ đây",
+      "finalPath": "/chuyen-mon",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/tiep-nhan",
+      "route": "/tiep-nhan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Mỗi yêu cầu, một bước chăm sóc.",
+      "finalPath": "/quan-ly/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/tai-khoan",
+      "route": "/tai-khoan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tài khoản của tôi",
+      "finalPath": "/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/tiep-nhan/:id",
+      "route": "/tiep-nhan/YC-1872CE19B3C5",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/tiep-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/",
+      "route": "/",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/quan-ly",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/cai-dat",
+      "route": "/cai-dat",
+      "width": 768,
+      "status": "pass",
+      "heading": "Cài đặt",
+      "finalPath": "/cai-dat",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/tai-khoan",
+      "route": "/tai-khoan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tài khoản của tôi",
+      "finalPath": "/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/tin-nhan",
+      "route": "/tin-nhan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tin nhắn",
+      "finalPath": "/tin-nhan",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/cai-dat",
+      "route": "/cai-dat",
+      "width": 768,
+      "status": "pass",
+      "heading": "Cài đặt",
+      "finalPath": "/cai-dat",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/thong-bao",
+      "route": "/thong-bao",
+      "width": 768,
+      "status": "pass",
+      "heading": "Thông báo",
+      "finalPath": "/thong-bao",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/tin-nhan",
+      "route": "/tin-nhan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tin nhắn",
+      "finalPath": "/tin-nhan",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon",
+      "route": "/chuyen-mon",
+      "width": 768,
+      "status": "pass",
+      "heading": "Một ngày chăm sóc bắt đầu từ đây",
+      "finalPath": "/chuyen-mon",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/thong-bao",
+      "route": "/thong-bao",
+      "width": 768,
+      "status": "pass",
+      "heading": "Thông báo",
+      "finalPath": "/thong-bao",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon/lich-kham",
+      "route": "/chuyen-mon/lich-kham",
+      "width": 768,
+      "status": "pass",
+      "heading": "Lịch khám & lịch làm việc",
+      "finalPath": "/chuyen-mon/lich-kham",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly",
+      "route": "/quan-ly",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/quan-ly",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon/benh-nhan",
+      "route": "/chuyen-mon/benh-nhan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Danh sách người bệnh",
+      "finalPath": "/chuyen-mon/benh-nhan",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/lich-hen",
+      "route": "/quan-ly/lich-hen",
+      "width": 768,
+      "status": "pass",
+      "heading": "Mỗi yêu cầu, một bước chăm sóc.",
+      "finalPath": "/quan-ly/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon/benh-nhan/:id",
+      "route": "/chuyen-mon/benh-nhan/YC-1872CE19B3C5",
+      "width": 768,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/chuyen-mon/benh-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/lich-hen/:id",
+      "route": "/quan-ly/lich-hen/YC-1872CE19B3C5",
+      "width": 768,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/quan-ly/lich-hen/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon/ho-so",
+      "route": "/chuyen-mon/ho-so",
+      "width": 768,
+      "status": "pass",
+      "heading": "Phiếu khám & đơn thuốc",
+      "finalPath": "/chuyen-mon/ho-so",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/lich-kham",
+      "route": "/quan-ly/lich-kham",
+      "width": 768,
+      "status": "pass",
+      "heading": "Lịch khám & lịch làm việc",
+      "finalPath": "/quan-ly/lich-kham",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/",
+      "route": "/",
+      "width": 768,
+      "status": "pass",
+      "heading": "Một ngày chăm sóc bắt đầu từ đây",
+      "finalPath": "/chuyen-mon",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/tiep-don",
+      "route": "/quan-ly/tiep-don",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tiếp đón & hàng chờ",
+      "finalPath": "/quan-ly/tiep-don",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/tai-khoan",
+      "route": "/tai-khoan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tài khoản của tôi",
+      "finalPath": "/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/benh-nhan",
+      "route": "/quan-ly/benh-nhan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Danh sách người bệnh",
+      "finalPath": "/quan-ly/benh-nhan",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/cai-dat",
+      "route": "/cai-dat",
+      "width": 375,
+      "status": "pass",
+      "heading": "Cài đặt",
+      "finalPath": "/cai-dat",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/benh-nhan/:id",
+      "route": "/quan-ly/benh-nhan/YC-1872CE19B3C5",
+      "width": 768,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/quan-ly/benh-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/tin-nhan",
+      "route": "/tin-nhan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tin nhắn",
+      "finalPath": "/tin-nhan",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/tiep-nhan",
+      "route": "/tiep-nhan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Mỗi yêu cầu, một bước chăm sóc.",
+      "finalPath": "/quan-ly/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/thong-bao",
+      "route": "/thong-bao",
+      "width": 375,
+      "status": "pass",
+      "heading": "Thông báo",
+      "finalPath": "/thong-bao",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/tiep-nhan/:id",
+      "route": "/tiep-nhan/YC-1872CE19B3C5",
+      "width": 768,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/tiep-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/",
+      "route": "/",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/quan-ly",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon",
+      "route": "/chuyen-mon",
+      "width": 375,
+      "status": "pass",
+      "heading": "Một ngày chăm sóc bắt đầu từ đây",
+      "finalPath": "/chuyen-mon",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/tai-khoan",
+      "route": "/tai-khoan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tài khoản của tôi",
+      "finalPath": "/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon/lich-kham",
+      "route": "/chuyen-mon/lich-kham",
+      "width": 375,
+      "status": "pass",
+      "heading": "Lịch khám & lịch làm việc",
+      "finalPath": "/chuyen-mon/lich-kham",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/cai-dat",
+      "route": "/cai-dat",
+      "width": 375,
+      "status": "pass",
+      "heading": "Cài đặt",
+      "finalPath": "/cai-dat",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon/benh-nhan",
+      "route": "/chuyen-mon/benh-nhan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Danh sách người bệnh",
+      "finalPath": "/chuyen-mon/benh-nhan",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/tin-nhan",
+      "route": "/tin-nhan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tin nhắn",
+      "finalPath": "/tin-nhan",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon/benh-nhan/:id",
+      "route": "/chuyen-mon/benh-nhan/YC-1872CE19B3C5",
+      "width": 375,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/chuyen-mon/benh-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/thong-bao",
+      "route": "/thong-bao",
+      "width": 375,
+      "status": "pass",
+      "heading": "Thông báo",
+      "finalPath": "/thong-bao",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/chuyen-mon/ho-so",
+      "route": "/chuyen-mon/ho-so",
+      "width": 375,
+      "status": "pass",
+      "heading": "Phiếu khám & đơn thuốc",
+      "finalPath": "/chuyen-mon/ho-so",
+      "overflow": false
+    },
+    {
+      "who": "doctor",
+      "pattern": "/",
+      "route": "/",
+      "width": 375,
+      "status": "pass",
+      "heading": "Một ngày chăm sóc bắt đầu từ đây",
+      "finalPath": "/chuyen-mon",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly",
+      "route": "/quan-ly",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/quan-ly",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/lich-hen",
+      "route": "/quan-ly/lich-hen",
+      "width": 375,
+      "status": "pass",
+      "heading": "Mỗi yêu cầu, một bước chăm sóc.",
+      "finalPath": "/quan-ly/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/lich-hen/:id",
+      "route": "/quan-ly/lich-hen/YC-1872CE19B3C5",
+      "width": 375,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/quan-ly/lich-hen/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/lich-kham",
+      "route": "/quan-ly/lich-kham",
+      "width": 375,
+      "status": "pass",
+      "heading": "Lịch khám & lịch làm việc",
+      "finalPath": "/quan-ly/lich-kham",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/tiep-don",
+      "route": "/quan-ly/tiep-don",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tiếp đón & hàng chờ",
+      "finalPath": "/quan-ly/tiep-don",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/benh-nhan",
+      "route": "/quan-ly/benh-nhan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Danh sách người bệnh",
+      "finalPath": "/quan-ly/benh-nhan",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/quan-ly/benh-nhan/:id",
+      "route": "/quan-ly/benh-nhan/YC-1872CE19B3C5",
+      "width": 375,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/quan-ly/benh-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/tiep-nhan",
+      "route": "/tiep-nhan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Mỗi yêu cầu, một bước chăm sóc.",
+      "finalPath": "/quan-ly/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/tiep-nhan/:id",
+      "route": "/tiep-nhan/YC-1872CE19B3C5",
+      "width": 375,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/tiep-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "reception",
+      "pattern": "/",
+      "route": "/",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/quan-ly",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/tai-khoan",
+      "route": "/tai-khoan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tài khoản của tôi",
+      "finalPath": "/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/cai-dat",
+      "route": "/cai-dat",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Cài đặt",
+      "finalPath": "/cai-dat",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/tin-nhan",
+      "route": "/tin-nhan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tin nhắn",
+      "finalPath": "/tin-nhan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/thong-bao",
+      "route": "/thong-bao",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Thông báo",
+      "finalPath": "/thong-bao",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly",
+      "route": "/quan-ly",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/quan-ly",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/lich-hen",
+      "route": "/quan-ly/lich-hen",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Mỗi yêu cầu, một bước chăm sóc.",
+      "finalPath": "/quan-ly/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/lich-hen/:id",
+      "route": "/quan-ly/lich-hen/YC-1872CE19B3C5",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/quan-ly/lich-hen/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/lich-kham",
+      "route": "/quan-ly/lich-kham",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Lịch khám & lịch làm việc",
+      "finalPath": "/quan-ly/lich-kham",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/tiep-don",
+      "route": "/quan-ly/tiep-don",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tiếp đón & hàng chờ",
+      "finalPath": "/quan-ly/tiep-don",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/benh-nhan",
+      "route": "/quan-ly/benh-nhan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Danh sách người bệnh",
+      "finalPath": "/quan-ly/benh-nhan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/benh-nhan/:id",
+      "route": "/quan-ly/benh-nhan/YC-1872CE19B3C5",
+      "width": 1440,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/quan-ly/benh-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/tiep-nhan",
+      "route": "/tiep-nhan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Mỗi yêu cầu, một bước chăm sóc.",
+      "finalPath": "/quan-ly/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/tiep-nhan/:id",
+      "route": "/tiep-nhan/YC-1872CE19B3C5",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/tiep-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/bac-si",
+      "route": "/quan-ly/bac-si",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Quản lý bác sĩ",
+      "finalPath": "/quan-ly/bac-si",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/dich-vu",
+      "route": "/quan-ly/dich-vu",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Quản lý dịch vụ khám",
+      "finalPath": "/quan-ly/dich-vu",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/co-so",
+      "route": "/quan-ly/co-so",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Quản lý cơ sở y tế",
+      "finalPath": "/quan-ly/co-so",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/danh-gia",
+      "route": "/quan-ly/danh-gia",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Duyệt đánh giá bác sĩ",
+      "finalPath": "/quan-ly/danh-gia",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/thong-ke",
+      "route": "/quan-ly/thong-ke",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Báo cáo & thống kê",
+      "finalPath": "/quan-ly/thong-ke",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/tai-khoan",
+      "route": "/quan-ly/tai-khoan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tài khoản & phân quyền",
+      "finalPath": "/quan-ly/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon",
+      "route": "/chuyen-mon",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/chuyen-mon",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon/lich-kham",
+      "route": "/chuyen-mon/lich-kham",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Lịch khám & lịch làm việc",
+      "finalPath": "/chuyen-mon/lich-kham",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon/benh-nhan",
+      "route": "/chuyen-mon/benh-nhan",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Danh sách người bệnh",
+      "finalPath": "/chuyen-mon/benh-nhan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon/benh-nhan/:id",
+      "route": "/chuyen-mon/benh-nhan/YC-1872CE19B3C5",
+      "width": 1440,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/chuyen-mon/benh-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon/ho-so",
+      "route": "/chuyen-mon/ho-so",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Phiếu khám & đơn thuốc",
+      "finalPath": "/chuyen-mon/ho-so",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/",
+      "route": "/",
+      "width": 1440,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/quan-ly",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/tai-khoan",
+      "route": "/tai-khoan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tài khoản của tôi",
+      "finalPath": "/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/cai-dat",
+      "route": "/cai-dat",
+      "width": 768,
+      "status": "pass",
+      "heading": "Cài đặt",
+      "finalPath": "/cai-dat",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/tin-nhan",
+      "route": "/tin-nhan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tin nhắn",
+      "finalPath": "/tin-nhan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/thong-bao",
+      "route": "/thong-bao",
+      "width": 768,
+      "status": "pass",
+      "heading": "Thông báo",
+      "finalPath": "/thong-bao",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly",
+      "route": "/quan-ly",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/quan-ly",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/lich-hen",
+      "route": "/quan-ly/lich-hen",
+      "width": 768,
+      "status": "pass",
+      "heading": "Mỗi yêu cầu, một bước chăm sóc.",
+      "finalPath": "/quan-ly/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/lich-hen/:id",
+      "route": "/quan-ly/lich-hen/YC-1872CE19B3C5",
+      "width": 768,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/quan-ly/lich-hen/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/lich-kham",
+      "route": "/quan-ly/lich-kham",
+      "width": 768,
+      "status": "pass",
+      "heading": "Lịch khám & lịch làm việc",
+      "finalPath": "/quan-ly/lich-kham",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/tiep-don",
+      "route": "/quan-ly/tiep-don",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tiếp đón & hàng chờ",
+      "finalPath": "/quan-ly/tiep-don",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/benh-nhan",
+      "route": "/quan-ly/benh-nhan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Danh sách người bệnh",
+      "finalPath": "/quan-ly/benh-nhan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/benh-nhan/:id",
+      "route": "/quan-ly/benh-nhan/YC-1872CE19B3C5",
+      "width": 768,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/quan-ly/benh-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/tiep-nhan",
+      "route": "/tiep-nhan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Mỗi yêu cầu, một bước chăm sóc.",
+      "finalPath": "/quan-ly/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/tiep-nhan/:id",
+      "route": "/tiep-nhan/YC-1872CE19B3C5",
+      "width": 768,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/tiep-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/bac-si",
+      "route": "/quan-ly/bac-si",
+      "width": 768,
+      "status": "pass",
+      "heading": "Quản lý bác sĩ",
+      "finalPath": "/quan-ly/bac-si",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/dich-vu",
+      "route": "/quan-ly/dich-vu",
+      "width": 768,
+      "status": "pass",
+      "heading": "Quản lý dịch vụ khám",
+      "finalPath": "/quan-ly/dich-vu",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/co-so",
+      "route": "/quan-ly/co-so",
+      "width": 768,
+      "status": "pass",
+      "heading": "Quản lý cơ sở y tế",
+      "finalPath": "/quan-ly/co-so",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/danh-gia",
+      "route": "/quan-ly/danh-gia",
+      "width": 768,
+      "status": "pass",
+      "heading": "Duyệt đánh giá bác sĩ",
+      "finalPath": "/quan-ly/danh-gia",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/thong-ke",
+      "route": "/quan-ly/thong-ke",
+      "width": 768,
+      "status": "pass",
+      "heading": "Báo cáo & thống kê",
+      "finalPath": "/quan-ly/thong-ke",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/tai-khoan",
+      "route": "/quan-ly/tai-khoan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tài khoản & phân quyền",
+      "finalPath": "/quan-ly/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon",
+      "route": "/chuyen-mon",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/chuyen-mon",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon/lich-kham",
+      "route": "/chuyen-mon/lich-kham",
+      "width": 768,
+      "status": "pass",
+      "heading": "Lịch khám & lịch làm việc",
+      "finalPath": "/chuyen-mon/lich-kham",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon/benh-nhan",
+      "route": "/chuyen-mon/benh-nhan",
+      "width": 768,
+      "status": "pass",
+      "heading": "Danh sách người bệnh",
+      "finalPath": "/chuyen-mon/benh-nhan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon/benh-nhan/:id",
+      "route": "/chuyen-mon/benh-nhan/YC-1872CE19B3C5",
+      "width": 768,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/chuyen-mon/benh-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon/ho-so",
+      "route": "/chuyen-mon/ho-so",
+      "width": 768,
+      "status": "pass",
+      "heading": "Phiếu khám & đơn thuốc",
+      "finalPath": "/chuyen-mon/ho-so",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/",
+      "route": "/",
+      "width": 768,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/quan-ly",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/tai-khoan",
+      "route": "/tai-khoan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tài khoản của tôi",
+      "finalPath": "/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/cai-dat",
+      "route": "/cai-dat",
+      "width": 375,
+      "status": "pass",
+      "heading": "Cài đặt",
+      "finalPath": "/cai-dat",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/tin-nhan",
+      "route": "/tin-nhan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tin nhắn",
+      "finalPath": "/tin-nhan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/thong-bao",
+      "route": "/thong-bao",
+      "width": 375,
+      "status": "pass",
+      "heading": "Thông báo",
+      "finalPath": "/thong-bao",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly",
+      "route": "/quan-ly",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/quan-ly",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/lich-hen",
+      "route": "/quan-ly/lich-hen",
+      "width": 375,
+      "status": "pass",
+      "heading": "Mỗi yêu cầu, một bước chăm sóc.",
+      "finalPath": "/quan-ly/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/lich-hen/:id",
+      "route": "/quan-ly/lich-hen/YC-1872CE19B3C5",
+      "width": 375,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/quan-ly/lich-hen/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/lich-kham",
+      "route": "/quan-ly/lich-kham",
+      "width": 375,
+      "status": "pass",
+      "heading": "Lịch khám & lịch làm việc",
+      "finalPath": "/quan-ly/lich-kham",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/tiep-don",
+      "route": "/quan-ly/tiep-don",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tiếp đón & hàng chờ",
+      "finalPath": "/quan-ly/tiep-don",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/benh-nhan",
+      "route": "/quan-ly/benh-nhan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Danh sách người bệnh",
+      "finalPath": "/quan-ly/benh-nhan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/benh-nhan/:id",
+      "route": "/quan-ly/benh-nhan/YC-1872CE19B3C5",
+      "width": 375,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/quan-ly/benh-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/tiep-nhan",
+      "route": "/tiep-nhan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Mỗi yêu cầu, một bước chăm sóc.",
+      "finalPath": "/quan-ly/lich-hen",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/tiep-nhan/:id",
+      "route": "/tiep-nhan/YC-1872CE19B3C5",
+      "width": 375,
+      "status": "pass",
+      "heading": "Lịch khám đã được xác nhận",
+      "finalPath": "/tiep-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/bac-si",
+      "route": "/quan-ly/bac-si",
+      "width": 375,
+      "status": "pass",
+      "heading": "Quản lý bác sĩ",
+      "finalPath": "/quan-ly/bac-si",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/dich-vu",
+      "route": "/quan-ly/dich-vu",
+      "width": 375,
+      "status": "pass",
+      "heading": "Quản lý dịch vụ khám",
+      "finalPath": "/quan-ly/dich-vu",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/co-so",
+      "route": "/quan-ly/co-so",
+      "width": 375,
+      "status": "pass",
+      "heading": "Quản lý cơ sở y tế",
+      "finalPath": "/quan-ly/co-so",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/danh-gia",
+      "route": "/quan-ly/danh-gia",
+      "width": 375,
+      "status": "pass",
+      "heading": "Duyệt đánh giá bác sĩ",
+      "finalPath": "/quan-ly/danh-gia",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/thong-ke",
+      "route": "/quan-ly/thong-ke",
+      "width": 375,
+      "status": "pass",
+      "heading": "Báo cáo & thống kê",
+      "finalPath": "/quan-ly/thong-ke",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/quan-ly/tai-khoan",
+      "route": "/quan-ly/tai-khoan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tài khoản & phân quyền",
+      "finalPath": "/quan-ly/tai-khoan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon",
+      "route": "/chuyen-mon",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/chuyen-mon",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon/lich-kham",
+      "route": "/chuyen-mon/lich-kham",
+      "width": 375,
+      "status": "pass",
+      "heading": "Lịch khám & lịch làm việc",
+      "finalPath": "/chuyen-mon/lich-kham",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon/benh-nhan",
+      "route": "/chuyen-mon/benh-nhan",
+      "width": 375,
+      "status": "pass",
+      "heading": "Danh sách người bệnh",
+      "finalPath": "/chuyen-mon/benh-nhan",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon/benh-nhan/:id",
+      "route": "/chuyen-mon/benh-nhan/YC-1872CE19B3C5",
+      "width": 375,
+      "status": "pass",
+      "heading": "QA Bệnh nhân A",
+      "finalPath": "/chuyen-mon/benh-nhan/YC-1872CE19B3C5",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/chuyen-mon/ho-so",
+      "route": "/chuyen-mon/ho-so",
+      "width": 375,
+      "status": "pass",
+      "heading": "Phiếu khám & đơn thuốc",
+      "finalPath": "/chuyen-mon/ho-so",
+      "overflow": false
+    },
+    {
+      "who": "admin",
+      "pattern": "/",
+      "route": "/",
+      "width": 375,
+      "status": "pass",
+      "heading": "Tổng quan hoạt động phòng khám",
+      "finalPath": "/quan-ly",
+      "overflow": false
+    },
+    {
+      "who": "anon",
+      "pattern": "/tai-khoan",
+      "route": "/tai-khoan",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "anon",
+      "pattern": "/cai-dat",
+      "route": "/cai-dat",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "anon",
+      "pattern": "/tin-nhan",
+      "route": "/tin-nhan",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "anon",
+      "pattern": "/thong-bao",
+      "route": "/thong-bao",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/dat-lich",
+      "route": "/dat-lich",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/tra-cuu",
+      "route": "/tra-cuu",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/yeu-cau/:id",
+      "route": "/yeu-cau/YC-1872CE19B3C5",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/lich-hen",
+      "route": "/lich-hen",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/lich-hen/:id",
+      "route": "/lich-hen/YC-1872CE19B3C5",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/phieu-hen/:id",
+      "route": "/phieu-hen/YC-1872CE19B3C5",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/thanh-toan/:id",
+      "route": "/thanh-toan/YC-1872CE19B3C5",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/ho-so-y-te",
+      "route": "/ho-so-y-te",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/ho-so-y-te/:id",
+      "route": "/ho-so-y-te/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/don-thuoc/:id",
+      "route": "/don-thuoc/7cc4148b-792d-433a-b6bc-a90d2d7a59cd",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/ket-qua",
+      "route": "/ket-qua",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/gia-dinh",
+      "route": "/gia-dinh",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/gia-dinh/:id",
+      "route": "/gia-dinh/dde75891-48ce-4ac2-99c3-98128c7bd7f1",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/tu-thuoc",
+      "route": "/tu-thuoc",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "reception",
+      "pattern": "/nhat-ky-thuoc",
+      "route": "/nhat-ky-thuoc",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "doctor",
+      "pattern": "/quan-ly",
+      "route": "/quan-ly",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "doctor",
+      "pattern": "/quan-ly/lich-hen",
+      "route": "/quan-ly/lich-hen",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "doctor",
+      "pattern": "/quan-ly/lich-hen/:id",
+      "route": "/quan-ly/lich-hen/YC-1872CE19B3C5",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "doctor",
+      "pattern": "/quan-ly/lich-kham",
+      "route": "/quan-ly/lich-kham",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "doctor",
+      "pattern": "/quan-ly/tiep-don",
+      "route": "/quan-ly/tiep-don",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "doctor",
+      "pattern": "/quan-ly/benh-nhan",
+      "route": "/quan-ly/benh-nhan",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "doctor",
+      "pattern": "/quan-ly/benh-nhan/:id",
+      "route": "/quan-ly/benh-nhan/YC-1872CE19B3C5",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "doctor",
+      "pattern": "/tiep-nhan",
+      "route": "/tiep-nhan",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "doctor",
+      "pattern": "/tiep-nhan/:id",
+      "route": "/tiep-nhan/YC-1872CE19B3C5",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "patientA",
+      "pattern": "/quan-ly/bac-si",
+      "route": "/quan-ly/bac-si",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "patientA",
+      "pattern": "/quan-ly/dich-vu",
+      "route": "/quan-ly/dich-vu",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "patientA",
+      "pattern": "/quan-ly/co-so",
+      "route": "/quan-ly/co-so",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "patientA",
+      "pattern": "/quan-ly/danh-gia",
+      "route": "/quan-ly/danh-gia",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "patientA",
+      "pattern": "/quan-ly/thong-ke",
+      "route": "/quan-ly/thong-ke",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "patientA",
+      "pattern": "/quan-ly/tai-khoan",
+      "route": "/quan-ly/tai-khoan",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "patientA",
+      "pattern": "/chuyen-mon",
+      "route": "/chuyen-mon",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "patientA",
+      "pattern": "/chuyen-mon/lich-kham",
+      "route": "/chuyen-mon/lich-kham",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "patientA",
+      "pattern": "/chuyen-mon/benh-nhan",
+      "route": "/chuyen-mon/benh-nhan",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "patientA",
+      "pattern": "/chuyen-mon/benh-nhan/:id",
+      "route": "/chuyen-mon/benh-nhan/YC-1872CE19B3C5",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    },
+    {
+      "who": "patientA",
+      "pattern": "/chuyen-mon/ho-so",
+      "route": "/chuyen-mon/ho-so",
+      "width": 1440,
+      "kind": "guard",
+      "status": "pass"
+    }
+  ],
+  "routePatterns": [
+    "/dang-nhap",
+    "/dang-ky",
+    "/quen-mat-khau",
+    "/dat-lai-mat-khau",
+    "/tong-quan",
+    "/bac-si",
+    "/bac-si/:id",
+    "/co-so-y-te",
+    "/co-so-y-te/:id",
+    "/dich-vu",
+    "/ho-tro",
+    "/tro-ly",
+    "/tai-khoan",
+    "/cai-dat",
+    "/tin-nhan",
+    "/thong-bao",
+    "/dat-lich",
+    "/tra-cuu",
+    "/yeu-cau/:id",
+    "/lich-hen",
+    "/lich-hen/:id",
+    "/phieu-hen/:id",
+    "/thanh-toan/:id",
+    "/ho-so-y-te",
+    "/ho-so-y-te/:id",
+    "/don-thuoc/:id",
+    "/ket-qua",
+    "/gia-dinh",
+    "/gia-dinh/:id",
+    "/tu-thuoc",
+    "/nhat-ky-thuoc",
+    "/quan-ly",
+    "/quan-ly/lich-hen",
+    "/quan-ly/lich-hen/:id",
+    "/quan-ly/lich-kham",
+    "/quan-ly/tiep-don",
+    "/quan-ly/benh-nhan",
+    "/quan-ly/benh-nhan/:id",
+    "/tiep-nhan",
+    "/tiep-nhan/:id",
+    "/quan-ly/bac-si",
+    "/quan-ly/dich-vu",
+    "/quan-ly/co-so",
+    "/quan-ly/danh-gia",
+    "/quan-ly/thong-ke",
+    "/quan-ly/tai-khoan",
+    "/chuyen-mon",
+    "/chuyen-mon/lich-kham",
+    "/chuyen-mon/benh-nhan",
+    "/chuyen-mon/benh-nhan/:id",
+    "/chuyen-mon/ho-so",
+    "*",
+    "/"
+  ],
+  "cleanup": [
+    {
+      "status": "pass",
+      "target": "Temporary private file removed and metadata checked"
+    },
+    {
+      "status": "pass",
+      "target": "QA B role restored to patient"
+    },
+    {
+      "status": "pass",
+      "target": "QA concurrency requests cancelled; audit history retained"
+    },
+    {
+      "status": "pass",
+      "target": "QA settings restored"
+    },
+    {
+      "status": "pass",
+      "target": "Synthetic QA doctor deactivated",
+      "id": "qa-full-d-1796794418833"
+    },
+    {
+      "status": "pass",
+      "target": "Synthetic QA service deactivated",
+      "id": "qa-full-s-1796794418833"
+    },
+    {
+      "status": "pass",
+      "target": "Synthetic QA facility deactivated",
+      "id": "qa-full-f-1796794418833"
+    },
+    {
+      "status": "pass",
+      "target": "QA state-machine requests cancelled; audit history retained",
+      "ids": [
+        "YC-B34386BFFA3E"
+      ]
+    },
+    {
+      "status": "pass",
+      "target": "Created QA favorite preferences set to false"
+    },
+    {
+      "status": "pass",
+      "target": "Synthetic catalog facility deactivated"
+    },
+    {
+      "status": "pass",
+      "target": "Temporary QA medicine deleted"
+    },
+    {
+      "status": "pass",
+      "target": "Temporary QA family deleted"
+    }
+  ],
+  "pageErrors": [],
+  "limits": [
+    "Email flow only sends one user-authorized recovery request. No mailbox access or password replacement was performed.",
+    "Route checks prove render/access/layout only; they do not imply every action on every page has been exercised.",
+    "Real user UAT, screen-reader assistive technology, load testing, payment-provider integration and outbound email delivery are not established by this run.",
+    "Mutating tests use fictional QA accounts; immutable QA messages/reviews/payment history may remain. Temporary family/medicine/files are removed and the added catalog facility is deactivated."
+  ],
+  "finishedAt": "2026-12-09T05:51:29.408Z",
+  "summary": {
+    "cases": 45,
+    "caseStatuses": {
+      "pass": 44,
+      "partial": 1
+    },
+    "pageChecks": 285,
+    "pageStatuses": {
+      "pass": 285
+    },
+    "pageErrors": 0,
+    "routePatterns": 53
+  },
+  "pageRecheckStartedAt": "2026-12-09T05:44:32.595Z",
+  "pageRecheckReason": "Fresh browser contexts after source formatting/HMR completed; intermediate development results archived locally. Functional cases retained from the post-fix hosted run.",
+  "commit": "6d9684ca6b4896df1788efc74f4a2070cbd5cd0b"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ROUND02-01",
+    "title": "URL có mã bác sĩ không tồn tại vẫn hiển thị một bác sĩ khác",
+    "before": "confirmed-open",
+    "after": "fixed-verified",
+    "resolution": "Tham số doctor sai, trống hoặc không còn nhận lịch được báo lỗi rõ; không lấy bác sĩ đầu danh sách thay thế. Thay đổi ngữ cảnh URL khởi tạo lại form đúng bác sĩ/người thân.",
+    "hostedCases": [
+      "DEEP-BOOKING-UNKNOWN-DOCTOR"
+    ],
+    "sourceCommit": "7b6c9493b5ac6c7b8c1ba7c74610cc2922d34d43",
+    "historicalEvidence": "../audit-round-02/index.html"
+  },
+  {
+    "id": "ROUND02-02",
+    "title": "URL có mã người thân không tồn tại tự chuyển sang đặt cho chính mình",
+    "before": "confirmed-open",
+    "after": "fixed-verified",
+    "resolution": "Tham số member không tồn tại hoặc ngoài quyền sở hữu bị chặn, yêu cầu chọn lại qua Hồ sơ gia đình; không chuyển sang tự đặt.",
+    "hostedCases": [
+      "DEEP-BOOKING-UNKNOWN-FAMILY"
+    ],
+    "sourceCommit": "7b6c9493b5ac6c7b8c1ba7c74610cc2922d34d43",
+    "historicalEvidence": "../audit-round-02/index.html"
+  },
+  {
+    "id": "ROUND02-03",
+    "title": "RPC cho lưu hồ sơ gia đình thiếu ngày sinh bắt buộc trên form",
+    "before": "confirmed-open",
+    "after": "fixed-verified",
+    "resolution": "Family.birthDate bắt buộc tại frontend và trigger SQL cho insert/update. Hosted từ chối bảy payload thiếu/sai ngày và xác nhận không có dòng được lưu.",
+    "hostedCases": [
+      "DEEP-FAMILY-REQUIRED-BIRTHDATE"
+    ],
+    "sourceCommit": "7b6c9493b5ac6c7b8c1ba7c74610cc2922d34d43",
+    "historicalEvidence": "../audit-round-02/index.html"
+  },
+  {
+    "id": "ROUND02-04",
+    "title": "SQL nhật ký thuốc nhận ngày bị thiếu hoặc không đúng dạng ISO",
+    "before": "confirmed-open",
+    "after": "fixed-verified",
+    "resolution": "Dose.date bắt buộc là ngày ISO tồn tại, không ở tương lai. Hai probe SQL từng thất bại đã đạt; hosted từ chối bảy payload sai và không để lại dòng lỗi. Unique dose/ngày và bảo vệ lịch sử vẫn được kiểm tra.",
+    "hostedCases": [
+      "DEEP-DOSE-REQUIRED-DATE-HOSTED"
+    ],
+    "sourceCommit": "7b6c9493b5ac6c7b8c1ba7c74610cc2922d34d43",
+    "historicalEvidence": "../audit-round-02/index.html"
+  }
+]
