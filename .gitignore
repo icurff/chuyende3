@@ -17,3 +17,6 @@
 
 # Python document tooling cache
 /tools/__pycache__/
+
+# Vercel local project metadata and generated deployment output
+**/.vercel/

@@ -5,10 +5,18 @@ type GitState = { commit: string | null; dirty: boolean | null };
 const validSha = (value: string | undefined | null) =>
   value && /^[a-f0-9]{40}$/i.test(value) ? value.toLowerCase() : null;
 
-export function readGitState(): GitState {
+export function readGitState(cwd = process.cwd()): GitState {
   try {
-    const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-    const status = execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' });
+    const commit = execFileSync('git', ['rev-parse', 'HEAD'], {
+      encoding: 'utf8',
+      cwd,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    }).trim();
+    const status = execFileSync('git', ['status', '--porcelain'], {
+      encoding: 'utf8',
+      cwd,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
     return { commit: validSha(commit), dirty: status.trim().length > 0 };
   } catch {
     return { commit: null, dirty: null };
