@@ -14,3 +14,8 @@ Vercel cấu hình no-store cho endpoint để giảm nhầm metadata cũ. Cần
 
 ## Dữ liệu UAT
 Có số đếm QA không đồng nghĩa đủ ca UAT. Cần đúng tài khoản/role, ID, ngày tiếp đón hợp lệ, nguồn đã được phép chia sẻ và cleanup được thống nhất. Dùng công cụ chỉ đọc node scripts/inspect-uat-data.mjs để lấy exact HEAD counts theo RLS; error/count null được ghi UNAVAILABLE, không biến thành 0.
+
+## Artifact Vercel và trạng thái dirty
+Thư mục .vercel/ chứa metadata/output do công cụ deploy sinh, được ignore ở root và package con. Rule này không bỏ qua file nguồn chưa commit: thay đổi file đã track hoặc file source mới vẫn báo dirty, Git không đọc được vẫn unknown; CLI tiếp tục BLOCKED cho cả hai trạng thái.
+Regression dùng Git repo tạm: artifact ở root/package không làm dirty; sửa source hoặc thêm source chưa track vẫn dirty; ngoài repo là unknown. Không ép clean theo biến VERCEL.
+Nguồn quy ước: [Vercel CLI — keep local metadata out of the repository](https://vercel.com/academy/build-and-launch-with-ai/use-vercel-cli).
