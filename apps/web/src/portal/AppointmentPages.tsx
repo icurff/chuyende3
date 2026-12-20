@@ -183,6 +183,8 @@ export function Ticket() {
     checkin = entries.find((e) => e.kind === 'checkin' && val(e, 'requestId') === id);
   useEffect(() => {
     let active = true;
+    setQr('');
+    setError('');
     if (r?.status === 'confirmed')
       void QRCode.toDataURL('ANTAM:' + r.id, {
         width: 280,
@@ -289,6 +291,9 @@ export function Payment() {
           </div>
           <Notice error>{error}</Notice>
           <Notice>{message}</Notice>
+          {r.status === 'cancelled' && (
+            <p className="muted small">Yêu cầu đã hủy; không thể lưu phương thức thanh toán.</p>
+          )}
           <button
             disabled={busy || r.status === 'cancelled'}
             className="button"
