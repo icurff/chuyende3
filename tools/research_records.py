@@ -3,6 +3,7 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
 STATUSES = {"NOT_RUN", "PASS", "FAIL", "BLOCKED", "PARTIAL"}
 EVENTS = {"PLANNING", "SPRINT PLANNING", "DAILY", "DAILY SCRUM", "REVIEW",
@@ -23,6 +24,21 @@ def timestamp(value):
 
 def sha(value):
     return isinstance(value, str) and re.fullmatch(r"[a-fA-F0-9]{40}", value) is not None
+
+
+def environment_origin(value):
+    if not text(value):
+        return False
+    try:
+        target = urlsplit(value)
+        _ = target.port
+        return bool(target.hostname) and (
+            target.scheme == "https" or (
+                target.scheme == "http" and target.hostname in {"localhost", "127.0.0.1", "::1"}
+            )
+        ) and not (target.username or target.password or target.query or target.fragment) and target.path in {"", "/"}
+    except ValueError:
+        return False
 
 
 def local_file(root, value):
@@ -59,7 +75,11 @@ def source(root, value, expected, errors, label):
         and data.get("reviewer", "").strip().lower() not in {"agent", "ai", "codex", "chatgpt"}
     )
     notes = local_file(root, data.get("notes_path"))
-    if not valid or notes is None or notes.stat().st_size == 0:
+    try:
+        has_notes = notes is not None and notes != path and bool(notes.read_bytes().strip())
+    except OSError:
+        has_notes = False
+    if not valid or not has_notes:
         errors.append(label + ": human-reported type, timestamp, reviewer and redacted notes required")
         return None
     if expected in {"HUMAN_UAT", "HUMAN_MEETING"}:
@@ -77,6 +97,7 @@ def validate_records(root, criteria, scenarios, results, meetings):
     errors = []
     scenario_ids = {row["id"] for row in scenarios}
     ac_ids = {row["ac_id"] for row in criteria}
+    scenario_by_id = {row["id"]: row for row in scenarios}
     actual_by_scenario = {}
     seen_results = set()
     for row in results:
@@ -99,12 +120,15 @@ def validate_records(root, criteria, scenarios, results, meetings):
                 or row["participant_code"].upper().startswith("SIM")
                 or row.get("role") not in {"patient", "reception", "doctor", "admin"}
                 or not timestamp(row.get("date_time")) or not sha(row.get("sha"))
-                or not text(row.get("url")) or not row["url"].startswith(("https://", "http://127.0.0.1:", "http://localhost:"))
+                or not environment_origin(row.get("url"))
                 or not text(row.get("assistance")) or not text(row.get("reviewer"))):
             errors.append(label + ": actual participant, role, timestamp, SHA, URL, assistance and reviewer required")
         linked = [v.strip() for v in str(row.get("ac_ids", "")).split(";") if v.strip()]
         if not linked or not set(linked) <= ac_ids:
             errors.append(label + ": unknown or missing AC reference")
+        stories = {"US-W" + number for number in re.findall(r"\d{2}", scenario_by_id[scenario_id].get("stories", ""))}
+        if not stories or any(value.split("-AC")[0] not in stories for value in linked):
+            errors.append(label + ": AC reference must belong to the scenario stories")
         if state == "FAIL" and not text(row.get("defect")):
             errors.append(label + ": failed task needs a defect reference")
         data = source(root, row.get("evidence"), "HUMAN_UAT", errors, label)
@@ -130,8 +154,9 @@ def validate_records(root, criteria, scenarios, results, meetings):
             roles = {r.get("role") for r in executed}
             required = {p.strip() for p in row.get("role", "").split("+")} & {"patient", "reception", "doctor", "admin"}
             if (not executed or any(r.get("status") != "PASS" for r in actuals)
-                    or not required <= roles):
-                errors.append(row["id"] + ": PASS requires passing attempts for the declared roles")
+                    or not required <= roles
+                    or len({(r.get("url"), r.get("sha")) for r in executed}) != 1):
+                errors.append(row["id"] + ": PASS requires passing attempts for the declared roles on one environment/build")
         elif state in {"FAIL", "PARTIAL", "BLOCKED"} and not actuals:
             errors.append(row["id"] + ": non-NOT_RUN status needs an actual/readiness record")
         elif state == "FAIL" and not any(r.get("status") == "FAIL" for r in actuals):

@@ -17,9 +17,9 @@ Chủ trì nguyenthaison2408; thực hiện phân tích/sửa/test bằng agent.
 | #31 | Sửa hướng dẫn meeting/rehearsal để cho ghi nguồn thật; chuẩn bị cách xác định phiên bản và phần demo bị chặn | Chưa có tổng duyệt, thời lượng, Review/Retro hoặc action của người tham gia |
 
 ## Kiểm tra đã thực hiện
-- 58 unit: 47 sẵn có + 5 build identity + 6 kiểm tra HTTP identity. Không dùng mẫu số này làm tỷ lệ AC/người dùng.
-- 25 test Python cho provenance UAT/meeting/AC; fixtures ở thư mục tạm, không điền sổ actual.
-- Build và format đạt; asset metadata có đúng sáu trường whitelist. Check local ghi source dirty, không giả xác minh production.
+- 60 unit: 47 sẵn có + 5 build identity + 8 kiểm tra HTTP identity. Không dùng mẫu số này làm tỷ lệ AC/người dùng.
+- 30 test Python cho provenance UAT/meeting/AC; fixtures ở thư mục tạm, không điền sổ actual.
+- Build và format đạt; asset metadata có đúng năm trường whitelist. Check local ghi source dirty, không giả xác minh production.
 - [Public smoke](../evidence/task-progress/public-smoke.json) 4/4, không login/ghi dữ liệu; chưa xác minh SHA và chưa chọn làm UAT.
 - [Đếm QA chỉ đọc](../evidence/task-progress/hosted-readiness.json) có số đếm thực theo role. Patient A có 2 family/3 medicine/3 dose; đây là dữ liệu test, không phải số người nghiên cứu.
 - [Probe build công khai](../evidence/task-progress/public-build-probe.json) BLOCKED: HTTP 200 trả nội dung khác JSON; feature mới chưa deploy. [HTTP artifact local](../evidence/task-progress/local-build-info.json) chỉ xác nhận cấu trúc asset.
@@ -27,3 +27,10 @@ Chủ trì nguyenthaison2408; thực hiện phân tích/sửa/test bằng agent.
 ## Các nguồn bàn giao
 [84 AC readiness](../../product-requirements/reviews/AC-READINESS.csv) · [Quy tắc ghi actual](../../uat/EVIDENCE-RECORDS.md) · [Build identity](../../release/BUILD-IDENTITY.md) · [Đầu vào cần nhóm bổ sung](../../agile/OWNER-NEXT-INPUTS.md).
 Không đổi schema/RPC/RLS/Storage/Realtime hoặc source UI lâm sàng. Công cụ kiểm chứng nguồn khai báo không xác thực lời nói của người tham gia; reviewer phải đối chiếu nguồn và phạm vi trước quyết định.
+
+## Review trước merge PR #64
+Đã tái hiện và sửa: AC phải thuộc story của scenario (kể cả ký pháp US-W02/03); PASS tổng hợp phải cùng origin và SHA; notes không được tự trỏ manifest hoặc chỉ có khoảng trắng; URL môi trường không chứa credentials/query/fragment; metadata thiếu hoặc sai builtAt bị BLOCKED. Bổ sung 5 test Python và 2 unit test HTTP (tổng tương ứng 30 và 60).
+
+Chạy lại local: 115 kiểm tra SQL/RLS trên PGlite đạt; 17 test công cụ cloud bằng stub đạt; 126 tệp tài liệu hợp lệ; format và production build đạt (còn cảnh báo kích thước bundle). Những kết quả này không thay thế kiểm thử hosted Auth/Storage/Realtime.
+
+Đọc Supabase ở 2026-12-20T08:28:49.044Z: cả 5 QA login và role khớp, các exact HEAD count đều đọc được. Số requests theo patientA/patientB/reception/doctor/admin lần lượt 24/1/25/17/25. Không sửa dữ liệu; cleanup chỉ scope local. Chưa kiểm migration ledger, tải Storage hoặc luồng sự kiện Realtime trên hosted trong lượt review này.

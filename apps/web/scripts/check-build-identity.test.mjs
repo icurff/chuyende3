@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { checkBuildIdentity } from './check-build-identity.mjs';
 
 const sha = 'a'.repeat(40);
-const metadata = { schemaVersion: 1, commit: sha, commitSource: 'vercel', workingTree: 'clean' };
+const metadata = {
+  schemaVersion: 1,
+  commit: sha,
+  commitSource: 'vercel',
+  workingTree: 'clean',
+  builtAt: '2026-01-01T00:00:00.000Z',
+};
 const fetcher =
   (data = metadata) =>
   async () =>
@@ -10,6 +16,26 @@ const fetcher =
       headers: { 'content-type': 'application/json' },
     });
 describe('deployed build identity checks', () => {
+  it('blocks metadata without a build timestamp', async () => {
+    const { builtAt: _time, ...incomplete } = metadata;
+    expect(
+      (await checkBuildIdentity('https://example.invalid', sha, fetcher(incomplete))).status,
+    ).toBe('BLOCKED');
+  });
+  it('blocks malformed or impossible build timestamps', async () => {
+    for (const builtAt of ['not-a-date', '2026-02-30T00:00:00.000Z']) {
+      expect(
+        (
+          await checkBuildIdentity(
+            'https://example.invalid',
+            sha,
+            fetcher({ ...metadata, builtAt }),
+          )
+        ).status,
+      ).toBe('BLOCKED');
+    }
+  });
+
   it('accepts matching clean build metadata', async () => {
     expect((await checkBuildIdentity('https://example.invalid', sha, fetcher())).status).toBe(
       'PASS',

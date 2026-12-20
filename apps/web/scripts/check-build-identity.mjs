@@ -42,7 +42,10 @@ export async function checkBuildIdentity(origin, expectedSha, fetcher = fetch) {
       data?.schemaVersion !== 1 ||
       !/^[a-f0-9]{40}$/i.test(data?.commit || '') ||
       !['git', 'vercel'].includes(data?.commitSource) ||
-      !['clean', 'dirty', 'unknown'].includes(data?.workingTree)
+      !['clean', 'dirty', 'unknown'].includes(data?.workingTree) ||
+      typeof data?.builtAt !== 'string' ||
+      !Number.isFinite(Date.parse(data.builtAt)) ||
+      new Date(data.builtAt).toISOString() !== data.builtAt
     ) {
       report.reason = 'Build metadata is missing required identity fields.';
       return report;

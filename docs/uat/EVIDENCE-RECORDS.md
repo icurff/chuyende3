@@ -3,13 +3,14 @@ Các sổ hiện vẫn chưa có phiên người thật. Hướng dẫn này tha
 
 ## Kết quả UAT
 Mỗi lần thử giữ một dòng trong RESULTS.csv: session_id, mã người ẩn danh, role thực tế, date_time ISO có múi giờ, URL, SHA Git đủ 40 ký tự, scenario_id, ac_ids phân cách bằng dấu chấm phẩy, actual, assistance, status, evidence, defect/retest và reviewer.
-Không sửa một lần FAIL thành PASS: thêm dòng retest với thời điểm riêng, liên kết lần đầu. PASS tổng hợp cần tất cả lần thử trong phạm vi đều PASS và có đủ vai trò ghi trong scenario; nếu còn lỗi/lần thử chưa đạt, giữ PARTIAL/FAIL và giải thích phạm vi. NOT_RUN/BLOCKED chuẩn bị có thể ghi lý do mà không tạo người tham gia.
+Không sửa một lần FAIL thành PASS: thêm dòng retest với thời điểm riêng, liên kết lần đầu. PASS tổng hợp cần tất cả lần thử trong phạm vi đều PASS và có đủ vai trò ghi trong scenario, cùng URL môi trường và SHA build; nếu còn lỗi/lần thử chưa đạt, giữ PARTIAL/FAIL và giải thích phạm vi. NOT_RUN/BLOCKED chuẩn bị có thể ghi lý do mà không tạo người tham gia.
 Nguồn evidence là đường dẫn JSON tương đối từ root repo tới manifest của phiên thật. JSON cần:
 - source_type = HUMAN_UAT; actual_execution = HUMAN_REPORTED.
-- session_id, recorded_at có múi giờ, reviewer thật; notes_path tới ghi chú đã loại nhận diện, không rỗng.
+- session_id, recorded_at có múi giờ, reviewer thật; notes_path tới ghi chú đã loại nhận diện, có nội dung ngoài khoảng trắng và là file khác manifest.
 - participant_codes duy nhất, participant_roles ánh xạ mã người tới patient/reception/doctor/admin; consent_confirmed = true sau khi đã hỏi và được đồng ý.
 - source_sha và url khớp kết quả.
-Mỗi ac_id phải tồn tại trong USER-STORIES/AC-SIGNOFF. FAIL cần defect reference. Mã SIM và source_type AI_SIMULATION không được đưa vào actual.
+URL là origin HTTPS (hoặc HTTP loopback), không có thông tin đăng nhập, đường dẫn, query hoặc fragment; route và ngữ cảnh ghi riêng sau khi loại dữ liệu nhạy cảm.
+Mỗi ac_id phải tồn tại trong USER-STORIES/AC-SIGNOFF và thuộc các story của scenario. FAIL cần defect reference. Mã SIM và source_type AI_SIMULATION không được đưa vào actual.
 Chỉ đưa ghi chú được phép chia sẻ lên GitHub; bản thô/ghi âm/nhận diện giữ ngoài Git. Không thêm manifest HUMAN_* để hợp thức hóa ví dụ AI hoặc suy ra người thật từ test fixtures.
 
 ## Meeting log

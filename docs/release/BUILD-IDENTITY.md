@@ -4,7 +4,7 @@ Phần triển khai mới tạo asset /build-info.json trong production build. A
 ## Quy trình
 1. Ghi URL mục tiêu do nhóm chọn, loại preview/production và SHA từ GitHub/deployment có nguồn.
 2. Chạy từ apps/web: node scripts/check-build-identity.mjs https://<origin> <full-40-character-sha>.
-3. Lưu output: PASS nghĩa là metadata khớp SHA chọn và workingTree clean; FAIL nghĩa là commit khác; BLOCKED khi trang bị bảo vệ, không có JSON, metadata thiếu hoặc working tree dirty/unknown.
+3. Lưu output: PASS nghĩa là metadata khớp SHA chọn và workingTree clean; FAIL nghĩa là commit khác; BLOCKED khi trang bị bảo vệ, không có JSON, metadata thiếu/sai (gồm builtAt ISO UTC hợp lệ) hoặc working tree dirty/unknown.
 4. Đối chiếu nguồn deployment/CI cùng phiên bản, Auth redirect và Supabase project thực sự dùng. Marker không tự chọn môi trường hoặc ký release gate.
 URL chỉ nhận origin HTTPS; HTTP cho loopback local. Không dùng URL có token, thông tin đăng nhập hoặc đường dẫn. Công cụ không tự sửa Auth, deploy, seed hoặc ghi backend.
 

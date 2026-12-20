@@ -18,7 +18,7 @@ class EvidenceValidationTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / "notes.md").write_text("SYNTHETIC TEST FIXTURE; no real participant.", encoding="utf-8")
         self.ac = [{"ac_id": "US-W01-AC1", "status": "NOT_SIGNED_OFF", "reviewer": "", "decision": ""}]
-        self.scenarios = [{"id": "UAT-01", "role": "patient", "status": "PASS"}]
+        self.scenarios = [{"id": "UAT-01", "role": "patient", "stories": "US-W01", "status": "PASS"}]
         self.manifest = {
             "source_type": "HUMAN_UAT", "actual_execution": "HUMAN_REPORTED",
             "session_id": "TEST-SESSION", "participant_codes": ["TEST-P1"],
@@ -174,6 +174,42 @@ class EvidenceValidationTests(unittest.TestCase):
                 ac = dict(self.ac[0], status="SIGNED_OFF", reviewer="TEST-REVIEWER",
                           decision="ACCEPT", source_sha=SHA, decision_evidence="acceptance.json")
                 self.assertTrue(self.check(criteria=[ac]))
+
+
+    def test_scenario_story_shorthand_accepts_its_later_story(self):
+        self.scenarios[0]["stories"] = "US-W02/01/03"
+        self.assertEqual(self.check(), [])
+
+    def test_known_ac_cannot_be_claimed_by_an_unrelated_scenario(self):
+        self.ac.append(dict(self.ac[0], ac_id="US-W02-AC1"))
+        self.result["ac_ids"] = "US-W02-AC1"
+        self.assertTrue(self.check())
+
+    def test_scenario_pass_requires_the_same_target_build_across_roles(self):
+        self.scenarios[0]["role"] = "patient + reception"
+        second = dict(self.result, participant_code="TEST-P2", role="reception",
+                      sha="b" * 40, evidence="second.json")
+        self.save("second.json", dict(self.manifest, participant_codes=["TEST-P2"],
+                  participant_roles={"TEST-P2": "reception"}, source_sha="b" * 40))
+        self.assertTrue(self.check(results=[self.result, second]))
+
+    def test_notes_must_not_be_the_manifest_or_blank(self):
+        (self.root / "blank.md").write_text(" \n\t", encoding="utf-8")
+        for path in ["session.json", "blank.md"]:
+            with self.subTest(path=path):
+                self.manifest["notes_path"] = path
+                self.save()
+                self.assertTrue(self.check())
+
+    def test_environment_urls_do_not_publish_auth_credentials_or_tokens(self):
+        for url in ["https://name:secret@example.invalid",
+                    "https://example.invalid/?access_token=PRIVATE",
+                    "https://example.invalid/#refresh_token=PRIVATE"]:
+            with self.subTest(url=url):
+                self.result["url"] = url
+                self.manifest["url"] = url
+                self.save()
+                self.assertTrue(self.check())
 
 
 if __name__ == "__main__":
