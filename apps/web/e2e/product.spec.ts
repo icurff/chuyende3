@@ -552,7 +552,7 @@ test('self profile selection and medicine history are protected', async ({ page 
     page
       .locator('.medicine-card')
       .filter({ hasText: 'QA regression item' })
-      .getByRole('button', { name: 'Xóa thuốc', exact: true }),
+      .getByRole('button', { name: 'Xóa thuốc QA regression item', exact: true }),
   ).toBeDisabled();
   await page.goto('/nhat-ky-thuoc');
   await page.getByLabel('Ngày theo dõi').fill('2026-12-03');
