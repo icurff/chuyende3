@@ -13,6 +13,14 @@
     "test": "npm --prefix apps/web test",
     "test:e2e": "npm --prefix apps/web run test:e2e",
     "test:db": "npm --prefix apps/web run test:db",
-    "format": "npm --prefix apps/web run format"
+    "format": "npm --prefix apps/web run format",
+    "db:push": "supabase db push --remote",
+    "seed:cloud": "node apps/web/scripts/seed-cloud.mjs",
+    "verify:cloud": "node apps/web/scripts/verify-cloud.mjs",
+    "probe:cloud": "node apps/web/scripts/probe-cloud.mjs",
+    "test:cloud-scripts": "node apps/web/scripts/test-cloud-checks.mjs"
+  },
+  "devDependencies": {
+    "supabase": "^3.5.0"
   }
 }

@@ -1,0 +1,75 @@
+{
+  "source": "GitHub GraphQL readback after assigning all project items",
+  "project_url": "https://github.com/users/nguyenthaison2408/projects/2",
+  "private": true,
+  "item_count": 38,
+  "status_counts": {
+    "Backlog": 15,
+    "In review": 1,
+    "Done": 22
+  },
+  "views": [
+    {
+      "number": 1,
+      "name": "View 1",
+      "layout": "TABLE_LAYOUT",
+      "group_by": []
+    },
+    {
+      "number": 2,
+      "name": "Scrum board",
+      "layout": "BOARD_LAYOUT",
+      "group_by": [
+        "Status"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Product backlog",
+      "layout": "TABLE_LAYOUT",
+      "group_by": []
+    }
+  ],
+  "fields": [
+    "Title",
+    "Assignees",
+    "Status",
+    "Labels",
+    "Linked pull requests",
+    "Milestone",
+    "Repository",
+    "Reviewers",
+    "Parent issue",
+    "Sub-issues progress",
+    "Created",
+    "Updated",
+    "Closed",
+    "Priority",
+    "Workstream",
+    "Sprint",
+    "Estimate",
+    "Target date"
+  ],
+  "team_access": {
+    "owner": "nguyenthaison2408",
+    "write_grant_confirmed_by_mutation": [
+      "icurff",
+      "thuan09523",
+      "il2dottore"
+    ],
+    "collaborator_mutation_count": 3
+  },
+  "not_verified": "No Scrum meetings, user interviews, UAT or AC sign-off executed by this setup",
+  "completed_output_records": 17,
+  "merged_pr_references": 5,
+  "completed_items_without_sprint_assignment": 22,
+  "assigned_items": 38,
+  "unassigned_items": 0,
+  "backlog_assignees": {
+    "thuan09523": 4,
+    "il2dottore": 5,
+    "icurff": 6
+  },
+  "assignment_states_unchanged": true,
+  "assignment_source": "docs/agile/assignments.json"
+}

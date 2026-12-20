@@ -8,7 +8,7 @@ Dùng Impact × Risk theo định tính. **Impact** là ảnh hưởng nếu sai
 |---|---|---|---|
 | 1 | A01 — Giá trị của hành trình liền mạch | Cao / Cao | Nếu không phải vấn đề đáng giải quyết, số màn không chứng minh giá trị; chưa có nghiên cứu người thật |
 | 2 | A04 — Bàn giao không tăng việc | Cao / Cao | Lễ tân và bác sĩ quyết định tính khả dụng của luồng; chưa quan sát quy trình |
-| 3 | A08 — Cloud dùng chung theo quyền | Cao / Cao | Nền cục bộ đã có nhưng chưa cấu hình/kiểm chứng hosted, ảnh hưởng trực tiếp việc nhóm dùng chung |
+| 3 | A08 — Cloud dùng chung theo quyền | Impact cao; rủi ro kỹ thuật đã giảm trong phạm vi thử | Hosted đã có bằng chứng Auth/RPC/RLS/Storage/Realtime; xem CURRENT-STATE. Không còn mô tả là chưa có project; tải/thiết bị khác và release vẫn cần kiểm chứng |
 
 A01/A04 là nghiên cứu nhu cầu/quy trình. A08 là kiểm chứng kỹ thuật, cần làm sớm song song; thứ tự bảng không yêu cầu chờ phỏng vấn mới tạo môi trường.
 

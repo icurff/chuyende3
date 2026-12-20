@@ -49,6 +49,8 @@ export function AuthPage({ mode = 'login' }: { mode?: 'login' | 'register' | 'fo
         navigate(next?.startsWith('/') && !next.startsWith('//') ? next : '/');
       }
       if (mode === 'register') {
+        if (!name.trim()) throw Error('Vui lòng nhập họ và tên.');
+        if (!phone.trim()) throw Error('Vui lòng nhập số điện thoại.');
         if (!agreed) throw Error('Vui lòng xác nhận điều khoản sử dụng.');
         const r = await supabase.auth.signUp({
           email: email.trim(),
@@ -151,16 +153,17 @@ export function AuthPage({ mode = 'login' }: { mode?: 'login' | 'register' | 'fo
                 Họ và tên
                 <input
                   autoComplete="name"
+                  maxLength={120}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  maxLength={120}
                 />
               </label>
               <label>
                 Số điện thoại
                 <input
                   type="tel"
+                  maxLength={40}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   required
