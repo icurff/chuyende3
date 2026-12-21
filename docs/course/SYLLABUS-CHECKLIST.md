@@ -34,15 +34,15 @@ Nguồn: [đề cương giảng viên](https://claude.ai/artifact/P4n5zVN9U6prFj
 |---|---|---|
 | W3-01 | [Development environment](../../apps/web/README.md) | Có hướng dẫn/build evidence; máy thành viên tự kiểm tra |
 | W3-02 | [Repository and project structure](../PROJECT-MAP.md) | Có repository/bản đồ; phân biệt nhánh/main |
-| W3-03 | [Database and API foundation](../implementation/SUPABASE-CONTRACT.md) | Có local/hosted 001–008; không suy mọi AC đạt |
+| W3-03 | [Database and API foundation](../implementation/SUPABASE-CONTRACT.md) | Có 9 migration và contract; local/hosted theo từng nguồn |
 | W3-04 | [Initial working application](../implementation/PRODUCT-GALLERY.md) | Có app/report; không mặc định production |
-| W3-05 | [Pull Requests and code review records](../course/verified-evidence.json) | PR #19 đã merge; các PR mới và kết quả review theo GitHub và báo cáo tích hợp |
+| W3-05 | [Pull Requests and code review records](../course/verified-evidence.json) | Có lịch sử PR/review tới PR #71; snapshot hiện hành không có PR mở |
 
 ## Tuần 4
 
 | Mã | Đầu ra / hồ sơ | Trạng thái và phần còn lại |
 |---|---|---|
-| W4-01 | [Core MVP features](../product-requirements/AC-SIGNOFF.csv) | Có mã/test; chờ ký 84 AC |
+| W4-01 | [Core MVP features](../product-requirements/AC-SIGNOFF.csv) | Có mã/test và rà 84 AC; sổ ký nghiệm thu giữ theo nguồn |
 | W4-02 | [Integrated frontend and backend](../implementation/evidence/2026-12-09/round-02-fix-verification/baseline.json) | Có hosted evidence; giới hạn theo commit/case |
 | W4-03 | [Test Cases and Test Data](../product-requirements/TEST-DATA.md) | Có fixture/test cases; dữ liệu QA không là research |
 | W4-04 | [Unit and Integration Test Results](../implementation/evidence/2026-12-09/round-02-fix-verification/baseline.json) | Có kết quả nguồn; local/hosted ghi riêng |
@@ -55,7 +55,7 @@ Nguồn: [đề cương giảng viên](https://claude.ai/artifact/P4n5zVN9U6prFj
 | W5-01 | [Test Execution Report](../implementation/evidence/2026-12-09/round-02-fix-verification/index.html) | Có báo cáo; không là lần test mới/UAT |
 | W5-02 | [Defect Log](../release/DEFECT-LOG.csv) | Có tổng hợp nguồn trước/sau; email partial |
 | W5-03 | [UAT Results](../uat/UAT-RESULTS.md) | NOT_RUN; không tạo participant/kết quả |
-| W5-04 | [Deployed MVP](../release/DEPLOYMENT-REGISTER.md) | Có preview check; production URL/SHA/smoke chờ xác nhận |
+| W5-04 | [Deployed MVP](../release/DEPLOYMENT-REGISTER.md) | Đã chọn chuyende3.vercel.app và Supabase; runtime từng phiên ở deployment register |
 | W5-05 | [Release Notes](../release/RELEASE-NOTES.md) | Có Unreleased; chưa tạo tag/phát hành |
 | W5-06 | [Product Usage Guide](../release/USER-GUIDE.md) | Có hướng dẫn bốn role; nhóm walkthrough đúng build |
 
@@ -63,9 +63,9 @@ Nguồn: [đề cương giảng viên](https://claude.ai/artifact/P4n5zVN9U6prFj
 
 | Mã | Đầu ra / hồ sơ | Trạng thái và phần còn lại |
 |---|---|---|
-| W6-01 | [Final Working Product](../course/CURRENT-STATE.md) | Có sản phẩm kỹ thuật; chờ gate AC/UAT/release |
-| W6-02 | [Complete SDLC Artifact Repository](../course/README.md) | Đủ vị trí 36 đầu ra; có file không là hoàn tất hoạt động |
-| W6-03 | [AI Skills Kit](../ai-skills/README.md) | Có bốn kit/ví dụ; nhóm cần tự thực hành/review |
-| W6-04 | [Product Value Assessment](../showcase/PRODUCT-VALUE-ASSESSMENT.md) | Có đánh giá giới hạn; chưa đo outcome thực |
-| W6-05 | [Final Presentation](../showcase/README.md) | Chuẩn bị slide/PDF/script; chưa báo cáo thực |
-| W6-06 | [Team Retrospective](../showcase/TEAM-RETROSPECTIVE.md) | Có kế hoạch; chưa có phiên họp thật |
+| W6-01 | [Final Working Product](../course/CURRENT-STATE.md) | Có web 4 vai trò và bằng chứng kỹ thuật; bàn giao trong phạm vi học phần |
+| W6-02 | [Complete SDLC Artifact Repository](../course/README.md) | Có bộ SDLC và mục lục sáu đầu ra; evidence giữ phạm vi |
+| W6-03 | [AI Skills Kit](../ai-skills/README.md) | Có bốn kit/prompt/log/ví dụ; nguồn executor giữ nguyên |
+| W6-04 | [Product Value Assessment](../showcase/PRODUCT-VALUE-ASSESSMENT.md) | Đánh giá định tính có nguồn; outcome người dùng chưa đo |
+| W6-05 | [Final Presentation](../showcase/README.md) | 16 slide PPTX/PDF và lời dẫn khớp snapshot 71/71 Done |
+| W6-06 | [Team Retrospective](../showcase/TEAM-RETROSPECTIVE.md) | Tổng kết phân tích repository và cải tiến; chưa có phiên họp nhóm |

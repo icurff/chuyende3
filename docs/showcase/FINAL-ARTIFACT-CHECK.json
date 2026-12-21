@@ -1,0 +1,19 @@
+{
+  "kind": "document-artifact-validation",
+  "notApplicationTestRun": true,
+  "syllabusRows": 36,
+  "acceptanceCriteria": 84,
+  "uatScenarios": 12,
+  "skills": 4,
+  "slides": 16,
+  "pdfPages": 16,
+  "checkedTextFiles": 141,
+  "errors": [],
+  "pptxContentAndNotes": "16/16 MATCH",
+  "pptxStructuralValidation": "pass",
+  "pptxImportValidation": true,
+  "pptxLayoutFindings": 0,
+  "pptxSha256": "f858d46ad019b639ea91878ef710f82e1ccbc0a918e1cb410586935d1214453c",
+  "applicationTestRun": false,
+  "manualVisualInspection": "16 slides inspected from Artifact Tool render; not native PowerPoint execution"
+}

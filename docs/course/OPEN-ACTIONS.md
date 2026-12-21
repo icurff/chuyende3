@@ -1,5 +1,9 @@
 # Các bước nhóm còn phải thực hiện
 
+## Bàn giao cuối kỳ hiện hành
+[FINAL-SUBMISSION](../showcase/FINAL-SUBMISSION.md) và [snapshot Project](../showcase/PROJECT-FINAL-SNAPSHOT.json) là điểm đọc hiện tại: 71/71 mục Done, 0 PR mở. Các bước/chờ phía dưới giữ phạm vi và lịch sử nguồn, không phải task đang Blocked trên Project. Đợt hồ sơ không chạy thêm test app.
+
+
 Đây là danh sách hành động tiếp theo, không phải các việc đã hoàn thành.
 
 | Mã | Hành động | Đầu ra phải thu | Người nhận đề xuất / điều kiện đóng |

@@ -1,31 +1,35 @@
 {
   "title": "Healthcare Portal",
-  "evidenceCommit": "7b6c949",
-  "evidenceDate": "2026-12-09",
+  "evidenceCommit": "fccbf4549cfaddafe669fb12c3687cd62911fb2d",
+  "evidenceDate": "2026-12-21",
   "slides": [
     {
       "title": "Healthcare Portal",
-      "subtitle": "AN TÂM · BÁO CÁO CUỐI KỲ",
+      "subtitle": "AN TÂM / BÁO CÁO CUỐI KỲ",
       "points": [
         [
           "Sản phẩm",
-          "Cổng web kết nối đặt lịch, tiếp đón, khám và trả kết quả."
+          "Web hỗ trợ đặt lịch, tiếp đón, khám và xem kết quả theo quyền."
         ],
         [
-          "Cách làm",
-          "Agile/Scrum kết hợp AI skills, PR và kiểm thử có bằng chứng."
+          "Phương pháp",
+          "Agile/Scrum với GitHub Project, AI skills và kiểm thử kỹ thuật."
         ],
         [
-          "Phạm vi",
-          "Nhóm 9 người; triển khai hiện hành: 3 dev + người phụ trách QA/sửa lỗi."
+          "Bàn giao",
+          "Mã nguồn, hồ sơ SDLC và bộ trình bày cho bài cuối kỳ."
         ]
       ],
       "aside": "Bốn vai trò\nNgười bệnh\nLễ tân\nBác sĩ\nQuản trị",
-      "notes": "Nhóm giới thiệu Healthcare Portal là sản phẩm web cuối kỳ. Tên thành viên và người nói cần nhóm bổ sung sau khi xác nhận. Không nhận phần agent làm thành đóng góp cá nhân."
+      "notes": "Giới thiệu sản phẩm và mở trang tổng quan. Nhóm học phần có 9 người, phối hợp kỹ thuật qua 4 tài khoản GitHub. Báo cáo phạm vi học phần hiện có.",
+      "sources": [
+        "docs/product-requirements/PRD.md",
+        "docs/showcase/FINAL-SUBMISSION.md"
+      ]
     },
     {
       "title": "Vấn đề và cơ hội",
-      "subtitle": "01 · DISCOVERY",
+      "subtitle": "01 / DISCOVERY",
       "points": [
         [
           "OP-01",
@@ -41,11 +45,14 @@
         ]
       ],
       "aside": "Trạng thái\nGiả thuyết\nChưa có phỏng vấn\nngười thật xác minh",
-      "notes": "Ba vấn đề là rà soát bổ sung từ tài liệu dự án, không phải lịch sử một cuộc họp lựa chọn. Chúng tôi chưa đo tần suất hay hậu quả thực tế."
+      "notes": "Ba vấn đề là rà soát bổ sung từ tài liệu dự án, không phải lịch sử một cuộc họp lựa chọn. Chúng tôi chưa đo tần suất hay hậu quả thực tế.",
+      "sources": [
+        "docs/research-discovery/findings/owner-opportunity-brief.md"
+      ]
     },
     {
       "title": "Giá trị dự kiến và giới hạn",
-      "subtitle": "02 · GOALS",
+      "subtitle": "02 / GOALS",
       "points": [
         [
           "Người bệnh",
@@ -61,11 +68,14 @@
         ]
       ],
       "aside": "Output ≠ Outcome\nCó phần mềm/test\nChưa có measurement\nngười dùng thực",
-      "notes": "Vision, personas và canvas định hướng thiết kế; persona hiện là proto-persona. Business goals là mục tiêu đề xuất, chưa là KPI đã đạt. Không lấy số test làm mức hài lòng."
+      "notes": "Vision, personas và canvas định hướng thiết kế; persona hiện là proto-persona. Business goals là mục tiêu đề xuất, chưa là KPI đã đạt. Không lấy số test làm mức hài lòng.",
+      "sources": [
+        "docs/showcase/PRODUCT-VALUE-ASSESSMENT.md"
+      ]
     },
     {
       "title": "Design system và prototype",
-      "subtitle": "03 · DEFINE & DESIGN",
+      "subtitle": "03 / DEFINE & DESIGN",
       "points": [
         [
           "Ngôn ngữ giao diện",
@@ -81,11 +91,15 @@
         ]
       ],
       "aside": "Nguồn thiết kế\nStitch → prototype\nReact → sản phẩm\nĐối chiếu bằng docs",
-      "notes": "Stitch giúp khám phá giao diện; React hiện là mã sản phẩm. Thay React không có nghĩa đã đồng bộ ngược vào Stitch. Kiểm thử prototype chưa chứng minh nhu cầu."
+      "notes": "Stitch giúp khám phá giao diện; React hiện là mã sản phẩm. Thay React không có nghĩa đã đồng bộ ngược vào Stitch. Kiểm thử prototype chưa chứng minh nhu cầu.",
+      "sources": [
+        "docs/design-prototype/DESIGN.md",
+        "docs/implementation/PRODUCT-GALLERY.md"
+      ]
     },
     {
       "title": "Luồng sản phẩm xuyên vai trò",
-      "subtitle": "04 · PRODUCT FLOW",
+      "subtitle": "04 / PRODUCT FLOW",
       "points": [
         [
           "Đặt và chốt",
@@ -101,227 +115,282 @@
         ]
       ],
       "aside": "Hai phân biệt chính\nPending chưa giữ chỗ\nAccepted chưa chốt\nIdentity theo ID",
-      "notes": "Cho thấy nhóm hiểu domain. Server kiểm tra quyền, slot và revision; UI không tự biến thao tác thành thành công. Tiếp đón phải đúng hôm nay theo Việt Nam."
+      "notes": "Cho thấy nhóm hiểu domain. Server kiểm tra quyền, slot và revision; UI không tự biến thao tác thành thành công. Tiếp đón phải đúng hôm nay theo Việt Nam.",
+      "sources": [
+        "docs/product-requirements/BUSINESS-RULES.md"
+      ]
     },
     {
-      "title": "PRD, stories và truy vết",
-      "subtitle": "05 · REQUIREMENTS",
+      "title": "PRD, stories và tiêu chí nghiệm thu",
+      "subtitle": "YÊU CẦU VÀ TRUY VẾT",
       "points": [
         [
-          "Yêu cầu",
-          "PRD + Business Rules + Product Backlog + Test Data."
+          "Yêu cầu sản phẩm",
+          "PRD, Business Rules, Product Backlog và bộ dữ liệu thử."
         ],
         [
-          "Độ chi tiết",
-          "28 user stories, 84 AC; liên kết nhu cầu → màn → task → mã/test."
+          "Truy vết",
+          "28 stories và 84 AC liên kết với màn hình, mã nguồn và test."
         ],
         [
-          "Nghiệm thu",
-          "Có sổ đối chiếu từng AC, chưa tự đánh dấu toàn bộ đạt."
+          "Phạm vi xác nhận",
+          "Đã rà kỹ thuật toàn bộ AC, sổ ký nghiệm thu giữ theo nguồn."
         ]
       ],
-      "aside": "Ví dụ\nUS-W05: đúng người\nUS-W09: đổi giờ\nUS-W15: tệp private",
-      "notes": "Mở một story và case tương ứng khi thầy hỏi. Nhu cầu N01–N07 vẫn giả thuyết; test case được gắn AC chỉ là bằng chứng trong phạm vi case."
+      "aside": "Ví dụ để mở\nUS-W05: đúng người\nUS-W09: đổi giờ\nUS-W15: tệp riêng tư",
+      "notes": "Mở một story và AC liên quan. 57 AC còn lại đã được rà trong PR #71, với 44 mục có test local, 11 partial và 2 source-only. Các AC khác có báo cáo trước. Done trên Project phản ánh quyết định đóng công việc, không tạo chữ ký của người nghiệm thu.",
+      "sources": [
+        "docs/product-requirements/USER-STORIES.md",
+        "docs/implementation/reviews/AC-REMAINING-57-REVIEW.md",
+        "docs/product-requirements/AC-SIGNOFF.csv"
+      ]
     },
     {
       "title": "Kiến trúc và dữ liệu dùng chung",
-      "subtitle": "06 · ARCHITECTURE",
+      "subtitle": "FRONTEND VÀ BACKEND",
       "points": [
         [
           "Frontend",
-          "React + TypeScript + Vite; provider chung, phân biệt local và cloud."
+          "React, TypeScript và Vite, tách chế độ local với Supabase."
         ],
         [
           "Backend",
           "Supabase Auth, PostgreSQL/RLS, RPC, Storage private và Realtime."
         ],
         [
-          "Bảo vệ dữ liệu",
-          "Ownership, trusted role, revision/idempotency; migrations 001–008."
+          "Toàn vẹn dữ liệu",
+          "9 migrations, kiểm quyền và revision tại server, bảo vệ lịch hẹn."
         ]
       ],
-      "aside": "Nguồn chuẩn\nDatabase quyết định quyền\nRPC kiểm tra nghiệp vụ\nRealtime đọc lại theo RLS",
-      "notes": "Không dùng một JSON toàn cơ sở cho mọi người ghi chung. File y tế private mở bằng quyền/URL có hạn. Migrations đã áp dụng không sửa lại tùy ý."
+      "aside": "Hợp đồng dữ liệu\nQuyền theo vai trò\nHồ sơ theo ID\nTệp có quyền đọc\nCập nhật có kiểm tra",
+      "notes": "Có 8 migration ban đầu và migration advisor hardening thứ 9. Không đưa mật khẩu, token hoặc bệnh án thật lên màn chiếu. Realtime đọc lại theo quyền, không chia sẻ một JSON ghi chung cho mọi vai trò.",
+      "sources": [
+        "docs/implementation/ARCHITECTURE-WEB-SUPABASE.md",
+        "docs/implementation/SUPABASE-CONTRACT.md",
+        "docs/release/DEPLOYMENT-REGISTER.md"
+      ]
     },
     {
-      "title": "Agile và phân công nhóm",
-      "subtitle": "07 · TEAM WORK",
+      "title": "Tiến độ trên GitHub Project",
+      "subtitle": "AGILE VÀ PHỐI HỢP",
       "points": [
         [
-          "Ba thành viên",
-          "thuan09523: 4 Backlog; il2dottore: 5 Backlog; icurff: 6 Backlog."
+          "Trạng thái hiện tại",
+          "71/71 mục Done trên GitHub Project, repository không còn PR mở."
         ],
         [
-          "GitHub Projects",
-          "38 mục đều có assignee: 22 Done, 15 Backlog và 1 In review."
+          "Cách phối hợp",
+          "Issue giao việc, branch và PR để review, người phụ trách giữ QA/sửa lỗi."
         ],
         [
-          "QA và phối hợp",
-          "nguyenthaison2408 giữ QA/sửa lỗi; mỗi issue có đầu ra, phụ thuộc và người hỗ trợ."
+          "Cách đọc tiến độ",
+          "Done theo phạm vi đóng của người phụ trách, đóng góp giữ theo nguồn."
         ]
       ],
-      "aside": "Phân công hiện tại\nChưa tự ghi bắt đầu\nDone: owner bảo trì\nPO/SM, Sprint Goal\nvà capacity cần chốt",
-      "notes": "Mở GitHub Project https://github.com/users/nguyenthaison2408/projects/2/views/2. Cả 38 mục đã có assignee. 15 Backlog giao thuan09523 4 mục, il2dottore 5 mục, icurff 6 mục; nguyenthaison2408 giữ QA/sửa lỗi và phụ trách PR #19. Issue có bước làm, đầu ra và phụ thuộc. Assignee Done là người bảo trì hiện tại, không biến họ thành tác giả quá khứ. 22 Done vẫn gồm 17 gói đầu ra và 5 PR đã merge; chưa tự gán ngày/estimate hoặc xác nhận bắt đầu. PO/SM và Sprint Goal/capacity cần nhóm thống nhất."
+      "aside": "Nguồn trực tiếp\nGitHub Project #2\nSnapshot trong hồ sơ\n4 tài khoản phối hợp\nNhóm học phần 9 người",
+      "notes": "Mở bảng Project thật. Số 71 gồm các mục issue và PR, không phải 71 tính năng hay 71 task lập trình. Chủ tài khoản yêu cầu đóng #26/#62 rồi #20/#21/#29/#30 trong trao đổi. Giữ tác giả PR và không suy đóng góp cá nhân từ assignee hoặc người merge.",
+      "sources": [
+        "docs/showcase/PROJECT-FINAL-SNAPSHOT.json",
+        "https://github.com/users/nguyenthaison2408/projects/2"
+      ]
     },
     {
       "title": "AI Skills Kit bốn vai trò",
-      "subtitle": "08 · REUSABLE PROCESS",
+      "subtitle": "QUY TRÌNH CÓ THỂ TÁI SỬ DỤNG",
       "points": [
         [
           "PO và BA",
-          "Review cơ hội/giả định; đối chiếu rules, AC và tác động thay đổi."
+          "Rà cơ hội, giả định, quy tắc nghiệp vụ và tiêu chí nghiệm thu."
         ],
         [
           "Developer và QA",
-          "Kế hoạch thay đổi có compatibility; đánh giá actual và gate release."
+          "Lập thay đổi theo contract, kiểm thử và lưu bằng chứng theo môi trường."
         ],
-        [
-          "Khả năng tái dùng",
-          "Bốn SKILL.md, prompt, manifest, usage log và ví dụ có nguồn."
-        ]
-      ],
-      "aside": "Đã kiểm tra\n4/4 cấu trúc hợp lệ\n4 ví dụ agent áp dụng\nNhóm cần tự thực hành",
-      "notes": "Nêu rõ skills healthcare do agent hỗ trợ soạn, dựa trên quy tắc project. Bộ PM tham khảo giữ nguồn phuryn/pm-skills. Gọi skill không tự cấp quyền merge hoặc sửa live."
-    },
-    {
-      "title": "Kiểm thử: tách rõ môi trường",
-      "subtitle": "09 · VERIFICATION",
-      "points": [
-        [
-          "Local",
-          "40 unit · 115 SQL PGlite · 14 script stub · 51 E2E fixture đạt."
-        ],
-        [
-          "Hosted QA",
-          "22 cloud checks đạt; 58 ca chức năng: 57 pass, 1 partial email."
-        ],
-        [
-          "Route và giao diện",
-          "285 kiểm tra trên 53 mẫu route; 0 lỗi JavaScript trong đợt ghi nguồn."
-        ]
-      ],
-      "aside": "Bằng chứng lịch sử\nCommit 7b6c949\nNguồn: 2026-12-09\nKhông là UAT",
-      "notes": "Không cộng các mẫu số khác lớp. Không tuyên bố vừa chạy lại trong đợt bổ sung tài liệu. Fixture local không chứng minh hosted Auth/Realtime; số route không là số tính năng."
-    },
-    {
-      "title": "Ví dụ sửa lỗi có kiểm chứng",
-      "subtitle": "10 · QUALITY LOOP",
-      "points": [
-        [
-          "Trước sửa",
-          "URL bác sĩ/member sai tự rơi về đối tượng khác, có thể nhầm người khám."
-        ],
-        [
-          "Sau sửa",
-          "Hiển thị lỗi và yêu cầu chọn lại; không thay identity âm thầm."
-        ],
-        [
-          "Kiểm chứng",
-          "Regression, hosted retest và migration 008 cho dữ liệu ngày bắt buộc."
-        ]
-      ],
-      "aside": "Chu trình\nRepro → fix\nTest → retest\nEvidence → review",
-      "notes": "Mở ảnh invalid-doctor-fixed.png hoặc invalid-member-fixed.png từ báo cáo sau sửa. Dữ liệu ảnh là QA. Không dùng báo cáo trước sửa để nói lỗi hiện còn nếu đã có retest."
-    },
-    {
-      "title": "Demo: công việc và trạng thái",
-      "subtitle": "11 · LIVE WALKTHROUGH",
-      "points": [
-        [
-          "Bắt đầu",
-          "Patient đặt hộ → lễ tân đề nghị → patient đồng ý → lễ tân chốt."
-        ],
-        [
-          "Nếu đủ điều kiện ngày",
-          "QR → tiếp đón → doctor ghi → patient xem kết quả."
-        ],
-        [
-          "Nhánh bảo vệ",
-          "URL sai / sai quyền / stale; giải thích thông báo và hướng xử lý."
-        ]
-      ],
-      "aside": "Chuẩn bị dự phòng\nChọn SHA/URL\nDữ liệu QA\nBằng chứng ghi sẵn\ncó nhãn",
-      "notes": "Ngày tiếp đón phải là hôm nay và lịch cơ sở hợp lệ. Nếu không có slot, demo đặt tương lai và dùng report đã ghi cho tiếp đón/khám; không đổi clock hoặc nới rule. Local fallback phải ghi rõ local."
-    },
-    {
-      "title": "UAT và kiểm chứng nhu cầu",
-      "subtitle": "12 · WHAT REMAINS",
-      "points": [
-        [
-          "Đã chuẩn bị",
-          "12 kịch bản UAT, consent, mẫu phiên, sổ kết quả và kế hoạch fieldwork."
-        ],
-        [
-          "Chưa thực hiện",
-          "Chưa có phiên người thật được xác minh; bảng kết quả không tự điền."
-        ],
-        [
-          "Bước tiếp",
-          "Tiếp cận đúng vai trò, ghi hành vi/phản chứng, rồi quyết định thay đổi."
-        ]
-      ],
-      "aside": "Không thay thế nhau\nInterview: vấn đề\nUAT: công việc\nTest: hành vi kỹ thuật",
-      "notes": "Nói thẳng phần research/UAT đang chờ người tham gia. Không dùng bạn học nhập vai thành UAT đối tượng thực hoặc tạo khảo sát để đủ hồ sơ."
-    },
-    {
-      "title": "Release candidate và giới hạn",
-      "subtitle": "13 · HANDOVER",
-      "points": [
         [
           "Bộ bàn giao",
-          "Release notes Unreleased, hướng dẫn bốn role, smoke, defect log và gate."
-        ],
-        [
-          "Trạng thái source",
-          "PR #19 mở trong snapshot; Vercel preview check success, main khác nhánh."
-        ],
-        [
-          "Chưa ký release",
-          "84 AC, UAT, recovery email trọn luồng và production URL/SHA còn cần xác nhận."
+          "4 SKILL.md kèm nguồn, prompt, usage log và ví dụ đầu vào/đầu ra."
         ]
       ],
-      "aside": "Ngoài tích hợp hiện tại\nThanh toán online\nAI y tế / push\nCamera QR / ký số",
-      "notes": "Không tuyên bố đã deploy production bản sửa chỉ vì preview xanh. Email API HTTP 200 không chứng minh thư đến. Danh sách ngoài tích hợp giữ thống nhất với PRD."
+      "aside": "Bốn bộ kit\nProduct Owner\nBusiness Analyst\nDeveloper\nQuality Assurance",
+      "notes": "Mở một SKILL.md, prompt và ví dụ tương ứng. Bốn kit healthcare do agent hỗ trợ xây theo dự án. Bộ phuryn/pm-skills giữ nguồn tham khảo. Usage log phân biệt executor=agent với người thực hiện, không coi log agent là xác nhận thành viên.",
+      "sources": [
+        "docs/ai-skills/README.md",
+        "docs/ai-skills/USAGE-LOG.csv",
+        "docs/ai-skills/manifest.json"
+      ]
     },
     {
-      "title": "Đối chiếu đầu ra học phần",
-      "subtitle": "14 · SDLC ARTIFACTS",
+      "title": "Kết quả kiểm thử đã lưu",
+      "subtitle": "PHÂN BIỆT LOCAL VÀ HOSTED",
       "points": [
         [
-          "Sáu tuần",
-          "Ma trận 36 mục: 6 / 8 / 5 / 5 / 6 / 6, mỗi mục có đường dẫn và trạng thái."
+          "Local tại 4caa67b",
+          "63 unit, 134 SQL/RLS PGlite và 231 E2E fixture đạt."
         ],
         [
-          "Đã bổ sung",
-          "Opportunity/goals/canvas, Agile, bốn skills, UAT, release và showcase."
+          "Khả năng tiếp cận",
+          "96 lượt quét axe, 0 vi phạm xác định, 39 lượt cần xem thủ công."
         ],
         [
-          "Cách đọc",
-          "Có file không đồng nghĩa hoạt động đã diễn ra hoặc được nghiệm thu."
+          "Hosted theo từng phiên",
+          "17 kiểm tra read-only đạt, phiên API trước có 41 ca đạt và cleanup."
         ]
       ],
-      "aside": "Hồ sơ trung tâm\ndocs/course/README.md\nOpen Actions\nEvidence Register",
-      "notes": "Mở ma trận để thầy chọn mục cần kiểm tra. Không nói đã hoàn thành 36/36; các mục cần người thật được đánh dấu chờ thực hiện."
+      "aside": "Phạm vi số liệu\nCác báo cáo riêng\nKhông cộng mẫu số\nKhông chạy lại app\ntrong đợt làm hồ sơ",
+      "notes": "Nguồn local và axe: remaining-ac-accessibility/summary.json. 39 là rule-scan occurrences chưa kết luận, không phải 39 lỗi xác định hoặc đã xử lý thủ công. Hosted read-only 17 ca thuộc lượt riêng. Hosted mutation 41 ca ở SHA 3773b2e có Realtime và cleanup. Không gộp những bộ test khác SHA thành một kết quả trên main hiện tại.",
+      "sources": [
+        "docs/implementation/evidence/remaining-ac-accessibility/summary.json",
+        "docs/implementation/evidence/selected-release-qa/README.md"
+      ]
     },
     {
-      "title": "Việc nhóm cần hoàn tất",
-      "subtitle": "15 · NEXT DECISIONS",
+      "title": "Sửa lỗi và kiểm chứng lại",
+      "subtitle": "CHẤT LƯỢNG SẢN PHẨM",
       "points": [
         [
-          "Con người",
-          "Xác nhận PO/SM, capacity và khả năng nhận 15 Backlog; tiếp cận người nghiên cứu/UAT."
+          "Nhận diện người khám",
+          "URL bác sĩ hoặc người thân sai hiển thị lỗi để người dùng chọn lại."
         ],
         [
-          "Chất lượng và release",
-          "Đối chiếu AC, hoàn tất email/smoke đúng URL; reviewer quyết định merge/release."
+          "Giao diện người bệnh",
+          "Bổ sung tương phản và điều khiển focus cho modal theo phạm vi."
         ],
         [
-          "Báo cáo",
-          "Thành viên tự ghi đóng góp có evidence, họp retrospective và diễn tập."
+          "Bằng chứng",
+          "PR #71 đã merge, lưu test và giới hạn theo đúng phiên bản."
         ]
       ],
-      "aside": "Kết luận có căn cứ\nCó nền sản phẩm kỹ thuật\nCòn kiểm chứng giá trị\nvà nghiệm thu",
-      "notes": "Kết thúc bằng việc cần làm thực tế, không hứa đã hoàn tất vận hành. Mời thầy phản hồi phạm vi và phương pháp kiểm chứng, ghi lại quyết định thật vào log."
+      "aside": "Ví dụ để giải thích\nTái hiện lỗi\nSửa theo contract\nKiểm thử hồi quy\nLưu kết quả",
+      "notes": "Mở báo cáo PR #71 và ví dụ trong code nếu thầy hỏi. Focus modal có kiểm tra Tab và Shift+Tab, phục hồi focus khi đóng. CSS mới giới hạn patient/auth, không suy toàn bộ nhân viên đạt audit thủ công.",
+      "sources": [
+        "docs/implementation/reviews/AC-REMAINING-57-REVIEW.md",
+        "docs/implementation/reviews/PR19-FINAL-REVIEW.md",
+        "https://github.com/icurff/chuyende3/pull/71"
+      ]
+    },
+    {
+      "title": "Trình diễn quy trình bốn vai trò",
+      "subtitle": "WEB CỦA NHÓM",
+      "points": [
+        [
+          "Đặt và chốt lịch",
+          "Người bệnh gửi, lễ tân đề nghị, người bệnh phản hồi, lễ tân xác nhận."
+        ],
+        [
+          "Tiếp đón và khám",
+          "Theo lịch hợp lệ đúng ngày, bác sĩ ghi phiếu và tệp kết quả."
+        ],
+        [
+          "Theo dõi và quản lý",
+          "Người bệnh xem đúng hồ sơ, quản trị quản lý danh mục và tài khoản."
+        ]
+      ],
+      "aside": "Môi trường đã chọn\nchuyende3.vercel.app\nDữ liệu QA\nPhiên theo từng vai trò\nCó kịch bản dự phòng",
+      "notes": "Mở URL đã chọn. Chỉ dùng dữ liệu QA và tài khoản thử được phép, không chiếu thông tin đăng nhập. Tiếp đón đúng ngày Việt Nam và đúng lịch làm việc. Khi không đủ điều kiện, demo lịch tương lai và mở evidence đã ghi có nhãn thay phần tiếp đón.",
+      "sources": [
+        "docs/showcase/DEMO-SCRIPT.md",
+        "docs/release/USER-GUIDE.md",
+        "docs/release/DEPLOYMENT-REGISTER.md"
+      ]
+    },
+    {
+      "title": "Đánh giá giá trị sản phẩm",
+      "subtitle": "GIÁ TRỊ DỰ KIẾN VÀ BẰNG CHỨNG",
+      "points": [
+        [
+          "Giá trị cho người bệnh",
+          "Trạng thái lịch rõ hơn, hồ sơ gắn đúng người và tài liệu theo quyền."
+        ],
+        [
+          "Giá trị cho cơ sở",
+          "Liên kết đặt lịch với tiếp đón và phiếu khám, kiểm soát cập nhật."
+        ],
+        [
+          "Kết luận đánh giá",
+          "Đã có sản phẩm và bằng chứng kỹ thuật, hiệu quả sử dụng cần đo tiếp."
+        ]
+      ],
+      "aside": "BG-01 đến BG-04\nLịch rõ ràng\nBàn giao công việc\nHồ sơ đúng người\nTin cậy kỹ thuật",
+      "notes": "Đây là đánh giá định tính từ artifact. Chưa có phỏng vấn/UAT thật hoặc baseline trước/sau nên chưa báo giảm chờ, doanh thu hay hài lòng. Mở bảng đánh giá có nguồn cho từng goal. Hoàn thành báo cáo đánh giá không yêu cầu tạo số liệu giả.",
+      "sources": [
+        "docs/showcase/PRODUCT-VALUE-ASSESSMENT.md",
+        "docs/showcase/OUTCOME-EVIDENCE-SHEET.md"
+      ]
+    },
+    {
+      "title": "Bàn giao sản phẩm cuối kỳ",
+      "subtitle": "MÃ NGUỒN VÀ HƯỚNG DẪN",
+      "points": [
+        [
+          "Bản nguồn",
+          "Main fccbf454, PR #71 đã merge, 9 migrations trong repository."
+        ],
+        [
+          "Môi trường",
+          "Web chuyende3.vercel.app và Supabase của nhóm đã được chọn."
+        ],
+        [
+          "Hồ sơ vận hành thử",
+          "Hướng dẫn 4 vai trò, deployment register, smoke và release notes."
+        ]
+      ],
+      "aside": "Phạm vi hiện có\nBài cuối kỳ\nWeb với Supabase\nDữ liệu QA\nTài liệu có nguồn",
+      "notes": "SHA main đầy đủ và thời điểm xem GitHub ở PROJECT-FINAL-SNAPSHOT.json. Không suy runtime hiện tại từ SHA main, deployment register lưu runtime của từng phiên. Thanh toán online, AI y tế, push/email nhắc lịch, camera QR và ký số ngoài tích hợp.",
+      "sources": [
+        "docs/showcase/PROJECT-FINAL-SNAPSHOT.json",
+        "docs/release/DEPLOYMENT-REGISTER.md",
+        "docs/release/DELIVERY-SCOPE.md"
+      ]
+    },
+    {
+      "title": "Sáu đầu ra nộp cuối kỳ",
+      "subtitle": "BỘ HỒ SƠ SDLC",
+      "points": [
+        [
+          "Sản phẩm và repository",
+          "Working Product cùng mã nguồn, thiết kế, PRD, test và release."
+        ],
+        [
+          "Skills và giá trị",
+          "AI Skills Kit bốn vai trò, Product Value Assessment có căn cứ."
+        ],
+        [
+          "Trình bày và tổng kết",
+          "PPTX/PDF, kịch bản demo và retrospective phân tích dự án."
+        ]
+      ],
+      "aside": "Trang bắt đầu\nFINAL-SUBMISSION.md\nMa trận 36 đầu ra\nNguồn kiểm chứng\nHướng dẫn mở hồ sơ",
+      "notes": "Mở FINAL-SUBMISSION.md để dẫn tới đủ 6 đầu ra. Ma trận 36 mục giữ trạng thái của từng loại evidence. Retrospective là phân tích lịch sử repository, không ghi thành biên bản họp chưa diễn ra.",
+      "sources": [
+        "docs/showcase/FINAL-SUBMISSION.md",
+        "docs/course/SYLLABUS-CHECKLIST.md",
+        "docs/showcase/TEAM-RETROSPECTIVE.md"
+      ]
+    },
+    {
+      "title": "Bài học và hướng phát triển",
+      "subtitle": "TỔNG KẾT",
+      "points": [
+        [
+          "Bài học kỹ thuật",
+          "Giữ contract FE/BE rõ, kiểm quyền tại server và test trước khi merge."
+        ],
+        [
+          "Bài học phối hợp",
+          "Gắn đầu ra với issue, giữ nguồn đóng góp và review phần AI hỗ trợ."
+        ],
+        [
+          "Hướng phát triển",
+          "Đo nhu cầu và hiệu quả với người dùng, ưu tiên thay đổi theo phản hồi."
+        ]
+      ],
+      "aside": "Kết quả học phần\nCó sản phẩm web\nCó bộ hồ sơ SDLC\nCó quy trình dùng AI\nCó bài học cải tiến",
+      "notes": "Kết thúc bằng một ví dụ cụ thể nhóm có thể giải thích từ issue tới test. Mời thầy phản hồi vào phạm vi và cách đánh giá. Các đề xuất cải tiến trong retrospective chưa được xem là hành động đã có thành viên nhận.",
+      "sources": [
+        "docs/showcase/TEAM-RETROSPECTIVE.md",
+        "docs/showcase/FINAL-REPORT.md"
+      ]
     }
-  ]
+  ],
+  "projectSnapshot": "PROJECT-FINAL-SNAPSHOT.json"
 }

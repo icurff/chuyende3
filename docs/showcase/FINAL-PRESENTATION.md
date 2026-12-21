@@ -1,67 +1,99 @@
-# Lời trình bày theo slide
+# Lời trình bày cuối kỳ
 
-Bản gợi ý để nhóm diễn tập. Slide đã chuẩn bị, chưa là buổi báo cáo thực tế. Không đọc nguyên mọi dòng; mở ứng dụng và bằng chứng khi cần. Tổng thời lượng do nhóm/thầy thống nhất; 15–20 phút là đề xuất.
+Lời dẫn tương ứng 16 slide. Mở sản phẩm và nguồn khi cần, không đọc toàn bộ nội dung trên màn chiếu.
 
 ## 1. Healthcare Portal
 
-Nhóm giới thiệu Healthcare Portal là sản phẩm web cuối kỳ. Tên thành viên và người nói cần nhóm bổ sung sau khi xác nhận. Không nhận phần agent làm thành đóng góp cá nhân.
+Giới thiệu sản phẩm và mở trang tổng quan. Nhóm học phần có 9 người, phối hợp kỹ thuật qua 4 tài khoản GitHub. Báo cáo phạm vi học phần hiện có.
+
+Nguồn: docs/product-requirements/PRD.md, docs/showcase/FINAL-SUBMISSION.md
 
 ## 2. Vấn đề và cơ hội
 
 Ba vấn đề là rà soát bổ sung từ tài liệu dự án, không phải lịch sử một cuộc họp lựa chọn. Chúng tôi chưa đo tần suất hay hậu quả thực tế.
 
+Nguồn: docs/research-discovery/findings/owner-opportunity-brief.md
+
 ## 3. Giá trị dự kiến và giới hạn
 
 Vision, personas và canvas định hướng thiết kế; persona hiện là proto-persona. Business goals là mục tiêu đề xuất, chưa là KPI đã đạt. Không lấy số test làm mức hài lòng.
+
+Nguồn: docs/showcase/PRODUCT-VALUE-ASSESSMENT.md
 
 ## 4. Design system và prototype
 
 Stitch giúp khám phá giao diện; React hiện là mã sản phẩm. Thay React không có nghĩa đã đồng bộ ngược vào Stitch. Kiểm thử prototype chưa chứng minh nhu cầu.
 
+Nguồn: docs/design-prototype/DESIGN.md, docs/implementation/PRODUCT-GALLERY.md
+
 ## 5. Luồng sản phẩm xuyên vai trò
 
 Cho thấy nhóm hiểu domain. Server kiểm tra quyền, slot và revision; UI không tự biến thao tác thành thành công. Tiếp đón phải đúng hôm nay theo Việt Nam.
 
-## 6. PRD, stories và truy vết
+Nguồn: docs/product-requirements/BUSINESS-RULES.md
 
-Mở một story và case tương ứng khi thầy hỏi. Nhu cầu N01–N07 vẫn giả thuyết; test case được gắn AC chỉ là bằng chứng trong phạm vi case.
+## 6. PRD, stories và tiêu chí nghiệm thu
+
+Mở một story và AC liên quan. 57 AC còn lại đã được rà trong PR #71, với 44 mục có test local, 11 partial và 2 source-only. Các AC khác có báo cáo trước. Done trên Project phản ánh quyết định đóng công việc, không tạo chữ ký của người nghiệm thu.
+
+Nguồn: docs/product-requirements/USER-STORIES.md, docs/implementation/reviews/AC-REMAINING-57-REVIEW.md, docs/product-requirements/AC-SIGNOFF.csv
 
 ## 7. Kiến trúc và dữ liệu dùng chung
 
-Không dùng một JSON toàn cơ sở cho mọi người ghi chung. File y tế private mở bằng quyền/URL có hạn. Migrations đã áp dụng không sửa lại tùy ý.
+Có 8 migration ban đầu và migration advisor hardening thứ 9. Không đưa mật khẩu, token hoặc bệnh án thật lên màn chiếu. Realtime đọc lại theo quyền, không chia sẻ một JSON ghi chung cho mọi vai trò.
 
-## 8. Agile và phân công nhóm
+Nguồn: docs/implementation/ARCHITECTURE-WEB-SUPABASE.md, docs/implementation/SUPABASE-CONTRACT.md, docs/release/DEPLOYMENT-REGISTER.md
 
-Mở GitHub Project https://github.com/users/nguyenthaison2408/projects/2/views/2. Cả 38 mục đã có assignee. 15 Backlog giao thuan09523 4 mục, il2dottore 5 mục, icurff 6 mục; nguyenthaison2408 giữ QA/sửa lỗi và phụ trách PR #19. Issue có bước làm, đầu ra và phụ thuộc. Assignee Done là người bảo trì hiện tại, không biến họ thành tác giả quá khứ. 22 Done vẫn gồm 17 gói đầu ra và 5 PR đã merge; chưa tự gán ngày/estimate hoặc xác nhận bắt đầu. PO/SM và Sprint Goal/capacity cần nhóm thống nhất.
+## 8. Tiến độ trên GitHub Project
+
+Mở bảng Project thật. Số 71 gồm các mục issue và PR, không phải 71 tính năng hay 71 task lập trình. Chủ tài khoản yêu cầu đóng #26/#62 rồi #20/#21/#29/#30 trong trao đổi. Giữ tác giả PR và không suy đóng góp cá nhân từ assignee hoặc người merge.
+
+Nguồn: docs/showcase/PROJECT-FINAL-SNAPSHOT.json, https://github.com/users/nguyenthaison2408/projects/2
 
 ## 9. AI Skills Kit bốn vai trò
 
-Nêu rõ skills healthcare do agent hỗ trợ soạn, dựa trên quy tắc project. Bộ PM tham khảo giữ nguồn phuryn/pm-skills. Gọi skill không tự cấp quyền merge hoặc sửa live.
+Mở một SKILL.md, prompt và ví dụ tương ứng. Bốn kit healthcare do agent hỗ trợ xây theo dự án. Bộ phuryn/pm-skills giữ nguồn tham khảo. Usage log phân biệt executor=agent với người thực hiện, không coi log agent là xác nhận thành viên.
 
-## 10. Kiểm thử: tách rõ môi trường
+Nguồn: docs/ai-skills/README.md, docs/ai-skills/USAGE-LOG.csv, docs/ai-skills/manifest.json
 
-Không cộng các mẫu số khác lớp. Không tuyên bố vừa chạy lại trong đợt bổ sung tài liệu. Fixture local không chứng minh hosted Auth/Realtime; số route không là số tính năng.
+## 10. Kết quả kiểm thử đã lưu
 
-## 11. Ví dụ sửa lỗi có kiểm chứng
+Nguồn local và axe: remaining-ac-accessibility/summary.json. 39 là rule-scan occurrences chưa kết luận, không phải 39 lỗi xác định hoặc đã xử lý thủ công. Hosted read-only 17 ca thuộc lượt riêng. Hosted mutation 41 ca ở SHA 3773b2e có Realtime và cleanup. Không gộp những bộ test khác SHA thành một kết quả trên main hiện tại.
 
-Mở ảnh invalid-doctor-fixed.png hoặc invalid-member-fixed.png từ báo cáo sau sửa. Dữ liệu ảnh là QA. Không dùng báo cáo trước sửa để nói lỗi hiện còn nếu đã có retest.
+Nguồn: docs/implementation/evidence/remaining-ac-accessibility/summary.json, docs/implementation/evidence/selected-release-qa/README.md
 
-## 12. Demo: công việc và trạng thái
+## 11. Sửa lỗi và kiểm chứng lại
 
-Ngày tiếp đón phải là hôm nay và lịch cơ sở hợp lệ. Nếu không có slot, demo đặt tương lai và dùng report đã ghi cho tiếp đón/khám; không đổi clock hoặc nới rule. Local fallback phải ghi rõ local.
+Mở báo cáo PR #71 và ví dụ trong code nếu thầy hỏi. Focus modal có kiểm tra Tab và Shift+Tab, phục hồi focus khi đóng. CSS mới giới hạn patient/auth, không suy toàn bộ nhân viên đạt audit thủ công.
 
-## 13. UAT và kiểm chứng nhu cầu
+Nguồn: docs/implementation/reviews/AC-REMAINING-57-REVIEW.md, docs/implementation/reviews/PR19-FINAL-REVIEW.md, https://github.com/icurff/chuyende3/pull/71
 
-Nói thẳng phần research/UAT đang chờ người tham gia. Không dùng bạn học nhập vai thành UAT đối tượng thực hoặc tạo khảo sát để đủ hồ sơ.
+## 12. Trình diễn quy trình bốn vai trò
 
-## 14. Release candidate và giới hạn
+Mở URL đã chọn. Chỉ dùng dữ liệu QA và tài khoản thử được phép, không chiếu thông tin đăng nhập. Tiếp đón đúng ngày Việt Nam và đúng lịch làm việc. Khi không đủ điều kiện, demo lịch tương lai và mở evidence đã ghi có nhãn thay phần tiếp đón.
 
-Không tuyên bố đã deploy production bản sửa chỉ vì preview xanh. Email API HTTP 200 không chứng minh thư đến. Danh sách ngoài tích hợp giữ thống nhất với PRD.
+Nguồn: docs/showcase/DEMO-SCRIPT.md, docs/release/USER-GUIDE.md, docs/release/DEPLOYMENT-REGISTER.md
 
-## 15. Đối chiếu đầu ra học phần
+## 13. Đánh giá giá trị sản phẩm
 
-Mở ma trận để thầy chọn mục cần kiểm tra. Không nói đã hoàn thành 36/36; các mục cần người thật được đánh dấu chờ thực hiện.
+Đây là đánh giá định tính từ artifact. Chưa có phỏng vấn/UAT thật hoặc baseline trước/sau nên chưa báo giảm chờ, doanh thu hay hài lòng. Mở bảng đánh giá có nguồn cho từng goal. Hoàn thành báo cáo đánh giá không yêu cầu tạo số liệu giả.
 
-## 16. Việc nhóm cần hoàn tất
+Nguồn: docs/showcase/PRODUCT-VALUE-ASSESSMENT.md, docs/showcase/OUTCOME-EVIDENCE-SHEET.md
 
-Kết thúc bằng việc cần làm thực tế, không hứa đã hoàn tất vận hành. Mời thầy phản hồi phạm vi và phương pháp kiểm chứng, ghi lại quyết định thật vào log.
+## 14. Bàn giao sản phẩm cuối kỳ
+
+SHA main đầy đủ và thời điểm xem GitHub ở PROJECT-FINAL-SNAPSHOT.json. Không suy runtime hiện tại từ SHA main, deployment register lưu runtime của từng phiên. Thanh toán online, AI y tế, push/email nhắc lịch, camera QR và ký số ngoài tích hợp.
+
+Nguồn: docs/showcase/PROJECT-FINAL-SNAPSHOT.json, docs/release/DEPLOYMENT-REGISTER.md, docs/release/DELIVERY-SCOPE.md
+
+## 15. Sáu đầu ra nộp cuối kỳ
+
+Mở FINAL-SUBMISSION.md để dẫn tới đủ 6 đầu ra. Ma trận 36 mục giữ trạng thái của từng loại evidence. Retrospective là phân tích lịch sử repository, không ghi thành biên bản họp chưa diễn ra.
+
+Nguồn: docs/showcase/FINAL-SUBMISSION.md, docs/course/SYLLABUS-CHECKLIST.md, docs/showcase/TEAM-RETROSPECTIVE.md
+
+## 16. Bài học và hướng phát triển
+
+Kết thúc bằng một ví dụ cụ thể nhóm có thể giải thích từ issue tới test. Mời thầy phản hồi vào phạm vi và cách đánh giá. Các đề xuất cải tiến trong retrospective chưa được xem là hành động đã có thành viên nhận.
+
+Nguồn: docs/showcase/TEAM-RETROSPECTIVE.md, docs/showcase/FINAL-REPORT.md

@@ -1,4 +1,8 @@
 # Release Notes — phạm vi kỹ thuật đã đóng, chưa có tag phát hành
+
+## Bản bàn giao học phần hiện hành
+Main fccbf4549cfaddafe669fb12c3687cd62911fb2d (PR #71 đã merge). Đã có 9 migration, bổ sung tương phản patient/auth và focus modal với regression. [Summary kỹ thuật](../implementation/evidence/remaining-ac-accessibility/summary.json) giữ SHA từng phiên. [Bộ nộp cuối kỳ](../showcase/FINAL-SUBMISSION.md) cập nhật PPTX/PDF, báo cáo, giá trị và retrospective. Project 71/71 Done theo [snapshot](../showcase/PROJECT-FINAL-SNAPSHOT.json). Đợt hồ sơ không chạy lại test app và không tạo tag/phê duyệt vận hành.
+
 ## Lượt kiểm trên môi trường được chọn
 Người phụ trách đã chốt URL/project và cho phép QA/cleanup theo manifest. [41 API hosted + 4 public UI](../implementation/evidence/selected-release-qa/README.md) đạt; Realtime có event INSERT mới. Dữ liệu phiên đã dọn sạch. #23/#27 đóng theo [phạm vi và Thiếu sót](DELIVERY-SCOPE.md); không công bố human UAT/AC hoặc phê duyệt vận hành.
 

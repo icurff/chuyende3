@@ -1,5 +1,8 @@
 # Hồ sơ quản lý Agile/Scrum
 
+Bàn giao hiện hành: [sáu đầu ra](../showcase/FINAL-SUBMISSION.md), [snapshot GitHub Project](../showcase/PROJECT-FINAL-SNAPSHOT.json): 71/71 mục Done và 0 PR mở tại lúc đối chiếu. Kế hoạch/snapshot cũ bên dưới giữ làm lịch sử, không thay nguồn nghiệm thu hoặc đóng góp.
+
+
 Bộ này giúp quản lý phần việc còn lại và lưu quyết định có thật. Đợt bổ sung không tạo lại các cuộc họp/sprint quá khứ.
 
 - [Team Charter và vai trò](TEAM-CHARTER.md).
