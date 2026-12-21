@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowRight, Plus, Search, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { val, type Entry, type CatalogItem } from './types';
@@ -147,12 +147,19 @@ export function EditModal({
   onSave: (data: Record<string, unknown>) => Promise<unknown>;
   children?: ReactNode;
 }) {
+  const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null),
     [data, setData] = useState(initial),
     [busy, setBusy] = useState(false),
     [error, setError] = useState('');
   useEffect(() => {
-    dialog.current?.showModal();
+    const element = dialog.current;
+    const trigger = document.activeElement;
+    element?.showModal();
+    return () => {
+      element?.close();
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus();
+    };
   }, []);
   useEffect(() => {
     if (!saveDisabled) setError('');
@@ -179,13 +186,14 @@ export function EditModal({
     <dialog
       ref={dialog}
       className="edit-modal"
+      aria-labelledby={titleId}
       onCancel={(e) => {
         if (busy || !canClose) e.preventDefault();
         else onClose();
       }}
     >
       <div className="dialog-heading">
-        <h2>{title}</h2>
+        <h2 id={titleId}>{title}</h2>
         <button
           type="button"
           disabled={busy || !canClose}

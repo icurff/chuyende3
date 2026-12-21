@@ -28,6 +28,12 @@ Plus Jakarta Sans cho heading, Be Vietnam Pro cho nội dung/nhãn, font hệ th
 
 Đây là mô tả mã đang có. Cần đánh giá thêm khả năng đọc, tương phản mọi trạng thái, zoom 200% và screen reader.
 
+### Phần đã sửa và kiểm trong #62
+
+Hero Tổng quan: kicker/support 12px, mô tả 13px, CTA 14px (mobile cao tối thiểu 44px). Thao tác nhanh: title 14px, description 12px và màu #53697B; vùng chữ có min-width: 0 để xuống dòng trong thẻ. Đây là giá trị đang dùng ở các component này, không phải baseline chung đã được nhóm xác nhận.
+
+EditModal nối tiêu đề bằng aria-labelledby với useId; đóng dialog trả focus về nút mở nếu còn trong trang. Đã kiểm Tab/Escape/return focus ở 375/768/1440. [Bằng chứng và phần chưa kiểm](../implementation/evidence/patient-visual-qa/README.md); browser zoom thật, screen reader và audit tương phản đầy đủ vẫn chưa hoàn tất.
+
 ## Bố cục và khoảng cách
 
 Desktop: sidebar theo vai trò, topbar, nội dung có max-width và footer trạng thái. Card theo grid; form đặt lịch có summary khi đủ rộng. Màn nhỏ dùng nút mở menu, cột đơn và danh sách dạng thẻ để giữ action/trạng thái dễ thấy.

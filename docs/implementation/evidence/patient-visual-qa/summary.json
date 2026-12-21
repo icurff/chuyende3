@@ -1,0 +1,55 @@
+{
+  "productionSourceSha": "26fd244694f9060028daa24bed978e51378c84ab",
+  "local": {
+    "unit": {
+      "passed": 63,
+      "failed": 0
+    },
+    "sqlRlsPglite": {
+      "passed": 124,
+      "failed": 0
+    },
+    "browser": {
+      "passed": 120,
+      "failed": 0
+    },
+    "storageMock": {
+      "passed": 2,
+      "failed": 0
+    },
+    "recoveryMock": {
+      "passed": 5,
+      "failed": 0
+    },
+    "cloudScriptStubs": {
+      "passed": 17,
+      "failed": 0
+    },
+    "python": {
+      "passed": 30,
+      "failed": 0
+    },
+    "build": "PASS",
+    "format": "PASS",
+    "routeViewportObservations": 116
+  },
+  "hostedReadOnly": {
+    "projectRef": "dqtmyvhmziiqctrqgtmg",
+    "checkedAt": "2026-12-21T04:34:21.145Z",
+    "passed": 17,
+    "failed": 0,
+    "businessWrites": false,
+    "scope": "existing QA roles and read permissions; no new realtime/email/UAT run"
+  },
+  "followupHitTesting": {
+    "passed": 3,
+    "failed": 0,
+    "scope": "hero support text stays above decoration at tested point, desktop/tablet/mobile"
+  },
+  "limitations": [
+    "No human UAT or AC signoff",
+    "Reduced viewport approximates zoom layout only; real browser zoom and screen reader not validated",
+    "Not a full contrast or state-by-state accessibility audit",
+    "Hosted realtime write evidence reused from prior selected release QA; not rerun"
+  ]
+}
