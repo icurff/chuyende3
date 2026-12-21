@@ -1,0 +1,614 @@
+{
+  "productionSourceSha": "26fd244694f9060028daa24bed978e51378c84ab",
+  "scope": "AGENT_LOCAL_FIXTURES_NOT_UAT",
+  "stats": {
+    "startTime": "2026-12-21T04:31:38.233Z",
+    "duration": 362555.67100000003,
+    "expected": 120,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "project": "desktop",
+      "test": "patient account profile and notification preferences persist in local mode",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "patient account profile and notification preferences persist in local mode",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "patient account profile and notification preferences persist in local mode",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "registration rejects whitespace-only profile fields and cloud auth never fakes success",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "registration rejects whitespace-only profile fields and cloud auth never fakes success",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "registration rejects whitespace-only profile fields and cloud auth never fakes success",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "doctor search, specialty filters and favorites persist for the current patient",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "doctor search, specialty filters and favorites persist for the current patient",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "doctor search, specialty filters and favorites persist for the current patient",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "notification read state is reflected in the global bell",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "notification read state is reflected in the global bell",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "notification read state is reflected in the global bell",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "patient keyboard focus, skip link and form labels are accessible",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "patient keyboard focus, skip link and form labels are accessible",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "patient keyboard focus, skip link and form labels are accessible",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "local provider changes propagate to another open tab without sample fallback",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "local provider changes propagate to another open tab without sample fallback",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "local provider changes propagate to another open tab without sample fallback",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "family profiles with duplicate names stay distinct by ID and self profile is unique",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "family profiles with duplicate names stay distinct by ID and self profile is unique",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "family profiles with duplicate names stay distinct by ID and self profile is unique",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "patient records remain read-only and missing result files are explicit",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "patient records remain read-only and missing result files are explicit",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "patient records remain read-only and missing result files are explicit",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "expired medicine warning and dose toggles preserve one entry for the correct day",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "expired medicine warning and dose toggles preserve one entry for the correct day",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "expired medicine warning and dose toggles preserve one entry for the correct day",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "notification read marker persists and is scoped to the current profile",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "notification read marker persists and is scoped to the current profile",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "notification read marker persists and is scoped to the current profile",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "booking, rescheduling, QR ticket and cancellation work end to end",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "booking, rescheduling, QR ticket and cancellation work end to end",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "booking, rescheduling, QR ticket and cancellation work end to end",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "home supporting text stays readable and actions fit their cards",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "home supporting text stays readable and actions fit their cards",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "home supporting text stays readable and actions fit their cards",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "patient route matrix fits normal view and desktop zoom viewport equivalent",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "patient route matrix fits normal view and desktop zoom viewport equivalent",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "patient route matrix fits normal view and desktop zoom viewport equivalent",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "catalog keeps long Vietnamese names and specialty text inside the card",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "catalog keeps long Vietnamese names and specialty text inside the card",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "catalog keeps long Vietnamese names and specialty text inside the card",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "doctor details match catalog identity facility specialty and reference fee",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "doctor details match catalog identity facility specialty and reference fee",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "doctor details match catalog identity facility specialty and reference fee",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "changing doctor or date clears selected slot and preserves contact and patient",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "changing doctor or date clears selected slot and preserves contact and patient",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "changing doctor or date clears selected slot and preserves contact and patient",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "confirmed appointment downloads the exact displayed QR PNG",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "confirmed appointment downloads the exact displayed QR PNG",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "confirmed appointment downloads the exact displayed QR PNG",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "family dialog has an accessible title traps keyboard focus and closes with Escape",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "family dialog has an accessible title traps keyboard focus and closes with Escape",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "family dialog has an accessible title traps keyboard focus and closes with Escape",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "editing the patient name drops the linked family profile",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "editing the patient name drops the linked family profile",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "editing the patient name drops the linked family profile",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "booking summary shows the facility of the chosen doctor",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "booking summary shows the facility of the chosen doctor",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "booking summary shows the facility of the chosen doctor",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "an inactive facility cannot be opened by URL",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "an inactive facility cannot be opened by URL",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "an inactive facility cannot be opened by URL",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "empty catalog areas explain that nothing is available",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "empty catalog areas explain that nothing is available",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "empty catalog areas explain that nothing is available",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "patient pages, detail pages and auth screens render without errors or overflow",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "patient pages, detail pages and auth screens render without errors or overflow",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "patient pages, detail pages and auth screens render without errors or overflow",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "staff, doctor and admin pages render with role guards",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "staff, doctor and admin pages render with role guards",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "staff, doctor and admin pages render with role guards",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "booking, rescheduling, QR ticket and cancellation work end to end",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "booking, rescheduling, QR ticket and cancellation work end to end",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "booking, rescheduling, QR ticket and cancellation work end to end",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "family create/edit and member booking retain the right patient",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "family create/edit and member booking retain the right patient",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "family create/edit and member booking retain the right patient",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "medicine logging and two-way private local conversations persist",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "medicine logging and two-way private local conversations persist",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "medicine logging and two-way private local conversations persist",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "check-in, examination and clinical record reach the patient",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "check-in, examination and clinical record reach the patient",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "check-in, examination and clinical record reach the patient",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "catalog changes reach patient views; missing IDs and missing cloud are explicit",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "catalog changes reach patient views; missing IDs and missing cloud are explicit",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "catalog changes reach patient views; missing IDs and missing cloud are explicit",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "clinical web (TV2): desk filters, scope guards, queue rules and mocked role admin",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "clinical web (TV2): desk filters, scope guards, queue rules and mocked role admin",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "clinical web (TV2): desk filters, scope guards, queue rules and mocked role admin",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "corrupt local data blocks actions and empty data is not silently replaced",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "corrupt local data blocks actions and empty data is not silently replaced",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "corrupt local data blocks actions and empty data is not silently replaced",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "confirmation closes when another tab changes the appointment revision",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "confirmation closes when another tab changes the appointment revision",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "confirmation closes when another tab changes the appointment revision",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "staff attachments open as viewable blobs and blocked popups show an error",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "staff attachments open as viewable blobs and blocked popups show an error",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "staff attachments open as viewable blobs and blocked popups show an error",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "self profile selection and medicine history are protected",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "self profile selection and medicine history are protected",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "self profile selection and medicine history are protected",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "audit regression: saved doctors, read markers and staff account links",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "audit regression: saved doctors, read markers and staff account links",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "audit regression: saved doctors, read markers and staff account links",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "audit regression: inactive facilities and invalid patient data",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "audit regression: inactive facilities and invalid patient data",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "audit regression: inactive facilities and invalid patient data",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "boundary regression: invalid doctor/member URLs require explicit recovery",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "boundary regression: invalid doctor/member URLs require explicit recovery",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "boundary regression: invalid doctor/member URLs require explicit recovery",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "boundary regression: valid linked doctor/member stay aligned after browser URL navigation",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "boundary regression: valid linked doctor/member stay aligned after browser URL navigation",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "boundary regression: valid linked doctor/member stay aligned after browser URL navigation",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "boundary regression: local dose writes reject missing and future dates",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "boundary regression: local dose writes reject missing and future dates",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "boundary regression: local dose writes reject missing and future dates",
+      "status": "passed"
+    },
+    {
+      "project": "desktop",
+      "test": "pending lab recovery survives reload and safe closing without crossing accounts",
+      "status": "passed"
+    },
+    {
+      "project": "tablet",
+      "test": "pending lab recovery survives reload and safe closing without crossing accounts",
+      "status": "passed"
+    },
+    {
+      "project": "mobile",
+      "test": "pending lab recovery survives reload and safe closing without crossing accounts",
+      "status": "passed"
+    }
+  ]
+}

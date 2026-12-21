@@ -24,6 +24,13 @@ test('home supporting text stays readable and actions fit their cards', async ({
     expect(sizes.length, selector).toBeGreaterThan(0);
     expect(Math.min(...sizes), selector).toBeGreaterThanOrEqual(12);
   }
+  await page.locator('.hero-small').scrollIntoViewIfNeeded();
+  expect(
+    await page.locator('.hero-small').evaluate((n) => {
+      const r = n.getBoundingClientRect();
+      return n.contains(document.elementFromPoint(r.x + r.width * 0.9, r.y + r.height / 2));
+    }),
+  ).toBe(true);
   for (const card of await page.locator('.quick-action').all())
     expect(await card.evaluate((n) => n.scrollWidth <= n.clientWidth + 1)).toBe(true);
 });
