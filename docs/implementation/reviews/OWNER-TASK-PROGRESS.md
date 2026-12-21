@@ -1,4 +1,6 @@
 # Thực hiện tiếp #20–#31
+
+Trạng thái hiện hành #23/#27: đóng theo [DELIVERY-SCOPE](../../release/DELIVERY-SCOPE.md) và [selected hosted QA](../evidence/selected-release-qa/README.md). Các dòng/bằng chứng bên dưới giữ phạm vi lịch sử PR #64, không phải các blocker hiện tại của hai task.
 Chủ trì nguyenthaison2408; thực hiện phân tích/sửa/test bằng agent. Mã nền trước lượt này: cc32708. Đầu ra ở nhánh triển khai cần review trước khi dùng như phần đã merge/deploy. Không có người tham gia, meeting hay chữ ký mới được tạo.
 
 | Task | Phần đã thực hiện trong lượt này | Phần chưa thể kết luận |

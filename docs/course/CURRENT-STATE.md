@@ -1,5 +1,8 @@
 # Hiện trạng và nguồn kiểm chứng
 
+## Phạm vi đóng mới của #23/#27
+Chủ task đã chọn môi trường và cho phép QA/cleanup theo ID phiên. [41 API hosted + 4 public UI](../implementation/evidence/selected-release-qa/README.md) đạt; đã nhận event Realtime mới và xác minh cleanup hết dữ liệu phiên. Hai task đóng theo [DELIVERY-SCOPE](../release/DELIVERY-SCOPE.md), ghi Thiếu sót và bỏ phần chưa làm khỏi phạm vi lần này. Human UAT/email/84 AC vẫn chưa được chứng minh, không ký thay hoặc tạo kết quả giả. Các mục bên dưới là lịch sử của từng lượt review.
+
 ## Tích hợp tiếp theo
 
 PR #19 đã squash-merge vào main 98f8462554e785bb0fe7b1e08469bfe38f18790a. Sáu PR #49/#55/#56/#57/#58/#59 bổ sung đối chiếu AC, hồ sơ, sửa GAP-01..05, regression Storage, recovery và công cụ smoke. [Review tích hợp](../implementation/reviews/INTEGRATION-PR49-59.md) ghi đúng bản đã test và các giới hạn. SHA main hiện hành và merge từng PR xem GitHub; phiên bản release/URL vẫn cần nhóm chọn.

@@ -19,3 +19,7 @@ Chạy python -m unittest discover -s tools -p "test_*.py" trước verify_cours
 ## Kiểm candidate cho #23/#27
 [inspect-public-release.py](inspect-public-release.py) nhận HTTPS origin và SHA đầy đủ; so cấu hình frontend/Auth CORS với public config riêng. [inspect-release-readonly.mjs](inspect-release-readonly.mjs) kiểm existing QA bằng owner, Storage và subscription, không mutation nghiệp vụ.
 Theo [runbook](../docs/uat/ENVIRONMENT-HANDOFF.md); giữ stdout thô của verify-cloud ngoài Git nếu có email/ID. [SQL ledger](../docs/uat/VERIFY-HOSTED-LEDGER.sql) chỉ chuẩn bị cho người có quyền, không được coi là đã thực thi.
+
+## QA môi trường được chọn và cleanup theo manifest
+[run-hosted-release-qa.mjs](run-hosted-release-qa.mjs) cần cờ allow-qa-writes, origin và SHA explicit. Chỉ dùng project được chủ task cho phép, không dùng tài khoản thật.
+[prepare-qa-session-cleanup.py](prepare-qa-session-cleanup.py) chỉ sinh SQL guard theo manifest; [cleanup-qa-session-files.mjs](cleanup-qa-session-files.mjs) chỉ remove đúng file sau khi lab row đã dọn. [Runbook](../docs/uat/ENVIRONMENT-HANDOFF.md) nêu điều kiện/dọn/xác minh. Không commit manifest/UUID/token/signed URL hoặc log nhận diện.
