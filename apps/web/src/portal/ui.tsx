@@ -187,6 +187,26 @@ export function EditModal({
       ref={dialog}
       className="edit-modal"
       aria-labelledby={titleId}
+      onKeyDown={(e) => {
+        if (e.key !== 'Tab') return;
+        const controls = Array.from(
+          e.currentTarget.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((el) => el.tabIndex >= 0 && el.getClientRects().length > 0);
+        const first = controls[0],
+          last = controls.at(-1);
+        if (!first || !last) {
+          e.preventDefault();
+          e.currentTarget.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }}
       onCancel={(e) => {
         if (busy || !canClose) e.preventDefault();
         else onClose();
