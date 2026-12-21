@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote
 from research_records import validate_records
+from skill_records import validate_skill_records
 
 ROOT = Path(__file__).resolve().parents[1]
 def csv_rows(path):
@@ -36,11 +37,12 @@ def check():
         csv_rows("docs/agile/MEETING-LOG.csv")))
     expect(len(csv_rows("docs/showcase/MEMBER-CONTRIBUTIONS.csv")) == 9, "Expected nine contribution slots")
     manifest = json.loads((ROOT / "docs/ai-skills/manifest.json").read_text(encoding="utf-8"))
-    expect({x["role"] for x in manifest} == {"PO", "BA", "Developer", "QA"}, "Skill roles differ")
-    for item in manifest:
-        expect((ROOT / item["path"]).exists(), "Manifest path missing: " + item["path"])
-    skill_paths = sorted((ROOT / ".agents/skills").glob("healthcare-*/SKILL.md"))
-    expect(len(skill_paths) == 4, "Expected four project skills")
+    errors.extend(validate_skill_records(ROOT, manifest))
+    skill_paths = sorted(ROOT / x["path"] for x in manifest if x.get("path"))
+    applied_skills = [x for x in manifest if x["status"].startswith("APPLIED_")]
+    log = csv_rows("docs/ai-skills/USAGE-LOG.csv")
+    expect({(x["skill"], x["status"]) for x in log} ==
+           {(x["name"], x["status"]) for x in manifest}, "Skill log/manifest mismatch")
     simulations = csv_rows("docs/simulation/SIMULATED-UAT.csv")
     expect(len(simulations) == 12 and all(
         x["source_type"] == "AI_SIMULATION" and x["simulated_status"].startswith("SIMULATED_")
@@ -142,7 +144,7 @@ def check():
     candidates = sorted(candidates)
     checked = []
     for relative in candidates:
-        if not relative.startswith(("docs/", "tools/", ".github/ISSUE_TEMPLATE/", ".github/pull_request_template.md", ".agents/skills/healthcare-")) and relative != "README.md":
+        if not relative.startswith(("docs/", "tools/", ".github/ISSUE_TEMPLATE/", ".github/pull_request_template.md", ".agents/skills/")) and relative != "README.md":
             continue
         path = ROOT / relative
         if path.suffix not in (".md", ".csv", ".json", ".py", ".mjs", ".txt", ".html"):
@@ -165,7 +167,7 @@ def check():
         checked.append(relative)
     result = {"kind": "document-artifact-validation", "notApplicationTestRun": True,
               "syllabusRows": len(syllabus), "acceptanceCriteria": len(ac), "uatScenarios": len(scenarios),
-              "skills": len(skill_paths), "slides": len(slides), "pdfPages": 16,
+              "skills": len(applied_skills), "skillRegistryEntries": len(manifest), "skillFiles": len(skill_paths), "slides": len(slides), "pdfPages": 16,
               "checkedTextFiles": len(checked), "errors": errors}
     print(json.dumps(result, ensure_ascii=True, indent=2))
     return result

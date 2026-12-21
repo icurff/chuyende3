@@ -1,39 +1,23 @@
-# Prompt áp dụng bốn vai trò
+# Prompt chạy lại các skill đã có minh chứng
 
-Các prompt này có thể dùng từ root repository. Không điền câu trả lời người thật vào prompt để yêu cầu agent hợp thức hóa.
+Các prompt dưới đây rút gọn để tái sử dụng, không phải transcript nguyên văn của phiên trước. Agent cần đọc SKILL.md và kiểm nguồn đầu vào trước khi thực hiện.
 
-## PO
+## identify-assumptions-new
 
-~~~text
-Dùng skill healthcare-po-discovery ở .agents/skills/healthcare-po-discovery/SKILL.md.
-Đọc Problem Statement, Opportunity Backlog, Business Goals và prioritized-assumptions.
-So sánh OP-01..03, chỉ ra điều chưa có bằng chứng, đề xuất bước research tiếp theo.
-Không tạo số liệu/phỏng vấn. Lưu brief mới và ghi input, nguồn, giới hạn.
-~~~
+Đọc skill .agents/skills/identify-assumptions-new/SKILL.md và tài liệu ý tưởng Healthcare Portal. Phân tích đủ tám nhóm rủi ro. Với mỗi giả định, ghi căn cứ, độ tin tưởng, hậu quả nếu sai và cách kiểm chứng. Không biến nhập vai AI thành nghiên cứu thật.
 
-## BA
+## prioritize-assumptions
 
-~~~text
-Dùng skill healthcare-ba-requirements.
-Đối chiếu US-W05, US-W16, US-W18 với Booking.tsx, SUPABASE-CONTRACT và migration 008.
-Viết bảng rule → AC → mã/test → khoảng thiếu; giữ profile birthday optional khác family birthday required.
-Chỉ review, chưa sửa code hoặc phê duyệt AC.
-~~~
+Đọc skill .agents/skills/prioritize-assumptions/SKILL.md và docs/research-discovery/inputs/01-assumptions.md. Ưu tiên theo Impact × Risk, giải thích thang đánh giá, chọn tối đa ba giả định và đề xuất bằng chứng/tiêu chí quyết định. Không tự tạo số khảo sát.
 
-## Developer
+## interview-script
 
-~~~text
-Dùng skill healthcare-dev-change.
-Lập kế hoạch bàn giao phần URL đặt lịch và required dates đã có trong PR #19.
-Đọc diff/source, contract và test scripts; ghi tương thích database, bước verify và rollback.
-Chỉ lập kế hoạch, không chạy live migration và không merge.
-~~~
+Đọc skill .agents/skills/interview-script/SKILL.md, giả định và ưu tiên. Soạn hai kịch bản 20–30 phút cho lễ tân/quản lý và người từng đặt/đi khám. Hỏi hành vi đã xảy ra, tránh dẫn dắt, có consent và mẫu ghi chép. Không tự trả lời phỏng vấn.
 
-## QA
+## enhance-prompt và generate-design
 
-~~~text
-Dùng skill healthcare-qa-evidence.
-Đọc baseline.json/results.json/regressions.json của round-02-fix-verification và RELEASE-GATE.
-Đánh giá khả năng bàn giao, tách local/hosted/UAT, ghi ngày nguồn và email partial.
-Chỉ tổng hợp bằng chứng có sẵn; không chạy lại test hay ký nghiệm thu.
-~~~
+Đọc hai SKILL.md tương ứng, DESIGN.md và báo cáo lỗi giao diện. Viết prompt chỉ rõ màn, trạng thái và điều kiện cần sửa. Trước thao tác Stitch, xác nhận đúng project/tài sản hiện có. Chỉ báo cáo thay đổi sau khi quan sát kết quả. Nếu dùng trình duyệt thay MCP, ghi đúng cách đã dùng.
+
+## Presentations
+
+Dùng skill Presentations của môi trường có hỗ trợ để đọc hồ sơ sản phẩm và thiết kế lại slide. Giữ số liệu theo nguồn, dùng ảnh QA có nhãn, sơ đồ/bảng chỉnh sửa được và notes có nguồn. Xuất PPTX/PDF, kiểm chữ tiếng Việt và bố cục. Không gọi việc xuất slide là UAT.

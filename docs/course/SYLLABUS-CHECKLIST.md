@@ -2,7 +2,7 @@
 
 Nguồn: [đề cương giảng viên](https://claude.ai/artifact/P4n5zVN9U6prFjyUQzEd36). Sáu tuần, số mục 6/8/5/5/6/6. [CSV](SYLLABUS-CHECKLIST.csv).
 
-**Đã bổ sung hồ sơ cho đủ các mục; chưa tuyên bố 36/36 hoạt động hoàn tất.** Có file, có bằng chứng kỹ thuật, có người dùng xác nhận và được nghiệm thu là các trạng thái khác nhau. [Việc còn cần nhóm thực hiện](OPEN-ACTIONS.md). Một mục AI Skills Kit gồm bốn vai trò.
+**Đã bổ sung hồ sơ cho đủ các mục; chưa tuyên bố 36/36 hoạt động hoàn tất.** Có file, có bằng chứng kỹ thuật, có người dùng xác nhận và được nghiệm thu là các trạng thái khác nhau. [Việc còn cần nhóm thực hiện](OPEN-ACTIONS.md). AI Skills Kit ghi skill đã có dấu vết áp dụng và nguồn; không bắt buộc tạo bốn skill mới.
 
 ## Tuần 1
 
@@ -65,7 +65,7 @@ Nguồn: [đề cương giảng viên](https://claude.ai/artifact/P4n5zVN9U6prFj
 |---|---|---|
 | W6-01 | [Final Working Product](../course/CURRENT-STATE.md) | Có web 4 vai trò và bằng chứng kỹ thuật; bàn giao trong phạm vi học phần |
 | W6-02 | [Complete SDLC Artifact Repository](../course/README.md) | Có bộ SDLC và mục lục sáu đầu ra; evidence giữ phạm vi |
-| W6-03 | [AI Skills Kit](../ai-skills/README.md) | Có bốn kit/prompt/log/ví dụ; nguồn executor giữ nguyên |
+| W6-03 | [AI Skills Kit](../ai-skills/README.md) | Skill nguồn có minh chứng áp dụng; tách review-only và thiếu trace; đã gỡ kit tự soạn |
 | W6-04 | [Product Value Assessment](../showcase/PRODUCT-VALUE-ASSESSMENT.md) | Đánh giá định tính có nguồn; outcome người dùng chưa đo |
 | W6-05 | [Final Presentation](../showcase/README.md) | 16 slide PPTX/PDF và lời dẫn khớp snapshot 71/71 Done |
 | W6-06 | [Team Retrospective](../showcase/TEAM-RETROSPECTIVE.md) | Tổng kết phân tích repository và cải tiến; chưa có phiên họp nhóm |

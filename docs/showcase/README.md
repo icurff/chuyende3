@@ -8,6 +8,8 @@ Bắt đầu từ [FINAL-SUBMISSION.md](FINAL-SUBMISSION.md) để mở đủ s�
 - [Snapshot Project](PROJECT-FINAL-SNAPSHOT.json), [đóng góp thành viên](MEMBER-CONTRIBUTIONS.csv), [sổ nguồn](EVIDENCE-REGISTER.md).
 - [Ma trận 36 đầu ra](../course/SYLLABUS-CHECKLIST.md), [AI Skills Kit](../ai-skills/README.md).
 
+Bản thiết kế lại dùng ảnh giao diện trong repo, minh họa vector gốc, sơ đồ native và bảng chỉnh sửa được. [Xem bìa](Healthcare-Portal-Cover.png).
+
 Nguồn nội dung: [presentation.json](presentation.json). [Cách dựng](../../tools/README-docs.md).
 
 Snapshot ghi 71/71 mục Done và 0 PR mở. Done theo quyết định đóng việc của người phụ trách. Sổ nguồn UAT/AC/đóng góp giữ nguyên. Retrospective là phân tích hồ sơ, chưa thay biên bản họp nhóm.

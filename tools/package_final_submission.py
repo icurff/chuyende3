@@ -35,9 +35,35 @@ OVERLAYS = [
     "docs/showcase/FINAL-ARTIFACT-CHECK.json",
     "tools/README-docs.md",
     "tools/update_final_deck.mjs",
+    "tools/print_handover_deck.mjs",
+    "docs/showcase/Healthcare-Portal-Cover.png",
     "tools/package_final_submission.py",
+    "docs/ai-skills/README.md",
+    "docs/ai-skills/SOURCES.md",
+    "docs/ai-skills/VALIDATION.md",
+    "docs/ai-skills/PROMPTS.md",
+    "docs/ai-skills/manifest.json",
+    "docs/ai-skills/USAGE-LOG.csv",
+    ".agents/skills/README.md",
+    ".agents/skills/PM-SKILLS-SOURCE.md",
+    ".agents/skills/PM-SKILLS-LICENSE",
+    "tools/skill_records.py",
+    "tools/test_skill_records.py",
+    "tools/verify_course_deliverables.py",
+    "docs/showcase/EVIDENCE-REGISTER.md",
+    "docs/course/document-validation.json"
 ]
-
+EXCLUDED_FILES = [
+    ".agents/skills/healthcare-po-discovery/SKILL.md",
+    ".agents/skills/healthcare-ba-requirements/SKILL.md",
+    ".agents/skills/healthcare-dev-change/SKILL.md",
+    ".agents/skills/healthcare-qa-evidence/SKILL.md",
+    "docs/ai-skills/examples/po-opportunity-review.md",
+    "docs/ai-skills/examples/ba-date-and-booking-review.md",
+    "docs/ai-skills/examples/dev-handoff-plan.md",
+    "docs/ai-skills/examples/qa-release-assessment.md",
+    "docs/ai-skills/examples/ba-w05-w16-w18-2026-12-18.md"
+]
 def main():
     snapshot = json.loads((ROOT / "docs/showcase/PROJECT-FINAL-SNAPSHOT.json").read_text(encoding="utf-8"))
     sha = snapshot["mainSha"]
@@ -55,7 +81,7 @@ def main():
     payload = {}
     with zipfile.ZipFile(base) as z:
         for item in z.infolist():
-            if item.is_dir():
+            if item.is_dir() or item.filename in EXCLUDED_FILES:
                 continue
             name = PurePosixPath(item.filename)
             if name.is_absolute() or ".." in name.parts:
@@ -69,11 +95,12 @@ def main():
         payload[prefix + "repository/" + name] = (ROOT / name).read_bytes()
     for name in ["Healthcare-Portal-Final.pptx", "Healthcare-Portal-Final.pdf"]:
         payload[prefix + name] = (ROOT / "docs/showcase" / name).read_bytes()
-    readme = '# Healthcare Portal — Bộ nộp cuối kỳ\n\nMở [PowerPoint](Healthcare-Portal-Final.pptx) để trình bày hoặc dùng [PDF](Healthcare-Portal-Final.pdf).\n\n[Mục lục sáu đầu ra](repository/docs/showcase/FINAL-SUBMISSION.md) là trang bắt đầu đọc hồ sơ.\n\n| Đầu ra | Nơi xem |\n|---|---|\n| Final Working Product | [Hướng dẫn chạy](repository/apps/web/README.md), [web](https://chuyende3.vercel.app) |\n| Complete SDLC Artifact Repository | [Mục lục](repository/docs/README.md), [36 đầu ra](repository/docs/course/SYLLABUS-CHECKLIST.md) |\n| AI Skills Kit | [Bốn bộ kit](repository/docs/ai-skills/README.md) |\n| Product Value Assessment | [Đánh giá giá trị](repository/docs/showcase/PRODUCT-VALUE-ASSESSMENT.md) |\n| Final Presentation | PPTX/PDF ở thư mục này, [lời dẫn](repository/docs/showcase/FINAL-PRESENTATION.md) |\n| Team Retrospective | [Tổng kết từ hồ sơ](repository/docs/showcase/TEAM-RETROSPECTIVE.md) |\n\n[Báo cáo tổng kết](repository/docs/showcase/FINAL-REPORT.md), [kịch bản demo](repository/docs/showcase/DEMO-SCRIPT.md).\n\nMã nguồn nằm trong repository, tự cấu hình Supabase theo .env.example. Gói không chứa .git, node_modules hoặc .env.local. Mã nền main: ' + sha + '\n\nBản nộp có tài liệu cập nhật và mã nền main, giữ riêng thử nghiệm local chưa commit. Trạng thái Project Done theo phạm vi người phụ trách đóng. UAT, chữ ký và ý kiến thành viên giữ đúng nguồn. Đợt hồ sơ không chạy test app mới.\n'
+    readme = '# Healthcare Portal — Bộ nộp cuối kỳ\n\nMở [PowerPoint](Healthcare-Portal-Final.pptx) để trình bày hoặc dùng [PDF](Healthcare-Portal-Final.pdf).\n\n[Mục lục sáu đầu ra](repository/docs/showcase/FINAL-SUBMISSION.md) là trang bắt đầu đọc hồ sơ.\n\n| Đầu ra | Nơi xem |\n|---|---|\n| Final Working Product | [Hướng dẫn chạy](repository/apps/web/README.md), [web](https://chuyende3.vercel.app) |\n| Complete SDLC Artifact Repository | [Mục lục](repository/docs/README.md), [36 đầu ra](repository/docs/course/SYLLABUS-CHECKLIST.md) |\n| AI Skills Kit | [Skill nguồn và minh chứng](repository/docs/ai-skills/README.md) |\n| Product Value Assessment | [Đánh giá giá trị](repository/docs/showcase/PRODUCT-VALUE-ASSESSMENT.md) |\n| Final Presentation | PPTX/PDF ở thư mục này, [lời dẫn](repository/docs/showcase/FINAL-PRESENTATION.md) |\n| Team Retrospective | [Tổng kết từ hồ sơ](repository/docs/showcase/TEAM-RETROSPECTIVE.md) |\n\n[Báo cáo tổng kết](repository/docs/showcase/FINAL-REPORT.md), [kịch bản demo](repository/docs/showcase/DEMO-SCRIPT.md).\n\nMã nguồn nằm trong repository, tự cấu hình Supabase theo .env.example. Gói không chứa .git, node_modules hoặc .env.local. Mã nền main: ' + sha + '\n\nBản nộp có tài liệu cập nhật và mã nền main, giữ riêng thử nghiệm local chưa commit. Trạng thái Project Done theo phạm vi người phụ trách đóng. UAT, chữ ký và ý kiến thành viên giữ đúng nguồn. Đợt hồ sơ không chạy test app mới.\n'
     payload[prefix + "START-HERE.md"] = readme.encode("utf-8")
     metadata = {
         "baseMainSha": sha,
         "documentationOverlays": OVERLAYS,
+        "removedObsoleteFiles": EXCLUDED_FILES,
         "projectSnapshot": "repository/docs/showcase/PROJECT-FINAL-SNAPSHOT.json",
         "notNewApplicationTestRun": True,
         "uncommittedApplicationExperimentsIncluded": False,

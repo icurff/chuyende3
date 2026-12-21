@@ -11,7 +11,7 @@ Bản tổng kết phân tích Healthcare Portal qua artifact và lịch sử is
 | Quy tắc trạng thái giúp rà lỗi cụ thể | [Business Rules](../product-requirements/BUSINESS-RULES.md), [review AC](../implementation/reviews/AC-REMAINING-57-REVIEW.md) | Định nghĩa trạng thái/quyền trước khi đổi UI/RPC. |
 | Review BE phát hiện vấn đề ngoài giao diện | [Review tích hợp](../implementation/reviews/INTEGRATION-PR49-59.md), [hosted QA](../implementation/evidence/selected-release-qa/README.md) | Rà RPC/RLS/Storage/Realtime khi đổi luồng liên quan. |
 | Test hồi quy giữ hành vi sau sửa | [Summary](../implementation/evidence/remaining-ac-accessibility/summary.json), [PR #71](https://github.com/icurff/chuyende3/pull/71) | Gắn test với lỗi tái hiện và SHA đã kiểm. |
-| Kit có prompt/ví dụ giúp giải thích AI | [AI Skills Kit](../ai-skills/README.md) | Lưu input, nguồn, output và người review. |
+| Skill có prompt và minh chứng giúp giải thích AI | [AI Skills Kit](../ai-skills/README.md) | Lưu input, nguồn, output và người review. |
 
 ## Trở ngại và cải tiến
 

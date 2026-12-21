@@ -5,7 +5,7 @@
   "slides": [
     {
       "title": "Healthcare Portal",
-      "subtitle": "AN TÂM / BÁO CÁO CUỐI KỲ",
+      "subtitle": "BÁO CÁO CUỐI KỲ / AGILE & SCRUM",
       "points": [
         [
           "Sản phẩm",
@@ -24,57 +24,62 @@
       "notes": "Giới thiệu sản phẩm và mở trang tổng quan. Nhóm học phần có 9 người, phối hợp kỹ thuật qua 4 tài khoản GitHub. Báo cáo phạm vi học phần hiện có.",
       "sources": [
         "docs/product-requirements/PRD.md",
-        "docs/showcase/FINAL-SUBMISSION.md"
-      ]
+        "docs/showcase/FINAL-SUBMISSION.md",
+        "docs/implementation/evidence/remaining-ac-accessibility/home-desktop.png",
+        "apps/web/src/portal/Home.tsx"
+      ],
+      "layout": "cover"
     },
     {
-      "title": "Vấn đề và cơ hội",
+      "title": "Ba vấn đề cần giải quyết",
       "subtitle": "01 / DISCOVERY",
       "points": [
         [
-          "OP-01",
-          "Người đặt có thể khó phân biệt yêu cầu chờ với lịch đã chốt."
+          "01 / Trạng thái lịch",
+          "Người đặt có thể hiểu nhầm yêu cầu chờ là lịch đã chốt."
         ],
         [
-          "OP-02",
-          "Đặt hộ và đọc kết quả cần liên kết đúng người, đúng quyền."
+          "02 / Danh tính hồ sơ",
+          "Đặt hộ và xem kết quả cần gắn đúng người, đúng quyền."
         ],
         [
-          "OP-03",
-          "Bàn giao giữa lễ tân và bác sĩ có thể thêm việc hoặc thiếu thông tin."
+          "03 / Bàn giao công việc",
+          "Lễ tân và bác sĩ cần tiếp nhận đủ thông tin liên quan."
         ]
       ],
       "aside": "Trạng thái\nGiả thuyết\nChưa có phỏng vấn\nngười thật xác minh",
       "notes": "Ba vấn đề là rà soát bổ sung từ tài liệu dự án, không phải lịch sử một cuộc họp lựa chọn. Chúng tôi chưa đo tần suất hay hậu quả thực tế.",
       "sources": [
         "docs/research-discovery/findings/owner-opportunity-brief.md"
-      ]
+      ],
+      "layout": "problems"
     },
     {
-      "title": "Giá trị dự kiến và giới hạn",
+      "title": "Giá trị mà sản phẩm hướng tới",
       "subtitle": "02 / GOALS",
       "points": [
         [
           "Người bệnh",
-          "Hiểu trạng thái, theo dõi giờ chốt và tìm lại tài liệu đúng người."
+          "Theo dõi lịch và hồ sơ của mình, người thân."
         ],
         [
-          "Cơ sở",
-          "Bàn giao liên tục, hạn chế nhầm hồ sơ và xung đột cập nhật."
+          "Cơ sở khám",
+          "Bàn giao lịch, tiếp đón và kết quả theo vai trò."
         ],
         [
-          "Điều chưa biết",
-          "Chưa xác nhận giảm chờ, giảm chi phí hoặc hiệu quả vận hành."
+          "Cần kiểm chứng tiếp",
+          "Hiệu quả sử dụng với người dùng thật."
         ]
       ],
       "aside": "Output ≠ Outcome\nCó phần mềm/test\nChưa có measurement\nngười dùng thực",
       "notes": "Vision, personas và canvas định hướng thiết kế; persona hiện là proto-persona. Business goals là mục tiêu đề xuất, chưa là KPI đã đạt. Không lấy số test làm mức hài lòng.",
       "sources": [
         "docs/showcase/PRODUCT-VALUE-ASSESSMENT.md"
-      ]
+      ],
+      "layout": "value"
     },
     {
-      "title": "Design system và prototype",
+      "title": "Thiết kế để thao tác rõ ràng",
       "subtitle": "03 / DEFINE & DESIGN",
       "points": [
         [
@@ -94,11 +99,14 @@
       "notes": "Stitch giúp khám phá giao diện; React hiện là mã sản phẩm. Thay React không có nghĩa đã đồng bộ ngược vào Stitch. Kiểm thử prototype chưa chứng minh nhu cầu.",
       "sources": [
         "docs/design-prototype/DESIGN.md",
-        "docs/implementation/PRODUCT-GALLERY.md"
-      ]
+        "docs/implementation/PRODUCT-GALLERY.md",
+        "docs/implementation/evidence/remaining-ac-accessibility/home-desktop.png",
+        "docs/implementation/evidence/remaining-ac-accessibility/home-mobile.png"
+      ],
+      "layout": "design"
     },
     {
-      "title": "Luồng sản phẩm xuyên vai trò",
+      "title": "Từ yêu cầu đến lượt khám",
       "subtitle": "04 / PRODUCT FLOW",
       "points": [
         [
@@ -118,10 +126,11 @@
       "notes": "Cho thấy nhóm hiểu domain. Server kiểm tra quyền, slot và revision; UI không tự biến thao tác thành thành công. Tiếp đón phải đúng hôm nay theo Việt Nam.",
       "sources": [
         "docs/product-requirements/BUSINESS-RULES.md"
-      ]
+      ],
+      "layout": "flow"
     },
     {
-      "title": "PRD, stories và tiêu chí nghiệm thu",
+      "title": "Yêu cầu có đường truy vết",
       "subtitle": "YÊU CẦU VÀ TRUY VẾT",
       "points": [
         [
@@ -143,10 +152,11 @@
         "docs/product-requirements/USER-STORIES.md",
         "docs/implementation/reviews/AC-REMAINING-57-REVIEW.md",
         "docs/product-requirements/AC-SIGNOFF.csv"
-      ]
+      ],
+      "layout": "trace"
     },
     {
-      "title": "Kiến trúc và dữ liệu dùng chung",
+      "title": "Kiến trúc và quyền truy cập",
       "subtitle": "FRONTEND VÀ BACKEND",
       "points": [
         [
@@ -168,10 +178,11 @@
         "docs/implementation/ARCHITECTURE-WEB-SUPABASE.md",
         "docs/implementation/SUPABASE-CONTRACT.md",
         "docs/release/DEPLOYMENT-REGISTER.md"
-      ]
+      ],
+      "layout": "architecture"
     },
     {
-      "title": "Tiến độ trên GitHub Project",
+      "title": "Theo dõi công việc trên GitHub",
       "subtitle": "AGILE VÀ PHỐI HỢP",
       "points": [
         [
@@ -191,36 +202,43 @@
       "notes": "Mở bảng Project thật. Số 71 gồm các mục issue và PR, không phải 71 tính năng hay 71 task lập trình. Chủ tài khoản yêu cầu đóng #26/#62 rồi #20/#21/#29/#30 trong trao đổi. Giữ tác giả PR và không suy đóng góp cá nhân từ assignee hoặc người merge.",
       "sources": [
         "docs/showcase/PROJECT-FINAL-SNAPSHOT.json",
-        "https://github.com/users/nguyenthaison2408/projects/2"
-      ]
+        "https://github.com/users/nguyenthaison2408/projects/2",
+        "docs/agile/DECISIONS.md"
+      ],
+      "layout": "agile"
     },
     {
-      "title": "AI Skills Kit bốn vai trò",
-      "subtitle": "QUY TRÌNH CÓ THỂ TÁI SỬ DỤNG",
+      "title": "Những skill đã có minh chứng",
+      "subtitle": "AI SKILLS KIT",
       "points": [
         [
-          "PO và BA",
-          "Rà cơ hội, giả định, quy tắc nghiệp vụ và tiêu chí nghiệm thu."
+          "Discovery",
+          "identify-assumptions-new, prioritize-assumptions, interview-script."
         ],
         [
-          "Developer và QA",
-          "Lập thay đổi theo contract, kiểm thử và lưu bằng chứng theo môi trường."
+          "Stitch",
+          "generate-design và enhance-prompt theo log trong repo."
         ],
         [
-          "Bộ bàn giao",
-          "4 SKILL.md kèm nguồn, prompt, usage log và ví dụ đầu vào/đầu ra."
+          "Tài liệu và slide",
+          "Presentations trong môi trường agent, có PPTX/PDF và công cụ dựng."
         ]
       ],
-      "aside": "Bốn bộ kit\nProduct Owner\nBusiness Analyst\nDeveloper\nQuality Assurance",
-      "notes": "Mở một SKILL.md, prompt và ví dụ tương ứng. Bốn kit healthcare do agent hỗ trợ xây theo dự án. Bộ phuryn/pm-skills giữ nguồn tham khảo. Usage log phân biệt executor=agent với người thực hiện, không coi log agent là xác nhận thành viên.",
+      "aside": "Nguồn skill\nphuryn/pm-skills\ngoogle-labs-code/stitch-skills\nOpenAI Presentations",
+      "notes": "Bộ kit hiện ghi skill thực sự có dấu vết thay vì bốn quy trình tự soạn. Ba skill Discovery ghi tên trong artifact gốc, generate-design/enhance-prompt được nêu trong log sửa prototype, Presentations đã được đọc và dùng Artifact Tool trong phiên slide. Năm lượt lịch sử dựa vào báo cáo đã lưu, chưa có transcript đầy đủ. manage-design-system mới review phương án; design-md có yêu cầu/tài liệu nhưng thiếu trace trực tiếp. Không tính cài sẵn là đã dùng, không gán lượt agent thành đóng góp từng thành viên.",
       "sources": [
         "docs/ai-skills/README.md",
-        "docs/ai-skills/USAGE-LOG.csv",
-        "docs/ai-skills/manifest.json"
-      ]
+        "docs/ai-skills/manifest.json",
+        "docs/ai-skills/SOURCES.md",
+        "docs/research-discovery/inputs/01-assumptions.md",
+        "docs/research-discovery/inputs/02-prioritized-assumptions.md",
+        "docs/research-discovery/inputs/03-interview-guide.md",
+        "docs/design-prototype/reviews/FIX-VERIFICATION-2026-12-01.md"
+      ],
+      "layout": "skills"
     },
     {
-      "title": "Kết quả kiểm thử đã lưu",
+      "title": "Chất lượng qua các lớp kiểm thử",
       "subtitle": "PHÂN BIỆT LOCAL VÀ HOSTED",
       "points": [
         [
@@ -241,10 +259,11 @@
       "sources": [
         "docs/implementation/evidence/remaining-ac-accessibility/summary.json",
         "docs/implementation/evidence/selected-release-qa/README.md"
-      ]
+      ],
+      "layout": "quality"
     },
     {
-      "title": "Sửa lỗi và kiểm chứng lại",
+      "title": "Sửa lỗi để giữ đúng hồ sơ",
       "subtitle": "CHẤT LƯỢNG SẢN PHẨM",
       "points": [
         [
@@ -265,8 +284,10 @@
       "sources": [
         "docs/implementation/reviews/AC-REMAINING-57-REVIEW.md",
         "docs/implementation/reviews/PR19-FINAL-REVIEW.md",
-        "https://github.com/icurff/chuyende3/pull/71"
-      ]
+        "https://github.com/icurff/chuyende3/pull/71",
+        "docs/implementation/evidence/2026-12-09/round-02-fix-verification/invalid-member-fixed.png"
+      ],
+      "layout": "fix"
     },
     {
       "title": "Trình diễn quy trình bốn vai trò",
@@ -290,11 +311,13 @@
       "sources": [
         "docs/showcase/DEMO-SCRIPT.md",
         "docs/release/USER-GUIDE.md",
-        "docs/release/DEPLOYMENT-REGISTER.md"
-      ]
+        "docs/release/DEPLOYMENT-REGISTER.md",
+        "docs/implementation/evidence/2026-12-04/proposal-desktop.png"
+      ],
+      "layout": "demo"
     },
     {
-      "title": "Đánh giá giá trị sản phẩm",
+      "title": "Đánh giá giá trị có căn cứ",
       "subtitle": "GIÁ TRỊ DỰ KIẾN VÀ BẰNG CHỨNG",
       "points": [
         [
@@ -315,10 +338,11 @@
       "sources": [
         "docs/showcase/PRODUCT-VALUE-ASSESSMENT.md",
         "docs/showcase/OUTCOME-EVIDENCE-SHEET.md"
-      ]
+      ],
+      "layout": "assessment"
     },
     {
-      "title": "Bàn giao sản phẩm cuối kỳ",
+      "title": "Bàn giao sản phẩm và mã nguồn",
       "subtitle": "MÃ NGUỒN VÀ HƯỚNG DẪN",
       "points": [
         [
@@ -339,11 +363,13 @@
       "sources": [
         "docs/showcase/PROJECT-FINAL-SNAPSHOT.json",
         "docs/release/DEPLOYMENT-REGISTER.md",
-        "docs/release/DELIVERY-SCOPE.md"
-      ]
+        "docs/release/DELIVERY-SCOPE.md",
+        "docs/implementation/evidence/2026-12-04/product/admin-desktop.png"
+      ],
+      "layout": "handover"
     },
     {
-      "title": "Sáu đầu ra nộp cuối kỳ",
+      "title": "Sáu đầu ra của bài cuối kỳ",
       "subtitle": "BỘ HỒ SƠ SDLC",
       "points": [
         [
@@ -352,7 +378,7 @@
         ],
         [
           "Skills và giá trị",
-          "AI Skills Kit bốn vai trò, Product Value Assessment có căn cứ."
+          "AI Skills Kit có nguồn và minh chứng, Product Value Assessment có căn cứ."
         ],
         [
           "Trình bày và tổng kết",
@@ -365,10 +391,11 @@
         "docs/showcase/FINAL-SUBMISSION.md",
         "docs/course/SYLLABUS-CHECKLIST.md",
         "docs/showcase/TEAM-RETROSPECTIVE.md"
-      ]
+      ],
+      "layout": "outputs"
     },
     {
-      "title": "Bài học và hướng phát triển",
+      "title": "Bài học sau dự án",
       "subtitle": "TỔNG KẾT",
       "points": [
         [
@@ -385,12 +412,28 @@
         ]
       ],
       "aside": "Kết quả học phần\nCó sản phẩm web\nCó bộ hồ sơ SDLC\nCó quy trình dùng AI\nCó bài học cải tiến",
-      "notes": "Kết thúc bằng một ví dụ cụ thể nhóm có thể giải thích từ issue tới test. Mời thầy phản hồi vào phạm vi và cách đánh giá. Các đề xuất cải tiến trong retrospective chưa được xem là hành động đã có thành viên nhận.",
+      "notes": "Tổng kết từ lịch sử dự án: giữ contract FE/BE rõ, dùng test hồi quy và review output AI. Cải tiến đề xuất là tiếp cận người dùng sớm và cập nhật tài liệu cùng mã. Đây là phân tích artifact, chưa thay biên bản retrospective nhóm. Mời giảng viên đặt câu hỏi và mở nguồn khi cần.",
       "sources": [
         "docs/showcase/TEAM-RETROSPECTIVE.md",
         "docs/showcase/FINAL-REPORT.md"
-      ]
+      ],
+      "layout": "closing"
     }
   ],
-  "projectSnapshot": "PROJECT-FINAL-SNAPSHOT.json"
+  "projectSnapshot": "PROJECT-FINAL-SNAPSHOT.json",
+  "design": {
+    "name": "An Tam editorial",
+    "font": "Arial",
+    "canvas": [
+      1280,
+      720
+    ],
+    "palette": {
+      "ink": "#12343C",
+      "teal": "#00877F",
+      "mint": "#9DE2CE",
+      "paper": "#F7F8F5"
+    },
+    "imageMode": "Repository screenshots, synthetic local data; original evidence timestamps retained"
+  }
 }

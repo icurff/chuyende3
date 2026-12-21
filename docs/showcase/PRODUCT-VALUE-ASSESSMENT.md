@@ -15,7 +15,7 @@
 
 ## Giá trị học phần
 
-Đã có web tích hợp Supabase, kho SDLC, lịch sử PR/review và bốn AI Skills Kit. Story, mã và test giúp giải thích quyết định/lỗi. [Snapshot](PROJECT-FINAL-SNAPSHOT.json) ghi 71 mục Done theo phạm vi người phụ trách đóng. Số task/test mô tả output, không dùng thay chỉ số khách hàng.
+Đã có web tích hợp Supabase, kho SDLC, lịch sử PR/review và bộ skill nguồn có minh chứng áp dụng. Story, mã và test giúp giải thích quyết định/lỗi. [Snapshot](PROJECT-FINAL-SNAPSHOT.json) ghi 71 mục Done theo phạm vi người phụ trách đóng. Số task/test mô tả output, không dùng thay chỉ số khách hàng.
 
 ## Đánh đổi định tính
 

@@ -4,9 +4,11 @@
   "syllabusRows": 36,
   "acceptanceCriteria": 84,
   "uatScenarios": 12,
-  "skills": 4,
+  "skills": 6,
+  "skillRegistryEntries": 8,
+  "skillFiles": 7,
   "slides": 16,
   "pdfPages": 16,
-  "checkedTextFiles": 118,
+  "checkedTextFiles": 143,
   "errors": []
 }

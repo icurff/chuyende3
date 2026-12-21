@@ -1,8 +1,8 @@
 # Skills trong repository
 
-Đây là mục lục tra cứu, không phải một skill mới. Giữ nguyên SKILL.md và tài nguyên đi kèm của từng skill. Thư mục .system là tài nguyên công cụ, không phải đầu ra học phần.
+Đây là mục lục tra cứu, không phải danh sách mọi skill đã chạy. Bốn kit tự soạn đã được gỡ khỏi bộ nộp hiện hành. Giữ nguyên SKILL.md và tài nguyên đi kèm của từng skill. Thư mục .system là tài nguyên công cụ, không phải đầu ra học phần.
 
-[Trở về project](../../README.md) · [Nguồn Stitch skills](STITCH-SKILLS-SOURCE.md)
+[Trở về project](../../README.md) · [Nguồn Stitch skills](STITCH-SKILLS-SOURCE.md) · [Nguồn PM skills](PM-SKILLS-SOURCE.md) · [Skill có minh chứng áp dụng](../../docs/ai-skills/README.md)
 
 - [analyze-feature-requests](analyze-feature-requests/SKILL.md)
 - [brainstorm-experiments-existing](brainstorm-experiments-existing/SKILL.md)

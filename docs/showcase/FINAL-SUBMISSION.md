@@ -12,7 +12,7 @@
 |---|---|---|
 | Final Working Product | [apps/web](../../apps/web/README.md), [deployment register](../release/DEPLOYMENT-REGISTER.md) | Web React/TypeScript/Vite với Supabase, bốn vai trò từ đặt lịch tới kết quả. |
 | Complete SDLC Artifact Repository | [docs](../README.md), [ma trận 36 mục](../course/SYLLABUS-CHECKLIST.md) | Discovery, thiết kế, yêu cầu, kiến trúc, test, Agile và release. |
-| AI Skills Kit | [mục lục kit](../ai-skills/README.md) | Bốn SKILL.md PO/BA/Developer/QA, prompt, log và ví dụ. |
+| AI Skills Kit | [mục lục kit](../ai-skills/README.md) | Skill nguồn Discovery/Stitch/Presentations, đầu ra và mức xác minh. |
 | Product Value Assessment | [đánh giá giá trị](PRODUCT-VALUE-ASSESSMENT.md) | Đánh giá BG-01..04 từ nguồn, phản chứng và cách đo tiếp. |
 | Final Presentation | [PPTX](Healthcare-Portal-Final.pptx), [PDF](Healthcare-Portal-Final.pdf) | 16 slide khớp lời dẫn và trạng thái Project hiện hành. |
 | Team Retrospective | [retrospective](TEAM-RETROSPECTIVE.md) | Phân tích lịch sử repository, bài học và cải tiến đề xuất. |
