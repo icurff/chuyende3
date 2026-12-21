@@ -1,3 +1,23 @@
+# Dựng và kiểm tra bộ nộp cuối kỳ hiện hành
+
+Nguồn nội dung: [presentation.json](../docs/showcase/presentation.json).
+Cập nhật từ bản PPTX hiện tại bằng [update_final_deck.mjs](update_final_deck.mjs), dùng Artifact Tool có sẵn trong runtime. Công cụ giữ tên shape/thiết kế gốc, cập nhật notes có nguồn, render 16 trang và chạy kiểm định trước khi thay file.
+
+~~~powershell
+# Đặt RUNTIME_NODE_MODULES, RUNTIME_PYTHON và PRESENTATIONS_SKILL_DIR
+# theo các đường dẫn runtime/skill được môi trường làm việc cung cấp.
+node --check tools/update_final_deck.mjs
+node tools/update_final_deck.mjs
+node tools/print_handover_deck.mjs
+python tools/verify_course_deliverables.py
+~~~
+
+Có thể truyền --source với đường dẫn bản PPTX đã có các shape được đặt tên bởi công cụ này. Bản sao nguồn, ảnh render và receipt nằm trong local-only/final-submission-build, không đưa vào Git. Muốn thay lại nội dung, sửa JSON rồi chạy công cụ. Không cần tải thêm bộ thư viện thay thế vào frontend.
+
+Kiểm trên là kiểm tài liệu/slide, không chạy lại app hoặc tạo bằng chứng UAT. Bộ xuất ban đầu bằng Python ở phần hướng dẫn lịch sử dưới đây được giữ để truy nguồn, không phải quy trình cập nhật hiện hành.
+
+## Hướng dẫn nguồn trước đây
+
 # Dựng và kiểm tra hồ sơ
 Chạy từ root repo, Python 3.10+; cài dependencies vào môi trường riêng, không thêm vào frontend:
 ~~~powershell
@@ -23,3 +43,7 @@ Theo [runbook](../docs/uat/ENVIRONMENT-HANDOFF.md); giữ stdout thô của veri
 ## QA môi trường được chọn và cleanup theo manifest
 [run-hosted-release-qa.mjs](run-hosted-release-qa.mjs) cần cờ allow-qa-writes, origin và SHA explicit. Chỉ dùng project được chủ task cho phép, không dùng tài khoản thật.
 [prepare-qa-session-cleanup.py](prepare-qa-session-cleanup.py) chỉ sinh SQL guard theo manifest; [cleanup-qa-session-files.mjs](cleanup-qa-session-files.mjs) chỉ remove đúng file sau khi lab row đã dọn. [Runbook](../docs/uat/ENVIRONMENT-HANDOFF.md) nêu điều kiện/dọn/xác minh. Không commit manifest/UUID/token/signed URL hoặc log nhận diện.
+
+## Đóng gói bài nộp
+
+Chạy python tools/package_final_submission.py sau khi kiểm tài liệu. ZIP và checksum ở local-only/final-submission. Công cụ lấy mã nền từ snapshot main và chồng đúng danh sách tài liệu bàn giao, không lấy sửa đổi app chưa commit.

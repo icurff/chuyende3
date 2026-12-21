@@ -1,0 +1,101 @@
+"""Package the selected main source plus explicitly updated final-delivery artifacts.
+Does not include ignored local files, environment credentials or experimental code.
+"""
+from pathlib import Path, PurePosixPath
+from collections import Counter
+import csv
+import hashlib
+import io
+import json
+import subprocess
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+OVERLAYS = [
+    "docs/README.md",
+    "docs/agile/README.md",
+    "docs/course/README.md",
+    "docs/course/CURRENT-STATE.md",
+    "docs/course/OPEN-ACTIONS.md",
+    "docs/course/SYLLABUS-CHECKLIST.csv",
+    "docs/course/SYLLABUS-CHECKLIST.md",
+    "docs/release/RELEASE-NOTES.md",
+    "docs/showcase/README.md",
+    "docs/showcase/presentation.json",
+    "docs/showcase/Healthcare-Portal-Final.pptx",
+    "docs/showcase/Healthcare-Portal-Final.pdf",
+    "docs/showcase/Healthcare-Portal-Final.html",
+    "docs/showcase/FINAL-PRESENTATION.md",
+    "docs/showcase/FINAL-REPORT.md",
+    "docs/showcase/FINAL-SUBMISSION.md",
+    "docs/showcase/PROJECT-FINAL-SNAPSHOT.json",
+    "docs/showcase/PRODUCT-VALUE-ASSESSMENT.md",
+    "docs/showcase/OUTCOME-EVIDENCE-SHEET.md",
+    "docs/showcase/TEAM-RETROSPECTIVE.md",
+    "docs/showcase/FINAL-ARTIFACT-CHECK.json",
+    "tools/README-docs.md",
+    "tools/update_final_deck.mjs",
+    "tools/package_final_submission.py",
+]
+
+def main():
+    snapshot = json.loads((ROOT / "docs/showcase/PROJECT-FINAL-SNAPSHOT.json").read_text(encoding="utf-8"))
+    sha = snapshot["mainSha"]
+    if len(sha) != 40 or any(x not in "0123456789abcdef" for x in sha):
+        raise ValueError("Expected exact source SHA")
+    missing = [x for x in OVERLAYS if not (ROOT / x).is_file()]
+    if missing:
+        raise ValueError("Missing artifacts: " + str(missing))
+    output = ROOT / "local-only/final-submission"
+    output.mkdir(parents=True, exist_ok=True)
+    base = output / "source-main.zip"
+    subprocess.run(["git", "archive", "--format=zip", "--output=" + str(base), sha],
+                   cwd=ROOT, check=True)
+    prefix = "Healthcare-Portal-Final/"
+    payload = {}
+    with zipfile.ZipFile(base) as z:
+        for item in z.infolist():
+            if item.is_dir():
+                continue
+            name = PurePosixPath(item.filename)
+            if name.is_absolute() or ".." in name.parts:
+                raise ValueError("Unsafe archive path")
+            if ".git" in name.parts or "local-only" in name.parts or "node_modules" in name.parts:
+                raise ValueError("Private/generated path in source archive")
+            if name.name.startswith(".env") and name.name != ".env.example":
+                raise ValueError("Environment credentials must not be packaged")
+            payload[prefix + "repository/" + item.filename] = z.read(item)
+    for name in OVERLAYS:
+        payload[prefix + "repository/" + name] = (ROOT / name).read_bytes()
+    for name in ["Healthcare-Portal-Final.pptx", "Healthcare-Portal-Final.pdf"]:
+        payload[prefix + name] = (ROOT / "docs/showcase" / name).read_bytes()
+    readme = '# Healthcare Portal — Bộ nộp cuối kỳ\n\nMở [PowerPoint](Healthcare-Portal-Final.pptx) để trình bày hoặc dùng [PDF](Healthcare-Portal-Final.pdf).\n\n[Mục lục sáu đầu ra](repository/docs/showcase/FINAL-SUBMISSION.md) là trang bắt đầu đọc hồ sơ.\n\n| Đầu ra | Nơi xem |\n|---|---|\n| Final Working Product | [Hướng dẫn chạy](repository/apps/web/README.md), [web](https://chuyende3.vercel.app) |\n| Complete SDLC Artifact Repository | [Mục lục](repository/docs/README.md), [36 đầu ra](repository/docs/course/SYLLABUS-CHECKLIST.md) |\n| AI Skills Kit | [Bốn bộ kit](repository/docs/ai-skills/README.md) |\n| Product Value Assessment | [Đánh giá giá trị](repository/docs/showcase/PRODUCT-VALUE-ASSESSMENT.md) |\n| Final Presentation | PPTX/PDF ở thư mục này, [lời dẫn](repository/docs/showcase/FINAL-PRESENTATION.md) |\n| Team Retrospective | [Tổng kết từ hồ sơ](repository/docs/showcase/TEAM-RETROSPECTIVE.md) |\n\n[Báo cáo tổng kết](repository/docs/showcase/FINAL-REPORT.md), [kịch bản demo](repository/docs/showcase/DEMO-SCRIPT.md).\n\nMã nguồn nằm trong repository, tự cấu hình Supabase theo .env.example. Gói không chứa .git, node_modules hoặc .env.local. Mã nền main: ' + sha + '\n\nBản nộp có tài liệu cập nhật và mã nền main, giữ riêng thử nghiệm local chưa commit. Trạng thái Project Done theo phạm vi người phụ trách đóng. UAT, chữ ký và ý kiến thành viên giữ đúng nguồn. Đợt hồ sơ không chạy test app mới.\n'
+    payload[prefix + "START-HERE.md"] = readme.encode("utf-8")
+    metadata = {
+        "baseMainSha": sha,
+        "documentationOverlays": OVERLAYS,
+        "projectSnapshot": "repository/docs/showcase/PROJECT-FINAL-SNAPSHOT.json",
+        "notNewApplicationTestRun": True,
+        "uncommittedApplicationExperimentsIncluded": False,
+    }
+    payload[prefix + "SUBMISSION-METADATA.json"] = (json.dumps(metadata, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    manifest = "sha256,path\n" + "".join(hashlib.sha256(data).hexdigest() + "," + name.removeprefix(prefix) + "\n"
+                                           for name, data in sorted(payload.items()))
+    payload[prefix + "FILE-MANIFEST.csv"] = manifest.encode("utf-8")
+    target = output / "Healthcare-Portal-Final-Submission.zip"
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for name, data in sorted(payload.items()):
+            z.writestr(name, data)
+    with zipfile.ZipFile(target) as z:
+        assert z.testzip() is None
+        for name, data in payload.items():
+            assert hashlib.sha256(z.read(name)).digest() == hashlib.sha256(data).digest()
+        assert len(z.namelist()) == len(payload)
+    checksum = hashlib.sha256(target.read_bytes()).hexdigest()
+    (output / "Healthcare-Portal-Final-Submission.sha256").write_text(checksum + "  " + target.name + "\n", encoding="ascii")
+    print(json.dumps({"zip": str(target), "files": len(payload), "bytes": target.stat().st_size,
+                      "baseMainSha": sha, "archiveReadback": "PASS",
+                      "applicationTestRun": False}, ensure_ascii=False, indent=2))
+
+if __name__ == "__main__":
+    main()

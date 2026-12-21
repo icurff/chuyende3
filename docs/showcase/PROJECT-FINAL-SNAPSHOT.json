@@ -1,0 +1,437 @@
+{
+  "checkedAt": "2026-12-21T13:01:49.388559+00:00",
+  "projectUrl": "https://github.com/users/nguyenthaison2408/projects/2",
+  "itemCount": 71,
+  "doneCount": 71,
+  "openPRCount": 0,
+  "mainSha": "fccbf4549cfaddafe669fb12c3687cd62911fb2d",
+  "items": [
+    {
+      "number": 27,
+      "title": "[SPR-08] Bàn giao kỹ thuật và ghi nhận thiếu sót",
+      "url": "https://github.com/icurff/chuyende3/issues/27",
+      "status": "Done"
+    },
+    {
+      "number": 25,
+      "title": "[SPR-06] Kiểm tra kỹ thuật recovery và ghi nhận giới hạn email",
+      "url": "https://github.com/icurff/chuyende3/issues/25",
+      "status": "Done"
+    },
+    {
+      "number": 20,
+      "title": "[SPR-01] Review OP-01..03 và Business Goals",
+      "url": "https://github.com/icurff/chuyende3/issues/20",
+      "status": "Done"
+    },
+    {
+      "number": 21,
+      "title": "[SPR-02] Xác nhận Team Charter, PO/SM và người nhận việc",
+      "url": "https://github.com/icurff/chuyende3/issues/21",
+      "status": "Done"
+    },
+    {
+      "number": 22,
+      "title": "[SPR-03] Bộ chuẩn bị nghiên cứu và giới hạn bằng chứng",
+      "url": "https://github.com/icurff/chuyende3/issues/22",
+      "status": "Done"
+    },
+    {
+      "number": 23,
+      "title": "[SPR-04] Môi trường và QA hosted theo phạm vi đã chốt",
+      "url": "https://github.com/icurff/chuyende3/issues/23",
+      "status": "Done"
+    },
+    {
+      "number": 24,
+      "title": "[SPR-05] Bộ chuẩn bị UAT và ánh xạ scenario–AC",
+      "url": "https://github.com/icurff/chuyende3/issues/24",
+      "status": "Done"
+    },
+    {
+      "number": 26,
+      "title": "[SPR-07] Đối chiếu 84 AC và rà Draft PR sau merge #19",
+      "url": "https://github.com/icurff/chuyende3/issues/26",
+      "status": "Done"
+    },
+    {
+      "number": 28,
+      "title": "[SPR-09] Khung đánh giá giá trị và giới hạn outcome",
+      "url": "https://github.com/icurff/chuyende3/issues/28",
+      "status": "Done"
+    },
+    {
+      "number": 29,
+      "title": "[SPR-10] Mỗi thành viên xác nhận đóng góp",
+      "url": "https://github.com/icurff/chuyende3/issues/29",
+      "status": "Done"
+    },
+    {
+      "number": 30,
+      "title": "[SPR-11] Thử dùng bốn Skills Kit và review đầu ra",
+      "url": "https://github.com/icurff/chuyende3/issues/30",
+      "status": "Done"
+    },
+    {
+      "number": 31,
+      "title": "[SPR-12] Bộ chuẩn bị demo, tổng duyệt và retrospective",
+      "url": "https://github.com/icurff/chuyende3/issues/31",
+      "status": "Done"
+    },
+    {
+      "number": 7,
+      "title": "BE follow-up: enforce active facility and same-day time rules in portal_available",
+      "url": "https://github.com/icurff/chuyende3/issues/7",
+      "status": "Done"
+    },
+    {
+      "number": 10,
+      "title": "BE follow-up: enforce one self family profile per patient",
+      "url": "https://github.com/icurff/chuyende3/issues/10",
+      "status": "Done"
+    },
+    {
+      "number": 13,
+      "title": "BE follow-up: enforce medicine and daily dose integrity in RPC",
+      "url": "https://github.com/icurff/chuyende3/issues/13",
+      "status": "Done"
+    },
+    {
+      "number": 19,
+      "title": "fix: harden portal data integrity, upload recovery and SDLC handover",
+      "url": "https://github.com/icurff/chuyende3/pull/19",
+      "status": "Done"
+    },
+    {
+      "number": 32,
+      "title": "[DONE-01] Lập danh mục giả định, ưu tiên và kịch bản phỏng vấn",
+      "url": "https://github.com/icurff/chuyende3/issues/32",
+      "status": "Done"
+    },
+    {
+      "number": 33,
+      "title": "[DONE-02] Soạn Vision, Lean Canvas, proto-personas và Journey",
+      "url": "https://github.com/icurff/chuyende3/issues/33",
+      "status": "Done"
+    },
+    {
+      "number": 34,
+      "title": "[DONE-03] Bổ sung ba cơ hội sản phẩm, mục tiêu và Opportunity Canvas",
+      "url": "https://github.com/icurff/chuyende3/issues/34",
+      "status": "Done"
+    },
+    {
+      "number": 35,
+      "title": "[DONE-04] Chuẩn hóa Design System và bản đồ giao diện",
+      "url": "https://github.com/icurff/chuyende3/issues/35",
+      "status": "Done"
+    },
+    {
+      "number": 36,
+      "title": "[DONE-05] Hoàn thành đợt kiểm tra prototype lịch hẹn local",
+      "url": "https://github.com/icurff/chuyende3/issues/36",
+      "status": "Done"
+    },
+    {
+      "number": 37,
+      "title": "[DONE-06] Soạn PRD, Rules, 28 stories và sổ 84 AC",
+      "url": "https://github.com/icurff/chuyende3/issues/37",
+      "status": "Done"
+    },
+    {
+      "number": 38,
+      "title": "[DONE-07] Viết kiến trúc, hợp đồng Supabase và hướng dẫn cấu hình",
+      "url": "https://github.com/icurff/chuyende3/issues/38",
+      "status": "Done"
+    },
+    {
+      "number": 39,
+      "title": "[DONE-08] Áp dụng migration hosted đến 008 và ghi nhận preflight",
+      "url": "https://github.com/icurff/chuyende3/issues/39",
+      "status": "Done"
+    },
+    {
+      "number": 40,
+      "title": "[DONE-09] Chạy và lưu kết quả kiểm thử local cuối đợt sửa",
+      "url": "https://github.com/icurff/chuyende3/issues/40",
+      "status": "Done"
+    },
+    {
+      "number": 41,
+      "title": "[DONE-10] Chạy audit hosted và lưu báo cáo cùng giới hạn email",
+      "url": "https://github.com/icurff/chuyende3/issues/41",
+      "status": "Done"
+    },
+    {
+      "number": 42,
+      "title": "[DONE-11] Tạo bốn Skills Kit và kiểm tra cấu trúc, ví dụ áp dụng",
+      "url": "https://github.com/icurff/chuyende3/issues/42",
+      "status": "Done"
+    },
+    {
+      "number": 43,
+      "title": "[DONE-12] Chuẩn bị Charter, Sprint Backlog, DoD và mẫu Scrum",
+      "url": "https://github.com/icurff/chuyende3/issues/43",
+      "status": "Done"
+    },
+    {
+      "number": 44,
+      "title": "[DONE-13] Chuẩn bị bộ UAT gồm 12 kịch bản, consent và mẫu ghi chép",
+      "url": "https://github.com/icurff/chuyende3/issues/44",
+      "status": "Done"
+    },
+    {
+      "number": 45,
+      "title": "[DONE-14] Soạn release notes, usage guide và checklist bàn giao",
+      "url": "https://github.com/icurff/chuyende3/issues/45",
+      "status": "Done"
+    },
+    {
+      "number": 46,
+      "title": "[DONE-15] Dựng bộ 16 slide PowerPoint/PDF và kịch bản demo",
+      "url": "https://github.com/icurff/chuyende3/issues/46",
+      "status": "Done"
+    },
+    {
+      "number": 47,
+      "title": "[DONE-16] Thiết lập bảng GitHub Scrum và quyền bốn tài khoản",
+      "url": "https://github.com/icurff/chuyende3/issues/47",
+      "status": "Done"
+    },
+    {
+      "number": 48,
+      "title": "[DONE-17] Tạo bộ kết quả mô phỏng có nhãn cho nhóm luyện tập",
+      "url": "https://github.com/icurff/chuyende3/issues/48",
+      "status": "Done"
+    },
+    {
+      "number": 1,
+      "title": "docs(research): complete FE1-01 patient research review",
+      "url": "https://github.com/icurff/chuyende3/pull/1",
+      "status": "Done"
+    },
+    {
+      "number": 2,
+      "title": "feat(clinical-web): giao diện lễ tân, bác sĩ, quản trị (TV2) với mock adapter",
+      "url": "https://github.com/icurff/chuyende3/pull/2",
+      "status": "Done"
+    },
+    {
+      "number": 3,
+      "title": "feat: add Supabase contract and deployment documentation for Healthca…",
+      "url": "https://github.com/icurff/chuyende3/pull/3",
+      "status": "Done"
+    },
+    {
+      "number": 17,
+      "title": "docs(fe1-12): clarify patient help and handoff limits",
+      "url": "https://github.com/icurff/chuyende3/pull/17",
+      "status": "Done"
+    },
+    {
+      "number": 18,
+      "title": "ci: add web checks",
+      "url": "https://github.com/icurff/chuyende3/pull/18",
+      "status": "Done"
+    },
+    {
+      "number": 4,
+      "title": "docs(fe1-02): review patient UI design and QA checklist",
+      "url": "https://github.com/icurff/chuyende3/pull/4",
+      "status": "Done"
+    },
+    {
+      "number": 5,
+      "title": "feat(patient): integrate reviewed patient flows and regression QA",
+      "url": "https://github.com/icurff/chuyende3/pull/5",
+      "status": "Done"
+    },
+    {
+      "number": 6,
+      "title": "feat(fe1-04): improve patient catalog states and favorites",
+      "url": "https://github.com/icurff/chuyende3/pull/6",
+      "status": "Done"
+    },
+    {
+      "number": 8,
+      "title": "feat(fe1-05): harden booking and patient identity selection",
+      "url": "https://github.com/icurff/chuyende3/pull/8",
+      "status": "Done"
+    },
+    {
+      "number": 9,
+      "title": "feat(fe1-06): harden appointment cancellation QR and payment states",
+      "url": "https://github.com/icurff/chuyende3/pull/9",
+      "status": "Done"
+    },
+    {
+      "number": 11,
+      "title": "feat(fe1-07): enforce family profile identity in patient UI",
+      "url": "https://github.com/icurff/chuyende3/pull/11",
+      "status": "Done"
+    },
+    {
+      "number": 12,
+      "title": "feat(fe1-08): harden patient record and result file viewing",
+      "url": "https://github.com/icurff/chuyende3/pull/12",
+      "status": "Done"
+    },
+    {
+      "number": 14,
+      "title": "feat(fe1-09): harden medicine inventory and dose logging",
+      "url": "https://github.com/icurff/chuyende3/pull/14",
+      "status": "Done"
+    },
+    {
+      "number": 15,
+      "title": "feat(fe1-10): harden patient messaging and notifications",
+      "url": "https://github.com/icurff/chuyende3/pull/15",
+      "status": "Done"
+    },
+    {
+      "number": 16,
+      "title": "feat(fe1-11): strengthen patient integration and responsive QA",
+      "url": "https://github.com/icurff/chuyende3/pull/16",
+      "status": "Done"
+    },
+    {
+      "number": 50,
+      "title": "FE follow-up: bỏ liên kết hồ sơ người thân khi sửa tên người được khám (GAP-01)",
+      "url": "https://github.com/icurff/chuyende3/issues/50",
+      "status": "Done"
+    },
+    {
+      "number": 51,
+      "title": "FE follow-up: hiện đúng cơ sở của bác sĩ trong tóm tắt đặt lịch (GAP-02)",
+      "url": "https://github.com/icurff/chuyende3/issues/51",
+      "status": "Done"
+    },
+    {
+      "number": 53,
+      "title": "FE follow-up: lỗi mở tệp kết quả hiện kèm 'Chưa có tệp đính kèm' (GAP-04)",
+      "url": "https://github.com/icurff/chuyende3/issues/53",
+      "status": "Done"
+    },
+    {
+      "number": 52,
+      "title": "FE follow-up: chi tiết cơ sở tạm dừng vẫn mở được (GAP-03)",
+      "url": "https://github.com/icurff/chuyende3/issues/52",
+      "status": "Done"
+    },
+    {
+      "number": 54,
+      "title": "FE follow-up: thiếu trạng thái trống ở danh mục (GAP-05)",
+      "url": "https://github.com/icurff/chuyende3/issues/54",
+      "status": "Done"
+    },
+    {
+      "number": 58,
+      "title": "test: recovery email giả lập và CI khôi phục mật khẩu",
+      "url": "https://github.com/icurff/chuyende3/pull/58",
+      "status": "Done"
+    },
+    {
+      "number": 59,
+      "title": "test: smoke bản bàn giao và đồng bộ hồ sơ tích hợp",
+      "url": "https://github.com/icurff/chuyende3/pull/59",
+      "status": "Done"
+    },
+    {
+      "number": 49,
+      "title": "docs: đối chiếu 84 AC và 10 Draft PR với main (SPR-07)",
+      "url": "https://github.com/icurff/chuyende3/pull/49",
+      "status": "Done"
+    },
+    {
+      "number": 55,
+      "title": "docs: hồ sơ chuẩn bị Charter, UAT, đóng góp và tổng duyệt (SPR-02/05/10/12)",
+      "url": "https://github.com/icurff/chuyende3/pull/55",
+      "status": "Done"
+    },
+    {
+      "number": 56,
+      "title": "docs: hồ sơ cho các task phối hợp (SPR-01/04/08/09/11)",
+      "url": "https://github.com/icurff/chuyende3/pull/56",
+      "status": "Done"
+    },
+    {
+      "number": 57,
+      "title": "fix(web): sửa GAP-01..05 và bổ sung regression/CI trình duyệt",
+      "url": "https://github.com/icurff/chuyende3/pull/57",
+      "status": "Done"
+    },
+    {
+      "number": 60,
+      "title": "docs: sắp xếp prototype, review và hồ sơ nhóm",
+      "url": "https://github.com/icurff/chuyende3/pull/60",
+      "status": "Done"
+    },
+    {
+      "number": 61,
+      "title": "docs: mô phỏng (SIM) minh họa quy trình cho #21/#24/#29/#31",
+      "url": "https://github.com/icurff/chuyende3/pull/61",
+      "status": "Done"
+    },
+    {
+      "number": 62,
+      "title": "[FE1-02] Hoàn tất visual QA và khả năng đọc trên patient UI",
+      "url": "https://github.com/icurff/chuyende3/issues/62",
+      "status": "Done"
+    },
+    {
+      "number": 63,
+      "title": "docs: synchronize task ownership and patient PR verification",
+      "url": "https://github.com/icurff/chuyende3/pull/63",
+      "status": "Done"
+    },
+    {
+      "number": 64,
+      "title": "feat(qa): enable sourced evidence and build identity for owner tasks",
+      "url": "https://github.com/icurff/chuyende3/pull/64",
+      "status": "Done"
+    },
+    {
+      "number": 65,
+      "title": "fix(release): exclude generated Vercel artifacts from Git dirtiness",
+      "url": "https://github.com/icurff/chuyende3/pull/65",
+      "status": "Done"
+    },
+    {
+      "number": 66,
+      "title": "chore(release): advance sourced readiness for #23 and #27",
+      "url": "https://github.com/icurff/chuyende3/pull/66",
+      "status": "Done"
+    },
+    {
+      "number": 67,
+      "title": "docs(release): verify hosted ledger and track advisor review",
+      "url": "https://github.com/icurff/chuyende3/pull/67",
+      "status": "Done"
+    },
+    {
+      "number": 68,
+      "title": "fix(supabase): harden privileged RPC exposure and advisor findings",
+      "url": "https://github.com/icurff/chuyende3/pull/68",
+      "status": "Done"
+    },
+    {
+      "number": 69,
+      "title": "test(release): finish hosted QA and scoped delivery for #23/#27",
+      "url": "https://github.com/icurff/chuyende3/pull/69",
+      "status": "Done"
+    },
+    {
+      "number": 70,
+      "title": "fix(patient): improve readability and modal access; advance AC evidence",
+      "url": "https://github.com/icurff/chuyende3/pull/70",
+      "status": "Done"
+    },
+    {
+      "number": 71,
+      "title": "fix(a11y): review remaining 57 AC and expand patient accessibility QA",
+      "url": "https://github.com/icurff/chuyende3/pull/71",
+      "status": "Done"
+    }
+  ],
+  "meaning": "Project workflow snapshot; not human UAT or individual contribution sign-off."
+}

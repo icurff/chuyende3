@@ -1,5 +1,9 @@
 # Hiện trạng và nguồn kiểm chứng
 
+## Bàn giao cuối kỳ hiện hành
+[FINAL-SUBMISSION](../showcase/FINAL-SUBMISSION.md) và [snapshot Project](../showcase/PROJECT-FINAL-SNAPSHOT.json) là điểm đọc hiện tại: 71/71 mục Done, 0 PR mở. Các bước/chờ phía dưới giữ phạm vi và lịch sử nguồn, không phải task đang Blocked trên Project. Đợt hồ sơ không chạy thêm test app.
+
+
 ## Phạm vi đóng mới của #23/#27
 Chủ task đã chọn môi trường và cho phép QA/cleanup theo ID phiên. [41 API hosted + 4 public UI](../implementation/evidence/selected-release-qa/README.md) đạt; đã nhận event Realtime mới và xác minh cleanup hết dữ liệu phiên. Hai task đóng theo [DELIVERY-SCOPE](../release/DELIVERY-SCOPE.md), ghi Thiếu sót và bỏ phần chưa làm khỏi phạm vi lần này. Human UAT/email/84 AC vẫn chưa được chứng minh, không ký thay hoặc tạo kết quả giả. Các mục bên dưới là lịch sử của từng lượt review.
 

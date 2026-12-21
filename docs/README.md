@@ -1,5 +1,7 @@
 # Tài liệu Healthcare Portal
 
+Bộ nộp cuối kỳ: [sáu đầu ra](showcase/FINAL-SUBMISSION.md), [slide](showcase/Healthcare-Portal-Final.pptx), [báo cáo tổng kết](showcase/FINAL-REPORT.md).
+
 Bắt đầu từ [hiện trạng](course/CURRENT-STATE.md), [36 đầu ra học phần](course/SYLLABUS-CHECKLIST.md) và [GitHub Project](https://github.com/users/nguyenthaison2408/projects/2/views/2).
 
 | Công việc | Nơi đọc |

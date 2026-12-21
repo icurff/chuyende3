@@ -1,11 +1,13 @@
-# Bộ trình bày cuối kỳ
-Tài liệu và slide đã chuẩn bị để nhóm review/rehearsal; chưa phải một buổi báo cáo hay retrospective đã diễn ra.
-- [Slide chỉnh sửa PowerPoint](Healthcare-Portal-Final.pptx), [PDF](Healthcare-Portal-Final.pdf).
-- [Lời trình bày theo slide](FINAL-PRESENTATION.md), [kịch bản demo](DEMO-SCRIPT.md).
-- [Đánh giá giá trị](PRODUCT-VALUE-ASSESSMENT.md), [retrospective](TEAM-RETROSPECTIVE.md).
-- [Đóng góp thành viên](MEMBER-CONTRIBUTIONS.csv), [sổ nguồn](EVIDENCE-REGISTER.md).
-- [Đối chiếu 36 đầu ra](../course/SYLLABUS-CHECKLIST.md).
+# Bộ nộp cuối kỳ Healthcare Portal
 
-Slide tạo từ [presentation.json](presentation.json) bằng [script](../../tools/build_handover_deck.py); xem [cách dựng](../../tools/README-docs.md). Thay tên thật, người nói và ảnh phiên bản demo sau khi nhóm xác nhận. Không tự đổi phần pending thành đã hoàn thành.
+Bắt đầu từ [FINAL-SUBMISSION.md](FINAL-SUBMISSION.md) để mở đủ sáu đầu ra.
 
-Khi báo cáo Agile/Scrum, mở [GitHub Project thật](https://github.com/users/nguyenthaison2408/projects/2/views/2). [Bộ mô phỏng](../simulation/README.md) chỉ minh họa cách phân tích, không là kết quả người dùng hoặc biên bản thật.
+- [PowerPoint](Healthcare-Portal-Final.pptx), [PDF](Healthcare-Portal-Final.pdf), [HTML](Healthcare-Portal-Final.html).
+- [Lời trình bày](FINAL-PRESENTATION.md), [kịch bản demo](DEMO-SCRIPT.md).
+- [Báo cáo tổng kết](FINAL-REPORT.md), [đánh giá giá trị](PRODUCT-VALUE-ASSESSMENT.md), [retrospective](TEAM-RETROSPECTIVE.md).
+- [Snapshot Project](PROJECT-FINAL-SNAPSHOT.json), [đóng góp thành viên](MEMBER-CONTRIBUTIONS.csv), [sổ nguồn](EVIDENCE-REGISTER.md).
+- [Ma trận 36 đầu ra](../course/SYLLABUS-CHECKLIST.md), [AI Skills Kit](../ai-skills/README.md).
+
+Nguồn nội dung: [presentation.json](presentation.json). [Cách dựng](../../tools/README-docs.md).
+
+Snapshot ghi 71/71 mục Done và 0 PR mở. Done theo quyết định đóng việc của người phụ trách. Sổ nguồn UAT/AC/đóng góp giữ nguyên. Retrospective là phân tích hồ sơ, chưa thay biên bản họp nhóm.

@@ -1,5 +1,8 @@
 # Hồ sơ học phần Healthcare Portal
 
+Bàn giao hiện hành: [sáu đầu ra](../showcase/FINAL-SUBMISSION.md), [snapshot GitHub Project](../showcase/PROJECT-FINAL-SNAPSHOT.json): 71/71 mục Done và 0 PR mở tại lúc đối chiếu. Kế hoạch/snapshot cũ bên dưới giữ làm lịch sử, không thay nguồn nghiệm thu hoặc đóng góp.
+
+
 Bộ bàn giao theo đề cương sáu tuần của môn Quản lý dự án với Agile/Scrum. Nội dung bổ sung do agent chuẩn bị để nhóm review; không thay cho người tham gia nghiên cứu, người nghiệm thu hay quyết định của nhóm.
 
 ## Bắt đầu từ đây
