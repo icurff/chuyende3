@@ -1,0 +1,8 @@
+{
+  "engine": "PGlite PostgreSQL",
+  "passed": 124,
+  "failed": 0,
+  "scope": "Local SQL/RLS/RPC only; includes 9 new advisor-hardening regressions",
+  "migrationVersion": "20261220092556",
+  "hostedBusinessWrites": 0
+}

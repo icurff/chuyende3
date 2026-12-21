@@ -1,0 +1,82 @@
+{
+  "issues": [
+    {
+      "id": "auth_leaked_password_protection",
+      "title": "Leaked Password Protection Disabled",
+      "description": "Leaked password protection is currently disabled.",
+      "severity": "warning",
+      "category": "security",
+      "source": "lint",
+      "docs_url": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection",
+      "affected_count": 1,
+      "affected": [
+        {
+          "id": "auth_leaked_password_protection",
+          "resource": {
+            "type": "auth",
+            "name": "Auth",
+            "schema": null
+          },
+          "detail": "Supabase Auth prevents the use of compromised passwords by checking against HaveIBeenPwned.org. Enable this feature to enhance security.",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "id": "unused_index",
+      "title": "Unused Index",
+      "description": "Detects if an index has never been used and may be a candidate for removal.",
+      "severity": "info",
+      "category": "performance",
+      "source": "lint",
+      "docs_url": "https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index",
+      "affected_count": 3,
+      "affected": [
+        {
+          "id": "unused_index_public_portal_entries_portal_entries_peer",
+          "resource": {
+            "type": "table",
+            "name": "portal_entries",
+            "schema": "public"
+          },
+          "detail": "Index `portal_entries_peer` on table `public.portal_entries` has not been used",
+          "severity": "info"
+        },
+        {
+          "id": "unused_index_public_portal_operations_portal_operations_request_id",
+          "resource": {
+            "type": "table",
+            "name": "portal_operations",
+            "schema": "public"
+          },
+          "detail": "Index `portal_operations_request_id` on table `public.portal_operations` has not been used",
+          "severity": "info"
+        },
+        {
+          "id": "unused_index_public_portal_requests_portal_requests_owner",
+          "resource": {
+            "type": "table",
+            "name": "portal_requests",
+            "schema": "public"
+          },
+          "detail": "Index `portal_requests_owner` on table `public.portal_requests` has not been used",
+          "severity": "info"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "type": "security",
+      "status": "complete"
+    },
+    {
+      "type": "performance",
+      "status": "complete"
+    },
+    {
+      "type": "health",
+      "status": "complete"
+    }
+  ]
+}

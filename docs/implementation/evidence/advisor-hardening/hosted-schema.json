@@ -1,0 +1,59 @@
+{
+  "projectRef": "dqtmyvhmziiqctrqgtmg",
+  "migration": {
+    "version": "20261220092556",
+    "name": "advisor_hardening"
+  },
+  "schemaAfter": {
+    "observed_at": "2026-12-20 09:26:12.509204+00",
+    "exposed_definers": 0,
+    "private_implementations": 12,
+    "profile_policy": "(id = ( SELECT auth.uid() AS uid))",
+    "audit_policies": 1,
+    "fk_index": true
+  },
+  "dataApiPrivateProfile": {
+    "before": 406,
+    "after": 406,
+    "exposed": false
+  },
+  "organizationPlan": "free",
+  "ledger": [
+    {
+      "version": "202612040001",
+      "name": "portal_core"
+    },
+    {
+      "version": "202612040002",
+      "name": "booking_commands"
+    },
+    {
+      "version": "202612040003",
+      "name": "entities"
+    },
+    {
+      "version": "202612040004",
+      "name": "storage_realtime"
+    },
+    {
+      "version": "202612040005",
+      "name": "admin_users"
+    },
+    {
+      "version": "202612090006",
+      "name": "runtime_integrity"
+    },
+    {
+      "version": "202612090007",
+      "name": "full_audit_fixes"
+    },
+    {
+      "version": "202612090008",
+      "name": "required_patient_dates"
+    },
+    {
+      "version": "20261220092556",
+      "name": "advisor_hardening"
+    }
+  ]
+}
