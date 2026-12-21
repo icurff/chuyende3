@@ -1,18 +1,14 @@
-# Gate release — còn chờ quyết định của nhóm
-| Gate | Đã có | Còn thiếu |
-|---|---|---|
-| URL/SHA/config/migration | Candidate 753becd identity clean, bundle backend khớp; CI/Vercel #65 đạt; hosted ledger 8/8 khớp | Nhóm chọn môi trường; Auth URL config có nguồn |
-| 84 AC | Register/traceability chuẩn bị | 84 NOT_SIGNED_OFF; reviewer/quyết định thật |
-| Quyền/integrity | QA read-only, Storage positive/negative, local tests có nguồn | Hosted mutation/concurrency/reconnect và defect/retest đúng scope |
-| Smoke/recovery | 4/4 public; QA API read-only | Authenticated UI, email→link→reset→login thật |
-| UAT/value | Scenario/runbook | Chưa có phiên người thật; chưa kết luận nhu cầu/outcome |
-| Dữ liệu/vận hành | QA owner data được đọc; kế hoạch cleanup/rollback | Chưa có confirmed QA hôm nay/tương lai; quyền tạo/dọn và diễn tập |
+# Kết quả đóng task kỹ thuật #23/#27
+Người phụ trách đã chốt môi trường và thu hẹp phạm vi đóng theo [DELIVERY-SCOPE](DELIVERY-SCOPE.md). Hai task được đóng Done cho phần kỹ thuật có evidence; không tuyên bố hoàn thành UAT hoặc nghiệm thu sản phẩm.
 
-Nguồn: [evidence](../implementation/evidence/release-readiness/README.md), [môi trường](../uat/ENVIRONMENT-SHEET.md). Local/stub/hosted chỉ đọc/UAT là các phạm vi khác nhau.
-**Chưa đủ bằng chứng đề nghị bàn giao toàn bộ; chưa có quyết định nghiệm thu/release thật.** Dirty đã sửa và SHA candidate đã xác minh, không tiếp tục dùng hai mục đó làm blocker.
-Sau khi có thật mới ghi URL/SHA nhóm chọn, nguồn ledger/config, AC/defect/UAT/recovery, người có quyền, quyết định/lý do và follow-up. Không tự điền tên/ngày ký. Merge công cụ/hồ sơ không đóng #23/#27.
+| Nội dung trong phạm vi | Kết quả |
+|---|---|
+| Môi trường/build/backend | URL/project được chủ task chọn; SHA identity clean; ledger 9 và hardening có nguồn |
+| CI và public smoke | CI/Vercel của bản tích hợp đã đạt; 4/4 route public trên môi trường đã chọn |
+| Hosted nghiệp vụ | 41/41 API: pending/concurrency/proposal/check-in/record/permissions/file/message/dose/payment |
+| Realtime | Nhận message INSERT mới đúng doctor; chưa kiểm UI reconnect |
+| Dữ liệu | Phiên QA riêng, dữ liệu đúng ngày, cleanup manifest đã xác minh hết |
+| Hồ sơ bàn giao | Evidence, công cụ, runbook, release notes và thiếu sót được ghi |
 
-[Management review](../implementation/evidence/release-readiness/MANAGEMENT-REVIEW.md): ledger/RLS/Storage/publication đã đọc. Advisors còn 4 nhóm warning và 3 info; cần review guard/ACL của SECURITY DEFINER, bảo vệ mật khẩu rò rỉ và hiệu năng, không tự coi warnings là đã được xử lý. Gate vẫn chưa được người có trách nhiệm quyết định.
-
-## Kết quả sau xử lý advisors
-[Migration/test/advisors trước-sau](../implementation/evidence/advisor-hardening/README.md): 9 migration đã ghi ledger; public definer callable = 0, initplan/deny audit/FK index đã sửa. Còn 1 warning mật khẩu vì Free chưa hỗ trợ và 1 info unused index (giữ index owner/peer/FK có chủ đích). Không coi warning trả phí đã được bật, không tự nâng gói. Gate môi trường/Auth redirect/email/UAT/AC/bàn giao vẫn chưa đủ.
+Nguồn: [selected-release QA](../implementation/evidence/selected-release-qa/README.md), [hardening](../implementation/evidence/advisor-hardening/README.md).
+Các gate nguyên thủy về email, human UAT, 84 AC, đủ UI và quyết định vận hành chưa đạt/chưa thực hiện, được bỏ khỏi phạm vi đóng lần này và giữ trong Thiếu sót. Không thay NOT_RUN/NOT_SIGNED_OFF bằng PASS/SIGNED_OFF. Chưa có phê duyệt release vận hành hoặc tag phát hành.

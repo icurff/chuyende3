@@ -1,23 +1,16 @@
-# Phiếu môi trường UAT — #23
-**Candidate kỹ thuật đã kiểm; nhóm chưa chọn môi trường UAT.** Người phụ trách nguyenthaison2408.
+# Môi trường kiểm kỹ thuật đã chốt — #23
+Người phụ trách đã chọn URL https://chuyende3.vercel.app và project Supabase dqtmyvhmziiqctrqgtmg, cho phép tạo/dọn dữ liệu QA riêng theo manifest. #23 đóng theo [phạm vi mới](../release/DELIVERY-SCOPE.md), giữ Thiếu sót chưa kiểm chứng.
 
-| Mục | Quan sát có nguồn | Phần còn thiếu |
-|---|---|---|
-| URL/SHA | https://chuyende3.vercel.app; 753becd10539cf1e9b5343667650c9f2746ea830, workingTree clean | Nhóm chọn môi trường |
-| Frontend → backend | Bundle project dqtmyvhmziiqctrqgtmg/public key khớp cấu hình kiểm; CORS chấp nhận origin | Không đọc env quản trị Vercel |
-| Auth | Settings HTTP 200; mailer_autoconfirm false; 5 QA login/role đúng trong verify-cloud | Site URL/redirect allowlist, thư thật |
-| Migration | Hosted ledger 9 migration: 001–008 + 20261220092556 advisor_hardening, tên/version khớp repo | Không suy ra toàn bộ schema không drift; nhóm chưa chọn môi trường |
-| Patient QA | Đọc riêng bằng owner A/B: 9 family/medicine/dose; không thấy ngày sai/dose mồ côi trong tập đã đọc | Không suy ra đủ mọi scenario |
-| Lịch QA | 25 request A/B; 4 confirmed quá khứ; confirmed hôm nay/tương lai = 0 | Thiếu lượt hợp lệ cho tiếp đón |
-| Storage | Doctor và patient owner tải tệp QA hiện có; patient khác bị chặn | Chưa thử upload mới/luồng UI |
-| Realtime | SUBSCRIBED kênh owner; hosted publication có 4 bảng portal dự kiến | Event delivery NOT_RETESTED; không mutation |
-| Cleanup | Có kế hoạch chỉ theo ID phiên được phép tạo | Chưa diễn tập/xóa dữ liệu |
+| Mục | Kết quả thực tế |
+|---|---|
+| Runtime kiểm | 3773b2ef2e8d2a909725341dfb62f21c05267860, identity PASS/clean |
+| Backend | Project được chọn, ledger 9 migration gồm advisor_hardening; hardening/owner/private Storage có nguồn |
+| Auth | 5 QA role đăng nhập đúng; không thay thông tin/profile hoặc mật khẩu của tài khoản cũ |
+| Dữ liệu phiên | 2 request, 8 entry, 1 file QA; có confirmed đúng ngày để chạy check-in/record |
+| Concurrency | 2 confirm đồng thời, 1 thành công; proposal/confirm/cancel và slot release đạt |
+| Storage | Upload và download đúng owner; owner khác bị chặn |
+| Realtime | Doctor nhận INSERT của message mới, không chỉ SUBSCRIBED |
+| Cleanup | 0 request/entry/operation/file của phiên còn lại; dữ liệu cũ không bị xóa |
+| Còn thiếu | Email/Auth URL config, UAT/AC và các mục ngoài phạm vi trong DELIVERY-SCOPE |
 
-Nguồn có timestamp: [gói evidence](../implementation/evidence/release-readiness/README.md). Alias có thể đổi sau quan sát; các kết quả này không phải xác nhận UAT.
-Theo [runbook](ENVIRONMENT-HANDOFF.md), người có quyền chạy [SELECT ledger](VERIFY-HOSTED-LEDGER.sql) trên project được chọn rồi review với migrations. Đã SELECT trực tiếp ledger/RLS/bucket/publication qua kết nối Supabase; không ghi là đã thực thi nguyên văn toàn bộ script bàn giao. Chốt Auth URL config, account/mailbox, ID/ngày/cleanup trước khi xin phép tạo lượt QA. Không seed/reset/repair hoặc sửa ngày lịch cũ.
-
-Các ghi nhận “chưa xác minh SHA” và “hai patient đều không có dữ liệu” đã được thay bằng quan sát có nguồn. [Bản trước](https://github.com/icurff/chuyende3/blob/753becd10539cf1e9b5343667650c9f2746ea830/docs/uat/ENVIRONMENT-SHEET.md) giữ lịch sử.
-
-Đối chiếu mới: [hosted management review](../implementation/evidence/release-readiness/MANAGEMENT-REVIEW.md). Ledger không còn UNAVAILABLE; Site URL/allowlist và review cảnh báo advisors vẫn còn chờ.
-
-[Advisor hardening](../implementation/evidence/advisor-hardening/README.md) đã áp dụng và kiểm lại; còn leaked password protection do gói Free và thông tin unused index giữ có chủ đích. Không lấy các cảnh báo đã sửa làm blocker mới.
+[Bằng chứng](../implementation/evidence/selected-release-qa/README.md) ghi timestamp từng ca; không phải khảo sát/UAT người thật. Snapshot cũ ở commit trước giữ lịch sử. Không coi môi trường đã chọn và kiểm kỹ thuật là phê duyệt dùng thực tế.

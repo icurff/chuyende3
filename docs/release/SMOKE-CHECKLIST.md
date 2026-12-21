@@ -1,5 +1,5 @@
 # Smoke trước báo cáo/release
-Candidate 753becd identity clean/public smoke 4/4: [evidence](../implementation/evidence/release-readiness/README.md). Ca chưa chạy trên môi trường nhóm chọn vẫn NOT_RUN.
+Môi trường đã được người phụ trách chọn. [Lượt hiện hành](../implementation/evidence/selected-release-qa/README.md): 41 API hosted + 4 public UI đạt, cleanup đã kiểm. Các dòng dưới tách API với UI; phần chưa chạy được ghi ngoài phạm vi đóng theo [DELIVERY-SCOPE](DELIVERY-SCOPE.md).
 
 ## Smoke tự động các trang công khai
 
@@ -16,18 +16,18 @@ Ngày 18/12/2026: chạy 4/4 ca đạt trên Vite local ở chế độ fixture;
 
 | ID | Thử trên môi trường mục tiêu | Mong đợi | Actual |
 |---|---|---|---|
-| S01 | Mở/reload deep link | Không 404/JS crash, đúng build | PASS phạm vi 4 route public candidate 753becd; chưa gồm deep link authenticated |
-| S02 | Login/logout, đổi user | Đúng role, không lẫn dữ liệu | NOT_RUN |
-| S03 | URL doctor/member sai | Yêu cầu chọn lại, không tự đổi người | NOT_RUN |
-| S04 | Chọn slot đang nhận rồi gửi | Một pending, chưa giữ chỗ | NOT_RUN |
-| S05 | Hai tài khoản đề nghị/phản hồi/chốt | Accepted chưa confirmed; đúng quyền | NOT_RUN |
-| S06 | Chốt cùng slot/stale | Một thành công; lỗi rõ, không ghi đè | NOT_RUN |
-| S07 | Phiếu/tiếp đón | Confirmed hôm nay, không tiếp đón lặp | NOT_RUN |
-| S08 | Doctor ghi, patient đọc tệp | Đúng phân công; người khác/lễ tân bị chặn | NOT_RUN |
-| S09 | Gia đình/nhật ký ngày sai/rỗng/tương lai | UI/server từ chối, không ghi thành công | NOT_RUN |
-| S10 | Chat hai bên/reconnect | Tin thật, không lộ bên thứ ba | NOT_RUN |
-| S11 | Recovery hộp thư được phép | Thư đến → link → đổi → login, không chỉ HTTP 200 | NOT_RUN |
-| S12 | 375/768/1440 và bàn phím | Action dùng được, không tràn toàn trang | NOT_RUN |
+| S01 | Mở/reload deep link | Không 404/JS crash, đúng build | PASS 4 public UI route/reload, SHA 3773b2e/clean |
+| S02 | Login/logout, đổi user | Đúng role, không lẫn dữ liệu | PASS Auth API 5 role; UI logout/switch NOT_RUN — ngoài phạm vi đóng |
+| S03 | URL doctor/member sai | Yêu cầu chọn lại, không tự đổi người | UI URL guard NOT_RUN trên hosted — ngoài phạm vi; owner API đã kiểm |
+| S04 | Chọn slot đang nhận rồi gửi | Một pending, chưa giữ chỗ | PASS API create pending/idempotency; UI submit NOT_RUN |
+| S05 | Hai tài khoản đề nghị/phản hồi/chốt | Accepted chưa confirmed; đúng quyền | PASS API proposal/respond/confirm; chưa chạy UI toàn luồng |
+| S06 | Chốt cùng slot/stale | Một thành công; lỗi rõ, không ghi đè | PASS API concurrent confirm 1 winner, stale proposal bị chặn |
+| S07 | Phiếu/tiếp đón | Confirmed hôm nay, không tiếp đón lặp | PASS API confirmed hôm nay/check-in/queue; UI QR NOT_RUN |
+| S08 | Doctor ghi, patient đọc tệp | Đúng phân công; người khác/lễ tân bị chặn | PASS API doctor record/lab/upload/owner download/cross-owner deny; UI file viewer NOT_RUN |
+| S09 | Gia đình/nhật ký ngày sai/rỗng/tương lai | UI/server từ chối, không ghi thành công | PASS API thiếu ngày family/future dose bị chặn; chưa kiểm toàn bộ form UI |
+| S10 | Chat hai bên/reconnect | Tin thật, không lộ bên thứ ba | PASS API message và event INSERT mới; UI/reconnect NOT_RUN |
+| S11 | Recovery hộp thư được phép | Thư đến → link → đổi → login, không chỉ HTTP 200 | NOT_RUN — ngoài phạm vi đóng; chưa có mailbox/Auth URL config |
+| S12 | 375/768/1440 và bàn phím | Action dùng được, không tràn toàn trang | NOT_RUN hosted đầy đủ — ngoài phạm vi; không lấy fixture viewport làm kết quả hosted |
 
 Ngày tiếp đón phải là hôm nay theo Việt Nam và thuộc lịch cơ sở hợp lệ. Không có slot phù hợp thì BLOCKED hoặc trình bày bằng chứng đã ghi có nhãn; không đổi đồng hồ/nới rule để demo.
 

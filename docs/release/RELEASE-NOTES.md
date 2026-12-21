@@ -1,4 +1,8 @@
-# Release Notes — Unreleased / bản ứng viên
+# Release Notes — phạm vi kỹ thuật đã đóng, chưa có tag phát hành
+## Lượt kiểm trên môi trường được chọn
+Người phụ trách đã chốt URL/project và cho phép QA/cleanup theo manifest. [41 API hosted + 4 public UI](../implementation/evidence/selected-release-qa/README.md) đạt; Realtime có event INSERT mới. Dữ liệu phiên đã dọn sạch. #23/#27 đóng theo [phạm vi và Thiếu sót](DELIVERY-SCOPE.md); không công bố human UAT/AC hoặc phê duyệt vận hành.
+
+## Các mốc lịch sử bên dưới
 ## Hiện trạng có nguồn
 Candidate 753becd (PR #65) đã đối chiếu SHA/clean và public smoke 4/4. Lượt tiếp #23/#27 kiểm bundle→backend/Auth CORS, QA owner data, Storage và subscription: [evidence](../implementation/evidence/release-readiness/README.md). verify-cloud sửa cleanup scope local, có regression.
 Chưa chọn môi trường UAT/đọc ledger/Auth allowlist mới, chưa kiểm email/mutation event/UAT, 84 AC chưa ký. Chưa có release/tag: [gate](RELEASE-GATE.md).

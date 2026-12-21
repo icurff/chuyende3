@@ -1,23 +1,33 @@
-# Bàn giao phần còn lại #23 và #27
-## Kiểm lại ngay — chỉ đọc
-Tại root sau npm setup, cấu hình public key/QA password trong môi trường riêng:
+# Tái kiểm kỹ thuật sau khi đóng #23/#27
+Môi trường đã được chủ task chọn: https://chuyende3.vercel.app, project dqtmyvhmziiqctrqgtmg. [Phạm vi Done và Thiếu sót](../release/DELIVERY-SCOPE.md) là nguồn trạng thái hiện hành; không yêu cầu người tham gia/email để hoàn tất lần đóng đã thu hẹp này.
+
+## Chạy chỉ đọc
 ~~~powershell
-python tools/inspect-public-release.py https://chuyende3.vercel.app 753becd10539cf1e9b5343667650c9f2746ea830
-$env:EVIDENCE_SOURCE_SHA = '753becd10539cf1e9b5343667650c9f2746ea830'
+python tools/inspect-public-release.py https://chuyende3.vercel.app <full-sha-can-kiem>
 node tools/inspect-release-readonly.mjs
 npm --prefix apps/web run verify:cloud
 ~~~
-Chọn SHA có nguồn khi kiểm bản mới. Inspector xuất tổng hợp, không email/UUID/tệp/signed URL; verify-cloud stdout có chi tiết QA nên chỉ chia sẻ summary đã loại nhận diện. Auth đăng nhập và cleanup scope local không đóng phiên khác.
-Public inspector so cấu hình literal trong script entry với public config cục bộ; không đọc env quản trị, không chứng minh không có mọi loại secret hay allowlist recovery.
-Hosted inspector dùng existing QA owners A/B, doctor/admin. Thiếu positive control hoặc subscription thì không báo đạt phần kiểm. SUBSCRIBED không chứng minh event delivery.
+Cấu hình public key/QA password riêng trong môi trường; không công bố stdout chứa account/ID. verify-cloud cleanup Auth scope local. Ledger hiện 9 migration, có [SQL SELECT để tái kiểm](VERIFY-HOSTED-LEDGER.sql).
+Không đưa portal_private vào Data API; các công cụ dùng public facade giữ guard.
 
-## Thứ tự phần còn chờ
-1. Nhóm chọn URL/SHA, Supabase QA project, account/mailbox và dữ liệu được phép dùng.
-2. Ledger hiện đã đối chiếu 8/8 bằng Supabase; [management review](../implementation/evidence/release-readiness/MANAGEMENT-REVIEW.md). Người có quyền tái kiểm trên môi trường được chọn bằng [SQL SELECT-only](VERIFY-HOSTED-LEDGER.sql), ghi project ref/thời gian và review cùng schema/migrations. Thiếu quyền/ledger thì UNAVAILABLE; không apply/repair/reset.
-3. Đối chiếu dashboard Auth Site URL/Redirect URLs với origin/route recovery của app; người có quyền kiểm email provider/SMTP. HTTP 200/CORS không chứng minh allowlist hoặc thư đến.
-4. Chốt ngày hợp lệ theo Asia/Ho_Chi_Minh/lịch cơ sở. QA hiện không có confirmed hôm nay/tương lai; tạo lượt mới sau khi được phép, không sửa ngày request lịch sử.
-5. Trước ghi dữ liệu: lập manifest cục bộ ID do phiên tạo, người tạo và phạm vi cleanup. SELECT đúng ID đối chiếu manifest trước khi xóa/hoàn tác được phép; giữ audit history theo hợp đồng. Không DELETE toàn bộ QA hoặc reset hosted.
-6. Kiểm hosted mutation/role switch, Realtime event và recovery bằng tài khoản phù hợp. Chưa chạy thì NOT_RUN/BLOCKED.
-7. Người tham gia chạy UAT; reviewer quyết định 84 AC và release gate. Agent không tự ký thay.
+## Chạy một phiên QA mới có ghi dữ liệu giả
+Chỉ chạy khi SHA identity khớp, tài khoản QA đúng role và có ít nhất 2 slot hợp lệ hôm nay theo Việt Nam. Runner kiểm preflight; thiếu slot thì dừng, không đổi đồng hồ hoặc nới rule.
+~~~powershell
+node tools/run-hosted-release-qa.mjs --allow-qa-writes --origin https://chuyende3.vercel.app --sha <full-sha>
+~~~
+Lệnh tạo request/entry/file QA tổng hợp và lưu manifest trước/sau mutation trong local-only/remaining-release/<run-id>. Đầu ra là AGENT_TECHNICAL_QA_NOT_HUMAN_UAT. Runner không tự nhận cleanup đạt: trạng thái PENDING cho tới khi dọn và xác minh.
 
-Đầu ra: nguồn ledger/Auth config đã loại secrets; môi trường nhóm chọn; manifest ID-ngày/cleanup được cho phép; event/role/email evidence; UAT/AC/quyết định thật. Cập nhật #23/#27, [deployment](../release/DEPLOYMENT-REGISTER.md) và [gate](../release/RELEASE-GATE.md). Chưa thực hiện cleanup, rollback hoặc gửi thư trong lượt này.
+## Cleanup bắt buộc đúng phiên
+~~~powershell
+python tools/prepare-qa-session-cleanup.py local-only/remaining-release/<run-id>/manifest.json --confirm-run-id <run-id>
+~~~
+Lệnh chỉ sinh cleanup.sql, không tự chạy. Người có quyền review manifest/SQL trên đúng project rồi thực thi: guard owner/kind/run prefix, chặn request child/operation không thuộc manifest, dose trước medicine, entry trước operation/request. Không tắt trigger hoặc xóa rộng nếu guard dừng.
+Sau khi lab row đã dọn, dùng đúng manifest:
+~~~powershell
+node tools/cleanup-qa-session-files.mjs local-only/remaining-release/<run-id>/manifest.json --confirm-run-id <run-id>
+~~~
+Công cụ chỉ xóa file PNG đúng prefix doctor/run-id của runner này và kiểm lại không còn. Không dùng DELETE storage.objects trực tiếp. SELECT đếm từng tập ID request/entry/operation phải bằng 0, Storage phải không còn file, rồi mới ghi cleanup PASS.
+Nếu mất response mutation hoặc có dữ liệu ngoài manifest, giữ PENDING, đối soát planned IDs bằng người có quyền trước khi chỉnh manifest. Không suy không có bản ghi từ lỗi mạng hoặc phạm vi RLS sai.
+
+## Thiếu sót ngoài phạm vi đóng
+Email/redirect/recovery thật, human UAT/research, 84 AC ký, authenticated UI toàn luồng/QR/logout/reconnect, accessibility/performance đầy đủ và phê duyệt vận hành chưa thực hiện. Có thể mở follow-up nếu nhóm muốn làm tiếp; không đổi kết quả chưa có thành PASS.

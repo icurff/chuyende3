@@ -1,0 +1,199 @@
+{
+  "runId": "QA-RELEASE-20261221T035544740Z-6ac100ff",
+  "mode": "AGENT_TECHNICAL_QA_NOT_HUMAN_UAT",
+  "origin": "https://chuyende3.vercel.app",
+  "sha": "3773b2ef2e8d2a909725341dfb62f21c05267860",
+  "startedAt": "2026-12-21T03:55:44.742Z",
+  "checks": [
+    {
+      "code": "BUILD_IDENTITY",
+      "status": "PASS"
+    },
+    {
+      "code": "AUTH_ROLE_a",
+      "status": "PASS"
+    },
+    {
+      "code": "AUTH_ROLE_b",
+      "status": "PASS"
+    },
+    {
+      "code": "AUTH_ROLE_staff",
+      "status": "PASS"
+    },
+    {
+      "code": "AUTH_ROLE_doctor",
+      "status": "PASS"
+    },
+    {
+      "code": "AUTH_ROLE_admin",
+      "status": "PASS"
+    },
+    {
+      "code": "DOCTOR_LINK",
+      "status": "PASS"
+    },
+    {
+      "code": "TODAY_HAS_TWO_VALID_SLOTS",
+      "status": "PASS"
+    },
+    {
+      "code": "FAMILY_OWNER",
+      "status": "PASS"
+    },
+    {
+      "code": "FAMILY_HIDDEN_OTHER_OWNER",
+      "status": "PASS"
+    },
+    {
+      "code": "PENDING_NOT_RESERVATION",
+      "status": "PASS"
+    },
+    {
+      "code": "IDEMPOTENT_SUBMISSION",
+      "status": "PASS"
+    },
+    {
+      "code": "BOOKING_OWNER_HIDDEN",
+      "status": "PASS"
+    },
+    {
+      "code": "PATIENT_CANNOT_CONFIRM",
+      "status": "PASS"
+    },
+    {
+      "code": "CONCURRENT_CONFIRM_ONE_WINNER",
+      "status": "PASS"
+    },
+    {
+      "code": "WINNER_SLOT",
+      "status": "PASS"
+    },
+    {
+      "code": "LOSER_STILL_PENDING",
+      "status": "PASS"
+    },
+    {
+      "code": "ACCEPTED_NOT_CONFIRMED",
+      "status": "PASS"
+    },
+    {
+      "code": "STALE_PROPOSAL_DENIED",
+      "status": "PASS"
+    },
+    {
+      "code": "PROPOSAL_CONFIRM_PRESERVES_REQUEST",
+      "status": "PASS"
+    },
+    {
+      "code": "CANCEL_RELEASES_RESERVATION",
+      "status": "PASS"
+    },
+    {
+      "code": "CHECKIN_SERVER_DERIVES_STATE",
+      "status": "PASS"
+    },
+    {
+      "code": "DUPLICATE_CHECKIN_DENIED",
+      "status": "PASS"
+    },
+    {
+      "code": "QUEUE_EXAMINING",
+      "status": "PASS"
+    },
+    {
+      "code": "RECORD_OWNER_DERIVED",
+      "status": "PASS"
+    },
+    {
+      "code": "RECORD_COMPLETES_QUEUE",
+      "status": "PASS"
+    },
+    {
+      "code": "PATIENT_READS_OWN_RECORD",
+      "status": "PASS"
+    },
+    {
+      "code": "RECEPTION_CANNOT_READ_RECORD",
+      "status": "PASS"
+    },
+    {
+      "code": "OTHER_PATIENT_CANNOT_READ_RECORD",
+      "status": "PASS"
+    },
+    {
+      "code": "COMPLETED_APPOINTMENT_CANNOT_CANCEL",
+      "status": "PASS"
+    },
+    {
+      "code": "DOCTOR_UPLOAD_PRIVATE_FILE",
+      "status": "PASS"
+    },
+    {
+      "code": "LAB_OWNER_DERIVED",
+      "status": "PASS"
+    },
+    {
+      "code": "OWNER_DOWNLOADS_LINKED_QA_FILE",
+      "status": "PASS"
+    },
+    {
+      "code": "OTHER_OWNER_SIGNED_URL_DENIED",
+      "status": "PASS"
+    },
+    {
+      "code": "REALTIME_NEW_MESSAGE_DELIVERED",
+      "status": "PASS"
+    },
+    {
+      "code": "DOCTOR_CAN_READ_MESSAGE",
+      "status": "PASS"
+    },
+    {
+      "code": "OTHER_OWNER_CANNOT_READ_MESSAGE",
+      "status": "PASS"
+    },
+    {
+      "code": "DOSE_LINKED_TO_OWN_MEDICINE",
+      "status": "PASS"
+    },
+    {
+      "code": "MISSING_FAMILY_DATE_DENIED",
+      "status": "PASS"
+    },
+    {
+      "code": "FUTURE_DOSE_DENIED",
+      "status": "PASS"
+    },
+    {
+      "code": "PAYMENT_REMAINS_AT_CLINIC_UNPAID",
+      "status": "PASS"
+    }
+  ],
+  "cleanup": {
+    "status": "PASS",
+    "requestsRemaining": 0,
+    "entriesRemaining": 0,
+    "operationsRemaining": 0,
+    "filesRemaining": 0,
+    "scope": "exact local manifest IDs only"
+  },
+  "limitations": [
+    "No human UAT, recovery email or acceptance signature",
+    "Business test fixtures only; raw IDs remain local-only"
+  ],
+  "identity": {
+    "origin": "https://chuyende3.vercel.app",
+    "expectedSha": "3773b2ef2e8d2a909725341dfb62f21c05267860",
+    "checkedAt": "2026-12-21T03:55:44.818Z",
+    "status": "PASS",
+    "httpStatus": 200,
+    "observedSha": "3773b2ef2e8d2a909725341dfb62f21c05267860",
+    "workingTree": "clean",
+    "reason": "Build metadata matches the selected commit; deployment source and release approval remain separate checks."
+  },
+  "appointmentDay": "2026-12-21",
+  "finishedAt": "2026-12-21T03:56:10.242Z",
+  "passed": 41,
+  "failed": 0
+}
