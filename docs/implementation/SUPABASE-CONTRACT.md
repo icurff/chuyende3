@@ -209,3 +209,7 @@ Family.birthDate và dose.date là ngày bắt buộc, chuỗi ISO YYYY-MM-DD, t
 Migration có preflight: dữ liệu lịch sử sai làm dừng transaction, không tự điền/sửa/xóa ngày. Helper kiểm tra ngày là hàm nội bộ; không mở thêm quyền API cho client. Profile.metadata.birthDate khác với family.birthDate và vẫn cho phép chuỗi trống theo hợp đồng trước.
 
 Booking kiểm tra doctor/member từ URL theo dữ liệu đã tải và quyền sở hữu. Tham số có mặt nhưng không hợp lệ không được hiểu thành bỏ chọn hoặc tự đặt; người dùng phải chọn lại qua liên kết phục hồi.
+
+## Hardening quyền RPC sau migration thứ 9
+Public RPC giữ tên/tham số/return nhưng là SECURITY INVOKER, forward vào implementation SECURITY DEFINER ở portal_private. 12 implementation/OID được chuyển nguyên; role/owner guard vẫn bắt buộc. portal_private không được Data API expose; client không có CREATE. Anon chỉ được role lookup cần cho catalog, không gọi request authorization helper/command.
+Audit vẫn không cấp direct access; policy deny explicit không mở grants. Profile owner rule giữ nguyên nhưng auth.uid dùng initplan; FK operations.request_id có index. [Report/ledger/test](evidence/advisor-hardening/README.md).

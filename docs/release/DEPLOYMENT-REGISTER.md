@@ -14,3 +14,5 @@ Theo [runbook](../uat/ENVIRONMENT-HANDOFF.md), chốt origin/SHA với nhóm; đ
 Rollback là kế hoạch chưa diễn tập: người có quyền chọn known-good deployment đã kiểm tương thích schema hiện tại. Không rollback DB hoặc chạy down migration tự động.
 
 [Đối chiếu hosted management](../implementation/evidence/release-readiness/MANAGEMENT-REVIEW.md) gỡ blocker không đọc được ledger, không thay quyết định môi trường/bàn giao.
+
+Backend hiện thêm migration 20261220092556_advisor_hardening; [source ledger/advisors và hosted read-only](../implementation/evidence/advisor-hardening/README.md). Các snapshot frontend/8 migration phía trên giữ thời điểm cũ; code/frontend API contract vẫn tương thích, chưa có quyết định UAT/release.

@@ -22,6 +22,7 @@ Project mới: chạy từng file bên dưới bằng SQL Editor; mỗi file có
 6. migrations/202612090006_runtime_integrity.sql
 7. migrations/202612090007_full_audit_fixes.sql
 8. migrations/202612090008_required_patient_dates.sql
+9. migrations/20261220092556_advisor_hardening.sql
 9. Chạy seed.sql để tạo danh mục khởi tạo.
 
 Đây là migration khởi tạo cho project mới. Với database đã có schema `portal_*`, đối chiếu trạng thái trước khi chạy; không chạy lại toàn bộ để sửa lỗi một phần. Nếu dùng Supabase CLI, quản lý migration ledger theo workflow của nhóm.
@@ -250,3 +251,8 @@ Khi lưu lab mất phản hồi, UI đối soát entry theo filePath: đã có l
 - URL đặt lịch có doctor/member sai, trống, không còn hoạt động hoặc ngoài quyền sở hữu hiển thị lỗi rõ và yêu cầu chọn lại. Không tự đổi bác sĩ hoặc chuyển hồ sơ sai thành đặt cho chính mình.
 
 [Báo cáo kiểm chứng sau sửa lần 2](../docs/implementation/evidence/2026-12-09/round-02-fix-verification/index.html).
+
+## Advisor hardening: migration thứ 9
+20261220092556_advisor_hardening đã áp dụng hosted. 12 implementation RPC chuyển portal_private; facade public SECURITY INVOKER giữ hợp đồng FE. Không expose portal_private qua Data API. Profile policy dùng initplan, audit deny explicit và FK request_id có index.
+[Bằng chứng và cảnh báo còn lại](../docs/implementation/evidence/advisor-hardening/README.md). 124 SQL/RLS local và 17 hosted read-only đạt; không suy ra hosted mutation/UAT. Gói Free chưa bật được leaked password protection; giữ 3 index có mục đích dù thống kê unused.
+Migration sau này sửa implementation portal_private, không ghi đè facade bằng SECURITY DEFINER. Không sửa migration đã áp dụng hoặc repair ledger để giả đồng bộ.

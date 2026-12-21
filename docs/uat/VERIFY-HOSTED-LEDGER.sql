@@ -4,7 +4,7 @@ begin read only;
 select current_database() as database_name, now() as observed_at;
 with expected(version) as (values
  ('202612040001'),('202612040002'),('202612040003'),('202612040004'),
- ('202612040005'),('202612090006'),('202612090007'),('202612090008'))
+ ('202612040005'),('202612090006'),('202612090007'),('202612090008'),('20261220092556'))
 select e.version, (m.version is not null) as recorded_in_ledger
 from expected e left join supabase_migrations.schema_migrations m
  on m.version=e.version order by e.version;
@@ -19,7 +19,7 @@ where schemaname='public' and tablename like 'portal_%'
 order by tablename,policyname;
 select p.proname,pg_get_function_identity_arguments(p.oid) as arguments
 from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-where n.nspname='public' and p.proname like 'portal_%' order by p.proname,arguments;
+where n.nspname in ('public','portal_private') and p.proname like 'portal_%' order by p.proname,arguments;
 select id,public,file_size_limit,allowed_mime_types
 from storage.buckets where id='medical-documents';
 select pubname,schemaname,tablename from pg_publication_tables

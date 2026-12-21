@@ -13,3 +13,6 @@ Nguồn: [evidence](../implementation/evidence/release-readiness/README.md), [m�
 Sau khi có thật mới ghi URL/SHA nhóm chọn, nguồn ledger/config, AC/defect/UAT/recovery, người có quyền, quyết định/lý do và follow-up. Không tự điền tên/ngày ký. Merge công cụ/hồ sơ không đóng #23/#27.
 
 [Management review](../implementation/evidence/release-readiness/MANAGEMENT-REVIEW.md): ledger/RLS/Storage/publication đã đọc. Advisors còn 4 nhóm warning và 3 info; cần review guard/ACL của SECURITY DEFINER, bảo vệ mật khẩu rò rỉ và hiệu năng, không tự coi warnings là đã được xử lý. Gate vẫn chưa được người có trách nhiệm quyết định.
+
+## Kết quả sau xử lý advisors
+[Migration/test/advisors trước-sau](../implementation/evidence/advisor-hardening/README.md): 9 migration đã ghi ledger; public definer callable = 0, initplan/deny audit/FK index đã sửa. Còn 1 warning mật khẩu vì Free chưa hỗ trợ và 1 info unused index (giữ index owner/peer/FK có chủ đích). Không coi warning trả phí đã được bật, không tự nâng gói. Gate môi trường/Auth redirect/email/UAT/AC/bàn giao vẫn chưa đủ.

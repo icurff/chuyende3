@@ -143,6 +143,55 @@ try {
   );
   const date = (await query("select timezone('Asia/Ho_Chi_Minh',now())::date::text as day")).rows[0]
     .day;
+  ok(
+    (
+      await query(
+        "select count(*)::int as n from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.prosecdef and (has_function_privilege('anon',p.oid,'EXECUTE') or has_function_privilege('authenticated',p.oid,'EXECUTE'))",
+      )
+    ).rows[0].n === 0,
+    'Data API exposes no callable SECURITY DEFINER implementation',
+  );
+  ok(
+    !(
+      await query(
+        "select has_schema_privilege('authenticated','portal_private','CREATE') as allowed",
+      )
+    ).rows[0].allowed,
+    'client role cannot create private implementations',
+  );
+  await db.exec('reset role');
+  await query("select set_config('request.jwt.claim.sub','',false)");
+  await db.exec('set role anon');
+  ok(
+    (await query('select public.portal_role() as role')).rows[0].role === 'guest',
+    'anonymous public role lookup remains guest',
+  );
+  ok(
+    (await query('select id from public.portal_catalog')).rows.length > 0,
+    'anonymous public catalog still works through private policy dependency',
+  );
+  await fail(
+    () => query("select public.portal_can_read_request('not-an-appointment')"),
+    'anonymous callers cannot invoke request authorization helper',
+  );
+  await fail(
+    () => query("select public.portal_command('{}'::jsonb)"),
+    'anonymous callers cannot invoke command facade',
+  );
+  await as(ids.a);
+  await fail(
+    () => query('select id from public.portal_operations'),
+    'audit rows remain unavailable to direct client SELECT',
+  );
+  await fail(
+    () => query("select portal_private.portal_set_role($1,'admin','patient')", [ids.a]),
+    'private implementation retains trusted role guard',
+  );
+  const profilePlan = await query('explain select id from public.portal_profiles');
+  ok(
+    profilePlan.rows.some((row) => String(row['QUERY PLAN']).includes('InitPlan')),
+    'profile RLS evaluates caller identity through an initplan',
+  );
   const input = {
     doctorId: 'bs-lan',
     date,
