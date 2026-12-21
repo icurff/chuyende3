@@ -1,0 +1,44 @@
+{
+  "sourceSha": "4caa67b75ea211bfa8467b6f70e63dffed16373a",
+  "mode": "AGENT_TECHNICAL_QA_NOT_HUMAN_UAT",
+  "local": {
+    "e2ePassed": 231,
+    "e2eFailed": 0,
+    "a11yScans": 96,
+    "a11yViolations": 0,
+    "a11yIncompleteRuleScanOccurrences": {
+      "color-contrast": 39
+    },
+    "unitPassed": 63,
+    "sqlPglitePassed": 134,
+    "storageMockPassed": 2,
+    "recoveryMockPassed": 5,
+    "cloudStubPassed": 17,
+    "pythonPassed": 30,
+    "build": "PASS",
+    "format": "PASS",
+    "cleanInstall": "PASS"
+  },
+  "hostedReadOnly": {
+    "mode": "read-only",
+    "availability": "reachable",
+    "checkedAt": "2026-12-21T05:15:45.318Z",
+    "passed": 17,
+    "failed": 0,
+    "scope": "Existing QA auth/role/read isolation only; no business writes; not human UAT or reconnect"
+  },
+  "remaining57": {
+    "reviewed": 57,
+    "relatedLocalTests": 44,
+    "partial": 11,
+    "sourceOnly": 2,
+    "unreviewedBaseline": 0,
+    "signedOff": 0
+  },
+  "limitations": [
+    "Real browser zoom and screen reader not run",
+    "Incomplete axe findings require manual review",
+    "Hosted signup/account switch/reconnect still need dedicated verification",
+    "All 84 acceptance signatures remain NOT_SIGNED_OFF"
+  ]
+}

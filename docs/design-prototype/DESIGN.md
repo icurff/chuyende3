@@ -34,6 +34,12 @@ Hero Tổng quan: kicker/support 12px, mô tả 13px, CTA 14px (mobile cao tối
 
 EditModal nối tiêu đề bằng aria-labelledby với useId; đóng dialog trả focus về nút mở nếu còn trong trang. Đã kiểm Tab/Escape/return focus ở 375/768/1440. [Bằng chứng và phần chưa kiểm](../implementation/evidence/patient-visual-qa/README.md); browser zoom thật, screen reader và audit tương phản đầy đủ vẫn chưa hoàn tất.
 
+### Contrast và vòng focus đang được đề nghị bổ sung
+
+[patient-accessibility.css](../../apps/web/src/patient-accessibility.css) áp dụng riêng cho .patient-view và Auth: làm đậm chữ nhạt trên nền sáng, giữ chữ sáng trên gradient/selected date, bảo toàn trạng thái active/warning/danger. Global token và palette staff giữ nguyên; các giá trị scoped cần review ảnh trước khi dùng làm baseline chung.
+
+EditModal giữ vòng Tab/Shift+Tab trong các control đang hiển thị, bỏ qua disabled và trả focus khi đóng. [Audit và giới hạn](../implementation/evidence/remaining-ac-accessibility/README.md) ghi đủ route/state đã kiểm; không thay browser zoom thật hoặc screen reader.
+
 ## Bố cục và khoảng cách
 
 Desktop: sidebar theo vai trò, topbar, nội dung có max-width và footer trạng thái. Card theo grid; form đặt lịch có summary khi đủ rộng. Màn nhỏ dùng nút mở menu, cột đơn và danh sách dạng thẻ để giữ action/trạng thái dễ thấy.

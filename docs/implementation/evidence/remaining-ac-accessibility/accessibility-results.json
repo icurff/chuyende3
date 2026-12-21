@@ -1,0 +1,1994 @@
+{
+  "sourceSha": "4caa67b75ea211bfa8467b6f70e63dffed16373a",
+  "scans": [
+    {
+      "project": "desktop",
+      "route": "/tong-quan",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ],
+            [
+              ".hero-kicker"
+            ],
+            [
+              ".health-hero > div:nth-child(1) > h2"
+            ],
+            [
+              ".health-hero > div:nth-child(1) > p"
+            ],
+            [
+              ".hero-small"
+            ],
+            [
+              ".sage > span"
+            ],
+            [
+              ".sand > span"
+            ],
+            [
+              ".lilac > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/tong-quan",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".hero-kicker"
+            ],
+            [
+              ".health-hero > div:nth-child(1) > h2"
+            ],
+            [
+              ".health-hero > div:nth-child(1) > p"
+            ],
+            [
+              ".hero-small"
+            ],
+            [
+              ".sage > span"
+            ],
+            [
+              ".sand > span"
+            ],
+            [
+              ".lilac > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "mobile",
+      "route": "/tong-quan",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".hero-kicker"
+            ],
+            [
+              ".health-hero > div:nth-child(1) > h2"
+            ],
+            [
+              ".health-hero > div:nth-child(1) > p"
+            ],
+            [
+              ".hero-small"
+            ],
+            [
+              ".sage > span"
+            ],
+            [
+              ".sand > span"
+            ],
+            [
+              ".lilac > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "desktop",
+      "route": "/bac-si",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ],
+            [
+              "article:nth-child(1) > .physician-visual > .sage.portrait > span"
+            ],
+            [
+              "article:nth-child(2) > .physician-visual > .sand.portrait > span"
+            ],
+            [
+              "article:nth-child(3) > .physician-visual > .lilac.portrait > span"
+            ],
+            [
+              "article:nth-child(4) > .physician-visual > .sand.portrait > span"
+            ],
+            [
+              "article:nth-child(5) > .physician-visual > .lilac.portrait > span"
+            ],
+            [
+              "article:nth-child(6) > .physician-visual > .sage.portrait > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/bac-si",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "article:nth-child(1) > .physician-visual > .sage.portrait > span"
+            ],
+            [
+              "article:nth-child(2) > .physician-visual > .sand.portrait > span"
+            ],
+            [
+              "article:nth-child(3) > .physician-visual > .lilac.portrait > span"
+            ],
+            [
+              "article:nth-child(4) > .physician-visual > .sand.portrait > span"
+            ],
+            [
+              "article:nth-child(5) > .physician-visual > .lilac.portrait > span"
+            ],
+            [
+              "article:nth-child(6) > .physician-visual > .sage.portrait > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "mobile",
+      "route": "/bac-si",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "article:nth-child(1) > .physician-visual > .sage.portrait > span"
+            ],
+            [
+              "article:nth-child(2) > .physician-visual > .sand.portrait > span"
+            ],
+            [
+              "article:nth-child(3) > .physician-visual > .lilac.portrait > span"
+            ],
+            [
+              "article:nth-child(4) > .physician-visual > .sand.portrait > span"
+            ],
+            [
+              "article:nth-child(5) > .physician-visual > .lilac.portrait > span"
+            ],
+            [
+              "article:nth-child(6) > .physician-visual > .sage.portrait > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "desktop",
+      "route": "/bac-si/bs-lan",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ],
+            [
+              ".portrait > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/bac-si/bs-lan",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".portrait > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "mobile",
+      "route": "/bac-si/bs-lan",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".portrait > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "desktop",
+      "route": "/co-so-y-te",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ],
+            [
+              ".blue > span"
+            ],
+            [
+              ".teal > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/co-so-y-te",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".blue > span"
+            ],
+            [
+              ".teal > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "mobile",
+      "route": "/co-so-y-te",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".blue > span"
+            ],
+            [
+              "article:nth-child(1) > .specialty"
+            ],
+            [
+              ".teal > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "desktop",
+      "route": "/co-so-y-te/an-tam-center",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ],
+            [
+              ".facility-art > span"
+            ],
+            [
+              ".sage > span"
+            ],
+            [
+              "article:nth-child(2) > .physician-visual > .sand.portrait > span"
+            ],
+            [
+              ".lilac > span"
+            ],
+            [
+              "article:nth-child(4) > .physician-visual > .sand.portrait > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/co-so-y-te/an-tam-center",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".facility-art > span"
+            ],
+            [
+              ".sage > span"
+            ],
+            [
+              "article:nth-child(2) > .physician-visual > .sand.portrait > span"
+            ],
+            [
+              ".lilac > span"
+            ],
+            [
+              "article:nth-child(4) > .physician-visual > .sand.portrait > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "mobile",
+      "route": "/co-so-y-te/an-tam-center",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".facility-art > span"
+            ],
+            [
+              ".sage > span"
+            ],
+            [
+              "article:nth-child(2) > .physician-visual > .sand.portrait > span"
+            ],
+            [
+              ".lilac > span"
+            ],
+            [
+              "article:nth-child(4) > .physician-visual > .sand.portrait > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "desktop",
+      "route": "/dich-vu",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/dich-vu",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/dich-vu",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/dat-lich",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/dat-lich",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/dat-lich",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/lich-hen",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "tablet",
+      "route": "/lich-hen",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/lich-hen",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/ho-so-y-te",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/ho-so-y-te",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/ho-so-y-te",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/ho-so-y-te/record-example",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/ho-so-y-te/record-example",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/ho-so-y-te/record-example",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/don-thuoc/record-example",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/don-thuoc/record-example",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/don-thuoc/record-example",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/ket-qua",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/ket-qua",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/ket-qua",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/gia-dinh",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/gia-dinh",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/gia-dinh",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/gia-dinh/family-self",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/gia-dinh/family-self",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/gia-dinh/family-self",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/tu-thuoc",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/tu-thuoc",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/tu-thuoc",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/nhat-ky-thuoc",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/nhat-ky-thuoc",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/nhat-ky-thuoc",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/tin-nhan",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/tin-nhan",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/tin-nhan",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/thong-bao",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/thong-bao",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/thong-bao",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/tai-khoan",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/tai-khoan",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/tai-khoan",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/cai-dat",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/cai-dat",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/cai-dat",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/ho-tro",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".nav-link[href$=\"lich-hen\"][data-discover=\"true\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/ho-tro",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/ho-tro",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/tro-ly",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".nav-link[href$=\"lich-hen\"][data-discover=\"true\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/tro-ly",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/tro-ly",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/dang-nhap",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".brand > span:nth-child(2)"
+            ],
+            [
+              "small"
+            ],
+            [
+              ".hero-kicker"
+            ],
+            [
+              "div > h1"
+            ],
+            [
+              "div > p"
+            ],
+            [
+              ".auth-benefits > span:nth-child(1)"
+            ],
+            [
+              ".auth-benefits > span:nth-child(2)"
+            ],
+            [
+              ".auth-benefits > span:nth-child(3)"
+            ],
+            [
+              "aside > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/dang-nhap",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/dang-nhap",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/dang-ky",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".brand > span:nth-child(2)"
+            ],
+            [
+              "small"
+            ],
+            [
+              ".hero-kicker"
+            ],
+            [
+              "div > h1"
+            ],
+            [
+              "div > p"
+            ],
+            [
+              ".auth-benefits > span:nth-child(1)"
+            ],
+            [
+              ".auth-benefits > span:nth-child(2)"
+            ],
+            [
+              ".auth-benefits > span:nth-child(3)"
+            ],
+            [
+              "aside > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/dang-ky",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/dang-ky",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/quen-mat-khau",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".brand > span:nth-child(2)"
+            ],
+            [
+              "small"
+            ],
+            [
+              ".hero-kicker"
+            ],
+            [
+              "div > h1"
+            ],
+            [
+              "div > p"
+            ],
+            [
+              ".auth-benefits > span:nth-child(1)"
+            ],
+            [
+              ".auth-benefits > span:nth-child(2)"
+            ],
+            [
+              ".auth-benefits > span:nth-child(3)"
+            ],
+            [
+              "aside > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/quen-mat-khau",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/quen-mat-khau",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "route": "/dat-lai-mat-khau",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".brand > span:nth-child(2)"
+            ],
+            [
+              "small"
+            ],
+            [
+              ".hero-kicker"
+            ],
+            [
+              "div > h1"
+            ],
+            [
+              "div > p"
+            ],
+            [
+              ".auth-benefits > span:nth-child(1)"
+            ],
+            [
+              ".auth-benefits > span:nth-child(2)"
+            ],
+            [
+              ".auth-benefits > span:nth-child(3)"
+            ],
+            [
+              "aside > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "route": "/dat-lai-mat-khau",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "route": "/dat-lai-mat-khau",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "state": "family-dialog",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "tablet",
+      "state": "family-dialog",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "state": "family-dialog",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "state": "medicine-dialog",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "tablet",
+      "state": "medicine-dialog",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "state": "medicine-dialog",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "state": "no-results",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "state": "no-results",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "state": "no-results",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "state": "empty-catalog",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ],
+            [
+              ".hero-kicker"
+            ],
+            [
+              ".health-hero > div:nth-child(1) > h2"
+            ],
+            [
+              ".health-hero > div:nth-child(1) > p"
+            ],
+            [
+              ".hero-small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "state": "empty-catalog",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "state": "empty-catalog",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "state": "auth-error",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".brand > span:nth-child(2)"
+            ],
+            [
+              "small"
+            ],
+            [
+              ".hero-kicker"
+            ],
+            [
+              "div > h1"
+            ],
+            [
+              "div > p"
+            ],
+            [
+              ".auth-benefits > span:nth-child(1)"
+            ],
+            [
+              ".auth-benefits > span:nth-child(2)"
+            ],
+            [
+              ".auth-benefits > span:nth-child(3)"
+            ],
+            [
+              "aside > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "state": "auth-error",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "state": "auth-error",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "desktop",
+      "state": "permission",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              "a[href$=\"lich-hen\"] > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "tablet",
+      "state": "permission",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "mobile",
+      "state": "permission",
+      "viewport": {
+        "width": 375,
+        "height": 900
+      },
+      "engine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": []
+    }
+  ]
+}
