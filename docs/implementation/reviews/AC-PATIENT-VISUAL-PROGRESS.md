@@ -1,3 +1,5 @@
+Tiến độ hiện hành: đã rà đủ 57 AC còn lại; xem [bản rà tiếp và giới hạn](AC-REMAINING-57-REVIEW.md). Các số “57 còn baseline” trong bản dưới là lịch sử của PR #70.
+
 # Tiến độ kỹ thuật #26 và #62
 
 Theo yêu cầu người phụ trách, agent sửa lỗi có thể tái hiện và bổ sung bằng chứng; không thu hẹp điều kiện nghiệm thu hoặc ký thay nhóm.

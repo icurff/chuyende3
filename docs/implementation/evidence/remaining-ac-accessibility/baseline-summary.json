@@ -1,0 +1,9 @@
+{
+  "sourceSha": "5d300bd434fe9f105b988ea125453e1eeb5821e7",
+  "viewport": "desktop",
+  "scanCount": 26,
+  "nodeOccurrencesByRule": {
+    "color-contrast": 897
+  },
+  "scope": "baseline contrast audit; repeated components counted per route"
+}

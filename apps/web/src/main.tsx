@@ -5,6 +5,7 @@ import './styles.css';
 import './portal.css';
 import './portal-content.css';
 import './portal-responsive.css';
+import './patient-accessibility.css';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

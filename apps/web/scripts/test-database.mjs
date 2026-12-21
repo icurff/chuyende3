@@ -371,6 +371,17 @@ try {
     'unassigned doctor cannot write clinical record',
   );
   await as(ids.doctor);
+  await fail(
+    () =>
+      entity('record', {
+        requestId: a.id,
+        title: 'QA',
+        complaint: 'QA',
+        assessment: ' ',
+        plan: 'QA',
+      }),
+    'clinical record rejects a blank mandatory assessment after examination starts',
+  );
   const record = await entity('record', {
     requestId: a.id,
     title: 'QA record',
@@ -778,6 +789,70 @@ try {
   await fail(
     () => entity('dose', { medicineId: medicine.id, date: '2026-12-03', taken: true }),
     'date validation does not bypass dose ownership',
+  );
+
+  // Remaining AC negative cases. Isolated PGlite fixtures only.
+  await as(ids.admin);
+  await fail(
+    () => query('select public.portal_set_role($1,$2,$3)', [ids.b, 'doctor', 'patient']),
+    'stale expected role is rejected without changing the current role',
+  );
+  ok(
+    (await query('select public.portal_admin_users() as list')).rows[0].list.find(
+      (p) => p.id === ids.b,
+    ).role === 'reception',
+    'stale role update preserves the current role',
+  );
+  await entity('review', { ...approved.data, approved: false }, approved);
+  await as(messenger);
+  ok(
+    (await query('select id from public.portal_entries where id=$1', [review.id])).rows.length ===
+      0,
+    'unpublished review is hidden again from unrelated accounts',
+  );
+  await fail(
+    () => entity('review', { doctorId: 'bs-lan', body: 'QA no consultation', rating: 4 }),
+    'patient without a completed consultation cannot submit a review',
+  );
+  ok(
+    (await query('select id from public.portal_entries where id=$1', [medicine.id])).rows.length ===
+      0,
+    'medicine is hidden from another owner',
+  );
+  await fail(
+    () => entity('medicine', { ...medicine.data, name: 'QA cross-owner edit' }, medicine),
+    'another owner cannot edit medicine',
+  );
+  await as(ids.a);
+  const removable = await entity('family', {
+    name: 'QA removable relative',
+    birthDate: '2001-01-01',
+  });
+  await query('select public.portal_delete_entry($1,$2)', [removable.id, removable.revision]);
+  ok(
+    (await query('select id from public.portal_entries where id=$1', [removable.id])).rows
+      .length === 0,
+    'owner can delete an unlinked family member',
+  );
+  await db.exec('reset role');
+  await query(
+    "update public.portal_requests set data=jsonb_set(data,'{date}','\"2026-12-03\"') where id=$1",
+    [c.id],
+  );
+  await as(ids.a);
+  await fail(
+    () => cmd({ type: 'cancel', id: c.id, revision: finalC.revision, reason: 'QA past date' }),
+    'past-date confirmed appointment cannot be cancelled',
+  );
+  await as(ids.staff);
+  await fail(
+    () => entity('checkin', { requestId: c.id }),
+    'confirmed appointment on another date cannot be checked in',
+  );
+  await db.exec('reset role');
+  await query(
+    "update public.portal_requests set data=jsonb_set(data,'{date}',to_jsonb($2::text)) where id=$1",
+    [c.id, date],
   );
 
   console.log(

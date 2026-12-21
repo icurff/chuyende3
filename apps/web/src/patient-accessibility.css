@@ -1,0 +1,310 @@
+/* Patient-only contrast repairs from axe baseline. Global tokens and staff colors stay unchanged. */
+.patient-view .muted,
+.auth-layout .muted {
+  color: #5a6878;
+}
+.patient-view .intro-strip .strip-note,
+.auth-layout .intro-strip .strip-note {
+  color: #626d67;
+}
+.patient-view .step-number,
+.auth-layout .step-number {
+  color: #46705e;
+}
+.patient-view .specialty,
+.auth-layout .specialty {
+  color: #556f61;
+}
+.patient-view .doctor-description,
+.auth-layout .doctor-description {
+  color: #626c65;
+}
+.patient-view .date-button span,
+.auth-layout .date-button span {
+  color: #657169;
+}
+.patient-view .legend,
+.auth-layout .legend {
+  color: #687169;
+}
+.patient-view .subtle-note,
+.auth-layout .subtle-note {
+  color: #66726b;
+}
+.patient-view .summary-label,
+.auth-layout .summary-label {
+  color: #687263;
+}
+.patient-view .selected-doctor small,
+.auth-layout .selected-doctor small {
+  color: #677166;
+}
+.patient-view .summary-card dt,
+.auth-layout .summary-card dt {
+  color: #687264;
+}
+.patient-view .pending-note,
+.auth-layout .pending-note {
+  color: #7a683e;
+}
+.patient-view .privacy-note,
+.auth-layout .privacy-note {
+  color: #677163;
+}
+.patient-view .summary-help,
+.auth-layout .summary-help {
+  color: #656e5d;
+}
+.patient-view .reset-dialog p,
+.auth-layout .reset-dialog p {
+  color: #5a6878;
+}
+.patient-view p,
+.auth-layout p {
+  color: #5a6878;
+}
+.patient-view .eyebrow,
+.auth-layout .eyebrow {
+  color: #57697c;
+}
+.patient-view .sage,
+.auth-layout .sage {
+  color: #376d7d;
+}
+.patient-view .sand,
+.auth-layout .sand {
+  color: #806147;
+}
+.patient-view .soft-tag,
+.auth-layout .soft-tag {
+  color: #33716d;
+}
+.portal-app.patient-view .brand small {
+  color: #627080;
+}
+.portal-app.patient-view .workspace-label {
+  color: #666f7b;
+}
+.portal-app.patient-view .nav-link {
+  color: #607083;
+}
+.patient-view .assistant-promo p,
+.auth-layout .assistant-promo p {
+  color: #6e6380;
+}
+.patient-view .assistant-promo strong,
+.auth-layout .assistant-promo strong {
+  color: #755e9b;
+}
+.patient-view .sidebar-copyright,
+.auth-layout .sidebar-copyright {
+  color: #697079;
+}
+.portal-app.patient-view .breadcrumb {
+  color: #67707b;
+}
+.patient-view .profile-link small,
+.auth-layout .profile-link small {
+  color: #68707b;
+}
+.portal-app.patient-view .user-avatar {
+  color: #386a8c;
+}
+.patient-view .development-notice > a,
+.auth-layout .development-notice > a {
+  color: #476c88;
+}
+.portal-app.patient-view .page-footer {
+  color: #616c76;
+}
+.patient-view .connection-status,
+.auth-layout .connection-status {
+  color: #626c79;
+}
+.patient-view .section-title > a,
+.auth-layout .section-title > a {
+  color: #396f95;
+}
+.patient-view .next-date > span,
+.auth-layout .next-date > span {
+  color: #656f7b;
+}
+.patient-view .next-date small,
+.auth-layout .next-date small {
+  color: #646f79;
+}
+.patient-view .verified-label,
+.auth-layout .verified-label {
+  color: #4d7488;
+}
+.patient-view .physician-content p,
+.auth-layout .physician-content p {
+  color: #65707b;
+}
+.patient-view .physician-meta strong,
+.auth-layout .physician-meta strong {
+  color: #357598;
+}
+.patient-view .assistant-wide p,
+.auth-layout .assistant-wide p {
+  color: #6e6679;
+}
+.patient-view .pill-filters button,
+.auth-layout .pill-filters button {
+  color: #627080;
+}
+.patient-view .pill-filters > a,
+.auth-layout .pill-filters > a {
+  color: #627080;
+}
+.patient-view .results-caption,
+.auth-layout .results-caption {
+  color: #616c76;
+}
+.patient-view .info-panel,
+.auth-layout .info-panel {
+  color: #536b7e;
+}
+.patient-view .doctor-fee > span,
+.auth-layout .doctor-fee > span {
+  color: #63717c;
+}
+.patient-view .entry-facts dt,
+.auth-layout .entry-facts dt {
+  color: #616c76;
+}
+.patient-view .member-avatar,
+.auth-layout .member-avatar {
+  color: #456a7f;
+}
+.patient-view .member-note,
+.auth-layout .member-note {
+  color: #616d7a;
+}
+.patient-view .add-member-card,
+.auth-layout .add-member-card {
+  color: #536d81;
+}
+.patient-view .add-member-card small,
+.auth-layout .add-member-card small {
+  color: #626b75;
+}
+.patient-view .medicine-instruction,
+.auth-layout .medicine-instruction {
+  color: #606d79;
+}
+.patient-view .medication-time,
+.auth-layout .medication-time {
+  color: #50738c;
+}
+.patient-view .appointment-date,
+.auth-layout .appointment-date {
+  color: #566a79;
+}
+.patient-view .appointment-content code,
+.auth-layout .appointment-content code {
+  color: #64707b;
+}
+.patient-view .appointment-details,
+.auth-layout .appointment-details {
+  color: #65707a;
+}
+.patient-view .auth-security,
+.auth-layout .auth-security {
+  color: #646f7a;
+}
+.patient-view .account-avatar,
+.auth-layout .account-avatar {
+  color: #4a6a7e;
+}
+.patient-view .account-card > a,
+.auth-layout .account-card > a {
+  color: #5e7080;
+}
+.patient-view .account-card > button,
+.auth-layout .account-card > button {
+  color: #5e7080;
+}
+.patient-view .account-card > .danger,
+.auth-layout .account-card > .danger {
+  color: #a65860;
+}
+.patient-view .connection-card ol,
+.auth-layout .connection-card ol {
+  color: #60707e;
+}
+.patient-view .assistant-info p,
+.auth-layout .assistant-info p {
+  color: #6c6279;
+}
+.patient-view .notification-row small,
+.auth-layout .notification-row small {
+  color: #666f76;
+}
+.patient-view .messenger-heading,
+.auth-layout .messenger-heading {
+  color: #5d7281;
+}
+.patient-view .conversation small,
+.auth-layout .conversation small {
+  color: #62707b;
+}
+.patient-view .conversation-main > header p,
+.auth-layout .conversation-main > header p {
+  color: #656f78;
+}
+.patient-view .chat-local-notice,
+.auth-layout .chat-local-notice {
+  color: #646d78;
+}
+.patient-view .message-bubble p,
+.auth-layout .message-bubble p {
+  color: #577186;
+}
+.patient-view .message-bubble small,
+.auth-layout .message-bubble small {
+  color: #687079;
+}
+
+/* Preserve state semantics: selected dates have a dark background. */
+.patient-view .date-button.chosen span {
+  color: #ffffff;
+}
+.patient-view .pill-filters .active {
+  color: #405570;
+}
+.portal-app.patient-view .development-notice > span {
+  color: #405570;
+}
+
+.patient-view .assistant-promo > span {
+  color: #6b508b;
+}
+.patient-view .physician-meta > span {
+  color: #53697b;
+}
+
+.patient-view .profile-credentials > span,
+.patient-view .service-price > span {
+  color: #53697b;
+}
+.patient-view .lilac.doctor-avatar {
+  color: #665487;
+}
+
+/* Dark/gradient surfaces need light text; axe reports these backgrounds as incomplete. */
+.patient-view .health-hero p,
+.auth-layout .auth-story p,
+.auth-layout .auth-story .eyebrow,
+.auth-layout .auth-story > span {
+  color: #eaf7ff;
+}
+.portal-app.patient-view .nav-link.active {
+  color: #006194;
+}
+.patient-view .text-button.danger {
+  color: #a84350;
+}
+.patient-view .soft-tag.tag-warning {
+  color: #855719;
+}

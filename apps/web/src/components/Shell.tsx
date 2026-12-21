@@ -121,7 +121,9 @@ export function Shell() {
     setQuery('');
   };
   return (
-    <div className={'app portal-app ' + (menu ? 'menu-open' : '')}>
+    <div
+      className={'app portal-app ' + (!staff ? 'patient-view ' : '') + (menu ? 'menu-open' : '')}
+    >
       <button className="menu-backdrop" aria-label="Đóng menu" onClick={() => setMenu(false)} />
       <aside className="sidebar">
         <Link className="brand" to={homeFor(role)}>
