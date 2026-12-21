@@ -48,3 +48,6 @@ Theo [runbook](../docs/uat/ENVIRONMENT-HANDOFF.md); giữ stdout thô của veri
 ## Đóng gói bài nộp
 
 Chạy python tools/package_final_submission.py sau khi kiểm tài liệu. ZIP và checksum ở local-only/final-submission. Công cụ lấy mã nền từ snapshot main và chồng đúng danh sách tài liệu bàn giao, không lấy sửa đổi app chưa commit.
+
+## Kiểm kê SDLC và mục lục nộp bài
+Chạy python tools/audit_sdlc_repository.py --write, sau đó python tools/verify_course_deliverables.py --write-report. Công cụ rà file không rỗng, mọi đường dẫn Markdown trong docs và số dòng sổ nguồn; không kiểm URL ngoài/anchor hoặc chạy app. Mục lục cho giảng viên nằm tại docs/SUBMISSION-INDEX.md.

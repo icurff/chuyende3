@@ -1,0 +1,370 @@
+{
+  "kind": "sdlc-artifact-inventory",
+  "checkedAt": "2026-12-21T14:18:25.497465+00:00",
+  "notApplicationTestRun": true,
+  "scope": "Artifact presence, local Markdown file paths, source-register counts; not anchors, external URLs or live backend",
+  "deliverables": 36,
+  "nonemptyArtifacts": 36,
+  "markdownDocuments": 156,
+  "localLinksChecked": 1014,
+  "registers": {
+    "research": {
+      "path": "docs/research-discovery/validation/2026-12-02/evidence-register.csv",
+      "exists": true,
+      "rows": 0
+    },
+    "uat": {
+      "path": "docs/uat/RESULTS.csv",
+      "exists": true,
+      "rows": 0
+    },
+    "meetings": {
+      "path": "docs/agile/MEETING-LOG.csv",
+      "exists": true,
+      "rows": 0
+    },
+    "ac": {
+      "path": "docs/product-requirements/AC-SIGNOFF.csv",
+      "exists": true,
+      "rows": 84,
+      "status_counts": {
+        "NOT_SIGNED_OFF": 84
+      }
+    },
+    "contributions": {
+      "path": "docs/showcase/MEMBER-CONTRIBUTIONS.csv",
+      "exists": true,
+      "rows": 9,
+      "status_counts": {
+        "CHUA_XAC_NHAN": 9
+      }
+    }
+  },
+  "inventory": [
+    {
+      "id": "W1-01",
+      "week": "1",
+      "deliverable": "Opportunity Backlog",
+      "artifact": "docs/research-discovery/findings/opportunity-backlog.md",
+      "status_and_remaining": "Có đề xuất ba vấn đề; nhóm review",
+      "file_exists": true,
+      "bytes": 2883
+    },
+    {
+      "id": "W1-02",
+      "week": "1",
+      "deliverable": "Problem Statement",
+      "artifact": "docs/research-discovery/findings/problem-statement.md",
+      "status_and_remaining": "Có giả thuyết; cần người thật đối chiếu",
+      "file_exists": true,
+      "bytes": 3658
+    },
+    {
+      "id": "W1-03",
+      "week": "1",
+      "deliverable": "Target User / Persona",
+      "artifact": "docs/research-discovery/findings/user-personas.md",
+      "status_and_remaining": "Có proto-personas; chưa xác thực",
+      "file_exists": true,
+      "bytes": 4005
+    },
+    {
+      "id": "W1-04",
+      "week": "1",
+      "deliverable": "Evidence of problem validation",
+      "artifact": "docs/research-discovery/validation/fieldwork-pack.md",
+      "status_and_remaining": "Chờ nghiên cứu người thật; chỉ có kế hoạch",
+      "file_exists": true,
+      "bytes": 3183
+    },
+    {
+      "id": "W1-05",
+      "week": "1",
+      "deliverable": "Business Goal & Expected Outcome",
+      "artifact": "docs/research-discovery/findings/business-goals-outcomes.md",
+      "status_and_remaining": "Có mục tiêu đề xuất; chưa đo outcome",
+      "file_exists": true,
+      "bytes": 2868
+    },
+    {
+      "id": "W1-06",
+      "week": "1",
+      "deliverable": "Initial Product Opportunity Canvas",
+      "artifact": "docs/research-discovery/findings/opportunity-canvas.md",
+      "status_and_remaining": "Có canvas giả thuyết; cần review",
+      "file_exists": true,
+      "bytes": 2353
+    },
+    {
+      "id": "W2-01",
+      "week": "2",
+      "deliverable": "Product Vision",
+      "artifact": "docs/research-discovery/findings/product-vision-v2.md",
+      "status_and_remaining": "Có hồ sơ; giá trị chưa xác thực",
+      "file_exists": true,
+      "bytes": 2823
+    },
+    {
+      "id": "W2-02",
+      "week": "2",
+      "deliverable": "Value Proposition",
+      "artifact": "docs/research-discovery/findings/product-vision-v2.md",
+      "status_and_remaining": "Có trong Vision; chưa xác thực nhu cầu",
+      "file_exists": true,
+      "bytes": 2823
+    },
+    {
+      "id": "W2-03",
+      "week": "2",
+      "deliverable": "PRD",
+      "artifact": "docs/product-requirements/PRD.md",
+      "status_and_remaining": "Có hồ sơ; nhóm review phạm vi/gate",
+      "file_exists": true,
+      "bytes": 7262
+    },
+    {
+      "id": "W2-04",
+      "week": "2",
+      "deliverable": "User Journey Map",
+      "artifact": "docs/research-discovery/findings/customer-journey-map.md",
+      "status_and_remaining": "Có journey dự kiến; cần walkthrough thực",
+      "file_exists": true,
+      "bytes": 3758
+    },
+    {
+      "id": "W2-05",
+      "week": "2",
+      "deliverable": "Product Backlog",
+      "artifact": "docs/product-requirements/PRODUCT-BACKLOG.md",
+      "status_and_remaining": "Có backlog; người nhận/estimate/Sprint cần xác nhận",
+      "file_exists": true,
+      "bytes": 4337
+    },
+    {
+      "id": "W2-06",
+      "week": "2",
+      "deliverable": "User Stories and Acceptance Criteria",
+      "artifact": "docs/product-requirements/USER-STORIES.md",
+      "status_and_remaining": "28 stories/84 AC; sổ sign-off chưa ký",
+      "file_exists": true,
+      "bytes": 16823
+    },
+    {
+      "id": "W2-07",
+      "week": "2",
+      "deliverable": "UI/UX Prototype",
+      "artifact": "docs/design-prototype/README.md",
+      "status_and_remaining": "Có artifact/bằng chứng; không thay UAT",
+      "file_exists": true,
+      "bytes": 2659
+    },
+    {
+      "id": "W2-08",
+      "week": "2",
+      "deliverable": "Solution Architecture and Database Design",
+      "artifact": "docs/implementation/ARCHITECTURE-WEB-SUPABASE.md",
+      "status_and_remaining": "Có kiến trúc/contract/migrations; đối chiếu release",
+      "file_exists": true,
+      "bytes": 3437
+    },
+    {
+      "id": "W3-01",
+      "week": "3",
+      "deliverable": "Development environment",
+      "artifact": "apps/web/README.md",
+      "status_and_remaining": "Có hướng dẫn môi trường; máy thành viên tự thiết lập theo nguồn",
+      "file_exists": true,
+      "bytes": 3599
+    },
+    {
+      "id": "W3-02",
+      "week": "3",
+      "deliverable": "Repository and project structure",
+      "artifact": "docs/PROJECT-MAP.md",
+      "status_and_remaining": "Có repository/bản đồ; phân biệt nhánh/main",
+      "file_exists": true,
+      "bytes": 1995
+    },
+    {
+      "id": "W3-03",
+      "week": "3",
+      "deliverable": "Database and API foundation",
+      "artifact": "docs/implementation/SUPABASE-CONTRACT.md",
+      "status_and_remaining": "Có 9 migration và contract; local/hosted theo từng nguồn",
+      "file_exists": true,
+      "bytes": 16457
+    },
+    {
+      "id": "W3-04",
+      "week": "3",
+      "deliverable": "Initial working application",
+      "artifact": "docs/implementation/PRODUCT-GALLERY.md",
+      "status_and_remaining": "Có app/report; không mặc định production",
+      "file_exists": true,
+      "bytes": 1551
+    },
+    {
+      "id": "W3-05",
+      "week": "3",
+      "deliverable": "Pull Requests and code review records",
+      "artifact": "docs/implementation/reviews/README.md",
+      "status_and_remaining": "Có review kỹ thuật và lịch sử PR; tài liệu mới đang ở PR #73",
+      "file_exists": true,
+      "bytes": 1025
+    },
+    {
+      "id": "W4-01",
+      "week": "4",
+      "deliverable": "Core MVP features",
+      "artifact": "docs/product-requirements/AC-SIGNOFF.csv",
+      "status_and_remaining": "Có mã/test và rà 84 AC; sổ ký nghiệm thu giữ theo nguồn",
+      "file_exists": true,
+      "bytes": 40106
+    },
+    {
+      "id": "W4-02",
+      "week": "4",
+      "deliverable": "Integrated frontend and backend",
+      "artifact": "docs/implementation/evidence/selected-release-qa/README.md",
+      "status_and_remaining": "Có hosted QA theo phiên 3773b2e; không tự thay nghiệm thu",
+      "file_exists": true,
+      "bytes": 2400
+    },
+    {
+      "id": "W4-03",
+      "week": "4",
+      "deliverable": "Test Cases and Test Data",
+      "artifact": "docs/product-requirements/TEST-DATA.md",
+      "status_and_remaining": "Có fixture/test cases; dữ liệu QA không là research",
+      "file_exists": true,
+      "bytes": 5388
+    },
+    {
+      "id": "W4-04",
+      "week": "4",
+      "deliverable": "Unit and Integration Test Results",
+      "artifact": "docs/implementation/TEST-EXECUTION-REPORT.md",
+      "status_and_remaining": "Tổng hợp local/hosted theo từng SHA; không chạy lại trong lượt hồ sơ",
+      "file_exists": true,
+      "bytes": 3922
+    },
+    {
+      "id": "W4-05",
+      "week": "4",
+      "deliverable": "Updated technical documentation",
+      "artifact": "docs/implementation/README.md",
+      "status_and_remaining": "Đã đồng bộ trạng thái; thay code cần sửa docs cùng PR",
+      "file_exists": true,
+      "bytes": 1505
+    },
+    {
+      "id": "W5-01",
+      "week": "5",
+      "deliverable": "Test Execution Report",
+      "artifact": "docs/implementation/TEST-EXECUTION-REPORT.md",
+      "status_and_remaining": "Có báo cáo tổng hợp và link kết quả gốc, phân biệt UAT",
+      "file_exists": true,
+      "bytes": 3922
+    },
+    {
+      "id": "W5-02",
+      "week": "5",
+      "deliverable": "Defect Log",
+      "artifact": "docs/release/DEFECT-LOG.csv",
+      "status_and_remaining": "Có tổng hợp nguồn trước/sau; email partial",
+      "file_exists": true,
+      "bytes": 2109
+    },
+    {
+      "id": "W5-03",
+      "week": "5",
+      "deliverable": "UAT Results",
+      "artifact": "docs/uat/UAT-RESULTS.md",
+      "status_and_remaining": "NOT_RUN; không tạo participant/kết quả",
+      "file_exists": true,
+      "bytes": 2182
+    },
+    {
+      "id": "W5-04",
+      "week": "5",
+      "deliverable": "Deployed MVP",
+      "artifact": "docs/release/DEPLOYMENT-REGISTER.md",
+      "status_and_remaining": "Đã chọn chuyende3.vercel.app và Supabase; runtime từng phiên ở deployment register",
+      "file_exists": true,
+      "bytes": 789
+    },
+    {
+      "id": "W5-05",
+      "week": "5",
+      "deliverable": "Release Notes",
+      "artifact": "docs/release/RELEASE-NOTES.md",
+      "status_and_remaining": "Có Unreleased; chưa tạo tag/phát hành",
+      "file_exists": true,
+      "bytes": 4427
+    },
+    {
+      "id": "W5-06",
+      "week": "5",
+      "deliverable": "Product Usage Guide",
+      "artifact": "docs/release/USER-GUIDE.md",
+      "status_and_remaining": "Có hướng dẫn bốn role; nhóm walkthrough đúng build",
+      "file_exists": true,
+      "bytes": 5530
+    },
+    {
+      "id": "W6-01",
+      "week": "6",
+      "deliverable": "Final Working Product",
+      "artifact": "docs/course/CURRENT-STATE.md",
+      "status_and_remaining": "Có web 4 vai trò và bằng chứng kỹ thuật; bàn giao trong phạm vi học phần",
+      "file_exists": true,
+      "bytes": 4409
+    },
+    {
+      "id": "W6-02",
+      "week": "6",
+      "deliverable": "Complete SDLC Artifact Repository",
+      "artifact": "docs/SUBMISSION-INDEX.md",
+      "status_and_remaining": "Có mục lục dành cho giảng viên và kiểm kê đủ 36 đường dẫn; hoạt động thật giữ theo sổ",
+      "file_exists": true,
+      "bytes": 5188
+    },
+    {
+      "id": "W6-03",
+      "week": "6",
+      "deliverable": "AI Skills Kit",
+      "artifact": "docs/ai-skills/README.md",
+      "status_and_remaining": "Skill nguồn có minh chứng áp dụng; tách review-only và thiếu trace; đã gỡ kit tự soạn",
+      "file_exists": true,
+      "bytes": 4735
+    },
+    {
+      "id": "W6-04",
+      "week": "6",
+      "deliverable": "Product Value Assessment",
+      "artifact": "docs/showcase/PRODUCT-VALUE-ASSESSMENT.md",
+      "status_and_remaining": "Đánh giá định tính có nguồn; outcome người dùng chưa đo",
+      "file_exists": true,
+      "bytes": 4053
+    },
+    {
+      "id": "W6-05",
+      "week": "6",
+      "deliverable": "Final Presentation",
+      "artifact": "docs/showcase/README.md",
+      "status_and_remaining": "16 slide PPTX/PDF và lời dẫn khớp snapshot 71/71 Done",
+      "file_exists": true,
+      "bytes": 1265
+    },
+    {
+      "id": "W6-06",
+      "week": "6",
+      "deliverable": "Team Retrospective",
+      "artifact": "docs/showcase/TEAM-RETROSPECTIVE.md",
+      "status_and_remaining": "Tổng kết phân tích repository và cải tiến; chưa có phiên họp nhóm",
+      "file_exists": true,
+      "bytes": 3931
+    }
+  ],
+  "errors": []
+}

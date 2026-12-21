@@ -51,7 +51,19 @@ OVERLAYS = [
     "tools/test_skill_records.py",
     "tools/verify_course_deliverables.py",
     "docs/showcase/EVIDENCE-REGISTER.md",
-    "docs/course/document-validation.json"
+    "docs/course/document-validation.json",
+    "README.md",
+    "docs/SUBMISSION-INDEX.md",
+    "docs/PROJECT-MAP.md",
+    "docs/course/SDLC-AUDIT.md",
+    "docs/course/SDLC-AUDIT.json",
+    "docs/implementation/DATABASE-DESIGN.md",
+    "docs/implementation/TEST-EXECUTION-REPORT.md",
+    "docs/implementation/README.md",
+    "docs/implementation/PRODUCT-GALLERY.md",
+    "docs/product-requirements/README.md",
+    "tools/audit_sdlc_repository.py",
+    "tools/test_sdlc_inventory.py"
 ]
 EXCLUDED_FILES = [
     ".agents/skills/healthcare-po-discovery/SKILL.md",

@@ -1,5 +1,7 @@
 # Báo cáo tổng kết Healthcare Portal
 
+[Mục lục dành cho giảng viên](../SUBMISSION-INDEX.md) · [Kiểm kê 36 đầu ra](../course/SDLC-AUDIT.md) · [Database/ERD](../implementation/DATABASE-DESIGN.md) · [Báo cáo kiểm thử tổng hợp](../implementation/TEST-EXECUTION-REPORT.md).
+
 ## Mục tiêu và phạm vi
 
 Healthcare Portal là sản phẩm web cuối kỳ môn Quản lý dự án với Agile/Scrum. Nhóm bắt đầu từ tài liệu tìm hiểu, tập trung lịch hẹn rồi xây hành trình bốn vai trò. [PRD](../product-requirements/PRD.md) và [Business Rules](../product-requirements/BUSINESS-RULES.md) là nguồn phạm vi.

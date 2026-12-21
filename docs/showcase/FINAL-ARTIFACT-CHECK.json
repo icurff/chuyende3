@@ -18,7 +18,7 @@
   "pdfVietnameseTitles": "16/16 extracted by PDF.js",
   "nativeTableSlide": 13,
   "skillRecordTestsPassed": 9,
-  "pythonTestsPassed": 39,
+  "pythonTestsPassed": 44,
   "removedObsoleteKitDirectories": 4,
   "skillEvidenceBreakdown": {
     "reportedInArtifacts": 5,
@@ -28,5 +28,8 @@
   },
   "visualInspection": "Saved PPTX renders inspected; changed AI skill and outputs pages reviewed; PDF text verified independently; native PowerPoint execution not tested",
   "pptxSha256": "2820053650b2334b42fc5b707c839290682305db54b05697784df2b7a0273e88",
-  "applicationTestRun": false
+  "applicationTestRun": false,
+  "sdlcInventoryTestsPassed": 5,
+  "sdlcArtifactsPresent": 36,
+  "sdlcLocalLinksChecked": 1014
 }

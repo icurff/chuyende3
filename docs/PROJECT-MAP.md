@@ -1,5 +1,7 @@
 # Bản đồ Healthcare Portal
 
+[Nộp cuối kỳ / mục lục cho giảng viên](SUBMISSION-INDEX.md) · [Kiểm kê SDLC](course/SDLC-AUDIT.md).
+
 [Tất cả tài liệu](README.md) · [Lộ trình học phần](PROJECT-ROADMAP.md) · [Vị trí file đã chuyển](FILE-LOCATIONS.md).
 
 | Cần làm | Đường dẫn |
@@ -19,7 +21,7 @@
 - supabase: migrations, seed và hướng dẫn backend.
 - docs: hồ sơ học phần theo giai đoạn; mỗi khu vực có README.
 - tools: công cụ dựng/kiểm tra tài liệu và cấu hình GitHub Project.
-- .agents/skills: Skills Kit của nhóm.
+- .agents/skills: skill nguồn đã cài; danh sách có bằng chứng áp dụng nằm trong docs/ai-skills.
 - local-only: công cụ cục bộ, QA, log và checkout review; được Git ignore.
 - .stitch: trạng thái công cụ Stitch, giữ đúng nơi công cụ sử dụng.
 

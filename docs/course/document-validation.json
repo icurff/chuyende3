@@ -1,5 +1,7 @@
 {
   "kind": "document-artifact-validation",
+  "sdlcNonemptyArtifacts": 36,
+  "sdlcLocalLinksChecked": 1014,
   "notApplicationTestRun": true,
   "syllabusRows": 36,
   "acceptanceCriteria": 84,
@@ -9,6 +11,6 @@
   "skillFiles": 7,
   "slides": 16,
   "pdfPages": 16,
-  "checkedTextFiles": 143,
+  "checkedTextFiles": 147,
   "errors": []
 }

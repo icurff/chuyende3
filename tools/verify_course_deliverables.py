@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import unquote
 from research_records import validate_records
 from skill_records import validate_skill_records
+from audit_sdlc_repository import inspect_repository
 
 ROOT = Path(__file__).resolve().parents[1]
 def csv_rows(path):
@@ -165,7 +166,10 @@ def check():
                 expect((path.parent / unquote(target)).exists(),
                        "Broken relative link: " + relative + " -> " + target)
         checked.append(relative)
-    result = {"kind": "document-artifact-validation", "notApplicationTestRun": True,
+    sdlc = inspect_repository(ROOT)
+    errors.extend(sdlc["errors"])
+    result = {"kind": "document-artifact-validation", "sdlcNonemptyArtifacts": sdlc["nonemptyArtifacts"],
+              "sdlcLocalLinksChecked": sdlc["localLinksChecked"], "notApplicationTestRun": True,
               "syllabusRows": len(syllabus), "acceptanceCriteria": len(ac), "uatScenarios": len(scenarios),
               "skills": len(applied_skills), "skillRegistryEntries": len(manifest), "skillFiles": len(skill_paths), "slides": len(slides), "pdfPages": 16,
               "checkedTextFiles": len(checked), "errors": errors}
