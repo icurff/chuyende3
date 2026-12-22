@@ -47,4 +47,4 @@ Mỗi mục có nguồn, file skill hoặc nhà cung cấp nền tảng, đầu 
 
 Cài/chạy theo [apps/web/README.md](../../apps/web/README.md), dùng .env.example và cấu hình Supabase của nhóm. Không đưa khóa riêng vào bài nộp. Migration cần người có quyền áp dụng đúng môi trường. Demo theo [kịch bản](DEMO-SCRIPT.md).
 
-[Retrospective](TEAM-RETROSPECTIVE.md) tổng kết từ artifact. Bản nén bàn giao dùng mã nền main và các tài liệu cập nhật, kèm danh mục file/SHA-256. Các thay đổi thử nghiệm local ngoài phạm vi được giữ riêng.
+[Retrospective](TEAM-RETROSPECTIVE.md) tổng kết từ artifact. Bản nén bàn giao dùng mã nền main và các tài liệu cập nhật, kèm danh mục file/SHA-256.

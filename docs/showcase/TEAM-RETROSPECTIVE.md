@@ -161,10 +161,10 @@ Repository cho thấy nhóm dùng issue/backlog, phân công, PR, review, CI và
 
 Chưa có đủ biên bản để kết luận nhóm đã thực hiện đầy đủ Planning, Daily, Review, Retrospective hoặc đã thống nhất PO/SM, Sprint Goal/capacity ở từng giai đoạn. Không suy các hoạt động đó từ ngày merge hoặc gán Sprint cho commit đã có. Đây là hạn chế đánh giá quy trình, không phải kết luận mọi hoạt động nhóm đều không diễn ra.
 
-## 10. Kết luận và phần cần nhóm xác nhận
+## 10. Kết luận
 
 Dự án đã đi từ ý tưởng và prototype tới web tích hợp, nhiều vòng sửa và kho artifact có thể truy vết. Các bài học cụ thể nhất là giữ bất biến chung, tích hợp cấu hình không mất kiểm thử, quản lý dữ liệu QA theo vòng đời và kiểm lại diễn giải do AI hỗ trợ.
 
 Bản retrospective hiện hoàn chỉnh ở mức phân tích hồ sơ: có sự việc, nguồn, hệ quả, bài học và hành động đề xuất. Để dùng như kết quả một phiên retrospective của nhóm, vẫn cần bổ sung nguồn ý kiến thành viên, xác nhận điều nhóm chọn giữ/đổi và người tự nhận action. Các thông tin đó chưa được tạo thay trong báo cáo này.
 
-[Member Contributions](MEMBER-CONTRIBUTIONS.csv), [Contribution Confirmation](CONTRIBUTION-CONFIRMATION.md) và [Meeting Log](../agile/MEETING-LOG.csv) là nơi ghi xác nhận khi có nguồn thật.
+[Member Contributions](MEMBER-CONTRIBUTIONS.csv) và [Meeting Log](../agile/MEETING-LOG.csv) lưu trạng thái nguồn.

@@ -31,7 +31,7 @@
   "applicationTestRun": false,
   "sdlcInventoryTestsPassed": 5,
   "sdlcArtifactsPresent": 36,
-  "sdlcLocalLinksChecked": 1131,
+  "sdlcLocalLinksChecked": 1124,
   "sdlcNonemptyArtifacts": 36,
   "nativeTableEditRoundtrip": "PASS on disposable copy; shipped original unchanged",
   "sourceBaseline": "dd892c7d4d6cd82deaa7b67456c8fc526a208d7b",

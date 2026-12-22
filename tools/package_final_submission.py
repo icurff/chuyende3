@@ -8,18 +8,17 @@ import hashlib
 import io
 import json
 import subprocess
+import re
+import posixpath
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OVERLAYS = [
-    "docs/showcase/SUBMISSION-READINESS.md",
     "docs/showcase/MEMBER-CONTRIBUTIONS.csv",
-    "docs/showcase/REHEARSAL-PREP.md",
     "docs/README.md",
     "docs/agile/README.md",
     "docs/course/README.md",
     "docs/course/CURRENT-STATE.md",
-    "docs/course/OPEN-ACTIONS.md",
     "docs/course/SYLLABUS-CHECKLIST.csv",
     "docs/course/SYLLABUS-CHECKLIST.md",
     "docs/release/RELEASE-NOTES.md",
@@ -66,7 +65,8 @@ OVERLAYS = [
     "docs/implementation/PRODUCT-GALLERY.md",
     "docs/product-requirements/README.md",
     "tools/audit_sdlc_repository.py",
-    "tools/test_sdlc_inventory.py"
+    "tools/test_sdlc_inventory.py",
+    "docs/archive/README.md"
 ]
 EXCLUDED_FILES = [
     ".agents/skills/healthcare-po-discovery/SKILL.md",
@@ -77,8 +77,14 @@ EXCLUDED_FILES = [
     "docs/ai-skills/examples/ba-date-and-booking-review.md",
     "docs/ai-skills/examples/dev-handoff-plan.md",
     "docs/ai-skills/examples/qa-release-assessment.md",
-    "docs/ai-skills/examples/ba-w05-w16-w18-2026-12-18.md"
+    "docs/ai-skills/examples/ba-w05-w16-w18-2026-12-18.md",
+    "docs/showcase/SUBMISSION-READINESS.md",
+    "docs/course/OPEN-ACTIONS.md",
+    "docs/showcase/REHEARSAL-PREP.md",
+    "docs/showcase/CONTRIBUTION-CONFIRMATION.md",
+    "docs/agile/OWNER-NEXT-INPUTS.md"
 ]
+
 def main():
     snapshot = json.loads((ROOT / "docs/showcase/PROJECT-FINAL-SNAPSHOT.json").read_text(encoding="utf-8"))
     sha = snapshot["mainSha"]
@@ -108,14 +114,31 @@ def main():
             payload[prefix + "repository/" + item.filename] = z.read(item)
     for name in OVERLAYS:
         payload[prefix + "repository/" + name] = (ROOT / name).read_bytes()
+    # Preserve citations to working records without bundling internal coordination pages.
+    for name, data in list(payload.items()):
+        if not name.endswith(".md"):
+            continue
+        relative = name.removeprefix(prefix + "repository/")
+        def source_link(match):
+            target = match.group(2)
+            if target.startswith(("http:", "https:", "#")):
+                return match.group(0)
+            path, separator, fragment = target.partition("#")
+            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(relative), path))
+            if resolved in EXCLUDED_FILES:
+                url = "https://github.com/icurff/chuyende3/blob/main/" + resolved
+                return match.group(1) + url + (separator + fragment if separator else "") + match.group(3)
+            return match.group(0)
+        text = re.sub(r"(\[[^\]\n]*\]\()([^)\n]+)(\))", source_link, data.decode("utf-8"))
+        payload[name] = text.encode("utf-8")
     for name in ["Healthcare-Portal-Final.pptx", "Healthcare-Portal-Final.pdf"]:
         payload[prefix + name] = (ROOT / "docs/showcase" / name).read_bytes()
-    readme = '# Healthcare Portal — Bộ nộp cuối kỳ\n\nMở [PowerPoint](Healthcare-Portal-Final.pptx) để trình bày hoặc dùng [PDF](Healthcare-Portal-Final.pdf).\n\n[Mục lục sáu đầu ra](repository/docs/showcase/FINAL-SUBMISSION.md) là trang bắt đầu đọc hồ sơ.\n\n| Đầu ra | Nơi xem |\n|---|---|\n| Final Working Product | [Hướng dẫn chạy](repository/apps/web/README.md), [web](https://chuyende3.vercel.app) |\n| Complete SDLC Artifact Repository | [Mục lục](repository/docs/README.md), [36 đầu ra](repository/docs/course/SYLLABUS-CHECKLIST.md) |\n| AI Skills Kit | [Skill nguồn và minh chứng](repository/docs/ai-skills/README.md) |\n| Product Value Assessment | [Đánh giá giá trị](repository/docs/showcase/PRODUCT-VALUE-ASSESSMENT.md) |\n| Final Presentation | PPTX/PDF ở thư mục này, [lời dẫn](repository/docs/showcase/FINAL-PRESENTATION.md) |\n| Team Retrospective | [Tổng kết từ hồ sơ](repository/docs/showcase/TEAM-RETROSPECTIVE.md) |\n\n[Báo cáo tổng kết](repository/docs/showcase/FINAL-REPORT.md), [kịch bản demo](repository/docs/showcase/DEMO-SCRIPT.md).\n\nMã nguồn nằm trong repository, tự cấu hình Supabase theo .env.example. Gói không chứa .git, node_modules hoặc .env.local. Mã nền main: ' + sha + '\n\nBản nộp có tài liệu cập nhật và mã nền main, giữ riêng thử nghiệm local chưa commit. Trạng thái Project Done theo phạm vi người phụ trách đóng. UAT, chữ ký và ý kiến thành viên giữ đúng nguồn. Đợt hồ sơ không chạy test app mới.\n'
+    readme = '# Healthcare Portal — Bộ nộp cuối kỳ\n\nMở [PowerPoint](Healthcare-Portal-Final.pptx) để trình bày hoặc dùng [PDF](Healthcare-Portal-Final.pdf).\n\n[Mục lục sáu đầu ra](repository/docs/showcase/FINAL-SUBMISSION.md) là trang bắt đầu đọc hồ sơ.\n\n| Đầu ra | Nơi xem |\n|---|---|\n| Final Working Product | [Hướng dẫn chạy](repository/apps/web/README.md), [web](https://chuyende3.vercel.app) |\n| Complete SDLC Artifact Repository | [Mục lục](repository/docs/README.md), [36 đầu ra](repository/docs/course/SYLLABUS-CHECKLIST.md) |\n| AI Skills Kit | [Skill nguồn và minh chứng](repository/docs/ai-skills/README.md) |\n| Product Value Assessment | [Đánh giá giá trị](repository/docs/showcase/PRODUCT-VALUE-ASSESSMENT.md) |\n| Final Presentation | PPTX/PDF ở thư mục này, [lời dẫn](repository/docs/showcase/FINAL-PRESENTATION.md) |\n| Team Retrospective | [Tổng kết từ hồ sơ](repository/docs/showcase/TEAM-RETROSPECTIVE.md) |\n\n[Báo cáo tổng kết](repository/docs/showcase/FINAL-REPORT.md), [kịch bản demo](repository/docs/showcase/DEMO-SCRIPT.md).\n\nMã nguồn nằm trong repository, tự cấu hình Supabase theo .env.example. Gói không chứa .git, node_modules hoặc .env.local. Mã nền main: ' + sha + '\n\nBản nộp gồm mã nguồn và hồ sơ sáu đầu ra. Tài liệu điều phối lưu trong repository; kết quả và giới hạn kiểm chứng theo các nguồn được dẫn.\n'
     payload[prefix + "START-HERE.md"] = readme.encode("utf-8")
     metadata = {
         "baseMainSha": sha,
         "documentationOverlays": OVERLAYS,
-        "removedObsoleteFiles": EXCLUDED_FILES,
+        "excludedFromSubmission": EXCLUDED_FILES,
         "projectSnapshot": "repository/docs/showcase/PROJECT-FINAL-SNAPSHOT.json",
         "notNewApplicationTestRun": True,
         "uncommittedApplicationExperimentsIncluded": False,

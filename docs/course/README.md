@@ -10,9 +10,8 @@
 | Kết quả kiểm kỹ thuật | [Báo cáo tổng hợp](../implementation/TEST-EXECUTION-REPORT.md) |
 | Skill nguồn và bằng chứng | [AI Skills Kit](../ai-skills/README.md) |
 | Sáu đầu ra cuối kỳ và slide | [Bộ bàn giao](../showcase/FINAL-SUBMISSION.md) |
-| Phần cần hoạt động/xác nhận thật | [Sổ UAT](../uat/UAT-RESULTS.md), [AC](../product-requirements/AC-SIGNOFF.csv), [hành động nguồn](OPEN-ACTIONS.md) |
+| Phần cần hoạt động/xác nhận thật | [Sổ UAT](../uat/UAT-RESULTS.md), [AC](../product-requirements/AC-SIGNOFF.csv) |
 
-[Checklist trước khi nộp](../showcase/SUBMISSION-READINESS.md) ghi những bước nhóm có thể thực hiện ngay và đầu ra cần thu.
 
 ## Cách đọc bộ hồ sơ
 
