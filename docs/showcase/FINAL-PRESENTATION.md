@@ -1,6 +1,6 @@
 # Lời trình bày cuối kỳ
 
-Bản 16 slide thiết kế lại. Phần AI Skills Kit dùng danh sách có dấu vết, nguồn và output; không dùng bốn kit tự soạn.
+Bản 16 slide. Hai phần giá trị và retrospective dẫn tới các tình huống và action trong báo cáo chi tiết.
 
 ## 1. Healthcare Portal
 
@@ -74,11 +74,11 @@ Mở URL đã chọn. Chỉ dùng dữ liệu QA và tài khoản thử được
 
 Nguồn: docs/showcase/DEMO-SCRIPT.md, docs/release/USER-GUIDE.md, docs/release/DEPLOYMENT-REGISTER.md, docs/implementation/evidence/2026-12-04/proposal-desktop.png
 
-## 13. Đánh giá giá trị có căn cứ
+## 13. Giá trị đã xây và phần cần đo
 
-Đây là đánh giá định tính từ artifact. Chưa có phỏng vấn/UAT thật hoặc baseline trước/sau nên chưa báo giảm chờ, doanh thu hay hài lòng. Mở bảng đánh giá có nguồn cho từng goal. Hoàn thành báo cáo đánh giá không yêu cầu tạo số liệu giả.
+Báo cáo giá trị phân tích ba trường hợp. PV-01 là đề nghị/phản hồi/chốt và cạnh tranh slot trong hosted QA. PV-02 là giữ ID hồ sơ, chặn tham chiếu sai. PV-03 là check-in/record/tệp private theo quyền, phân biệt mở tệp lỗi với không có tệp. Đây là khả năng kỹ thuật có nguồn, chưa phải kết quả giảm chờ hoặc hài lòng. Khuyến nghị giữ hạt nhân lịch–danh tính–quyền và kiểm chứng tác vụ trước mở rộng; khuyến nghị chưa là quyết định nhóm đã biểu quyết.
 
-Nguồn: docs/showcase/PRODUCT-VALUE-ASSESSMENT.md, docs/showcase/OUTCOME-EVIDENCE-SHEET.md
+Nguồn: docs/showcase/PRODUCT-VALUE-ASSESSMENT.md, docs/showcase/OUTCOME-EVIDENCE-SHEET.md, docs/implementation/evidence/selected-release-qa/README.md, docs/implementation/reviews/INTEGRATION-PR49-59.md
 
 ## 14. Bàn giao sản phẩm và mã nguồn
 
@@ -92,8 +92,8 @@ Mở FINAL-SUBMISSION.md để dẫn tới đủ 6 đầu ra. Ma trận 36 mục
 
 Nguồn: docs/showcase/FINAL-SUBMISSION.md, docs/course/SYLLABUS-CHECKLIST.md, docs/showcase/TEAM-RETROSPECTIVE.md
 
-## 16. Bài học sau dự án
+## 16. Bài học và hành động cải tiến
 
-Tổng kết từ lịch sử dự án: giữ contract FE/BE rõ, dùng test hồi quy và review output AI. Cải tiến đề xuất là tiếp cận người dùng sớm và cập nhật tài liệu cùng mã. Đây là phân tích artifact, chưa thay biên bản retrospective nhóm. Mời giảng viên đặt câu hỏi và mở nguồn khi cần.
+Retrospective là phân tích từ repository, chưa thay biên bản họp nhóm. Các sự việc gồm xung đột package/Playwright, trace ENOENT khi suite dùng chung output, lỗi danh tính/tệp, cleanup medicine còn dose và việc diễn giải sai Skills Kit. Từ đó có RT-A01..06: review contract FE/BE, giữ scripts/suites, thu evidence người dùng, kiểm bản bàn giao, review lượt dùng skill và xác nhận đóng góp. Vai trò và mốc là đề xuất, chưa tự gán người nhận hoặc lịch cam kết. Không nhận ý kiến phân tích của agent là cảm nhận chung của chín thành viên.
 
-Nguồn: docs/showcase/TEAM-RETROSPECTIVE.md, docs/showcase/FINAL-REPORT.md
+Nguồn: docs/showcase/TEAM-RETROSPECTIVE.md, docs/implementation/reviews/INTEGRATION-PR49-59.md, docs/implementation/reviews/PATIENT-DRAFT-INTEGRATION.md, docs/implementation/evidence/selected-release-qa/README.md, docs/ai-skills/README.md

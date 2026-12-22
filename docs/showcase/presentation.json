@@ -317,27 +317,29 @@
       "layout": "demo"
     },
     {
-      "title": "Đánh giá giá trị có căn cứ",
+      "title": "Giá trị đã xây và phần cần đo",
       "subtitle": "GIÁ TRỊ DỰ KIẾN VÀ BẰNG CHỨNG",
       "points": [
         [
-          "Giá trị cho người bệnh",
-          "Trạng thái lịch rõ hơn, hồ sơ gắn đúng người và tài liệu theo quyền."
+          "PV-01 / lịch hẹn",
+          "Có trạng thái và kiểm tranh chấp slot; chưa đo mức hiểu của người dùng."
         ],
         [
-          "Giá trị cho cơ sở",
-          "Liên kết đặt lịch với tiếp đón và phiếu khám, kiểm soát cập nhật."
+          "PV-02, PV-03 / hồ sơ",
+          "Có guard danh tính, bàn giao và quyền tệp theo ca; chưa đo công sức tại cơ sở."
         ],
         [
-          "Kết luận đánh giá",
-          "Đã có sản phẩm và bằng chứng kỹ thuật, hiệu quả sử dụng cần đo tiếp."
+          "Đề xuất",
+          "Giữ hạt nhân, kiểm chứng trước khi mở rộng tích hợp."
         ]
       ],
       "aside": "BG-01 đến BG-04\nLịch rõ ràng\nBàn giao công việc\nHồ sơ đúng người\nTin cậy kỹ thuật",
-      "notes": "Đây là đánh giá định tính từ artifact. Chưa có phỏng vấn/UAT thật hoặc baseline trước/sau nên chưa báo giảm chờ, doanh thu hay hài lòng. Mở bảng đánh giá có nguồn cho từng goal. Hoàn thành báo cáo đánh giá không yêu cầu tạo số liệu giả.",
+      "notes": "Báo cáo giá trị phân tích ba trường hợp. PV-01 là đề nghị/phản hồi/chốt và cạnh tranh slot trong hosted QA. PV-02 là giữ ID hồ sơ, chặn tham chiếu sai. PV-03 là check-in/record/tệp private theo quyền, phân biệt mở tệp lỗi với không có tệp. Đây là khả năng kỹ thuật có nguồn, chưa phải kết quả giảm chờ hoặc hài lòng. Khuyến nghị giữ hạt nhân lịch–danh tính–quyền và kiểm chứng tác vụ trước mở rộng; khuyến nghị chưa là quyết định nhóm đã biểu quyết.",
       "sources": [
         "docs/showcase/PRODUCT-VALUE-ASSESSMENT.md",
-        "docs/showcase/OUTCOME-EVIDENCE-SHEET.md"
+        "docs/showcase/OUTCOME-EVIDENCE-SHEET.md",
+        "docs/implementation/evidence/selected-release-qa/README.md",
+        "docs/implementation/reviews/INTEGRATION-PR49-59.md"
       ],
       "layout": "assessment"
     },
@@ -395,27 +397,30 @@
       "layout": "outputs"
     },
     {
-      "title": "Bài học sau dự án",
+      "title": "Bài học và hành động cải tiến",
       "subtitle": "TỔNG KẾT",
       "points": [
         [
-          "Bài học kỹ thuật",
-          "Giữ contract FE/BE rõ, kiểm quyền tại server và test trước khi merge."
+          "Tích hợp",
+          "Giữ contract và suite khi giải quyết xung đột; tách outputDir sau trace ENOENT."
         ],
         [
-          "Bài học phối hợp",
-          "Gắn đầu ra với issue, giữ nguồn đóng góp và review phần AI hỗ trợ."
+          "Dùng AI",
+          "Review ý nghĩa đầu ra; thay kit tự soạn bằng skill có nguồn và minh chứng."
         ],
         [
-          "Hướng phát triển",
-          "Đo nhu cầu và hiệu quả với người dùng, ưu tiên thay đổi theo phản hồi."
+          "Đề xuất tiếp",
+          "RT-A01..06 có vai trò/mốc tương đối/tiêu chí kiểm lại, chưa có người tự nhận."
         ]
       ],
       "aside": "Kết quả học phần\nCó sản phẩm web\nCó bộ hồ sơ SDLC\nCó quy trình dùng AI\nCó bài học cải tiến",
-      "notes": "Tổng kết từ lịch sử dự án: giữ contract FE/BE rõ, dùng test hồi quy và review output AI. Cải tiến đề xuất là tiếp cận người dùng sớm và cập nhật tài liệu cùng mã. Đây là phân tích artifact, chưa thay biên bản retrospective nhóm. Mời giảng viên đặt câu hỏi và mở nguồn khi cần.",
+      "notes": "Retrospective là phân tích từ repository, chưa thay biên bản họp nhóm. Các sự việc gồm xung đột package/Playwright, trace ENOENT khi suite dùng chung output, lỗi danh tính/tệp, cleanup medicine còn dose và việc diễn giải sai Skills Kit. Từ đó có RT-A01..06: review contract FE/BE, giữ scripts/suites, thu evidence người dùng, kiểm bản bàn giao, review lượt dùng skill và xác nhận đóng góp. Vai trò và mốc là đề xuất, chưa tự gán người nhận hoặc lịch cam kết. Không nhận ý kiến phân tích của agent là cảm nhận chung của chín thành viên.",
       "sources": [
         "docs/showcase/TEAM-RETROSPECTIVE.md",
-        "docs/showcase/FINAL-REPORT.md"
+        "docs/implementation/reviews/INTEGRATION-PR49-59.md",
+        "docs/implementation/reviews/PATIENT-DRAFT-INTEGRATION.md",
+        "docs/implementation/evidence/selected-release-qa/README.md",
+        "docs/ai-skills/README.md"
       ],
       "layout": "closing"
     }

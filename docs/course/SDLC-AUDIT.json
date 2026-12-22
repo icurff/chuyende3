@@ -1,12 +1,12 @@
 {
   "kind": "sdlc-artifact-inventory",
-  "checkedAt": "2026-12-21T14:18:25.497465+00:00",
+  "checkedAt": "2026-12-22T07:33:22.456303+00:00",
   "notApplicationTestRun": true,
   "scope": "Artifact presence, local Markdown file paths, source-register counts; not anchors, external URLs or live backend",
   "deliverables": 36,
   "nonemptyArtifacts": 36,
   "markdownDocuments": 156,
-  "localLinksChecked": 1014,
+  "localLinksChecked": 1058,
   "registers": {
     "research": {
       "path": "docs/research-discovery/validation/2026-12-02/evidence-register.csv",
@@ -327,7 +327,7 @@
       "artifact": "docs/SUBMISSION-INDEX.md",
       "status_and_remaining": "Có mục lục dành cho giảng viên và kiểm kê đủ 36 đường dẫn; hoạt động thật giữ theo sổ",
       "file_exists": true,
-      "bytes": 5188
+      "bytes": 5261
     },
     {
       "id": "W6-03",
@@ -345,7 +345,7 @@
       "artifact": "docs/showcase/PRODUCT-VALUE-ASSESSMENT.md",
       "status_and_remaining": "Đánh giá định tính có nguồn; outcome người dùng chưa đo",
       "file_exists": true,
-      "bytes": 4053
+      "bytes": 17021
     },
     {
       "id": "W6-05",
@@ -354,7 +354,7 @@
       "artifact": "docs/showcase/README.md",
       "status_and_remaining": "16 slide PPTX/PDF và lời dẫn khớp snapshot 71/71 Done",
       "file_exists": true,
-      "bytes": 1265
+      "bytes": 1307
     },
     {
       "id": "W6-06",
@@ -363,7 +363,7 @@
       "artifact": "docs/showcase/TEAM-RETROSPECTIVE.md",
       "status_and_remaining": "Tổng kết phân tích repository và cải tiến; chưa có phiên họp nhóm",
       "file_exists": true,
-      "bytes": 3931
+      "bytes": 20178
     }
   ],
   "errors": []

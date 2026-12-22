@@ -9,7 +9,7 @@
   "skillFiles": 7,
   "slides": 16,
   "pdfPages": 16,
-  "checkedTextFiles": 143,
+  "checkedTextFiles": 147,
   "errors": [],
   "pptxContentAndNotes": "16/16 titles and source notes match; obsolete kits absent",
   "pptxStructuralValidation": "pass",
@@ -26,10 +26,12 @@
     "reviewOnly": 1,
     "requestedUnconfirmed": 1
   },
-  "visualInspection": "Saved PPTX renders inspected; changed AI skill and outputs pages reviewed; PDF text verified independently; native PowerPoint execution not tested",
-  "pptxSha256": "2820053650b2334b42fc5b707c839290682305db54b05697784df2b7a0273e88",
+  "visualInspection": "Saved PPTX slides 13 and 16 visually inspected after content update; PDF has 16 readable Vietnamese titles; native PowerPoint execution not tested",
+  "pptxSha256": "f58b2999195580f959d580fc0c7bbe585421278b93a39a18599e18771c28ee17",
   "applicationTestRun": false,
   "sdlcInventoryTestsPassed": 5,
   "sdlcArtifactsPresent": 36,
-  "sdlcLocalLinksChecked": 1014
+  "sdlcLocalLinksChecked": 1058,
+  "sdlcNonemptyArtifacts": 36,
+  "nativeTableEditRoundtrip": "PASS on disposable copy; shipped original unchanged"
 }

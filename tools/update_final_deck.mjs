@@ -75,10 +75,10 @@ const subtitles=[
  'Số liệu giữ theo đúng phiên và môi trường nguồn',
  'Một ví dụ thay đổi có kiểm thử hồi quy',
  'Theo kịch bản QA, giữ đúng quy tắc lịch và quyền',
- 'Phân biệt khả năng đã xây và hiệu quả sử dụng',
+ 'Ba trường hợp cụ thể và kết luận theo bằng chứng',
  'Mã nguồn, môi trường và hướng dẫn cho nhóm',
  'Đường dẫn tập trung trong FINAL-SUBMISSION.md',
- 'Từ lịch sử dự án tới cách làm tốt hơn'
+ 'Rút từ artifact và lịch sử PR, action còn là đề xuất'
 ];
 const visible=[];
 for(let i=0;i<16;i++){
@@ -232,10 +232,10 @@ for(let i=0;i<16;i++){
   }else if(kind==='assessment'){
    const values=[
     ['Mục tiêu','Khả năng đã xây','Kết luận'],
-    ['Lịch rõ ràng','Trạng thái và phản hồi lịch','Cần đo mức hiểu'],
-    ['Bàn giao','Liên kết lịch, lượt khám, kết quả','Cần quan sát cơ sở'],
-    ['Đúng hồ sơ','ID và quyền đọc tài liệu','Có kiểm kỹ thuật'],
-    ['Tin cậy','RPC, RLS, revision, idempotency','Theo ca đã chạy']
+    ['Lịch rõ ràng','Đề nghị, đồng ý, xác nhận','PV-01 / cần đo hiểu'],
+    ['Bàn giao','Queue, record và tệp theo quyền','PV-03 / cần quan sát'],
+    ['Đúng hồ sơ','ID, guard và xử lý mở tệp lỗi','PV-02 / cần thử tác vụ'],
+    ['Tin cậy','RPC, RLS, revision, idempotency','Theo ca có nguồn']
    ];
    const table=slide.tables.add({rows:5,columns:3,left:64,top:222,width:1152,height:352,columnWidths:[250,535,367],values});
    table.borders.assign({style:'solid',fill:C.line,width:0.75});
@@ -243,7 +243,7 @@ for(let i=0;i<16;i++){
     const c=table.getCell(y,x);c.fill=y===0?C.ink:(y%2?C.white:C.soft);
     c.text.style={typeface:F,fontSize:'17pt',color:y===0?C.white:C.ink,bold:y===0,insets:16,verticalAlignment:'middle'};
    }
-   txt(slide,'Chưa có phép đo hiệu quả vận hành với người dùng thật',64,604,1152,35,17,C.muted);
+   txt(slide,'Đề xuất: giữ hạt nhân, kiểm chứng trước khi mở rộng',64,604,1152,35,17,C.muted);
   }else if(kind==='handover'){
    txt(slide,'React +\nSupabase',64,230,455,150,43,C.teal,true,'Key message');
    txt(slide,'Mã nguồn và 9 migration\nHướng dẫn theo bốn vai trò\nBộ kiểm thử và hồ sơ release',64,432,440,141,20,C.ink);
@@ -261,12 +261,18 @@ for(let i=0;i<16;i++){
     if(row<2)rule(slide,x+85,y+106,455);
    });
   }else if(kind==='closing'){
-   txt(slide,'Giữ quy tắc rõ.\nKiểm cả FE và BE.',64,237,730,166,40,C.white,true,'Key message');
-   txt(slide,'Review output AI bằng nguồn\nvà ca kiểm có thể giải thích.',64,466,680,95,24,C.dim);
-   txt(slide,'Vòng tiếp theo',856,244,360,50,23,C.mint,true,'Panel heading 1');
-   txt(slide,'Tiếp cận người dùng sớm',856,320,360,70,20,C.white);
-   txt(slide,'Đồng bộ tài liệu cùng mã',856,426,360,70,20,C.white);
-   txt(slide,'Truy nguồn đóng góp',856,532,360,70,20,C.white);
+   txt(slide,'Tích hợp không mất regression',64,232,700,50,23,C.mint,true,'Panel heading 1');
+   txt(slide,'Đã gặp xung đột cấu hình và trace ENOENT.\nGiữ suite, tách outputDir và kiểm lại.',64,302,700,100,20,C.white);
+   txt(slide,'AI cần đúng yêu cầu và nguồn',64,440,700,50,23,C.mint,true,'Panel heading 2');
+   txt(slide,'Đã thay kit tự soạn bằng skill có minh chứng.\nReview cả nội dung và cách bàn giao.',64,510,700,90,20,C.white);
+   txt(slide,'Cải tiến đề xuất',850,232,366,50,23,C.mint,true,'Panel heading 3');
+   txt(slide,'P0 / Contract trước PR',850,310,366,45,20,C.white,true);
+   txt(slide,'Nêu tác động UI/RPC/RLS.',850,358,366,50,17,C.dim);
+   txt(slide,'P0 / Evidence người dùng',850,433,366,45,20,C.white,true);
+   txt(slide,'Ghi tình huống và phản chứng.',850,481,366,55,17,C.dim);
+   txt(slide,'P1 / Docs cùng code',850,560,366,45,20,C.white,true);
+   txt(slide,'Kiểm mục lục và bản ZIP.',850,605,366,36,17,C.dim);
+
   }
  }
  slide.speakerNotes.text=makeSpeakerNotesParagraphs({cues:[item.notes],sources:(item.sources??[]).map(s=>s.startsWith('https:')?s:'Repository file: '+s)});
