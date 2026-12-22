@@ -12,6 +12,8 @@
 | Sáu đầu ra cuối kỳ và slide | [Bộ bàn giao](../showcase/FINAL-SUBMISSION.md) |
 | Phần cần hoạt động/xác nhận thật | [Sổ UAT](../uat/UAT-RESULTS.md), [AC](../product-requirements/AC-SIGNOFF.csv), [hành động nguồn](OPEN-ACTIONS.md) |
 
+[Checklist trước khi nộp](../showcase/SUBMISSION-READINESS.md) ghi những bước nhóm có thể thực hiện ngay và đầu ra cần thu.
+
 ## Cách đọc bộ hồ sơ
 
 Ma trận chỉ nơi lưu và trạng thái từng đầu ra. Kiểm kê xác nhận file không rỗng/liên kết nội bộ, đọc số dòng các sổ gốc; không tạo kết quả nghiên cứu, UAT hoặc chữ ký.

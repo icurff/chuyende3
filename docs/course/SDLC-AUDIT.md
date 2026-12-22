@@ -5,7 +5,7 @@
 ## Kết quả rà hồ sơ
 
 - 36/36 mục có file không rỗng.
-- Đã kiểm 156 file Markdown và 1058 đường dẫn nội bộ.
+- Đã kiểm 157 file Markdown và 1131 đường dẫn nội bộ.
 - Số lỗi file/liên kết: 0.
 - Đây là kiểm tổ chức artifact, không phải chạy lại app hoặc nghiệm thu người dùng.
 
@@ -48,7 +48,7 @@
 | W3-02 | Repository and project structure | [Mở](../../docs/PROJECT-MAP.md) | Có | Có repository/bản đồ; phân biệt nhánh/main |
 | W3-03 | Database and API foundation | [Mở](../../docs/implementation/SUPABASE-CONTRACT.md) | Có | Có 9 migration và contract; local/hosted theo từng nguồn |
 | W3-04 | Initial working application | [Mở](../../docs/implementation/PRODUCT-GALLERY.md) | Có | Có app/report; không mặc định production |
-| W3-05 | Pull Requests and code review records | [Mở](../../docs/implementation/reviews/README.md) | Có | Có review kỹ thuật và lịch sử PR; tài liệu mới đang ở PR #73 |
+| W3-05 | Pull Requests and code review records | [Mở](../../docs/implementation/reviews/README.md) | Có | Có review kỹ thuật và lịch sử PR; #73 đã merge |
 | W4-01 | Core MVP features | [Mở](../../docs/product-requirements/AC-SIGNOFF.csv) | Có | Có mã/test và rà 84 AC; sổ ký nghiệm thu giữ theo nguồn |
 | W4-02 | Integrated frontend and backend | [Mở](../../docs/implementation/evidence/selected-release-qa/README.md) | Có | Có hosted QA theo phiên 3773b2e; không tự thay nghiệm thu |
 | W4-03 | Test Cases and Test Data | [Mở](../../docs/product-requirements/TEST-DATA.md) | Có | Có fixture/test cases; dữ liệu QA không là research |

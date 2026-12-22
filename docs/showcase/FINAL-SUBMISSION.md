@@ -21,7 +21,7 @@
 
 ## Phạm vi bản nộp
 
-Mã nền: main fccbf4549cfaddafe669fb12c3687cd62911fb2d. [Snapshot](PROJECT-FINAL-SNAPSHOT.json) ghi 71/71 mục Project Done, 0 PR mở. Done phản ánh quyết định đóng phạm vi của người phụ trách. Hồ sơ giữ nguyên loại bằng chứng và tác giả.
+Mã nền hồ sơ: main dd892c7d4d6cd82deaa7b67456c8fc526a208d7b sau merge PR #73. Bản hồ sơ đồng bộ bổ sung các file tại cùng nhánh đang xem. [Snapshot](PROJECT-FINAL-SNAPSHOT.json) ghi 71/71 mục Project Done, 0 PR mở tại thời điểm kiểm trước PR đồng bộ này. Done phản ánh quyết định đóng phạm vi của người phụ trách. Hồ sơ giữ nguyên loại bằng chứng và tác giả.
 
 Đợt này cập nhật tài liệu/slide, không chạy lại test ứng dụng hoặc thay backend. Báo cáo test giữ SHA/môi trường của từng phiên. Thay đổi thử nghiệm local chưa commit nằm ngoài mã nền của gói nộp.
 
@@ -32,6 +32,10 @@ Mã nền: main fccbf4549cfaddafe669fb12c3687cd62911fb2d. [Snapshot](PROJECT-FIN
 3. Mở một story, test và PR để giải thích quá trình triển khai.
 4. Mở Project, một SKILL.md và ví dụ áp dụng.
 5. Trình bày đánh giá giá trị và retrospective.
+
+## Kiểm tra trước khi nộp
+
+[Checklist bàn giao](SUBMISSION-READINESS.md) ghi thứ tự chốt danh tính, tổng duyệt, xác nhận retrospective và kiểm bộ ZIP. Các hoạt động chưa có bằng chứng giữ riêng với phần hồ sơ đã chuẩn bị.
 
 ## Thông tin cần nhóm cung cấp
 

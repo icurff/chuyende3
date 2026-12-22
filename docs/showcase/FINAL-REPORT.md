@@ -29,7 +29,7 @@ Server kiểm quyền. Hồ sơ liên kết bằng ID. Pending chưa giữ chỗ
 
 ## Tiến độ và chất lượng
 
-[Snapshot](PROJECT-FINAL-SNAPSHOT.json): 71/71 mục Done, 0 PR mở, main fccbf4549cfaddafe669fb12c3687cd62911fb2d. Số mục gồm issue và PR. Done theo quyết định người phụ trách, không xác nhận thay UAT/đóng góp.
+[Snapshot](PROJECT-FINAL-SNAPSHOT.json): 71/71 mục Done, 0 PR mở tại thời điểm kiểm sau merge #73, mã nền main dd892c7d4d6cd82deaa7b67456c8fc526a208d7b. Số mục gồm issue và PR. Done theo quyết định người phụ trách, không xác nhận thay UAT/đóng góp.
 
 [Summary](../implementation/evidence/remaining-ac-accessibility/summary.json) tại 4caa67b ghi 63 unit, 134 SQL/RLS PGlite, 231 E2E fixture đạt. 96 quét axe: 0 vi phạm xác định, 39 lượt cần xem thủ công. Hosted read-only 17 ca thuộc phiên riêng.
 

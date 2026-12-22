@@ -36,7 +36,7 @@
 | W3-02 | Repository and project structure | [Mở](../../docs/PROJECT-MAP.md) | Có repository/bản đồ; phân biệt nhánh/main |
 | W3-03 | Database and API foundation | [Mở](../../docs/implementation/SUPABASE-CONTRACT.md) | Có 9 migration và contract; local/hosted theo từng nguồn |
 | W3-04 | Initial working application | [Mở](../../docs/implementation/PRODUCT-GALLERY.md) | Có app/report; không mặc định production |
-| W3-05 | Pull Requests and code review records | [Mở](../../docs/implementation/reviews/README.md) | Có review kỹ thuật và lịch sử PR; tài liệu mới đang ở PR #73 |
+| W3-05 | Pull Requests and code review records | [Mở](../../docs/implementation/reviews/README.md) | Có review kỹ thuật và lịch sử PR; #73 đã merge, hồ sơ dẫn tới snapshot bàn giao |
 
 ## Tuần 4
 

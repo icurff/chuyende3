@@ -1,7 +1,7 @@
 {
   "title": "Healthcare Portal",
-  "evidenceCommit": "fccbf4549cfaddafe669fb12c3687cd62911fb2d",
-  "evidenceDate": "2026-12-21",
+  "evidenceCommit": "dd892c7d4d6cd82deaa7b67456c8fc526a208d7b",
+  "evidenceDate": "2026-12-22",
   "slides": [
     {
       "title": "Healthcare Portal",
@@ -187,7 +187,7 @@
       "points": [
         [
           "Trạng thái hiện tại",
-          "71/71 mục Done trên GitHub Project, repository không còn PR mở."
+          "71/71 mục Done theo snapshot sau merge PR #73."
         ],
         [
           "Cách phối hợp",
@@ -349,7 +349,7 @@
       "points": [
         [
           "Bản nguồn",
-          "Main fccbf454, PR #71 đã merge, 9 migrations trong repository."
+          "Mã nền dd892c7 sau PR #73, repository có 9 migrations."
         ],
         [
           "Môi trường",
@@ -361,7 +361,7 @@
         ]
       ],
       "aside": "Phạm vi hiện có\nBài cuối kỳ\nWeb với Supabase\nDữ liệu QA\nTài liệu có nguồn",
-      "notes": "SHA main đầy đủ và thời điểm xem GitHub ở PROJECT-FINAL-SNAPSHOT.json. Không suy runtime hiện tại từ SHA main, deployment register lưu runtime của từng phiên. Thanh toán online, AI y tế, push/email nhắc lịch, camera QR và ký số ngoài tích hợp.",
+      "notes": "Mã nền hồ sơ là dd892c7 sau merge PR #73; file đồng bộ được lưu trên cùng nhánh bài nộp. Snapshot ghi thời điểm kiểm, không phải bộ đếm PR realtime. Không suy SHA runtime của URL alias từ main. Deployment register lưu bằng chứng từng phiên. Thanh toán online, AI y tế, push/email nhắc lịch, camera QR và ký số ngoài tích hợp.",
       "sources": [
         "docs/showcase/PROJECT-FINAL-SNAPSHOT.json",
         "docs/release/DEPLOYMENT-REGISTER.md",

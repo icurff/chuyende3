@@ -21,6 +21,8 @@ C:/Users/ACER/.codex/plugins/cache/openai-primary-runtime/presentations/26.1218.
 
 Đầu ra có thể kiểm: [công cụ Artifact Tool](../../tools/update_final_deck.mjs), [PPTX](../showcase/Healthcare-Portal-Final.pptx), [PDF](../showcase/Healthcare-Portal-Final.pdf), [báo cáo kiểm](../showcase/FINAL-ARTIFACT-CHECK.json).
 
+Lượt đồng bộ sau merge #73 tiếp tục dùng Presentations bản runtime 26.1221.11919, tại cùng cây plugin với phiên bản tương ứng. Bản 26.1218.11356 phía trên giữ nguồn của lượt thiết kế trước; không suy đổi phiên bản thành lịch sử đã chạy lại.
+
 Đây là tài nguyên nền tảng trong môi trường của agent, không phải repo công khai của nhóm. Không sao chép/phân phối lại file skill và helper nền tảng khi chưa có quyền phân phối. Mã công cụ trong repo yêu cầu runtime phù hợp để dựng lại.
 
 ## Phân biệt các loại nguồn

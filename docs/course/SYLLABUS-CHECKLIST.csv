@@ -17,7 +17,7 @@ W3-01,3,Development environment,apps/web/README.md,Có hướng dẫn môi trư�
 W3-02,3,Repository and project structure,docs/PROJECT-MAP.md,Có repository/bản đồ; phân biệt nhánh/main
 W3-03,3,Database and API foundation,docs/implementation/SUPABASE-CONTRACT.md,Có 9 migration và contract; local/hosted theo từng nguồn
 W3-04,3,Initial working application,docs/implementation/PRODUCT-GALLERY.md,Có app/report; không mặc định production
-W3-05,3,Pull Requests and code review records,docs/implementation/reviews/README.md,Có review kỹ thuật và lịch sử PR; tài liệu mới đang ở PR #73
+W3-05,3,Pull Requests and code review records,docs/implementation/reviews/README.md,Có review kỹ thuật và lịch sử PR; #73 đã merge, hồ sơ dẫn tới snapshot bàn giao
 W4-01,4,Core MVP features,docs/product-requirements/AC-SIGNOFF.csv,Có mã/test và rà 84 AC; sổ ký nghiệm thu giữ theo nguồn
 W4-02,4,Integrated frontend and backend,docs/implementation/evidence/selected-release-qa/README.md,Có hosted QA theo phiên 3773b2e; không tự thay nghiệm thu
 W4-03,4,Test Cases and Test Data,docs/product-requirements/TEST-DATA.md,Có fixture/test cases; dữ liệu QA không là research
