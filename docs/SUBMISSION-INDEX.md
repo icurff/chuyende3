@@ -38,4 +38,4 @@ Một tuyến truy vết để hỏi nhóm: **US-W05** trong User Stories, quy t
 
 [Kiểm kê](course/SDLC-AUDIT.md) đọc các sổ nguồn để chỉ rõ phần còn thiếu. Nhu cầu/outcome người dùng chưa được xác nhận; UAT, chữ ký AC và xác nhận đóng góp giữ theo nguồn, dù Project đã Done.
 
-[PR #73](https://github.com/icurff/chuyende3/pull/73) đã merge vào main tại dd892c7. [Snapshot bàn giao](showcase/PROJECT-FINAL-SNAPSHOT.json) ghi SHA và trạng thái GitHub tại thời điểm kiểm. Các đường dẫn tương đối mở hồ sơ cùng nhánh; [checklist trước khi nộp](showcase/SUBMISSION-READINESS.md) phân biệt phần đã chuẩn bị với phần cần nhóm xác nhận.
+[PR #73](https://github.com/icurff/chuyende3/pull/73) đã merge vào main tại dd892c7. [Snapshot bàn giao](showcase/PROJECT-FINAL-SNAPSHOT.json) ghi SHA và trạng thái GitHub tại thời điểm kiểm. Các đường dẫn tương đối mở hồ sơ cùng nhánh đang xem.
