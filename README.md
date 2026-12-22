@@ -1,5 +1,7 @@
 # An Tâm Healthcare Portal
 
+**Dành cho giảng viên:** [Mục lục nộp cuối kỳ](docs/SUBMISSION-INDEX.md) · [Kiểm kê 36 đầu ra SDLC](docs/course/SDLC-AUDIT.md) · [Slide PDF](docs/showcase/Healthcare-Portal-Final.pdf).
+
 Project web cho bài cuối kỳ môn **Quản lý dự án với Agile/Scrum**. Frontend React + TypeScript + Vite; backend dùng **Supabase Auth, PostgreSQL/RLS, RPC, Storage và Realtime**.
 
 Sản phẩm web phát triển theo hướng chức năng của [MediCare Plus](https://github.com/nguyenthaison2408/medicare-plus). Nhóm học phần có 9 người; kế hoạch triển khai hiện tại gồm **3 thành viên phát triển + người phụ trách QA/sửa lỗi**.
@@ -10,7 +12,7 @@ Sản phẩm web phát triển theo hướng chức năng của [MediCare Plus](
 
 ## Hồ sơ học phần
 
-[Bộ bàn giao theo 36 đầu ra](docs/course/README.md) · [Skills Kit bốn vai trò](docs/ai-skills/README.md) · [Slide và báo cáo](docs/showcase/README.md) · [Release và hướng dẫn sử dụng](docs/release/README.md).
+[Bộ bàn giao theo 36 đầu ra](docs/course/README.md) · [AI Skills Kit có nguồn và minh chứng](docs/ai-skills/README.md) · [Slide và báo cáo](docs/showcase/README.md) · [Release và hướng dẫn sử dụng](docs/release/README.md).
 
 ## Xem và chạy sản phẩm
 
@@ -86,7 +88,7 @@ docs/
   simulation/                          # Nội dung AI mô phỏng có nhãn
   archive/                             # Tài liệu nguồn
 tools/                                 # Công cụ dựng và kiểm tra hồ sơ
-.agents/skills/                        # Skills Kit của nhóm
+.agents/skills/                        # Skill tham khảo, nguồn và license
 local-only/                            # Tệp cục bộ được Git ignore
 ```
 

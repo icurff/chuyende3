@@ -1,34 +1,177 @@
 [
   {
-    "role": "PO",
-    "name": "healthcare-po-discovery",
-    "path": ".agents/skills/healthcare-po-discovery/SKILL.md",
-    "origin": "Project-specific skill authored with agent assistance; team review pending",
-    "version": "1.0",
-    "validation": "See VALIDATION.md; author self-check, not independent user evaluation"
+    "name": "identify-assumptions-new",
+    "phase": "Discovery",
+    "status": "APPLIED_REPORTED",
+    "verification_basis": "artifact explicitly names skill",
+    "path": ".agents/skills/identify-assumptions-new/SKILL.md",
+    "source_repository": "https://github.com/phuryn/pm-skills",
+    "license": "MIT",
+    "local_sha256": "962b1e0c01e45ceb930e4d806c0ffb05e36cf25dcfef5497e7828d89d6ae474b",
+    "outputs": [
+      "docs/research-discovery/inputs/01-assumptions.md"
+    ],
+    "evidence": [
+      "docs/research-discovery/inputs/01-assumptions.md"
+    ],
+    "claim_scope": "Mục 1 nêu áp dụng skill, đầu ra phân tích tám nhóm rủi ro; chưa là xác thực nhu cầu.",
+    "origin": "upstream",
+    "executor": "agent theo yêu cầu người phụ trách; chưa xác nhận từng thành viên",
+    "skill_name": "identify-assumptions-new",
+    "checksum_normalization": "LF"
   },
   {
-    "role": "BA",
-    "name": "healthcare-ba-requirements",
-    "path": ".agents/skills/healthcare-ba-requirements/SKILL.md",
-    "origin": "Project-specific skill authored with agent assistance; team review pending",
-    "version": "1.0",
-    "validation": "See VALIDATION.md; author self-check, not independent user evaluation"
+    "name": "prioritize-assumptions",
+    "phase": "Discovery",
+    "status": "APPLIED_REPORTED",
+    "verification_basis": "artifact explicitly names skill",
+    "path": ".agents/skills/prioritize-assumptions/SKILL.md",
+    "source_repository": "https://github.com/phuryn/pm-skills",
+    "license": "MIT",
+    "local_sha256": "18160a0138c788790c9dd22995ffdcfac485c1f0599c170d8668678e59766073",
+    "outputs": [
+      "docs/research-discovery/inputs/02-prioritized-assumptions.md"
+    ],
+    "evidence": [
+      "docs/research-discovery/inputs/02-prioritized-assumptions.md"
+    ],
+    "claim_scope": "Mở đầu ghi skill, ma trận Impact x Risk và ưu tiên; chưa là kết quả kiểm chứng.",
+    "origin": "upstream",
+    "executor": "agent theo yêu cầu người phụ trách; chưa xác nhận từng thành viên",
+    "skill_name": "prioritize-assumptions",
+    "checksum_normalization": "LF"
   },
   {
-    "role": "Developer",
-    "name": "healthcare-dev-change",
-    "path": ".agents/skills/healthcare-dev-change/SKILL.md",
-    "origin": "Project-specific skill authored with agent assistance; team review pending",
-    "version": "1.0",
-    "validation": "See VALIDATION.md; author self-check, not independent user evaluation"
+    "name": "interview-script",
+    "phase": "Discovery",
+    "status": "APPLIED_REPORTED",
+    "verification_basis": "artifact explicitly names skill and source",
+    "path": ".agents/skills/interview-script/SKILL.md",
+    "source_repository": "https://github.com/phuryn/pm-skills",
+    "license": "MIT",
+    "local_sha256": "892ca53da9852d4e6516d2305f0c0eb2db370bf39693c6c6797154b44bec9b4c",
+    "outputs": [
+      "docs/research-discovery/inputs/03-interview-guide.md"
+    ],
+    "evidence": [
+      "docs/research-discovery/inputs/03-interview-guide.md"
+    ],
+    "claim_scope": "Mục 1 ghi skill/path/repo và đầu vào. Chỉ chuẩn bị kịch bản, chưa phỏng vấn.",
+    "origin": "upstream",
+    "executor": "agent theo yêu cầu người phụ trách; chưa xác nhận từng thành viên",
+    "skill_name": "interview-script",
+    "checksum_normalization": "LF"
   },
   {
-    "role": "QA",
-    "name": "healthcare-qa-evidence",
-    "path": ".agents/skills/healthcare-qa-evidence/SKILL.md",
-    "origin": "Project-specific skill authored with agent assistance; team review pending",
-    "version": "1.0",
-    "validation": "See VALIDATION.md; author self-check, not independent user evaluation"
+    "name": "generate-design",
+    "phase": "Design",
+    "status": "APPLIED_REPORTED",
+    "verification_basis": "implementation and verification logs explicitly name skill",
+    "path": ".agents/skills/generate-design/SKILL.md",
+    "source_repository": "https://github.com/google-labs-code/stitch-skills",
+    "license": "Apache-2.0",
+    "local_sha256": "d03d2de3a0cefbde2ca7b8cdc2c96e8164a8b9400fe3a9b97a3aa6ce37ee638d",
+    "outputs": [
+      "docs/design-prototype/prototype/index.html",
+      "docs/design-prototype/reviews/FIX-VERIFICATION-2026-12-01.md"
+    ],
+    "evidence": [
+      "docs/design-prototype/reviews/IMPLEMENTATION-LOG.md",
+      "docs/design-prototype/reviews/FIX-VERIFICATION-2026-12-01.md"
+    ],
+    "claim_scope": "Áp dụng qua Opera GX và Stitch Agent theo log; không nhận là đã gọi Stitch MCP.",
+    "origin": "upstream",
+    "executor": "agent theo yêu cầu người phụ trách; chưa xác nhận từng thành viên",
+    "skill_name": "stitch::generate-design",
+    "checksum_normalization": "LF"
+  },
+  {
+    "name": "enhance-prompt",
+    "phase": "Design",
+    "status": "APPLIED_REPORTED",
+    "verification_basis": "verification log explicitly records reading to refine correction prompt",
+    "path": ".agents/skills/enhance-prompt/SKILL.md",
+    "source_repository": "https://github.com/google-labs-code/stitch-skills",
+    "license": "Apache-2.0",
+    "local_sha256": "ccb200c798072438b642b1fa6a5c515563159e2fab3d56e813d76d8afa9a7ce6",
+    "outputs": [
+      "docs/design-prototype/reviews/FIX-VERIFICATION-2026-12-01.md"
+    ],
+    "evidence": [
+      "docs/design-prototype/reviews/FIX-VERIFICATION-2026-12-01.md"
+    ],
+    "claim_scope": "Log ghi đã đọc để cụ thể hóa prompt sửa; không có transcript độc lập cho từng prompt.",
+    "origin": "upstream",
+    "executor": "agent theo yêu cầu người phụ trách; chưa xác nhận từng thành viên",
+    "skill_name": "enhance-prompt",
+    "checksum_normalization": "LF"
+  },
+  {
+    "name": "Presentations",
+    "phase": "Final presentation",
+    "status": "APPLIED_OBSERVED",
+    "verification_basis": "skill read and Artifact Tool execution observed in current conversation",
+    "path": null,
+    "platform_skill_path": "C:/Users/ACER/.codex/plugins/cache/openai-primary-runtime/presentations/26.1218.11356/skills/presentations/SKILL.md",
+    "source_repository": null,
+    "source_provider": "OpenAI bundled Presentations, runtime 26.1218.11356",
+    "license": "Platform-provided; not redistributed",
+    "local_sha256": null,
+    "outputs": [
+      "docs/showcase/Healthcare-Portal-Final.pptx",
+      "docs/showcase/Healthcare-Portal-Final.pdf",
+      "tools/update_final_deck.mjs"
+    ],
+    "evidence": [
+      "docs/showcase/FINAL-ARTIFACT-CHECK.json",
+      "tools/update_final_deck.mjs"
+    ],
+    "claim_scope": "Đọc skill và dùng Artifact Tool trong phiên làm slide; mã công cụ và báo cáo chỉ chứng minh đầu ra kỹ thuật, chưa có review độc lập của thành viên.",
+    "origin": "platform",
+    "executor": "agent trong phiên hiện tại"
+  },
+  {
+    "name": "manage-design-system",
+    "phase": "Design",
+    "status": "REVIEW_ONLY",
+    "verification_basis": "review document explicitly states no remote mutation",
+    "path": ".agents/skills/manage-design-system/SKILL.md",
+    "source_repository": "https://github.com/google-labs-code/stitch-skills",
+    "license": "Apache-2.0",
+    "local_sha256": "5ce0b8adb5261e8a926fc0942d679cda0421ac29e8159a6ee38e5d940bc9658e",
+    "outputs": [
+      "docs/design-prototype/reviews/DESIGN-SYSTEM-REVIEW.md"
+    ],
+    "evidence": [
+      "docs/design-prototype/reviews/DESIGN-SYSTEM-REVIEW.md"
+    ],
+    "claim_scope": "Đã đọc skill và chuẩn bị phương án. Không xác nhận tạo/cập nhật Design System qua MCP.",
+    "origin": "upstream",
+    "executor": "agent theo yêu cầu người phụ trách; chưa xác nhận từng thành viên",
+    "skill_name": "stitch::manage-design-system",
+    "checksum_normalization": "LF"
+  },
+  {
+    "name": "design-md",
+    "phase": "Design",
+    "status": "REQUESTED_UNCONFIRMED",
+    "verification_basis": "user request and matching design artifacts, incomplete execution trace",
+    "path": ".agents/skills/design-md/SKILL.md",
+    "source_repository": "https://github.com/google-labs-code/stitch-skills",
+    "license": "Apache-2.0",
+    "local_sha256": "eb15f44646528f3a087ce023329ae699c1b6e803662af68338e1eb1c0406b59b",
+    "outputs": [
+      "docs/design-prototype/DESIGN.md",
+      "docs/design-prototype/archive/2026-11-21/an-tâm-healthcare-portal-design-system.md"
+    ],
+    "evidence": [
+      ".agents/skills/STITCH-SKILLS-SOURCE.md",
+      "docs/design-prototype/DESIGN.md"
+    ],
+    "claim_scope": "Có yêu cầu trong trao đổi và tài liệu cùng mục đích; thiếu log trực tiếp gắn lượt đọc skill với bản xuất gốc. Không tính lượt áp dụng đã xác nhận.",
+    "origin": "upstream",
+    "executor": "agent theo yêu cầu người phụ trách; chưa xác nhận từng thành viên",
+    "skill_name": "design-md",
+    "checksum_normalization": "LF"
   }
 ]

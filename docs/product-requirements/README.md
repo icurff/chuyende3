@@ -13,7 +13,7 @@ Bộ yêu cầu cho Healthcare Portal web bốn vai trò, dùng React/Vite và S
 
 ## Trạng thái
 
-Frontend/Supabase đã có bằng chứng local và hosted tại [hiện trạng](../course/CURRENT-STATE.md). Migrations 001–008 đã được kiểm chứng trong nguồn. Chưa có UAT/nghiên cứu người thật; recovery email còn partial. [Sổ 84 AC](AC-SIGNOFF.csv) chưa ký nghiệm thu.
+Frontend/Supabase đã có bằng chứng local và hosted tại [hiện trạng](../course/CURRENT-STATE.md). Repository có 9 migration; kết quả theo từng phiên ở [báo cáo kiểm thử](../implementation/TEST-EXECUTION-REPORT.md). Chưa có UAT/nghiên cứu người thật; recovery email còn partial. [Sổ 84 AC](AC-SIGNOFF.csv) chưa ký nghiệm thu.
 
 Các AC dưới đây là điều kiện nghiệm thu sản phẩm. Không tự coi tất cả đã đạt từ kết quả local hoặc số màn hình. Phạm vi các tích hợp ngoài được ghi trong PRD, không tự thêm AI y tế/thanh toán online vào trạng thái hoàn tất.
 

@@ -4,9 +4,11 @@ Bắt đầu từ [FINAL-SUBMISSION.md](FINAL-SUBMISSION.md) để mở đủ s�
 
 - [PowerPoint](Healthcare-Portal-Final.pptx), [PDF](Healthcare-Portal-Final.pdf), [HTML](Healthcare-Portal-Final.html).
 - [Lời trình bày](FINAL-PRESENTATION.md), [kịch bản demo](DEMO-SCRIPT.md).
-- [Báo cáo tổng kết](FINAL-REPORT.md), [đánh giá giá trị](PRODUCT-VALUE-ASSESSMENT.md), [retrospective](TEAM-RETROSPECTIVE.md).
+- [Báo cáo tổng kết](FINAL-REPORT.md), [đánh giá giá trị đầy đủ](PRODUCT-VALUE-ASSESSMENT.md), [retrospective có tình huống và action](TEAM-RETROSPECTIVE.md).
 - [Snapshot Project](PROJECT-FINAL-SNAPSHOT.json), [đóng góp thành viên](MEMBER-CONTRIBUTIONS.csv), [sổ nguồn](EVIDENCE-REGISTER.md).
 - [Ma trận 36 đầu ra](../course/SYLLABUS-CHECKLIST.md), [AI Skills Kit](../ai-skills/README.md).
+
+Bản thiết kế lại dùng ảnh giao diện trong repo, minh họa vector gốc, sơ đồ native và bảng chỉnh sửa được. [Xem bìa](Healthcare-Portal-Cover.png).
 
 Nguồn nội dung: [presentation.json](presentation.json). [Cách dựng](../../tools/README-docs.md).
 

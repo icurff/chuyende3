@@ -1,5 +1,7 @@
 # Tài liệu Healthcare Portal
 
+**Nộp cuối kỳ:** [Mục lục dành cho giảng viên](SUBMISSION-INDEX.md) · [Kiểm kê 36 đầu ra](course/SDLC-AUDIT.md).
+
 Bộ nộp cuối kỳ: [sáu đầu ra](showcase/FINAL-SUBMISSION.md), [slide](showcase/Healthcare-Portal-Final.pptx), [báo cáo tổng kết](showcase/FINAL-REPORT.md).
 
 Bắt đầu từ [hiện trạng](course/CURRENT-STATE.md), [36 đầu ra học phần](course/SYLLABUS-CHECKLIST.md) và [GitHub Project](https://github.com/users/nguyenthaison2408/projects/2/views/2).

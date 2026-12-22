@@ -1,5 +1,7 @@
 # Báo cáo tổng kết Healthcare Portal
 
+[Mục lục dành cho giảng viên](../SUBMISSION-INDEX.md) · [Kiểm kê 36 đầu ra](../course/SDLC-AUDIT.md) · [Database/ERD](../implementation/DATABASE-DESIGN.md) · [Báo cáo kiểm thử tổng hợp](../implementation/TEST-EXECUTION-REPORT.md).
+
 ## Mục tiêu và phạm vi
 
 Healthcare Portal là sản phẩm web cuối kỳ môn Quản lý dự án với Agile/Scrum. Nhóm bắt đầu từ tài liệu tìm hiểu, tập trung lịch hẹn rồi xây hành trình bốn vai trò. [PRD](../product-requirements/PRD.md) và [Business Rules](../product-requirements/BUSINESS-RULES.md) là nguồn phạm vi.
@@ -35,7 +37,9 @@ Server kiểm quyền. Hồ sơ liên kết bằng ID. Pending chưa giữ chỗ
 
 ## Dùng AI và đánh giá kết quả
 
-[Bốn Skills Kit](../ai-skills/README.md) gồm PO/BA/Developer/QA, prompt và usage log. AI hỗ trợ phân tích, code và test. Người dùng cần đối chiếu nguồn/hiểu output. Log giữ executor=agent cho các lượt do agent thực hiện. Tài liệu tham khảo giữ nguồn phuryn/pm-skills.
+[AI Skills Kit](../ai-skills/README.md) tập hợp ba skill Discovery, generate-design/enhance-prompt và Presentations có dấu vết áp dụng. Hai mục design-md/manage-design-system ghi riêng do chưa đủ trace hoặc mới review phương án. Bốn kit tự soạn đã được gỡ.
+
+Mỗi mục có nguồn, file skill hoặc nhà cung cấp nền tảng, đầu ra và căn cứ. Artifact/log lịch sử khác tool execution quan sát trực tiếp. Agent thực hiện theo yêu cầu người phụ trách, không suy thành từng thành viên đã tự chạy/review. Giữ nguồn phuryn/pm-skills và google-labs-code/stitch-skills, license đi kèm.
 
 Đã có sản phẩm và kho SDLC truy vết được. [Đánh giá giá trị](PRODUCT-VALUE-ASSESSMENT.md) kết luận theo output kỹ thuật; hiệu quả sử dụng cần dữ liệu người thật. Thanh toán online, AI y tế, push/email nhắc lịch, camera QR và ký số ngoài tích hợp.
 

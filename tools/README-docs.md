@@ -1,20 +1,21 @@
-# Dựng và kiểm tra bộ nộp cuối kỳ hiện hành
+# Dựng và kiểm tra bộ slide hiện hành
 
-Nguồn nội dung: [presentation.json](../docs/showcase/presentation.json).
-Cập nhật từ bản PPTX hiện tại bằng [update_final_deck.mjs](update_final_deck.mjs), dùng Artifact Tool có sẵn trong runtime. Công cụ giữ tên shape/thiết kế gốc, cập nhật notes có nguồn, render 16 trang và chạy kiểm định trước khi thay file.
+Nguồn nội dung: [presentation.json](../docs/showcase/presentation.json). [update_final_deck.mjs](update_final_deck.mjs) dựng 16 bố cục bằng Artifact Tool: ảnh thật từ repo, vector gốc Home.tsx, sơ đồ native và bảng chỉnh sửa ở trang 13.
 
 ~~~powershell
-# Đặt RUNTIME_NODE_MODULES, RUNTIME_PYTHON và PRESENTATIONS_SKILL_DIR
-# theo các đường dẫn runtime/skill được môi trường làm việc cung cấp.
+# Đặt RUNTIME_NODE_MODULES, RUNTIME_PYTHON, PRESENTATIONS_SKILL_DIR
+# theo runtime/skill trong môi trường làm việc.
 node --check tools/update_final_deck.mjs
 node tools/update_final_deck.mjs
-node tools/print_handover_deck.mjs
 python tools/verify_course_deliverables.py
+python tools/package_final_submission.py
 ~~~
 
-Có thể truyền --source với đường dẫn bản PPTX đã có các shape được đặt tên bởi công cụ này. Bản sao nguồn, ảnh render và receipt nằm trong local-only/final-submission-build, không đưa vào Git. Muốn thay lại nội dung, sửa JSON rồi chạy công cụ. Không cần tải thêm bộ thư viện thay thế vào frontend.
+Công cụ xuất đồng thời PPTX, PDF có font nhúng, HTML và ảnh bìa. Không chạy công cụ Python dựng mẫu cũ để cập nhật bản này. Font Arial mặc định từ C:/Windows/Fonts; đặt PRESENTATION_FONT_DIR khi font nằm ở nơi khác.
 
-Kiểm trên là kiểm tài liệu/slide, không chạy lại app hoặc tạo bằng chứng UAT. Bộ xuất ban đầu bằng Python ở phần hướng dẫn lịch sử dưới đây được giữ để truy nguồn, không phải quy trình cập nhật hiện hành.
+Bản nguồn/candidate, ảnh render, bản kiểm định nằm trong local-only/final-slide-redesign. Bảng ở trang 13 và các sơ đồ là thành phần native của PowerPoint. Ảnh giao diện là fixture hoặc prototype lịch sử, notes giữ đường dẫn nguồn. Kiểm định cấu trúc/ảnh render không thay kiểm trực tiếp trong ứng dụng PowerPoint.
+
+Gói ZIP dùng mã nền main trong snapshot cùng danh sách tài liệu cập nhật, không đưa .env.local hoặc sửa đổi app thử nghiệm vào gói. Đây là kiểm tài liệu/slide, không chạy lại test app và không tạo kết quả UAT.
 
 ## Hướng dẫn nguồn trước đây
 
@@ -47,3 +48,6 @@ Theo [runbook](../docs/uat/ENVIRONMENT-HANDOFF.md); giữ stdout thô của veri
 ## Đóng gói bài nộp
 
 Chạy python tools/package_final_submission.py sau khi kiểm tài liệu. ZIP và checksum ở local-only/final-submission. Công cụ lấy mã nền từ snapshot main và chồng đúng danh sách tài liệu bàn giao, không lấy sửa đổi app chưa commit.
+
+## Kiểm kê SDLC và mục lục nộp bài
+Chạy python tools/audit_sdlc_repository.py --write, sau đó python tools/verify_course_deliverables.py --write-report. Công cụ rà file không rỗng, mọi đường dẫn Markdown trong docs và số dòng sổ nguồn; không kiểm URL ngoài/anchor hoặc chạy app. Mục lục cho giảng viên nằm tại docs/SUBMISSION-INDEX.md.

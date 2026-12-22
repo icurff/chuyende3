@@ -1,10 +1,16 @@
-# Kiểm tra AI Skills Kit
-Đã chạy quick_validate.py của skill-creator cho bốn SKILL.md với PyYAML 6.0.2 trong môi trường local-only. Kết quả:
-| Skill | Trạng thái | Actual |
-|---|---|---|
-| healthcare-ba-requirements | PASS | Skill is valid! |
-| healthcare-dev-change | PASS | Skill is valid! |
-| healthcare-po-discovery | PASS | Skill is valid! |
-| healthcare-qa-evidence | PASS | Skill is valid! |
-Đã đọc và áp dụng từng quy trình vào nguồn dự án; [usage log](USAGE-LOG.csv) và bốn ví dụ ghi rõ agent thực hiện. Kiểm tra này xác nhận cấu trúc và một lượt áp dụng tài liệu, không là benchmark độc lập hoặc chứng nhận chất lượng cho mọi prompt.
-Nhóm cần tự chạy lại [prompts](PROMPTS.md), kiểm tra trích nguồn, phản chứng và quyền hành động; ghi người chạy, model/tool, input, output, giới hạn thực tế. Không tạo bằng chứng người dùng để vượt gate.
+# Kiểm tra AI Skills Kit theo bằng chứng
+
+Kiểm bộ nộp hiện hành không đếm bốn kit tự soạn nữa.
+
+1. Mỗi mục manifest có trạng thái rõ: APPLIED_REPORTED, APPLIED_OBSERVED, REVIEW_ONLY hoặc REQUESTED_UNCONFIRMED.
+2. Mỗi mục có nguồn và ít nhất một output/evidence tồn tại trong repository.
+3. Với skill upstream, file SKILL.md tồn tại, đúng name và có checksum bản cục bộ. Với Presentations, path nền tảng và nhà cung cấp được ghi; không yêu cầu bản sao phân phối trong repo.
+4. Usage log khớp manifest, không biến review-only hoặc thiếu trace thành đã chạy.
+5. Skill cài sẵn không tự vào danh sách áp dụng. Tệp research/prototype không tự chứng minh người dùng thật đã xác nhận.
+6. Bốn thư mục kit tự soạn đã được gỡ; file/log hiện hành không còn liên kết hỏng tới chúng.
+
+Chạy: python tools/verify_course_deliverables.py.
+
+Kiểm tự động xác minh cấu trúc, đường dẫn, trạng thái và checksum. Nó không xác thực thay transcript lịch sử, hiểu biết thành viên hoặc hiệu quả người dùng. Khi có log mới, cập nhật evidence và trạng thái bằng căn cứ, không chỉ tick checklist.
+
+Checksum trong manifest chuẩn hóa xuống dòng về LF để đối chiếu được giữa Windows và GitHub CI. Không thay nội dung file skill gốc; đây là nhận diện bản bàn giao, không suy ngược phiên bản đã chạy trước đây.
