@@ -2,7 +2,11 @@
 
 **Chưa tổng duyệt, chưa họp retro.** Đây là phần chuẩn bị. Dùng cùng [kịch bản demo](DEMO-SCRIPT.md) và [bản chuẩn bị retro](TEAM-RETROSPECTIVE.md).
 
-## Kiểm trước theo kịch bản (agent, 18/12, mã 98f8462, local)
+## Bản dùng để tổng duyệt hiện tại
+
+Mã nền hồ sơ dd892c7 sau PR #73; mở [checklist bàn giao](SUBMISSION-READINESS.md), slide và demo script cùng nhánh. Môi trường đã chọn: chuyende3.vercel.app với Supabase của nhóm. [Hosted QA](../implementation/evidence/selected-release-qa/README.md) có phiên 3773b2e kiểm 41 API/4 public UI, Realtime và cleanup; phiên đó không phải tổng duyệt của nhóm hoặc chứng minh runtime alias hiện tại. Tên người trình bày trong bảng lịch sử là đề xuất, nhóm cần chốt lại.
+
+## Lịch sử kiểm trước theo kịch bản (agent, 18/12, mã 98f8462, local)
 
 Nguồn là test tự động đã chạy, không phải một lượt trình diễn của người.
 

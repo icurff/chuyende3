@@ -26,12 +26,14 @@
     "reviewOnly": 1,
     "requestedUnconfirmed": 1
   },
-  "visualInspection": "Saved PPTX slides 13 and 16 visually inspected after content update; PDF has 16 readable Vietnamese titles; native PowerPoint execution not tested",
-  "pptxSha256": "f58b2999195580f959d580fc0c7bbe585421278b93a39a18599e18771c28ee17",
+  "visualInspection": "All 16 saved slide renders inspected; final slide 8 rechecked after snapshot caption fix, other 15 PNGs byte-identical; PDF titles independently extracted; native PowerPoint execution not tested",
+  "pptxSha256": "51086face2707e2365f4731494dd32f5ba3c5532a1a1ffcd8a5834866b58ce05",
   "applicationTestRun": false,
   "sdlcInventoryTestsPassed": 5,
   "sdlcArtifactsPresent": 36,
-  "sdlcLocalLinksChecked": 1058,
+  "sdlcLocalLinksChecked": 1131,
   "sdlcNonemptyArtifacts": 36,
-  "nativeTableEditRoundtrip": "PASS on disposable copy; shipped original unchanged"
+  "nativeTableEditRoundtrip": "PASS on disposable copy; shipped original unchanged",
+  "sourceBaseline": "dd892c7d4d6cd82deaa7b67456c8fc526a208d7b",
+  "presentationRuntime": "26.1221.11919"
 }

@@ -12,6 +12,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OVERLAYS = [
+    "docs/showcase/SUBMISSION-READINESS.md",
+    "docs/showcase/MEMBER-CONTRIBUTIONS.csv",
+    "docs/showcase/REHEARSAL-PREP.md",
     "docs/README.md",
     "docs/agile/README.md",
     "docs/course/README.md",

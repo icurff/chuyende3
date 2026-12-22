@@ -12,6 +12,7 @@ const {Presentation,PresentationFile,FileBlob,registerPdfFontFace}=await import(
 const {makeSpeakerNotesParagraphs,finalizePresentation,resolvePresentationFont}=await import(pathToFileURL(path.join(skill,'container_tools/artifact_tool_utils.mjs')).href);
 const {defineLayoutSlot,fillLayoutSlot,addSlideNumber}=await import(pathToFileURL(path.join(skill,'container_tools/native_layout_slots.mjs')).href);
 const data=JSON.parse(await fs.readFile(path.join(out,'presentation.json'),'utf8'));
+const snapshot=JSON.parse(await fs.readFile(path.join(out,'PROJECT-FINAL-SNAPSHOT.json'),'utf8'));
 const C={ink:'#12343C',teal:'#00877F',mint:'#9DE2CE',paper:'#F7F8F5',muted:'#526B70',line:'#D8E3DD',white:'#FFFFFF',soft:'#EAF4EE',dim:'#B9CECA'};
 const F=resolvePresentationFont({fontFamily:'Arial'});
 for(const [file,weight,style] of [['arial.ttf',400,'normal'],['arialbd.ttf',700,'normal'],['ariali.ttf',400,'italic'],['arialbi.ttf',700,'italic']]){
@@ -172,9 +173,9 @@ for(let i=0;i<16;i++){
    txt(slide,'9',64,541,100,83,52,C.mint,true,'Metric');
    txt(slide,'migrations trong repository',165,572,600,38,20,C.dim);
   }else if(kind==='agile'){
-   txt(slide,'71/71',64,222,620,150,100,C.teal,true,'Metric');
-   txt(slide,'mục trên Project đã Done',70,387,610,50,25,C.ink,true);
-   txt(slide,'Gồm issue và PR.\nGiữ nguồn tác giả và bằng chứng riêng.',70,462,575,85,20,C.muted);
+   txt(slide,snapshot.doneCount+'/'+snapshot.itemCount,64,222,620,150,100,C.teal,true,'Metric');
+   txt(slide,'mục Done theo snapshot',70,387,610,50,25,C.ink,true);
+   txt(slide,'Snapshot sau merge PR #73.\nGồm issue và PR, giữ nguồn riêng.',70,462,575,85,20,C.muted);
    const ls=[['Issue','Giao việc, đầu ra và phụ thuộc'],['Pull request','Review thay đổi theo phạm vi'],['CI','Kiểm tự động trước khi merge']];
    ls.forEach(([h,b],j)=>{
     const y=232+j*130;
@@ -183,7 +184,7 @@ for(let i=0;i<16;i++){
     txt(slide,b,837,y+47,365,68,18,C.muted);
     if(j<2)rule(slide,837,y+110,379);
    });
-   txt(slide,'Snapshot GitHub Project / 21-12-2026',70,599,800,28,13,C.muted);
+   txt(slide,'Nguồn: snapshot GitHub Project sau merge PR #73',70,599,800,28,13,C.muted);
   }else if(kind==='skills'){
    const groups=[
     ['Discovery','identify-assumptions-new\nprioritize-assumptions\ninterview-script','Giả định, ưu tiên và\nkịch bản phỏng vấn.'],

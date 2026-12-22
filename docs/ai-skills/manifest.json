@@ -112,9 +112,9 @@
     "status": "APPLIED_OBSERVED",
     "verification_basis": "skill read and Artifact Tool execution observed in current conversation",
     "path": null,
-    "platform_skill_path": "C:/Users/ACER/.codex/plugins/cache/openai-primary-runtime/presentations/26.1218.11356/skills/presentations/SKILL.md",
+    "platform_skill_path": "C:/Users/ACER/.codex/plugins/cache/openai-primary-runtime/presentations/26.1221.11919/skills/presentations/SKILL.md",
     "source_repository": null,
-    "source_provider": "OpenAI bundled Presentations, runtime 26.1218.11356",
+    "source_provider": "OpenAI bundled Presentations, current runtime 26.1221.11919; original redesign 26.1218.11356",
     "license": "Platform-provided; not redistributed",
     "local_sha256": null,
     "outputs": [
@@ -128,7 +128,8 @@
     ],
     "claim_scope": "Đọc skill và dùng Artifact Tool trong phiên làm slide; mã công cụ và báo cáo chỉ chứng minh đầu ra kỹ thuật, chưa có review độc lập của thành viên.",
     "origin": "platform",
-    "executor": "agent trong phiên hiện tại"
+    "executor": "agent trong phiên hiện tại",
+    "previous_platform_skill_path": "C:/Users/ACER/.codex/plugins/cache/openai-primary-runtime/presentations/26.1218.11356/skills/presentations/SKILL.md"
   },
   {
     "name": "manage-design-system",
