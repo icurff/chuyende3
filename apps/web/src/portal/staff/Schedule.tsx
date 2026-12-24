@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, FileText, Plus, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Plus, ShieldAlert } from 'lucide-react';
 import { usePortal } from '../../data/PortalProvider';
 import { Badge, QueueBadge } from '../../components/ui';
 import { formatDate } from '../../domain/model';
-import { Heading, NoData, Notice, SearchInput, Section } from '../ui';
-import { nextDays, today, val, type Entry } from '../types';
-import { assignedDoctorIds, canSeeRequest, explainError, openLabWindow } from '../staffApi';
+import { Heading, NoData, SearchInput, Section } from '../ui';
+import { nextDays, today, val } from '../types';
+import { LabFileButton } from './LabFileButton';
+import { assignedDoctorIds, canSeeRequest } from '../staffApi';
 
 const weekday = (d: string) =>
   new Intl.DateTimeFormat('vi-VN', { weekday: 'short' }).format(new Date(d + 'T12:00:00'));
@@ -234,8 +235,7 @@ export function Patients() {
 export function PatientDetail() {
   const { id } = useParams(),
     location = useLocation(),
-    { db, entries, profile, catalog } = usePortal(),
-    [fileError, setFileError] = useState('');
+    { db, entries, profile, catalog } = usePortal();
   const isDoctorArea = location.pathname.startsWith('/chuyen-mon');
   const back = isDoctorArea ? '/chuyen-mon/benh-nhan' : '/quan-ly/benh-nhan';
   const r = db?.requests.find((item) => item.id === id);
@@ -259,14 +259,6 @@ export function PatientDetail() {
     ? entries.filter((e) => ['record', 'lab'].includes(e.kind) && val(e, 'requestId') === id)
     : [];
   const checkin = entries.find((e) => e.kind === 'checkin' && val(e, 'requestId') === r.id);
-  async function open(e: Entry) {
-    setFileError('');
-    try {
-      await openLabWindow(e);
-    } catch (err) {
-      setFileError(explainError(err));
-    }
-  }
   return (
     <>
       <Link to={back} className="text-link back-link">
@@ -340,7 +332,6 @@ export function PatientDetail() {
       </div>
       {clinicalAllowed ? (
         <Section title="Phiếu khám & kết quả của yêu cầu này">
-          <Notice error>{fileError}</Notice>
           {records.length ? (
             records.map((e) => (
               <article className="card prose" key={e.id}>
@@ -350,9 +341,7 @@ export function PatientDetail() {
                 </div>
                 <p className="pre-wrap">{val(e, 'assessment', val(e, 'description'))}</p>
                 {e.kind === 'lab' && (val(e, 'filePath') || val(e, 'fileData')) && (
-                  <button className="button secondary" onClick={() => void open(e)}>
-                    <FileText size={15} /> Mở tệp (liên kết tạm)
-                  </button>
+                  <LabFileButton entry={e} label="Mở tệp (liên kết tạm)" />
                 )}
               </article>
             ))

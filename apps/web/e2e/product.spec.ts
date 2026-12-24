@@ -475,7 +475,7 @@ test('confirmation closes when another tab changes the appointment revision', as
   await other.close();
 });
 
-test('staff attachments open as viewable blobs and blocked popups show an error', async ({
+test('staff attachments open as viewable blobs with a working same-tab fallback', async ({
   page,
 }) => {
   await page.goto('/tong-quan');
@@ -515,11 +515,23 @@ test('staff attachments open as viewable blobs and blocked popups show an error'
     ).toBe(10);
     await popup.close();
   }
-  await page.evaluate(() => {
-    window.open = () => null;
-  });
-  await page.getByRole('button', { name: /M\u1edf t\u1ec7p/ }).click();
-  await expect(page.getByRole('alert')).toContainText('ch\u1eb7n c\u1eeda s\u1ed5');
+  for (const route of ['/chuyen-mon/ho-so?request=' + id, '/chuyen-mon/benh-nhan/' + id]) {
+    await page.goto(route);
+    await page.evaluate(() => {
+      window.open = () => null;
+    });
+    await page.getByRole('button', { name: /Mở tệp/ }).click();
+    const fallback = page.getByRole('link', { name: 'Xem tệp trong tab hiện tại' });
+    await expect(fallback).toHaveAttribute('href', /^blob:/);
+    await expect(fallback).toHaveAttribute('target', '_self');
+    await expect(page.getByRole('alert')).toHaveCount(0);
+    await fallback.click();
+    await expect(page).toHaveURL(/^blob:/);
+    await expect(page.locator('img')).toBeVisible();
+    expect(
+      await page.locator('img').evaluate((img) => (img as HTMLImageElement).naturalWidth),
+    ).toBe(10);
+  }
 });
 
 test('self profile selection and medicine history are protected', async ({ page }) => {
