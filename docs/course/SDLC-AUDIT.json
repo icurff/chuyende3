@@ -1,12 +1,12 @@
 {
   "kind": "sdlc-artifact-inventory",
-  "checkedAt": "2026-12-24T07:08:08.556899+00:00",
+  "checkedAt": "2026-12-24T07:27:01.698092+00:00",
   "notApplicationTestRun": true,
   "scope": "Artifact presence, local Markdown file paths, source-register counts; not anchors, external URLs or live backend",
   "deliverables": 36,
   "nonemptyArtifacts": 36,
   "markdownDocuments": 157,
-  "localLinksChecked": 1120,
+  "localLinksChecked": 1128,
   "registers": {
     "research": {
       "path": "docs/research-discovery/validation/2026-12-02/evidence-register.csv",
@@ -330,7 +330,7 @@
       "artifact": "docs/SUBMISSION-INDEX.md",
       "status_and_remaining": "Có mục lục dành cho giảng viên và kiểm kê đủ 36 đường dẫn; hoạt động thật giữ theo sổ",
       "file_exists": true,
-      "bytes": 5256
+      "bytes": 5215
     },
     {
       "id": "W6-03",
@@ -366,7 +366,7 @@
       "artifact": "docs/showcase/TEAM-RETROSPECTIVE.md",
       "status_and_remaining": "Tổng kết phân tích repository và cải tiến; chưa có phiên họp nhóm",
       "file_exists": true,
-      "bytes": 18011
+      "bytes": 17859
     }
   ],
   "errors": []
