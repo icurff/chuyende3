@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { FileText, Plus, Save } from 'lucide-react';
+import { Plus, Save } from 'lucide-react';
 import { usePortal } from '../../data/PortalProvider';
 import { wasEntryWriteRejected } from '../entryErrors';
 import {
@@ -11,19 +11,19 @@ import {
 import { Badge, QueueBadge } from '../../components/ui';
 import { formatDate } from '../../domain/model';
 import { EditModal, Heading, NoData, Notice, type Field } from '../ui';
-import { val, type Entry } from '../types';
+import { val } from '../types';
 import {
   assignedDoctorIds,
   explainError,
   isMockBackend,
   LAB_FILE_MAX,
-  openLabWindow,
   reconcileLabUpload,
   uploadLabFile,
   validateLabFile,
   type UploadStage,
 } from '../staffApi';
 import { UnlinkedDoctorNotice } from './Schedule';
+import { LabFileButton } from './LabFileButton';
 
 const recordFields: Field[] = [
   { name: 'title', label: 'Tên phiếu khám', required: true },
@@ -223,14 +223,6 @@ export function ClinicalRecords() {
       setRecovering(false);
     }
   }
-  async function open(e: Entry) {
-    setFileError('');
-    try {
-      await openLabWindow(e);
-    } catch (err) {
-      setFileError(explainError(err));
-    }
-  }
   return (
     <>
       <Heading
@@ -364,9 +356,7 @@ export function ClinicalRecords() {
                       </small>
                     </div>
                     {val(e, 'filePath') || val(e, 'fileData') ? (
-                      <button className="button secondary" onClick={() => void open(e)}>
-                        <FileText size={15} /> Mở tệp
-                      </button>
+                      <LabFileButton entry={e} />
                     ) : (
                       <span className="muted small">Không có tệp</span>
                     )}
