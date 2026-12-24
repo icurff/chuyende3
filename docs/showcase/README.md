@@ -9,7 +9,7 @@ Bắt đầu từ [FINAL-SUBMISSION.md](FINAL-SUBMISSION.md) để mở đủ s�
 - [Ma trận 36 đầu ra](../course/SYLLABUS-CHECKLIST.md), [AI Skills Kit](../ai-skills/README.md).
 
 
-Bản thiết kế lại dùng ảnh giao diện trong repo, minh họa vector gốc, sơ đồ native và bảng chỉnh sửa được. [Xem bìa](Healthcare-Portal-Cover.png).
+Bản trình bày 16 slide bổ sung tình huống đặt hộ, hành trình sáu bước, ví dụ US-W05/AC, bảng quyền bốn vai trò, ví dụ issue → PR → CI và sáu bài học. Dùng ảnh giao diện trong repo, minh họa vector gốc, sơ đồ native và 10 bảng chỉnh sửa được. [Xem bìa](Healthcare-Portal-Cover.png).
 
 Nguồn nội dung: [presentation.json](presentation.json). [Cách dựng](../../tools/README-docs.md).
 

@@ -12,21 +12,25 @@ Nguồn:
 
 ## 2. Ba vấn đề cần giải quyết
 
-Ba vấn đề là rà soát bổ sung từ tài liệu dự án, không phải lịch sử một cuộc họp lựa chọn. Chúng tôi chưa đo tần suất hay hậu quả thực tế.
+Dùng tình huống đặt lịch cho người thân để giải thích ba rủi ro: nhầm trạng thái, nhầm danh tính và đứt bàn giao. Chỉ vào cột cách xử lý; nói rõ đây là tình huống minh họa từ tài liệu ban đầu, không phải câu trả lời phỏng vấn.
 
 Nguồn:
 - [docs/research-discovery/findings/owner-opportunity-brief.md](../../docs/research-discovery/findings/owner-opportunity-brief.md)
+- [docs/product-requirements/USER-STORIES.md](../../docs/product-requirements/USER-STORIES.md)
+- [docs/implementation/SUPABASE-CONTRACT.md](../../docs/implementation/SUPABASE-CONTRACT.md)
 
 ## 3. Giá trị mà sản phẩm hướng tới
 
-Vision, personas và canvas định hướng thiết kế; persona hiện là proto-persona. Business goals là mục tiêu đề xuất, chưa là KPI đã đạt. Không lấy số test làm mức hài lòng.
+Đi lần lượt theo bảng bốn vai trò. Người bệnh tạo yêu cầu và xác định người khám; lễ tân điều phối, xác nhận và tiếp đón; bác sĩ tạo phiếu khám, tài liệu; quản trị giữ danh mục và tài khoản. Kết nối đầu ra mỗi vai trò với bước tiếp theo. Giá trị hướng tới chưa phải kết quả đã đo.
 
 Nguồn:
 - [docs/showcase/PRODUCT-VALUE-ASSESSMENT.md](../../docs/showcase/PRODUCT-VALUE-ASSESSMENT.md)
+- [docs/product-requirements/USER-STORIES.md](../../docs/product-requirements/USER-STORIES.md)
+- [docs/implementation/SUPABASE-CONTRACT.md](../../docs/implementation/SUPABASE-CONTRACT.md)
 
 ## 4. Thiết kế để thao tác rõ ràng
 
-Stitch giúp khám phá giao diện; React hiện là mã sản phẩm. Thay React không có nghĩa đã đồng bộ ngược vào Stitch. Kiểm thử prototype chưa chứng minh nhu cầu.
+Chỉ trực tiếp ảnh giao diện React: màu chính, form chọn hồ sơ và trạng thái lịch. Giải thích DESIGN.md là quy tắc chung, Stitch phục vụ prototype và React là bản triển khai. Ảnh trong slide là local với dữ liệu QA, không phải ảnh bệnh án thật.
 
 Nguồn:
 - [docs/design-prototype/DESIGN.md](../../docs/design-prototype/DESIGN.md)
@@ -36,32 +40,36 @@ Nguồn:
 
 ## 5. Từ yêu cầu đến lượt khám
 
-Cho thấy nhóm hiểu domain. Server kiểm tra quyền, slot và revision; UI không tự biến thao tác thành thành công. Tiếp đón phải đúng hôm nay theo Việt Nam.
+Theo mũi tên từ trái sang phải hàng trên, xuống hàng dưới rồi đi từ phải sang trái. Nhấn mạnh phản hồi đồng ý vẫn chưa là confirmed; tiếp đón phải đúng ngày Việt Nam; kết quả chỉ mở cho người có quyền.
 
 Nguồn:
 - [docs/product-requirements/BUSINESS-RULES.md](../../docs/product-requirements/BUSINESS-RULES.md)
+- [docs/product-requirements/USER-STORIES.md](../../docs/product-requirements/USER-STORIES.md)
+- [docs/implementation/SUPABASE-CONTRACT.md](../../docs/implementation/SUPABASE-CONTRACT.md)
 
 ## 6. Yêu cầu có đường truy vết
 
-Mở một story và AC liên quan. 57 AC còn lại đã được rà trong PR #71, với 44 mục có test local, 11 partial và 2 source-only. Các AC khác có báo cáo trước. Done trên Project phản ánh quyết định đóng công việc, không tạo chữ ký của người nghiệm thu.
+Mở USER-STORIES.md tại US-W05. AC1 kiểm dữ liệu sau trim; AC2 kiểm chủ hồ sơ bằng ID; AC3 trả pending và không nhân đôi khi retry. Dùng ba hàng để giải thích cách từ yêu cầu suy ra ca kiểm, không chỉ báo tổng số AC.
 
 Nguồn:
 - [docs/product-requirements/USER-STORIES.md](../../docs/product-requirements/USER-STORIES.md)
 - [docs/implementation/reviews/AC-REMAINING-57-REVIEW.md](../../docs/implementation/reviews/AC-REMAINING-57-REVIEW.md)
 - [docs/product-requirements/AC-SIGNOFF.csv](../../docs/product-requirements/AC-SIGNOFF.csv)
+- [docs/implementation/SUPABASE-CONTRACT.md](../../docs/implementation/SUPABASE-CONTRACT.md)
 
 ## 7. Kiến trúc và quyền truy cập
 
-Có 8 migration ban đầu và migration advisor hardening thứ 9. Không đưa mật khẩu, token hoặc bệnh án thật lên màn chiếu. Realtime đọc lại theo quyền, không chia sẻ một JSON ghi chung cho mọi vai trò.
+Đi từ UI React qua RPC đến Supabase. Bảng quyền tóm tắt phạm vi chính, không thay contract chi tiết. Lễ tân điều phối lịch nhưng không được đọc tệp khám; bác sĩ làm lượt được phân công. Auth, RLS và Storage private bảo vệ dữ liệu tại server.
 
 Nguồn:
 - [docs/implementation/ARCHITECTURE-WEB-SUPABASE.md](../../docs/implementation/ARCHITECTURE-WEB-SUPABASE.md)
 - [docs/implementation/SUPABASE-CONTRACT.md](../../docs/implementation/SUPABASE-CONTRACT.md)
 - [docs/release/DEPLOYMENT-REGISTER.md](../../docs/release/DEPLOYMENT-REGISTER.md)
+- [docs/product-requirements/USER-STORIES.md](../../docs/product-requirements/USER-STORIES.md)
 
 ## 8. Theo dõi công việc trên GitHub
 
-Mở bảng Project thật. Số 71 gồm các mục issue và PR, không phải 71 tính năng hay 71 task lập trình. Chủ tài khoản yêu cầu đóng #26/#62 rồi #20/#21/#29/#30 trong trao đổi. Giữ tác giả PR và không suy đóng góp cá nhân từ assignee hoặc người merge.
+Chuyển sang GitHub để mở ví dụ issue #62 và PR #71: đọc việc cần làm, thay đổi, review và CI. Số 71/71 chỉ là snapshot sau PR #73, gồm issue và PR. Không diễn giải thành 71 tính năng hoặc số đo công sức.
 
 Nguồn:
 - [docs/showcase/PROJECT-FINAL-SNAPSHOT.json](../../docs/showcase/PROJECT-FINAL-SNAPSHOT.json)
@@ -70,7 +78,7 @@ Nguồn:
 
 ## 9. Những skill đã có minh chứng
 
-Bộ kit hiện ghi skill thực sự có dấu vết thay vì bốn quy trình tự soạn. Ba skill Discovery ghi tên trong artifact gốc, generate-design/enhance-prompt được nêu trong log sửa prototype, Presentations đã được đọc và dùng Artifact Tool trong phiên slide. Năm lượt lịch sử dựa vào báo cáo đã lưu, chưa có transcript đầy đủ. manage-design-system mới review phương án; design-md có yêu cầu/tài liệu nhưng thiếu trace trực tiếp. Không tính cài sẵn là đã dùng, không gán lượt agent thành đóng góp từng thành viên.
+Mỗi hàng giải thích đầu vào, skill thực sự có dấu vết và output tương ứng. Mở docs/ai-skills để xem nguồn và mức xác minh. Không coi skill đã cài là skill đã dùng; manage-design-system mới review và design-md chưa đủ trace.
 
 Nguồn:
 - [docs/ai-skills/README.md](../../docs/ai-skills/README.md)
@@ -83,7 +91,7 @@ Nguồn:
 
 ## 10. Chất lượng qua các lớp kiểm thử
 
-Nguồn local và axe: remaining-ac-accessibility/summary.json. 39 là rule-scan occurrences chưa kết luận, không phải 39 lỗi xác định hoặc đã xử lý thủ công. Hosted read-only 17 ca thuộc lượt riêng. Hosted mutation 41 ca ở SHA 3773b2e có Realtime và cleanup. Không gộp những bộ test khác SHA thành một kết quả trên main hiện tại.
+Giải thích từng lớp kiểm và môi trường: unit, PGlite SQL/RLS, E2E fixture và hosted là các phạm vi khác nhau. Chọn một ca biên để minh họa. Không cộng số ca từ các phiên riêng thành một lượt chạy. Accessibility còn các lượt cần xem thủ công.
 
 Nguồn:
 - [docs/implementation/evidence/remaining-ac-accessibility/summary.json](../../docs/implementation/evidence/remaining-ac-accessibility/summary.json)
@@ -121,7 +129,7 @@ Nguồn:
 
 ## 14. Bàn giao sản phẩm và mã nguồn
 
-Mã nền hồ sơ là dd892c7 sau merge PR #73; file đồng bộ được lưu trên cùng nhánh bài nộp. Snapshot ghi thời điểm kiểm, không phải bộ đếm PR realtime. Không suy SHA runtime của URL alias từ main. Deployment register lưu bằng chứng từng phiên. Thanh toán online, AI y tế, push/email nhắc lịch, camera QR và ký số ngoài tích hợp.
+Mở repo theo bốn thư mục để thầy biết tìm mã, migration, tài liệu và công cụ ở đâu. Giải thích React/Vite triển khai trên Vercel, nghiệp vụ và quyền dữ liệu qua Supabase. Nguồn SHA của bản runtime tách với baseline bộ nộp.
 
 Nguồn:
 - [docs/showcase/PROJECT-FINAL-SNAPSHOT.json](../../docs/showcase/PROJECT-FINAL-SNAPSHOT.json)
@@ -131,7 +139,7 @@ Nguồn:
 
 ## 15. Sáu đầu ra của bài cuối kỳ
 
-Mở FINAL-SUBMISSION.md để dẫn tới đủ 6 đầu ra. Ma trận 36 mục giữ trạng thái của từng loại evidence. Retrospective là phân tích lịch sử repository, không ghi thành biên bản họp chưa diễn ra.
+Đi theo sáu đầu ra học phần và vị trí kiểm. Mở docs/SUBMISSION-INDEX.md để truy vết toàn bộ hồ sơ. Sự hiện diện của artifact không tự chứng minh một cuộc họp hay UAT thật đã diễn ra.
 
 Nguồn:
 - [docs/showcase/FINAL-SUBMISSION.md](../../docs/showcase/FINAL-SUBMISSION.md)
@@ -140,7 +148,7 @@ Nguồn:
 
 ## 16. Bài học và hành động cải tiến
 
-Retrospective là phân tích từ repository, chưa thay biên bản họp nhóm. Các sự việc gồm xung đột package/Playwright, trace ENOENT khi suite dùng chung output, lỗi danh tính/tệp, cleanup medicine còn dose và việc diễn giải sai Skills Kit. Từ đó có RT-A01..06: review contract FE/BE, giữ scripts/suites, thu evidence người dùng, kiểm bản bàn giao, review lượt dùng skill và xác nhận đóng góp. Vai trò và mốc là đề xuất, chưa tự gán người nhận hoặc lịch cam kết. Không nhận ý kiến phân tích của agent là cảm nhận chung của chín thành viên.
+Trình bày sáu bài học gắn với việc đã gặp trong repo: cấu hình tích hợp, outputDir test, danh tính và quyền, cleanup, đồng bộ phiên bản và nguồn skill. Kết thúc bằng các hành động cải tiến đề xuất; không phát biểu thay ý kiến từng thành viên.
 
 Nguồn:
 - [docs/showcase/TEAM-RETROSPECTIVE.md](../../docs/showcase/TEAM-RETROSPECTIVE.md)

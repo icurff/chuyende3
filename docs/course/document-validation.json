@@ -1,7 +1,7 @@
 {
   "kind": "document-artifact-validation",
   "sdlcNonemptyArtifacts": 36,
-  "sdlcLocalLinksChecked": 1120,
+  "sdlcLocalLinksChecked": 1128,
   "notApplicationTestRun": true,
   "syllabusRows": 36,
   "acceptanceCriteria": 84,

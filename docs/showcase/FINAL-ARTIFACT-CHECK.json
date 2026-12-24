@@ -26,14 +26,27 @@
     "reviewOnly": 1,
     "requestedUnconfirmed": 1
   },
-  "visualInspection": "All 16 saved slide renders inspected; final slide 8 rechecked after snapshot caption fix, other 15 PNGs byte-identical; PDF titles independently extracted; native PowerPoint execution not tested",
-  "pptxSha256": "51086face2707e2365f4731494dd32f5ba3c5532a1a1ffcd8a5834866b58ce05",
+  "visualInspection": "All 16 saved slide renders inspected; Vietnamese PDF rendering checked; native PowerPoint execution not tested",
+  "pptxSha256": "dc3c8544fd9eebaf5db3e1c9696b23c54a5115b74c231d93dd7f986e17788fa0",
   "applicationTestRun": false,
   "sdlcInventoryTestsPassed": 5,
   "sdlcArtifactsPresent": 36,
-  "sdlcLocalLinksChecked": 1120,
+  "sdlcLocalLinksChecked": 1128,
   "sdlcNonemptyArtifacts": 36,
-  "nativeTableEditRoundtrip": "PASS on disposable copy; shipped original unchanged",
+  "nativeTableEditRoundtrip": "PASS for all 10 native tables on disposable copy; shipped original unchanged",
   "sourceBaseline": "dd892c7d4d6cd82deaa7b67456c8fc526a208d7b",
-  "presentationRuntime": "26.1221.11919"
+  "presentationRuntime": "26.1221.11919",
+  "pptxLayoutWarnings": 0,
+  "nativeTableSlides": [
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13,
+    14,
+    15
+  ]
 }
