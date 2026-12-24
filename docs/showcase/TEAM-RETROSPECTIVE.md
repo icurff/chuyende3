@@ -1,14 +1,6 @@
 # Team Retrospective — Tổng kết cách làm dự án Healthcare Portal
 
-## 1. Mục đích và phạm vi
-
-Bản retrospective tổng hợp những gì repository cho thấy về quá trình xây Healthcare Portal: phân chia công việc, dùng agent/skills, tích hợp thay đổi, kiểm thử và chuẩn bị bàn giao. Mục tiêu là chỉ ra việc nên giữ, việc cần đổi và hành động cụ thể cho vòng tiếp theo.
-
-Đây là **phân tích từ hồ sơ dự án do agent hỗ trợ soạn theo yêu cầu người phụ trách**. Chưa có biên bản phiên retrospective hoặc ý kiến từng thành viên được cung cấp. Vì vậy, các kết luận dưới đây không được hiểu là cảm nhận của cả nhóm, kết quả biểu quyết hoặc cam kết mà thành viên đã nhận.
-
-Nhận định về đóng góp giữ theo tác giả PR/artifact và xác nhận của chính người làm. Không dùng số commit, số task Done hay việc một người đứng tên assignee để tự chia tỷ lệ công sức.
-
-## 2. Căn cứ để nhìn lại
+## 1. Căn cứ để nhìn lại
 
 | Nguồn | Dùng để rút bài học | Giới hạn |
 |---|---|---|
@@ -21,7 +13,7 @@ Nhận định về đóng góp giữ theo tác giả PR/artifact và xác nhậ
 | [Skills Kit](../ai-skills/README.md), [mục lục nộp](../SUBMISSION-INDEX.md) | Sửa cách ghi nguồn skill, đồng bộ slide/tài liệu, tổ chức bàn giao | Trạng thái trên nhánh tài liệu khác trạng thái đã merge vào main. |
 | [Sổ họp](../agile/MEETING-LOG.csv), [bảng đóng góp](MEMBER-CONTRIBUTIONS.csv) | Kiểm điều gì chưa có nguồn về hoạt động nhóm | Các sổ hiện chưa đủ xác nhận để viết thay ý kiến thành viên. |
 
-## 3. Các mốc công việc đáng chú ý
+## 2. Các mốc công việc đáng chú ý
 
 Các mốc dưới đây theo artifact và PR, không gán ngược thành Sprint hoặc buổi họp chưa có biên bản.
 
@@ -38,33 +30,33 @@ Các mốc dưới đây theo artifact và PR, không gán ngược thành Sprin
 
 Trạng thái PR có thể thay đổi sau bản báo cáo; liên kết GitHub là nơi đối chiếu trực tiếp. [Snapshot 71/71 Done](PROJECT-FINAL-SNAPSHOT.json) được giữ đúng thời điểm ghi, không được dùng làm lịch sử các cuộc họp Scrum.
 
-## 4. Những cách làm hiệu quả nên giữ
+## 3. Những cách làm hiệu quả nên giữ
 
-### 4.1. Làm rõ bất biến nghiệp vụ trước khi kết luận giao diện đúng
+### 3.1. Làm rõ bất biến nghiệp vụ trước khi kết luận giao diện đúng
 
 Việc phân biệt pending, đề nghị đổi giờ, đồng ý và confirmed giúp nhóm có tiêu chí kiểm cụ thể. Tương tự, “đúng người khám” phải giữ qua ID hồ sơ; “được xem kết quả” phải đi cùng quyền tại server.
 
 [Business Rules](../product-requirements/BUSINESS-RULES.md), [stories](../product-requirements/USER-STORIES.md) và các regression cho thấy giá trị của cách làm này. Bài học giữ lại là dùng một quy tắc xuyên suốt UI, RPC và test, thay vì mỗi vai trò tự diễn giải trạng thái.
 
-### 4.2. Review theo tác động toàn luồng FE/BE
+### 3.2. Review theo tác động toàn luồng FE/BE
 
 Người phụ trách yêu cầu kiểm cả backend khi review thay đổi. Các báo cáo có SQL/RLS, ownership, Storage và Realtime tách khỏi fixture browser. Điều này giúp phát hiện trường hợp giao diện báo hợp lệ trong khi dữ liệu/quyền hoặc trạng thái chưa đủ.
 
 Phạm vi review rộng cần có giới hạn rõ: một subscription thành công chưa chứng minh nhận event mới; API mutation đạt chưa chứng minh mọi màn Auth/reconnect hoạt động. [Hosted QA](../implementation/evidence/selected-release-qa/README.md) đã bổ sung một số bằng chứng trước đó còn thiếu. Nên giữ thói quen ghi rõ điều đã quan sát, không chỉ nói backend “xanh”.
 
-### 4.3. Giữ test và contract hiện hành khi tích hợp nhánh
+### 3.3. Giữ test và contract hiện hành khi tích hợp nhánh
 
 [Patient Draft Integration](../implementation/reviews/PATIENT-DRAFT-INTEGRATION.md) ghi rõ phần đã có ở main, phần hữu ích cần lấy và nhánh được đóng superseded. Ví dụ không lấy lại fallback bác sĩ sai hoặc provider/validation cũ chỉ để giữ nguyên một Draft.
 
 Đây là bài học về review thay đổi trong bối cảnh mã nguồn đang phát triển: đóng PR trùng có thể là quyết định đúng, miễn là dẫn nguồn phần đã được bao phủ và giữ tác giả lịch sử.
 
-### 4.4. Đặt bằng chứng cạnh kết luận
+### 3.4. Đặt bằng chứng cạnh kết luận
 
 Việc có summary, case CSV, source SHA, report và công cụ kiểm hồ sơ giúp người khác kiểm lại lập luận. Mục lục SDLC cho phép chọn một story rồi đi tới rule, code và test. Các skill đã có dấu vết cũng được gắn đầu ra thay vì chỉ đưa danh sách cài sẵn.
 
 Cách làm này giảm sự phụ thuộc vào lời kể khi báo cáo. Nó vẫn cần người review đọc nội dung và hiểu giới hạn, không chỉ nhìn checkbox hoặc số test.
 
-## 5. Những vấn đề đã gặp và phân tích nguyên nhân
+## 4. Những vấn đề đã gặp và phân tích nguyên nhân
 
 ### RT-01 — Tích hợp có thể làm mất script hoặc cấu hình kiểm
 
@@ -112,17 +104,7 @@ Cách làm này giảm sự phụ thuộc vào lời kể khi báo cáo. Nó v�
 
 **Bài học:** viết thêm tài liệu chưa chắc đã đúng yêu cầu đầu ra. Cần đối chiếu ý nghĩa của “Skills Kit”, phân biệt skill đã cài, đã đọc, đã áp dụng và đã được người khác review. Không đổ lỗi diễn giải này cho các thành viên khi không có nguồn.
 
-### RT-07 — Bằng chứng người dùng và hoạt động nhóm chưa theo kịp đầu ra kỹ thuật
-
-**Quan sát:** có giả định/kịch bản và nhiều lớp test, nhưng [UAT](../uat/UAT-RESULTS.md), [sổ nghiên cứu](../research-discovery/validation/2026-12-02/evidence-register.csv), [sổ họp](../agile/MEETING-LOG.csv) và [đóng góp](MEMBER-CONTRIBUTIONS.csv) chưa cung cấp đủ nguồn thực tế.
-
-**Ảnh hưởng:** có thể đánh giá triển khai nhưng chưa kết luận outcome, cảm nhận thành viên hoặc Scrum ceremonies đã diễn ra đầy đủ.
-
-**Phân tích có giới hạn:** hồ sơ cho thấy khoảng trống bằng chứng; không đủ để xác định lý do cá nhân, mức tham gia hoặc việc nào đã xảy ra nhưng chưa được ghi.
-
-**Cách đổi đề xuất:** theo dõi việc thu nguồn từ đầu, đồng thời với phát triển; ghi actual ngay khi hoạt động diễn ra thay vì bổ sung hồi tưởng để đủ biểu mẫu.
-
-## 6. Phối hợp, vai trò và trách nhiệm với AI
+## 5. Phối hợp, vai trò và trách nhiệm với AI
 
 Hồ sơ phân công mô tả ba developer cùng người phụ trách QA/sửa lỗi trong nhóm học phần chín người. Người phụ trách về sau nhận các task #20–#31 theo [Decision Log](../agile/DECISIONS.md). Những dữ kiện này cho biết cách giao việc đã được ghi, không đủ để xác nhận thời lượng/công sức của từng người.
 
@@ -130,7 +112,7 @@ Cần phân biệt tác giả PR gốc, người tích hợp, người review v�
 
 Agent hỗ trợ tăng lượng artifact và khả năng rà lỗi, đồng thời tạo thêm trách nhiệm kiểm nguồn. Việc sửa lại kit/slide cho thấy con người vẫn cần kiểm yêu cầu và chất lượng đầu ra. [Usage log](../ai-skills/USAGE-LOG.csv) ghi executor và mức bằng chứng; việc gọi skill không chứng minh thành viên đã hiểu output hoặc tự kiểm đúng.
 
-## 7. Start / Stop / Continue — đề xuất từ bản tổng kết
+## 6. Start / Stop / Continue — đề xuất từ bản tổng kết
 
 | Nhóm hành động | Nội dung | Căn cứ |
 |---|---|---|
@@ -140,7 +122,7 @@ Agent hỗ trợ tăng lượng artifact và khả năng rà lỗi, đồng th�
 
 Đây là khuyến nghị phân tích, chưa phải kết quả biểu quyết của phiên retrospective.
 
-## 8. Kế hoạch cải tiến đề xuất có tiêu chí xem lại
+## 7. Kế hoạch cải tiến đề xuất có tiêu chí xem lại
 
 Người nhận cụ thể và thời điểm thực hiện chưa được nhóm xác nhận. Mốc dưới đây là điều kiện tương đối để nhóm cân nhắc, không phải lịch đã cam kết.
 
@@ -155,13 +137,13 @@ Người nhận cụ thể và thời điểm thực hiện chưa được nhóm
 
 Không tự gán RT-A01..06 thành task đã bắt đầu, đã hoàn thành hoặc đã được thành viên nhận. Các action này không mở lại hay đổi trạng thái GitHub Project trong lượt viết báo cáo.
 
-## 9. Đánh giá cách áp dụng Agile/Scrum trong phạm vi có nguồn
+## 8. Đánh giá cách áp dụng Agile/Scrum trong phạm vi có nguồn
 
 Repository cho thấy nhóm dùng issue/backlog, phân công, PR, review, CI và các vòng sửa–kiểm lại. Đây là những cơ chế phối hợp có đầu ra kiểm được. Việc rà tác động và lấy phần hữu ích từ nhánh cũ thể hiện cần quản lý thay đổi theo tình trạng hiện tại.
 
 Chưa có đủ biên bản để kết luận nhóm đã thực hiện đầy đủ Planning, Daily, Review, Retrospective hoặc đã thống nhất PO/SM, Sprint Goal/capacity ở từng giai đoạn. Không suy các hoạt động đó từ ngày merge hoặc gán Sprint cho commit đã có. Đây là hạn chế đánh giá quy trình, không phải kết luận mọi hoạt động nhóm đều không diễn ra.
 
-## 10. Kết luận
+## 9. Kết luận
 
 Dự án đã đi từ ý tưởng và prototype tới web tích hợp, nhiều vòng sửa và kho artifact có thể truy vết. Các bài học cụ thể nhất là giữ bất biến chung, tích hợp cấu hình không mất kiểm thử, quản lý dữ liệu QA theo vòng đời và kiểm lại diễn giải do AI hỗ trợ.
 

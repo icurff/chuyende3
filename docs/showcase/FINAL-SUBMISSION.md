@@ -17,7 +17,7 @@
 | AI Skills Kit | [mục lục kit](../ai-skills/README.md) | Skill nguồn Discovery/Stitch/Presentations, đầu ra và mức xác minh. |
 | Product Value Assessment | [đánh giá giá trị](PRODUCT-VALUE-ASSESSMENT.md) | Phân tích BG-01..04, ba trường hợp PV-01..03, đánh đổi và hướng kiểm chứng. |
 | Final Presentation | [PPTX](Healthcare-Portal-Final.pptx), [PDF](Healthcare-Portal-Final.pdf) | 16 slide khớp lời dẫn và trạng thái Project hiện hành. |
-| Team Retrospective | [retrospective](TEAM-RETROSPECTIVE.md) | Mốc PR, bảy vấn đề/bài học RT-01..07 và sáu action RT-A01..06 đề xuất. |
+| Team Retrospective | [retrospective](TEAM-RETROSPECTIVE.md) | Mốc PR, sáu vấn đề/bài học RT-01..06 và sáu action RT-A01..06 đề xuất. |
 
 ## Phạm vi bản nộp
 
