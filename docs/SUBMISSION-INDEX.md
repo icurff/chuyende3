@@ -11,7 +11,7 @@ Sản phẩm web cuối kỳ môn **Quản lý dự án với Agile/Scrum**. Tra
 | AI Skills Kit | [Skill có nguồn và minh chứng](ai-skills/README.md) | [Usage log](ai-skills/USAGE-LOG.csv), [nguồn/license](ai-skills/SOURCES.md), [manifest](ai-skills/manifest.json) |
 | Product Value Assessment | [Đánh giá đầy đủ: ba tình huống, BG-01..04 và đánh đổi](showcase/PRODUCT-VALUE-ASSESSMENT.md) | [Business Goals](research-discovery/findings/business-goals-outcomes.md), [bảng evidence](showcase/OUTCOME-EVIDENCE-SHEET.md) |
 | Final Presentation | [PowerPoint](showcase/Healthcare-Portal-Final.pptx), [PDF](showcase/Healthcare-Portal-Final.pdf) | [Lời trình bày](showcase/FINAL-PRESENTATION.md), [kịch bản demo](showcase/DEMO-SCRIPT.md) |
-| Team Retrospective | [Bảy bài học và sáu action đề xuất](showcase/TEAM-RETROSPECTIVE.md) | Phân tích từ artifact; [sổ họp](agile/MEETING-LOG.csv) giữ riêng hoạt động thực tế. |
+| Team Retrospective | [Sáu bài học và sáu action đề xuất](showcase/TEAM-RETROSPECTIVE.md) | Phân tích từ artifact; [sổ họp](agile/MEETING-LOG.csv) giữ riêng hoạt động thực tế. |
 
 ## Xem quá trình SDLC theo thứ tự
 

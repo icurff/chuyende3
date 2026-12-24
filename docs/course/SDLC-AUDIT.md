@@ -5,7 +5,7 @@
 ## Kết quả rà hồ sơ
 
 - 36/36 mục có file không rỗng.
-- Đã kiểm 157 file Markdown và 1124 đường dẫn nội bộ.
+- Đã kiểm 157 file Markdown và 1120 đường dẫn nội bộ.
 - Số lỗi file/liên kết: 0.
 - Đây là kiểm tổ chức artifact, không phải chạy lại app hoặc nghiệm thu người dùng.
 

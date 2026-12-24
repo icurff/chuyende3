@@ -17,7 +17,7 @@ Mã nền hồ sơ: main dd892c7d4d6cd82deaa7b67456c8fc526a208d7b sau merge PR #
 | AI Skills Kit | Skill nguồn, license, manifest, prompt và đường dẫn output; phân biệt mức dấu vết | Nhóm tự kiểm và giải thích cách dùng; design-md thiếu trace, manage-design-system mới review. |
 | Product Value Assessment | BG-01..04, ba tình huống có nguồn, đánh đổi và cách đo tiếp | Chưa có outcome thực hoặc số liệu trước/sau. Giữ kết luận định tính. |
 | Final Presentation | PPTX/PDF/HTML 16 slide, lời dẫn và demo script cùng bản hồ sơ | Điền danh tính chính thức nếu cần; chốt người nói và tổng duyệt. |
-| Team Retrospective | Bảy bài học dựa trên repo, sáu action có điều kiện kiểm lại | Thu ý kiến thật, người nhận action và xác nhận nhóm; chưa có biên bản retrospective thực tế. |
+| Team Retrospective | Sáu bài học dựa trên repo, sáu action có điều kiện kiểm lại | Thu ý kiến thật, người nhận action và xác nhận nhóm; chưa có biên bản retrospective thực tế. |
 
 ## Trình tự nhóm làm trước buổi nộp
 
